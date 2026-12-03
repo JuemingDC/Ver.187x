@@ -1,0 +1,44 @@
+name: Publish WayX resources
+
+on:
+  push:
+    branches: [incoming]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: public-wayx-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+      - name: Check and publish generated files
+        shell: bash
+        run: |
+          git fetch --no-tags origin refs/heads/incoming
+          candidate=$(git rev-parse FETCH_HEAD)
+          git diff --exit-code HEAD "$candidate" -- .github
+          git ls-tree -rz "$candidate" | node -e '
+            const entries = require("node:fs").readFileSync(0,"utf8").split("\0").filter(Boolean);
+            for (const entry of entries) {
+              const match = /^100644 blob [a-f0-9]+\t(.+)$/s.exec(entry);
+              const allowed = /^(?:README\.md|\.github\/workflows\/publish\.yml|(?:Adblock|Module)\/(?:Surge|Quantumult X)\/.+\.(?:js|json|snippet|sgmodule)|Rule\/.+\.(?:list|dconf)|Boxjs\/.+\.json|Script\/.+\.js)$/;
+              if (!match || !allowed.test(match[1])) throw Error("Unexpected path or mode in release");
+            }
+            for (const dir of ["Adblock/","Module/","Rule/","Boxjs/"])
+              if (!entries.some(entry => entry.split("\t")[1].startsWith(dir)))
+                throw Error("Missing release directory: " + dir);
+          '
+          git read-tree --reset -u "$candidate"
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'update released'
+          git push origin HEAD:refs/heads/main
