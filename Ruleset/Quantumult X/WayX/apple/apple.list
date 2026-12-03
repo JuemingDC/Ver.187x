@@ -1,11 +1,11 @@
 # Name: apple
-# Updated: 2026-12-03 06:28:03 UTC
+# Updated: 2026-12-03 23:50:03 UTC
 # Converted by: chance
 # Source Authors: ACL4SSR, Centralmatrix3, DustinWin, MetaCubeX, QuixoticHeart, Sukka, Tartarus2014, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Apple.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/AppleTV.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/GlobalMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/iCloud.list ; https://raw.githubusercontent.com/DustinWin/ruleset_geodata/sing-box-ruleset/media.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/apple-tvplus.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/apple-update.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-companies.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-dev.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-entertainment.json ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/apple-cn.list ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/apple-proxy.list ; https://raw.githubusercontent.com/Tartarus2014/Loon-Script/master/Rule/Apple/TestFlight.lsr ; https://ruleset.skk.moe/List/non_ip/stream.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 1895
+# Rules: 1883
 # Managed by: Ver.187x Rule Aggregator
 
 host,api.smoot.apple.cn,direct
@@ -121,7 +121,6 @@ host-suffix,cstat.cdn-apple.com,direct
 host-suffix,dejavu.apple.com,direct
 host-suffix,devimages-cdn.apple.com,direct
 host-suffix,devstreaming-cdn.apple.com,direct
-host-suffix,experiments.apple.com,direct
 host-suffix,fcs-keys-pub-prod.cdn-apple.com,direct
 host-suffix,gdmf-ados.apple.com,direct
 host-suffix,gdmf.apple.com,direct
@@ -131,7 +130,6 @@ host-suffix,gs-loc.apple.com,direct
 host-suffix,gs.apple.com,direct
 host-suffix,gsra.apple.com,direct
 host-suffix,guzzoni.apple.com,direct
-host-suffix,iadsdk.apple.com,direct
 host-suffix,icloud.com.cn,direct
 host-suffix,ig.apple.com,direct
 host-suffix,init-kt.apple.com,direct
@@ -181,8 +179,6 @@ host-suffix,tj-pod1-smp-device.apple.com,direct
 host-suffix,updates-http.cdn-apple.com,direct
 host-suffix,updates.cdn-apple.com,direct
 host-suffix,valid.apple.com,direct
-host-suffix,weather-data.apple.com,direct
-host-suffix,weather-map.apple.com,direct
 host-suffix,weather-map2.apple.com,direct
 host-suffix,weatherkit.apple.com,direct
 host-suffix,wkms-public.apple.com,direct
@@ -205,7 +201,6 @@ host,cvws.icloud-content.com,ssid
 host,developer.apple.com,ssid
 host,devimages-cdn.apple.com,ssid
 host,devstreaming-cdn.apple.com,ssid
-host,itunes.apple.com,ssid
 host,lookup-api.apple.com,ssid
 host,mask-api.icloud.com,ssid
 host,mask-h2.icloud.com,ssid
@@ -321,7 +316,6 @@ host,hls.itunes.apple.com,direct
 host,inappcheck.itunes.apple.com,direct
 host,init-p01st.push.apple.com,direct
 host,init-s01st.push.apple.com,direct
-host,init.ess.apple.com,direct
 host,init.gc.apple.com,direct
 host,init.itunes.apple.com,direct
 host,iosapps.itunes.apple.com,direct
@@ -450,7 +444,6 @@ host,sh-pod1-smp-device.apple.com,direct
 host,sh-pod2-smp-device.apple.com,direct
 host,sh-pod3-smp-device.apple.com,direct
 host,shazam-insights.cdn-apple.com,direct
-host,smp-device-content.apple.com,direct
 host,stocks-sparkline.apple.com,direct
 host,store.apple.com,direct
 host,support.apple.com,direct
@@ -490,8 +483,6 @@ host-suffix,12diasderegalosdeitunes.com.ni,direct
 host-suffix,12diasderegalosdeitunes.com.ve,direct
 host-suffix,1to1computing.com.au,direct
 host-suffix,1to1conference.com.au,direct
-host-suffix,advertising.apple.com,direct
-host-suffix,api-adservices.apple.com,direct
 host-suffix,apple-dns.com.cn,direct
 host-suffix,apple-support.akadns.net,direct
 host-suffix,apple-watch.com.ru,direct
@@ -585,7 +576,6 @@ host-suffix,developer.apple.com,direct
 host-suffix,developerservices2.apple.com,direct
 host-suffix,ecgapp.com.cn,direct
 host-suffix,emac.co.in,direct
-host-suffix,iad.apple.com,direct
 host-suffix,ibook.co.nz,direct
 host-suffix,ichat.co.in,direct
 host-suffix,icloud-content.com.cn,direct
@@ -1309,7 +1299,6 @@ host-suffix,cooliphonecasesstore.com,direct
 host-suffix,coolmonster.net,direct
 host-suffix,coreml.net,direct
 host-suffix,cozydrdrebeats.com,direct
-host-suffix,crashlytics.com,direct
 host-suffix,cups.org,direct
 host-suffix,custom-iphonecase.com,direct
 host-suffix,custombeatsbydrebuy.com,direct
@@ -1814,7 +1803,6 @@ host-suffix,quicktime.com,direct
 host-suffix,quicktime.eu,direct
 host-suffix,quicktime.net,direct
 host-suffix,quicktime.tv,direct
-host-suffix,qwapi.com,direct
 host-suffix,researchandcare.org,direct
 host-suffix,researchkit.cn,direct
 host-suffix,researchkit.hk,direct

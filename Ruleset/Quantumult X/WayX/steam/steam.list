@@ -1,11 +1,11 @@
 # Name: steam
-# Updated: 2026-12-03 06:28:03 UTC
+# Updated: 2026-12-03 23:50:03 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, MetaCubeX, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Steam.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/SteamCN.list ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-entertainment.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/steam@cn.json
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 80
+# Rules: 77
 # Managed by: Ver.187x Rule Aggregator
 
 host,a4e8s8k3.map2.ssl.hwcdn.net,ssid
@@ -73,17 +73,14 @@ host-suffix,steamchina.com,direct
 host-suffix,steamcommunity.com,ssid
 host-suffix,steamconnecttest.com,ssid
 host-suffix,steamcontent.com,direct
-host-suffix,steamcontent.com,ssid
 host-suffix,steamdeck.com,ssid
 host-suffix,steamgames.com,ssid
 host-suffix,steamos.cloud,ssid
 host-suffix,steampowered.com,ssid
 host-suffix,steamserver.net,direct
-host-suffix,steamserver.net,ssid
 host-suffix,steamstat.us,ssid
 host-suffix,steamstatic.com,ssid
 host-suffix,steamusercontent.com,direct
-host-suffix,steamusercontent.com,ssid
 host-suffix,underlords.com,ssid
 host-suffix,valve.net,ssid
 host-suffix,valvesoftware.com,ssid

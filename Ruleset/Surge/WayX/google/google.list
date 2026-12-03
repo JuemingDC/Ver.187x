@@ -1,11 +1,11 @@
 # Name: google
-# Updated: 2026-12-03 06:28:03 UTC
+# Updated: 2026-12-03 23:50:03 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, MetaCubeX, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Google.list ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-communication.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-companies.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-dev.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/google-play.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/google-scholar.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/google-trust-services.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/google.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/googlefcm.json
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 900
+# Rules: 827
 # Managed by: Ver.187x Rule Aggregator
 
 DOMAIN,c.android.clients.google.com
@@ -72,7 +72,6 @@ DOMAIN,ssl-google-analytics.l.google.com
 DOMAIN,staging.databe.floonet.goog
 DOMAIN,www-google-analytics.l.google.com
 DOMAIN,www-googletagmanager.l.google.com
-DOMAIN,adservice.google.com
 DOMAIN,alt1-mtalk.google.com
 DOMAIN,alt2-mtalk.google.com
 DOMAIN,alt3-mtalk.google.com
@@ -126,7 +125,6 @@ DOMAIN,g1.gstatic.com
 DOMAIN,g2.gstatic.com
 DOMAIN,g3.gstatic.com
 DOMAIN,google-ohttp-relay-safebrowsing.fastly-edge.com
-DOMAIN,gtm.oasisfeng.com
 DOMAIN,i.pki.goog
 DOMAIN,imasdk.googleapis.com
 DOMAIN,mtalk-dev.google.com
@@ -204,14 +202,10 @@ DOMAIN,app-analytics-services.com
 DOMAIN,app-measurement-cn.com
 DOMAIN,app-measurement.com
 DOMAIN,dartsearch-cn.net
-DOMAIN,doubleclick-cn.net
 DOMAIN,doubleclick.net
-DOMAIN,gonglchuangl.net
 DOMAIN,gongyichuangyi.net
 DOMAIN,google-analytics-cn.com
 DOMAIN,google-analytics.com
-DOMAIN,googleadservices-cn.com
-DOMAIN,googleadservices.com
 DOMAIN,googleanalytics.com
 DOMAIN,googleapis-cn.com
 DOMAIN,googleapps-cn.com
@@ -222,7 +216,6 @@ DOMAIN,googlesyndication-cn.com
 DOMAIN,googlesyndication.com
 DOMAIN,googletagmanager-cn.com
 DOMAIN,googletagmanager.com
-DOMAIN,googletagservices-cn.com
 DOMAIN,googletagservices.com
 DOMAIN,googletraveladservices-cn.com
 DOMAIN,googletraveladservices.com
@@ -231,11 +224,6 @@ DOMAIN,gstatic-cn.com
 DOMAIN,qiao-cn.com
 DOMAIN,recaptcha-cn.net
 DOMAIN,recaptcha.net
-DOMAIN-SUFFIX,googleadapis.l.google.com
-DOMAIN-SUFFIX,pagead.l.google.com
-DOMAIN-SUFFIX,partnerad.l.google.com
-DOMAIN-SUFFIX,adservice.google.com
-DOMAIN-SUFFIX,analytics-alv.google.com
 DOMAIN-SUFFIX,blogspot.co.at
 DOMAIN-SUFFIX,blogspot.co.id
 DOMAIN-SUFFIX,blogspot.co.il
@@ -256,7 +244,6 @@ DOMAIN-SUFFIX,blogspot.com.mt
 DOMAIN-SUFFIX,blogspot.com.ng
 DOMAIN-SUFFIX,blogspot.com.tr
 DOMAIN-SUFFIX,blogspot.com.uy
-DOMAIN-SUFFIX,fcmatch.google.com
 DOMAIN-SUFFIX,firebase.google.com
 DOMAIN-SUFFIX,google.co.ao
 DOMAIN-SUFFIX,google.co.bw
@@ -341,9 +328,6 @@ DOMAIN-SUFFIX,google.com.vc
 DOMAIN-SUFFIX,google.com.vn
 DOMAIN-SUFFIX,googlecompare.co.uk
 DOMAIN-SUFFIX,howtogetmo.co.uk
-DOMAIN-SUFFIX,mail-ads.google.com
-DOMAIN-SUFFIX,marketingplatform.google.com
-DOMAIN-SUFFIX,mobileads.google.com
 DOMAIN-SUFFIX,play-fe.googleapis.com
 DOMAIN-SUFFIX,play-games.googleusercontent.com
 DOMAIN-SUFFIX,play-lh.googleusercontent.com
@@ -351,43 +335,22 @@ DOMAIN-SUFFIX,play.google.com
 DOMAIN-SUFFIX,play.googleapis.com
 DOMAIN-SUFFIX,thinkquarterly.co.uk
 DOMAIN-SUFFIX,womenwill.com.br
-DOMAIN-SUFFIX,0emm.com
 DOMAIN-SUFFIX,1e100.net
 DOMAIN-SUFFIX,1ucrs.com
 DOMAIN-SUFFIX,265.com
-DOMAIN-SUFFIX,2mdn-cn.net
-DOMAIN-SUFFIX,2mdn.net
 DOMAIN-SUFFIX,466453.com
 DOMAIN-SUFFIX,actifio.com
 DOMAIN-SUFFIX,adgoogle.net
-DOMAIN-SUFFIX,admeld.com
-DOMAIN-SUFFIX,admob-cn.com
-DOMAIN-SUFFIX,admob.com
-DOMAIN-SUFFIX,adsense.com
-DOMAIN-SUFFIX,adsensecustomsearchads.com
-DOMAIN-SUFFIX,adsenseformobileapps.com
-DOMAIN-SUFFIX,adtrafficquality.google
-DOMAIN-SUFFIX,advertisercommunity.com
-DOMAIN-SUFFIX,advertiserscommunity.com
-DOMAIN-SUFFIX,adwords-community.com
-DOMAIN-SUFFIX,adwords.com
-DOMAIN-SUFFIX,adwordsexpress.com
 DOMAIN-SUFFIX,android.com
 DOMAIN-SUFFIX,androidify.com
 DOMAIN-SUFFIX,angulardart.org
 DOMAIN-SUFFIX,api.ai
 DOMAIN-SUFFIX,apigee.com
-DOMAIN-SUFFIX,app-ads-services.com
-DOMAIN-SUFFIX,app-analytics-services-att.com
-DOMAIN-SUFFIX,app-analytics-services.com
-DOMAIN-SUFFIX,app-measurement-cn.com
-DOMAIN-SUFFIX,app-measurement.com
 DOMAIN-SUFFIX,app-measurement.net
 DOMAIN-SUFFIX,appbridge.ca
 DOMAIN-SUFFIX,appbridge.io
 DOMAIN-SUFFIX,appbridge.it
 DOMAIN-SUFFIX,appspot.com
-DOMAIN-SUFFIX,apture.com
 DOMAIN-SUFFIX,area120.com
 DOMAIN-SUFFIX,asp-cc.com
 DOMAIN-SUFFIX,autodraw.com
@@ -403,9 +366,7 @@ DOMAIN-SUFFIX,blogger.com
 DOMAIN-SUFFIX,blogspot.ae
 DOMAIN-SUFFIX,blogspot.al
 DOMAIN-SUFFIX,blogspot.am
-DOMAIN-SUFFIX,blogspot.ba
 DOMAIN-SUFFIX,blogspot.be
-DOMAIN-SUFFIX,blogspot.bg
 DOMAIN-SUFFIX,blogspot.bj
 DOMAIN-SUFFIX,blogspot.ca
 DOMAIN-SUFFIX,blogspot.cf
@@ -430,7 +391,6 @@ DOMAIN-SUFFIX,blogspot.jp
 DOMAIN-SUFFIX,blogspot.kr
 DOMAIN-SUFFIX,blogspot.li
 DOMAIN-SUFFIX,blogspot.lt
-DOMAIN-SUFFIX,blogspot.lu
 DOMAIN-SUFFIX,blogspot.md
 DOMAIN-SUFFIX,blogspot.mk
 DOMAIN-SUFFIX,blogspot.mx
@@ -447,10 +407,8 @@ DOMAIN-SUFFIX,blogspot.ru
 DOMAIN-SUFFIX,blogspot.se
 DOMAIN-SUFFIX,blogspot.sg
 DOMAIN-SUFFIX,blogspot.si
-DOMAIN-SUFFIX,blogspot.sk
 DOMAIN-SUFFIX,blogspot.sn
 DOMAIN-SUFFIX,blogspot.td
-DOMAIN-SUFFIX,blogspot.tw
 DOMAIN-SUFFIX,blogspot.ug
 DOMAIN-SUFFIX,blogspot.vn
 DOMAIN-SUFFIX,brocaproject.com
@@ -481,18 +439,15 @@ DOMAIN-SUFFIX,cobrasearch.com
 DOMAIN-SUFFIX,codespot.com
 DOMAIN-SUFFIX,conscrypt.com
 DOMAIN-SUFFIX,conscrypt.org
-DOMAIN-SUFFIX,cookiechoices.org
 DOMAIN-SUFFIX,coova.com
 DOMAIN-SUFFIX,coova.net
 DOMAIN-SUFFIX,coova.org
-DOMAIN-SUFFIX,crashlytics.com
 DOMAIN-SUFFIX,crossmediapanel.com
 DOMAIN-SUFFIX,crr.com
 DOMAIN-SUFFIX,cs4hs.com
 DOMAIN-SUFFIX,dart.dev
 DOMAIN-SUFFIX,dartlang.org
 DOMAIN-SUFFIX,dartpad.dev
-DOMAIN-SUFFIX,dartsearch.net
 DOMAIN-SUFFIX,dataliberation.org
 DOMAIN-SUFFIX,debug.com
 DOMAIN-SUFFIX,debugproject.com
@@ -502,10 +457,6 @@ DOMAIN-SUFFIX,devsitetest.how
 DOMAIN-SUFFIX,dialogflow.com
 DOMAIN-SUFFIX,digitalassetlinks.org
 DOMAIN-SUFFIX,docs.new
-DOMAIN-SUFFIX,doubleclick-cn.net
-DOMAIN-SUFFIX,doubleclick.cn
-DOMAIN-SUFFIX,doubleclick.com
-DOMAIN-SUFFIX,doubleclick.net
 DOMAIN-SUFFIX,episodic.com
 DOMAIN-SUFFIX,fastlane.ci
 DOMAIN-SUFFIX,fastlane.tools
@@ -560,8 +511,6 @@ DOMAIN-SUFFIX,googel.com
 DOMAIN-SUFFIX,googil.com
 DOMAIN-SUFFIX,googl.com
 DOMAIN-SUFFIX,google-access.net
-DOMAIN-SUFFIX,google-analytics-cn.com
-DOMAIN-SUFFIX,google-analytics.com
 DOMAIN-SUFFIX,google-syndication.com
 DOMAIN-SUFFIX,google.ad
 DOMAIN-SUFFIX,google.ae
@@ -679,13 +628,6 @@ DOMAIN-SUFFIX,google.vg
 DOMAIN-SUFFIX,google.vu
 DOMAIN-SUFFIX,google.ws
 DOMAIN-SUFFIX,googleacquisitionmigration.com
-DOMAIN-SUFFIX,googleadapis.com
-DOMAIN-SUFFIX,googleads-cn.com
-DOMAIN-SUFFIX,googleads.com
-DOMAIN-SUFFIX,googleadservices-cn.com
-DOMAIN-SUFFIX,googleadservices.com
-DOMAIN-SUFFIX,googleadsserving.cn
-DOMAIN-SUFFIX,googleanalytics.com
 DOMAIN-SUFFIX,googleapis.cn
 DOMAIN-SUFFIX,googleapis.com
 DOMAIN-SUFFIX,googleapps.com
@@ -696,7 +638,6 @@ DOMAIN-SUFFIX,googlecapital.com
 DOMAIN-SUFFIX,googlecert.net
 DOMAIN-SUFFIX,googlecnapps.cn
 DOMAIN-SUFFIX,googlecode.com
-DOMAIN-SUFFIX,googlecommerce.com
 DOMAIN-SUFFIX,googledanmark.com
 DOMAIN-SUFFIX,googledomains.com
 DOMAIN-SUFFIX,googledrive.com
@@ -707,8 +648,6 @@ DOMAIN-SUFFIX,googlefiber.net
 DOMAIN-SUFFIX,googlefinland.com
 DOMAIN-SUFFIX,googlemail.com
 DOMAIN-SUFFIX,googlemaps.com
-DOMAIN-SUFFIX,googleoptimize-cn.com
-DOMAIN-SUFFIX,googleoptimize.com
 DOMAIN-SUFFIX,googlepagecreator.com
 DOMAIN-SUFFIX,googlephotos.com
 DOMAIN-SUFFIX,googleplay.com
@@ -716,16 +655,7 @@ DOMAIN-SUFFIX,googleplus.com
 DOMAIN-SUFFIX,googlesource.com
 DOMAIN-SUFFIX,googlestore.com
 DOMAIN-SUFFIX,googlesverige.com
-DOMAIN-SUFFIX,googlesyndication-cn.com
-DOMAIN-SUFFIX,googlesyndication.com
-DOMAIN-SUFFIX,googletagmanager-cn.com
-DOMAIN-SUFFIX,googletagmanager.com
-DOMAIN-SUFFIX,googletagservices-cn.com
-DOMAIN-SUFFIX,googletagservices.com
-DOMAIN-SUFFIX,googletraveladservices-cn.com
-DOMAIN-SUFFIX,googletraveladservices.com
 DOMAIN-SUFFIX,googleusercontent.com
-DOMAIN-SUFFIX,googlevads-cn.com
 DOMAIN-SUFFIX,googleventures.com
 DOMAIN-SUFFIX,googlezip.net
 DOMAIN-SUFFIX,googlr.com
@@ -772,7 +702,6 @@ DOMAIN-SUFFIX,lanternal.com
 DOMAIN-SUFFIX,like.com
 DOMAIN-SUFFIX,madewithcode.com
 DOMAIN-SUFFIX,material.io
-DOMAIN-SUFFIX,mdialog.com
 DOMAIN-SUFFIX,meet.new
 DOMAIN-SUFFIX,mfg-inspector.com
 DOMAIN-SUFFIX,mobileview.page
@@ -796,7 +725,6 @@ DOMAIN-SUFFIX,orbitera.com
 DOMAIN-SUFFIX,page.link
 DOMAIN-SUFFIX,pagespeedmobilizer.com
 DOMAIN-SUFFIX,pageview.mobi
-DOMAIN-SUFFIX,panoramio.com
 DOMAIN-SUFFIX,partylikeits1986.org
 DOMAIN-SUFFIX,paxlicense.org
 DOMAIN-SUFFIX,picasa.com
@@ -851,7 +779,6 @@ DOMAIN-SUFFIX,tiltbrush.com
 DOMAIN-SUFFIX,txcloud.net
 DOMAIN-SUFFIX,txvia.com
 DOMAIN-SUFFIX,unfiltered.news
-DOMAIN-SUFFIX,urchin.com
 DOMAIN-SUFFIX,useplannr.com
 DOMAIN-SUFFIX,usvimosquito.com
 DOMAIN-SUFFIX,usvimosquitoproject.com
