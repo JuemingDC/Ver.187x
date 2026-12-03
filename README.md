@@ -5,9 +5,11 @@
 
 Quantumult X · Surge · BoxJs
 
+维护：**Magdalena**
+
 | 资源 | 用途 | 条目 |
 | :--- | :--- | ---: |
-| [Adblock](#adblock) | 去广告 | 405 |
+| [Adblock](#adblock) | 去广告 | 404 |
 | [Ruleset](#ruleset) | 分流规则 | 29 |
 | [Module](#module) | 功能模块 | 52 |
 | [Boxjs](#boxjs) | 订阅 | 1 |
@@ -15,15 +17,6 @@ Quantumult X · Surge · BoxJs
 选对应客户端的「导入」或「安装」。手动添加时可打开 Raw 复制地址。
 
 ## Adblock
-
-<details>
-<summary><strong>chance</strong> · 1 项</summary>
-
-| 资源 | Quantumult X | Surge |
-| :--- | :--- | :--- |
-| 趣智校园净化 | — | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FSurge%2Fchance%2FQZXY%2FQZXY.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/chance/QZXY/QZXY.sgmodule) |
-
-</details>
 
 <details>
 <summary><strong>墨鱼 · ddgksf2013</strong> · 79 项</summary>
@@ -177,16 +170,6 @@ Quantumult X · Surge · BoxJs
 | 天天跳绳 | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FQuantumult%2520X%2Fishowshu%2Fttts%2Fttts.snippet%2C%20tag%3D%E5%A4%A9%E5%A4%A9%E8%B7%B3%E7%BB%B3%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ishowshu/ttts/ttts.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FSurge%2Fishowshu%2Fttts%2Fttts.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ishowshu/ttts/ttts.sgmodule) |
 | 小红书 | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FQuantumult%2520X%2Fishowshu%2Fxhs%2Fxhs.snippet%2C%20tag%3D%E5%B0%8F%E7%BA%A2%E4%B9%A6%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ishowshu/xhs/xhs.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FSurge%2Fishowshu%2Fxhs%2Fxhs.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ishowshu/xhs/xhs.sgmodule) |
 | Youtube | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FQuantumult%2520X%2Fishowshu%2Fyoutube%2Fyoutube.snippet%2C%20tag%3DYoutube%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ishowshu/youtube/youtube.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FSurge%2Fishowshu%2Fyoutube%2Fyoutube.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ishowshu/youtube/youtube.sgmodule) |
-
-</details>
-
-<details>
-<summary><strong>JuemingDC</strong> · 2 项</summary>
-
-| 资源 | Quantumult X | Surge |
-| :--- | :--- | :--- |
-| 趣智校园净化 | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FQuantumult%2520X%2FJuemingDC%2FQZXY%2FQZXY.snippet%2C%20tag%3D%E8%B6%A3%E6%99%BA%E6%A0%A1%E5%9B%AD%E5%87%80%E5%8C%96%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/JuemingDC/QZXY/QZXY.snippet) | — |
-| 小蚕霸王餐广告净化（抓包版） | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FQuantumult%2520X%2FJuemingDC%2FXiaoCan%2FXiaoCan.snippet%2C%20tag%3D%E5%B0%8F%E8%9A%95%E9%9C%B8%E7%8E%8B%E9%A4%90%E5%B9%BF%E5%91%8A%E5%87%80%E5%8C%96%EF%BC%88%E6%8A%93%E5%8C%85%E7%89%88%EF%BC%89%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/JuemingDC/XiaoCan/XiaoCan.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FSurge%2FJuemingDC%2FXiaoCan%2FXiaoCan.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/JuemingDC/XiaoCan/XiaoCan.sgmodule) |
 
 </details>
 
@@ -474,6 +457,16 @@ Quantumult X · Surge · BoxJs
 </details>
 
 <details>
+<summary><strong>Magdalena</strong> · 2 项</summary>
+
+| 资源 | Quantumult X | Surge |
+| :--- | :--- | :--- |
+| 趣智校园净化 | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FQuantumult%2520X%2FJuemingDC%2FQZXY%2FQZXY.snippet%2C%20tag%3D%E8%B6%A3%E6%99%BA%E6%A0%A1%E5%9B%AD%E5%87%80%E5%8C%96%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/JuemingDC/QZXY/QZXY.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FSurge%2Fchance%2FQZXY%2FQZXY.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/chance/QZXY/QZXY.sgmodule) |
+| 小蚕霸王餐广告净化（抓包版） | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FQuantumult%2520X%2FJuemingDC%2FXiaoCan%2FXiaoCan.snippet%2C%20tag%3D%E5%B0%8F%E8%9A%95%E9%9C%B8%E7%8E%8B%E9%A4%90%E5%B9%BF%E5%91%8A%E5%87%80%E5%8C%96%EF%BC%88%E6%8A%93%E5%8C%85%E7%89%88%EF%BC%89%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/JuemingDC/XiaoCan/XiaoCan.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FSurge%2FJuemingDC%2FXiaoCan%2FXiaoCan.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/JuemingDC/XiaoCan/XiaoCan.sgmodule) |
+
+</details>
+
+<details>
 <summary><strong>RuCu6</strong> · 11 项</summary>
 
 | 资源 | Quantumult X | Surge |
@@ -576,19 +569,6 @@ Surge 规则链接可用于手动订阅，具体规则类型以文件为准。
 ## Module
 
 <details>
-<summary><strong>chance</strong> · 5 项</summary>
-
-| 资源 | Quantumult X | Surge |
-| :--- | :--- | :--- |
-| SideStore Local Loopback | — | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2Fchance%2FLocalloopback%2FLocalloopback.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/chance/Localloopback/Localloopback.sgmodule) |
-| PingMe 签到 | — | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2Fchance%2FPingMe%2FPingMe.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/chance/PingMe/PingMe.sgmodule) |
-| 可莉插件中心转 Surge | — | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2Fchance%2FPlugin2Surge%2FPlugin2Surge.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/chance/Plugin2Surge/Plugin2Surge.sgmodule) |
-| Telegram 第三方客户端重定向 | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FQuantumult%2520X%2Fchance%2FTelegramRedirect%2FTelegramRedirect.snippet%2C%20tag%3DTelegram%20%E7%AC%AC%E4%B8%89%E6%96%B9%E5%AE%A2%E6%88%B7%E7%AB%AF%E9%87%8D%E5%AE%9A%E5%90%91%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/chance/TelegramRedirect/TelegramRedirect.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2Fchance%2FTelegramRedirect%2FTelegramRedirect.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/chance/TelegramRedirect/TelegramRedirect.sgmodule) |
-| WeTalk 自动化签到+视频奖励 | — | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2Fchance%2FWeTalk%2FWeTalk.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/chance/WeTalk/WeTalk.sgmodule) |
-
-</details>
-
-<details>
 <summary><strong>墨鱼 · ddgksf2013</strong> · 45 项</summary>
 
 | 资源 | Quantumult X | Surge |
@@ -647,6 +627,19 @@ Surge 规则链接可用于手动订阅，具体规则类型以文件为准。
 | 资源 | Quantumult X | Surge |
 | :--- | :--- | :--- |
 | 哔哩哔哩增强 | — | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2Fkokoryh%2Fbilibili%2Fbilibili.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/kokoryh/bilibili/bilibili.sgmodule) |
+
+</details>
+
+<details>
+<summary><strong>Magdalena</strong> · 5 项</summary>
+
+| 资源 | Quantumult X | Surge |
+| :--- | :--- | :--- |
+| SideStore Local Loopback | — | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2Fchance%2FLocalloopback%2FLocalloopback.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/chance/Localloopback/Localloopback.sgmodule) |
+| PingMe 签到 | — | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2Fchance%2FPingMe%2FPingMe.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/chance/PingMe/PingMe.sgmodule) |
+| 可莉插件中心转 Surge | — | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2Fchance%2FPlugin2Surge%2FPlugin2Surge.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/chance/Plugin2Surge/Plugin2Surge.sgmodule) |
+| Telegram 第三方客户端重定向 | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FQuantumult%2520X%2Fchance%2FTelegramRedirect%2FTelegramRedirect.snippet%2C%20tag%3DTelegram%20%E7%AC%AC%E4%B8%89%E6%96%B9%E5%AE%A2%E6%88%B7%E7%AB%AF%E9%87%8D%E5%AE%9A%E5%90%91%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/chance/TelegramRedirect/TelegramRedirect.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2Fchance%2FTelegramRedirect%2FTelegramRedirect.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/chance/TelegramRedirect/TelegramRedirect.sgmodule) |
+| WeTalk 自动化签到+视频奖励 | — | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2Fchance%2FWeTalk%2FWeTalk.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/chance/WeTalk/WeTalk.sgmodule) |
 
 </details>
 
