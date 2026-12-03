@@ -1,4 +1,4 @@
-name: Publish WayX resources
+name: Publish Ver.187x resources
 
 on:
   push:
@@ -89,6 +89,7 @@ jobs:
             }
             return [install, link('Raw', url)].filter(Boolean).join(' · ');
           }
+          const sourceName = (source) => /^(?:chance|juemingdc|magdalena)$/i.test(source) ? 'Magdalena' : source;
           function collect(kind) {
             const rows = new Map();
             const files = walk(kind).sort((a, b) => order.compare(a, b) || a.localeCompare(b, 'en'));
@@ -104,8 +105,10 @@ jobs:
                 ? target === 'qx' ? ext === '.list' : ['.list', '.dconf'].includes(ext)
                 : target === 'qx' ? ext === '.snippet' : ext === '.sgmodule';
               if (!target || !source || !app || !supported) continue;
-              const key = source + '/' + app + '/' + stem;
-              const row = rows.get(key) || { source, app, name: stem };
+              const group = sourceName(source);
+              const sharedKey = group + '/' + app + '/' + stem;
+              const key = rows.get(sharedKey)?.[target] ? sharedKey + '/' + source : sharedKey;
+              const row = rows.get(key) || { source: group, app, name: stem };
               if (row[target]) throw Error('Duplicate public index entry: ' + file);
               row[target] = file;
               if (target === 'qx' || !row.qx) row.name = nameFor(file, stem);
@@ -133,6 +136,8 @@ jobs:
             '# Ver.187x',
             '',
             'Quantumult X · Surge · BoxJs',
+            '',
+            '维护：**Magdalena**',
             '',
             '| 资源 | 用途 | 条目 |',
             '| :--- | :--- | ---: |',
@@ -185,7 +190,7 @@ jobs:
       - name: Upload public resources
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: WayX-resources
+          name: Ver.187x-resources
           if-no-files-found: error
           path: |
             Adblock/
