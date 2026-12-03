@@ -1,11 +1,11 @@
 # Name: cn
-# Updated: 2026-12-03 07:43:04 UTC
+# Updated: 2026-12-03 08:56:47 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, DH-Teams, Loyalsoldier, MetaCubeX, QuixoticHeart, Sukka, V2Fly, gaoyifan
 # Category: general
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaIP.list ; https://raw.githubusercontent.com/DH-Teams/DH-Geo_AS_IP_CN/main/Geo_AS_IP_CN_All_Surge.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/direct.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/cn.json ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/apple-cn.list ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china6.txt ; https://ruleset.skk.moe/List/ip/domestic.conf ; https://ruleset.skk.moe/List/non_ip/domestic.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 131014
+# Rules: 131016
 # Managed by: WayX Rule Aggregator
 
 DOMAIN,gsp4-cn.ls.apple.com.edgekey.net.globalredir.akadns.net
@@ -351,6 +351,7 @@ DOMAIN,cdnstatic.tencentcs.com
 DOMAIN,cds.apple.com
 DOMAIN,cdsassets.apple.com
 DOMAIN,certs.apple.com
+DOMAIN,challenges.cloudflare-cn.com
 DOMAIN,checkin.gstatic.com
 DOMAIN,cl1.apple.com
 DOMAIN,cl2-cn.apple.com
@@ -83440,6 +83441,7 @@ DOMAIN-SUFFIX,shangpuzhan.com
 DOMAIN-SUFFIX,shangquanquan.com
 DOMAIN-SUFFIX,shangque.com
 DOMAIN-SUFFIX,shangrao-marathon.com
+DOMAIN-SUFFIX,shangri-la.com
 DOMAIN-SUFFIX,shangshaban.com
 DOMAIN-SUFFIX,shangshancm.com
 DOMAIN-SUFFIX,shangshang.com
