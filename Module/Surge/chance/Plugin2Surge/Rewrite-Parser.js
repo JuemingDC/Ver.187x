@@ -4058,8 +4058,7 @@ ${providers}
                             body = body.replaceAll(e, r);
                         }
                         for (const key of surgeTemplateKeys) {
-                            const token = new RegExp(`(?<!\\{)\\{${escapeRegExp(key)}\\}(?!\\})`, 'g');
-                            body = body.replace(token, '{{{' + key + '}}}');
+                            body = wrapStandaloneTemplateToken(body, key);
                         }
                     }
                     else if (isLooniOS) {
@@ -5787,7 +5786,7 @@ ${providers}
                         return value;
                     value = stripWrapQuote(value);
                     if (targetApp == 'surge-module' || targetApp == 'shadowrocket-module') {
-                        return value.replace(/(?<!\{)\{([^{}]+)\}(?!\})/g, '{{{$1}}}');
+                        return wrapStandaloneTemplateValues(value);
                     }
                     if (targetApp == 'loon-plugin') {
                         return value.replace(/\{\{\{([^{}]+)\}\}\}/g, '{$1}');
@@ -6507,6 +6506,13 @@ ${providers}
                 }
                 function escapeRegExp(str) {
                     return `${str}`.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                }
+                function wrapStandaloneTemplateToken(value, key) {
+                    const token = new RegExp(`(^|[^\\{])\\{${escapeRegExp(key)}\\}(?!\\})`, 'g');
+                    return value.replace(token, (_, prefix) => `${prefix}{{{${key}}}}`);
+                }
+                function wrapStandaloneTemplateValues(value) {
+                    return value.replace(/(^|[^\{])\{([^{}]+)\}(?!\})/g, (_, prefix, key) => `${prefix}{{{${key}}}}`);
                 }
                 function normalizeArgumentsDescLine(str) {
                     return `${str ?? ''}`
