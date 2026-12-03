@@ -1,0 +1,23 @@
+# WayX ID: AD0321
+# Name: 微脉圈去广告
+# Description: 移除开屏广告、聊天页横幅提示及发现页面的横幅广告。
+# Open URL: https://apps.apple.com/app/id1427096901
+# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Tags: 去广告
+# Platform: iOS, iPadOS
+# Homepage: https://hub.kelee.one
+# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Weimai.png
+# Updated: 2026-10-02 13:57:49
+
+# Updated: 2026-10-02 13:57:49
+# Converted by: chance
+# Category: 去广告
+# Source: https://kelee.one/Tool/Loon/Lpx/Weimai_remove_ads.lpx
+
+# [filter_local]
+
+# [rewrite_local]
+(?i)^https:\/\/confssl\d?\.iweimai\.cn\/wm_ios_update\.json\? url jsonjq-response-body '(setpath(["isShowCJAd"]; 0)) | (del(.launchAd, .adBanners, .ad))'
+
+# [mitm]
+hostname = confssl*.iweimai.cn

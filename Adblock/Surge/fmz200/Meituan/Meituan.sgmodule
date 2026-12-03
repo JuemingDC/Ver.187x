@@ -1,0 +1,31 @@
+#!name=美团
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!category=WayX
+# WayX ID: AD0356
+
+# Author: 奶思
+# Homepage: https://github.com/fmz200/wool_scripts
+# Icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/gif/naisi-01.gif
+# Upstream: https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partM/Meituan.lpx
+# Channel: https://t.me/inaisi
+# Updated: 2026-11-11 21:17:23
+
+#############################################
+
+# Updated: 2026-11-11 21:17:23
+# Converted by: chance
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partM/Meituan.lpx
+
+[Rule]
+
+[URL Rewrite]
+DOMAIN-SUFFIX,meituan.xn, _ reject
+DOMAIN-SUFFIX,meituan.yoga, _ reject
+DOMAIN-SUFFIX,meituangov.cn, _ reject
+DOMAIN-SUFFIX,report.meituan.com, _ reject
+DOMAIN-SUFFIX,analytics.meituan.net, _ reject
+DOMAIN-SUFFIX,wmlog.meituan.com, _ reject
+DOMAIN-SUFFIX,ad.e.waimai.sankuai.com, _ reject
+DOMAIN-SUFFIX,mads.meituan.com, _ reject
+DOMAIN-SUFFIX,dreport.meituan.net, _ reject
+DOMAIN-SUFFIX,d.meituan.net, _ reject

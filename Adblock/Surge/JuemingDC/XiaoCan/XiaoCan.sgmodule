@@ -1,0 +1,45 @@
+#!name=小蚕霸王餐广告净化（抓包版）
+#!desc=拦截第三方广告并精简抖音、电商、出行、游戏和短剧推广入口，保留外卖下单、订单、登录及支付配置。不强改底栏数量。域名拦截设备全局生效，激励视频任务可能不可用；需信任 MITM 证书。
+#!category=WayX
+# WayX ID: AD0404
+# Author: chance
+# Updated: 2026-11-29
+# Category: 去广告 / 第三方广告拦截
+# Source: https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/JuemingDC/XiaoCan/XiaoCan.sgmodule
+# Basis: 2026-11-29 小蚕 iOS 3.22.1 定向抓包；仅包含脱敏接口结构。
+# Modified: 2026-11-29 (chance). 逐条清理已确认的推广卡片，保留混合资源位里的外卖红包；不屏蔽跳转基础接口，不修改底栏主题。
+# Evidence: 本仓库 Kelee/BlockAdvertisers、fmz200/blockads 规则交叉核对。
+# 拦截包含广告竞价、SDK 配置、素材与广告分析，不包括风控、验证码、地图和登录。
+# 不拦截 mssdk.volces.com、tdid.m.qq.com、fp-it.fengkongcloud.com 或小蚕埋点。
+# 与旧版小蚕插件或 blockads 中整批拒绝 BatchMatchPlacement 的规则冲突时，停用旧规则。
+# 安装后重启小蚕；已有下载素材/缓存可能仍短暂出现。规则和 MITM 须启用。
+
+[Rule]
+DOMAIN,tm.sigmob.cn,REJECT,pre-matching,extended-matching
+DOMAIN,dc.sigmob.cn,REJECT,pre-matching,extended-matching
+DOMAIN,gromore.pangolin-sdk-toutiao.com,REJECT,pre-matching,extended-matching
+DOMAIN,api-access.pangolin-sdk-toutiao1.com,REJECT,pre-matching,extended-matching
+DOMAIN,log-api.pangolin-sdk-toutiao.com,REJECT,pre-matching,extended-matching
+DOMAIN,api-access.pangolin-sdk-toutiao.com,REJECT,pre-matching,extended-matching
+DOMAIN,api-access.pangolin-sdk-toutiao-b.com,REJECT,pre-matching,extended-matching
+DOMAIN,sdk.1rtb.net,REJECT,pre-matching,extended-matching
+DOMAIN,sdk.e.qq.com,REJECT,pre-matching,extended-matching
+DOMAIN,sdk.beizi.biz,REJECT,pre-matching,extended-matching
+DOMAIN,sl.adbiding.com,REJECT,pre-matching,extended-matching
+DOMAIN,sdkconf.adbiding.com,REJECT,pre-matching,extended-matching
+DOMAIN,open.e.kuaishou.com,REJECT,pre-matching,extended-matching
+DOMAIN,open.e.kuaishou.cn,REJECT,pre-matching,extended-matching
+DOMAIN,gdfp.gifshow.com,REJECT,pre-matching,extended-matching
+DOMAIN,mobads.baidu.com,REJECT,pre-matching,extended-matching
+DOMAIN,bgg.baidu.com,REJECT,pre-matching,extended-matching
+DOMAIN,ad.baihemob.com,REJECT,pre-matching,extended-matching
+DOMAIN,ad.shunchangzhixing.com,REJECT,pre-matching,extended-matching
+DOMAIN,inner.baihemob.com,REJECT,pre-matching,extended-matching
+DOMAIN,static.shunchangzhixing.com,REJECT,pre-matching,extended-matching
+DOMAIN,analytics.oceanengine.com,REJECT,pre-matching,extended-matching
+
+[Script]
+XiaoCanAdCleanup = type=http-response, pattern=^https:\/\/gw\.xiaocantech\.com(?::443)?\/rpc(?:\?|$), requires-body=true, max-size=1048576, timeout=5, script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/JuemingDC/XiaoCan/xiaocan.js
+
+[MITM]
+hostname = %APPEND% gw.xiaocantech.com

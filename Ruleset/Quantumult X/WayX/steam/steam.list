@@ -1,0 +1,90 @@
+# Name: steam
+# Updated: 2026-12-03 06:28:03 UTC
+# Converted by: chance
+# Source Authors: Centralmatrix3, MetaCubeX, V2Fly
+# Category: app
+# Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Steam.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/SteamCN.list ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-entertainment.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/steam@cn.json
+# Licenses: See .github/sources/rules.json and original source repositories
+# Rules: 80
+# Managed by: WayX Rule Aggregator
+
+host,a4e8s8k3.map2.ssl.hwcdn.net,ssid
+host,alibaba.cdn.steampipe.steamcontent.com,direct
+host,steamcloudsweden.blob.core.windows.net,ssid
+host,steamcommunity-a.akamaihd.net.edgesuite.net,ssid
+host,steamugcquincy.blob.core.windows.net,ssid
+host,dl.steam.clngaa.com,direct
+host,dl.steam.ksyna.com,direct
+host,f3b7q2p3.ssl.hwcdn.net,ssid
+host,gstore.val.manlaxy.com,direct
+host,st.dl.bscstorage.net,direct
+host,st.dl.eccdnx.com,direct
+host,st.dl.pinyuncloud.com,direct
+host,steampipe.steamcontent.tnkjmec.com,direct
+host,steampowered.com.8686c.com,direct
+host,steamstatic.com.8686c.com,direct
+host,csgo.wmsj.cn,direct
+host,dota2.wmsj.cn,direct
+host,lv.queniujq.cn,direct
+host,steambroadcast.akamaized.net,ssid
+host,steamcdn-a.akamaihd.net,ssid
+host,steamcommunity-a.akamaihd.net,ssid
+host,steammobile.akamaized.net,ssid
+host,steampipe-kr.akamaized.net,ssid
+host,steampipe-partner.akamaized.net,ssid
+host,steampipe.akamaized.net,ssid
+host,steamstore-a.akamaihd.net,ssid
+host,steamusercontent-a.akamaihd.net,ssid
+host,steamuserimages-a.akamaihd.net,ssid
+host,steamvideo-a.akamaihd.net,ssid
+host,xz.pphimalayanrt.com,direct
+host,wmsjsteam.com,direct
+host-suffix,edge.steam-dns.top.comcast.net,ssid
+host-suffix,steam.cdn.orcon.net.nz,ssid
+host-suffix,steam.cdn.slingshot.co.nz,ssid
+host-suffix,dl.steam.clngaa.com,direct
+host-suffix,gstore.val.manlaxy.com,direct
+host-suffix,st.dl.bscstorage.net,direct
+host-suffix,st.dl.eccdnx.com,direct
+host-suffix,st.dl.pinyuncloud.com,direct
+host-suffix,steam.apac.qtlglb.com,ssid
+host-suffix,steam.cdn.on.net,ssid
+host-suffix,steam.cdn.webra.ru,ssid
+host-suffix,steam.eca.qtlglb.com,ssid
+host-suffix,steam.naeu.qtlglb.com,ssid
+host-suffix,steam.ru.qtlglb.com,ssid
+host-suffix,steampowered.com.8686c.com,direct
+host-suffix,steamstatic.com.8686c.com,direct
+host-suffix,client-update.queniuqe.com,direct
+host-suffix,cm.steampowered.com,direct
+host-suffix,csgo.com.cn,direct
+host-suffix,csgo.wmsj.cn,direct
+host-suffix,dota2.com.cn,direct
+host-suffix,dota2.wmsj.cn,direct
+host-suffix,dota2.com,ssid
+host-suffix,fanatical.com,ssid
+host-suffix,humblebundle.com,ssid
+host-suffix,playartifact.com,ssid
+host-suffix,s.team,ssid
+host-suffix,steam-api.com,ssid
+host-suffix,steam-chat.com,ssid
+host-suffix,steam.tv,ssid
+host-suffix,steamchina.com,direct
+host-suffix,steamcommunity.com,ssid
+host-suffix,steamconnecttest.com,ssid
+host-suffix,steamcontent.com,direct
+host-suffix,steamcontent.com,ssid
+host-suffix,steamdeck.com,ssid
+host-suffix,steamgames.com,ssid
+host-suffix,steamos.cloud,ssid
+host-suffix,steampowered.com,ssid
+host-suffix,steamserver.net,direct
+host-suffix,steamserver.net,ssid
+host-suffix,steamstat.us,ssid
+host-suffix,steamstatic.com,ssid
+host-suffix,steamusercontent.com,direct
+host-suffix,steamusercontent.com,ssid
+host-suffix,underlords.com,ssid
+host-suffix,valve.net,ssid
+host-suffix,valvesoftware.com,ssid
+host-suffix,wmsjsteam.com,direct

@@ -1,0 +1,14 @@
+# Name: Google重定向
+# Updated: 上游未标注
+# Copied by: chance
+# Source Authors: DivineEngine
+# Category: Module
+# Managed by: WayX Native QX
+
+# Source: https://raw.githubusercontent.com/ddgksf2013/Rewrite/refs/heads/master/Html/General.conf
+# [mitm]
+hostname = www.google.cn
+
+# Redirect Google Search Service
+# [rewrite_local]
+^https?:\/\/(www.)?(g|google)\.cn url 302 https://www.google.com
