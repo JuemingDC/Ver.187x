@@ -1,0 +1,32 @@
+#!name=Jump去广告
+#!desc=移除Jump开屏广告
+#!category=WayX
+#!requirement=CORE_VERSION>=20
+# WayX ID: AD0205
+
+# Open URL: https://apps.apple.com/app/id1529434108
+# Author: MoonYuki[https://github.com/MoonYuki]
+# Tags: 去广告
+# Homepage: https://hub.kelee.one
+# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Jump.png
+# Updated: 2026-10-02 13:57:49
+
+# Updated: 2026-10-02 13:57:49
+# Converted by: chance
+# Source: https://kelee.one/Tool/Loon/Lpx/Jump_remove_ads.lpx
+
+[Rule]
+DOMAIN,zlsdk.1rtb.net,REJECT,extended-matching,pre-matching
+DOMAIN,jp.ad.gameley.com,REJECT,extended-matching,pre-matching
+DOMAIN,toblog.ctobsnssdk.com,REJECT,extended-matching,pre-matching
+DOMAIN,s3plus.meituan.net,REJECT,extended-matching,pre-matching
+DOMAIN,images.pinduoduo.com,REJECT,extended-matching,pre-matching
+DOMAIN,qh-material.taobao.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,admobile.top,REJECT,extended-matching,pre-matching
+
+[Body Rewrite]
+http-response-jq (?i)^https:?\/\/switch.jumpvg.com\/jump\/getlaunchad\/v2$ 'del(.data.adList)|.data.launchAd.showType=0'
+http-response-jq (?i)^https:?\/\/switch.jumpvg.com\/jump\/recommend\/ad_conf$ '.data=[]'
+
+[MITM]
+hostname = %APPEND% switch.jumpvg.com

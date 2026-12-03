@@ -1,0 +1,31 @@
+# WayX ID: AD0355
+# Name: 掌上英雄联盟去广告
+# Description: 移除开屏广告、弹窗推广、搜索热搜、搜索热榜、底栏推广图标。
+# Open URL: https://apps.apple.com/app/id475666808
+# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Tags: 去广告
+# Homepage: https://hub.kelee.one
+# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/LOL_Bible.png
+# Updated: 2026-10-02 13:57:49
+
+# Updated: 2026-10-02 13:57:49
+# Converted by: chance
+# Category: 去广告
+# Source: https://kelee.one/Tool/Loon/Lpx/LOL_Bible_remove_ads.lpx
+
+# [filter_local]
+
+# [rewrite_local]
+(?i)^https:\/\/mlol\.qt\.qq\.com\/go\/recommend\/platstrongshell\? url reject-dict
+
+(?i)^https:\/\/mlol\.qt\.qq\.com\/go\/club\/match\/get_ai_search_words$ url reject-dict
+
+(?i)^https:\/\/mlol\.qt\.qq\.com\/go\/mlol_news\/search\/varcache_hotV\d\? url reject-dict
+
+(?i)^https:\/\/mlol\.qt\.qq\.com\/go\/customize_search\/article_rank_tab\? url reject-dict
+(?i)^https:\/\/mlol\.qt\.qq\.com\/go\/customize_search\/article_rank\? url reject-dict
+
+(?i)^https:\/\/mlol\.qt\.qq\.com\/go\/zone\/bottomtab_tip\? url reject-dict
+
+# [mitm]
+hostname = mlol.qt.qq.com

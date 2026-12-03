@@ -1,0 +1,26 @@
+#!name=完美世界电竞去广告
+#!desc=移除开屏广告，精简搜索页。
+#!category=WayX
+#!requirement=CORE_VERSION>=20
+# WayX ID: AD0252
+
+# Open URL: https://apps.apple.com/app/id1460786904
+# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Tags: 去广告
+# Homepage: https://hub.kelee.one
+# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/PerfectWorldEsport.png
+# Updated: 2026-10-02 13:57:49
+
+# Updated: 2026-10-02 13:57:49
+# Converted by: chance
+# Source: https://kelee.one/Tool/Loon/Lpx/PerfectWorldEsport_remove_ads.lpx
+
+[Body Rewrite]
+http-response-jq (?i)^https:\/\/api\.wmpvp\.com\/api\/v1\/config\/promote$ 'del(.data.ad)'
+
+[Map Local]
+
+(?i)^https:\/\/appactivity\.wmpvp\.com\/hotsearch\/all\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% api.wmpvp.com, appactivity.wmpvp.com

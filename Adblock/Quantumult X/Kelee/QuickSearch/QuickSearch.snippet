@@ -1,0 +1,30 @@
+# WayX ID: AD0265
+# Name: 快捷搜索
+# Description: 为Safari提供快速切换搜索引擎的能力，在插件列表中点击此插件上的链接查看使用方法。
+# Open URL: https://github.com/luestr/ProxyResource/blob/main/Resource/Markdown/QuickSearch/README.md
+# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Tags: 去广告
+# Homepage: https://hub.kelee.one
+# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Safari.png
+# Updated: 2026-10-16 11:03:37
+
+# Updated: 2026-10-16 11:03:37
+# Converted by: chance
+# Category: 去广告
+# Source: https://kelee.one/Tool/Loon/Lpx/QuickSearch.lpx
+
+# [filter_local]
+
+# [rewrite_local]
+
+(?i)^https:\/\/duckduckgo\.com\/\?q=bd\+([^&]+).+ url 307 https://www.baidu.com/s?wd=$1
+(?i)^https:\/\/duckduckgo\.com\/\?q=bdimg\+([^&]+).+ url 307 https://image.baidu.com/search/index?tn=baiduimage&word=$1
+(?i)^https:\/\/duckduckgo\.com\/\?q=gimg\+([^&]+).+ url 307 https://www.google.com/search?&tbm=isch&q=$1
+(?i)^https:\/\/duckduckgo\.com\/\?q=b\+([^&]+).+ url 307 https://www.bing.com/search?q=$1
+(?i)^https:\/\/duckduckgo\.com\/\?q=wk\+([^&]+).+ url 307 https://zh.wikipedia.org/wiki/$1
+(?i)^https:\/\/duckduckgo\.com\/\?q=qm\+([^&]+).+ url 307 https://www.qimai.cn/search/index/country/cn/search/$1
+(?i)^https:\/\/duckduckgo\.com\/\?q=gh\+([^&]+).+ url 307 https://github.com/search?q=$1
+(?i)^https:\/\/duckduckgo\.com\/\?q=(?!(?:bd|bdimg|gimg|b|wk|qm|gh)\+)([^&]+).+ url 307 https://www.google.com/search?q=$1
+
+# [mitm]
+hostname = duckduckgo.com

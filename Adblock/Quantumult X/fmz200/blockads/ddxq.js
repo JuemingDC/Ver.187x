@@ -1,0 +1,44 @@
+const url = $request.url;
+if (!$response.body)
+    $done({});
+let body = $response.body;
+let obj = JSON.parse(body);
+if (url.includes("/homeApi/bottomNavi")) {
+    if (obj.data?.adId) {
+        delete obj.data.adId;
+    }
+    if (obj.data?.bottom_list?.length > 0) {
+        obj.data.bottom_list = obj.data.bottom_list.filter(item => item.type !== 'eatwhat');
+    }
+}
+else if (url.includes("/homeApi/homeFlowDetail")) {
+    if (obj.data?.list?.length > 0) {
+        obj.data.list = obj.data.list.map(item => {
+            if (item.multi_advertise_data_list?.length > 0) {
+                return null;
+            }
+            else if (item.small_image?.includes("ddfs-public.ddimg.mobi")) {
+                return null;
+            }
+            else if (item.ads?.length > 0) {
+                return null;
+            }
+            return item;
+        }).filter(Boolean);
+    }
+}
+else if (url.includes("/tool/getConfig")) {
+    if (obj.data?.ai_enter_config) {
+        delete obj.data.ai_enter_config;
+    }
+}
+else if (url.includes("/user/queryMyPage")) {
+    if (obj.data?.advertList?.length > 0) {
+        obj.data.advertList = obj.data.advertList.filter(e => e.title?.match(/福利中心|叮咚榜单|查添加剂|好货百科/));
+    }
+    if (obj.data?.links?.length > 0) {
+        obj.data.links.splice(10);
+    }
+}
+body = JSON.stringify(obj);
+$done({ body });

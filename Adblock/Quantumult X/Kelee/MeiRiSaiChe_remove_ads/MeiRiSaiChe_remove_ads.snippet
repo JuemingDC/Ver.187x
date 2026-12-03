@@ -1,0 +1,22 @@
+# WayX ID: AD0230
+# Name: 每日赛车去广告
+# Description: 移除开屏广告、信息流广告。
+# Open URL: https://apps.apple.com/app/id1590997618
+# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Tags: 去广告
+# Homepage: https://hub.kelee.one
+# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/MeiRiSaiChe.png
+# Updated: 2026-10-02 13:57:49
+
+# Updated: 2026-10-02 13:57:49
+# Converted by: chance
+# Category: 去广告
+# Source: https://kelee.one/Tool/Loon/Lpx/MeiRiSaiChe_remove_ads.lpx
+
+# [filter_local]
+
+# [rewrite_local]
+(?i)^https:\/\/api\.romielf\.com\/index\/indexv\d\? url jsonjq-response-body '(setpath(["data","advertisement"]; "[]") | setpath(["data","listadvertising"]; "[]")) | (.data.list |= map(select(.type == 1)))'
+
+# [mitm]
+hostname = api.romielf.com

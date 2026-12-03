@@ -1,0 +1,27 @@
+#!name=xterm256
+# WayX ID: AD0397
+# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/xTerm256.png
+# Icon Collection: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/ligeicon.json
+#!desc=Native QX conversion
+#!category=WayX
+#!requirement=CORE_VERSION>=20
+# Native QX review count: 0
+
+[Rule]
+# Name: xterm256
+# Updated: 上游未标注
+# Copied by: chance
+# Source Authors: 怎么肥事
+# Category: Adblock
+# Managed by: WayX Native QX
+# Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/xTerm256.snippet
+//2025/10/18
+#Name：xTerm256调试解锁🔓会员
+#Author：怎么肥事
+#使用方法：打开重写进软件恢复购买
+
+[Body Rewrite]
+http-response-jq ^https:\/\/buy\.itunes\.apple\.com\/verifyReceipt '.receipt.in_app[].expires_date_ms = "4092599349000" | .latest_receipt_info[].expires_date_ms = "4092599349000" | .pending_renewal_info[].auto_renew_status = "1"'
+
+[MITM]
+hostname = %APPEND% buy.itunes.apple.com

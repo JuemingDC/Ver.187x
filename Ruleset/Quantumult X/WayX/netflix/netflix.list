@@ -1,0 +1,64 @@
+# Name: netflix
+# Updated: 2026-12-03 06:28:03 UTC
+# Converted by: chance
+# Source Authors: ACL4SSR, Centralmatrix3, DustinWin, MetaCubeX, Sukka, V2Fly
+# Category: app
+# Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/GlobalMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Netflix.list ; https://raw.githubusercontent.com/DustinWin/ruleset_geodata/sing-box-ruleset/media.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-entertainment.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/netflix.json ; https://ruleset.skk.moe/List/ip/stream.conf ; https://ruleset.skk.moe/List/non_ip/stream.conf
+# Licenses: See .github/sources/rules.json and original source repositories
+# Rules: 54
+# Managed by: WayX Rule Aggregator
+
+host,netflix.com.edgesuite.net,ssid
+host-suffix,netflix.com.edgesuite.net,ssid
+host-suffix,fast.com,ssid
+host-suffix,netflix.ca,ssid
+host-suffix,netflix.com,ssid
+host-suffix,netflix.net,ssid
+host-suffix,netflixdnstest0.com,ssid
+host-suffix,netflixdnstest1.com,ssid
+host-suffix,netflixdnstest10.com,ssid
+host-suffix,netflixdnstest2.com,ssid
+host-suffix,netflixdnstest3.com,ssid
+host-suffix,netflixdnstest4.com,ssid
+host-suffix,netflixdnstest5.com,ssid
+host-suffix,netflixdnstest6.com,ssid
+host-suffix,netflixdnstest7.com,ssid
+host-suffix,netflixdnstest8.com,ssid
+host-suffix,netflixdnstest9.com,ssid
+host-suffix,netflixinvestor.com,ssid
+host-suffix,netflixtechblog.com,ssid
+host-suffix,nflxext.com,ssid
+host-suffix,nflximg.com,ssid
+host-suffix,nflximg.net,ssid
+host-suffix,nflxsearch.net,ssid
+host-suffix,nflxso.net,ssid
+host-suffix,nflxvideo.net,ssid
+host-wildcard,*.dualstack.apiproxy-?*.amazonaws.com,ssid
+host-wildcard,*.dualstack.ichnaea-web-?*.amazonaws.com,ssid
+host-wildcard,*.apiproxy-device-prod-nlb-?*.amazonaws.com,ssid
+host-wildcard,*.apiproxy-website-nlb-prod-?*.amazonaws.com,ssid
+host-wildcard,dualstack.apiproxy-?*.amazonaws.com,ssid
+host-wildcard,dualstack.ichnaea-web-?*.amazonaws.com,ssid
+host-wildcard,apiproxy-device-prod-nlb-?*.amazonaws.com,ssid
+host-wildcard,apiproxy-website-nlb-prod-?*.amazonaws.com,ssid
+host-keyword,dualstack.apiproxy-,ssid
+host-keyword,apiproxy-device-prod-nlb-,ssid
+host-keyword,netflixdnstest,ssid
+ip-cidr,103.87.204.0/22,ssid
+ip-cidr,108.175.32.0/20,ssid
+ip-cidr,185.2.220.0/22,ssid
+ip-cidr,185.9.188.0/22,ssid
+ip-cidr,192.173.64.0/18,ssid
+ip-cidr,198.38.96.0/19,ssid
+ip-cidr,198.45.48.0/20,ssid
+ip-cidr,203.75.84.0/24,ssid
+ip-cidr,207.45.72.0/22,ssid
+ip-cidr,208.75.76.0/22,ssid
+ip-cidr,23.246.0.0/18,ssid
+ip-cidr,37.77.184.0/21,ssid
+ip-cidr,38.72.126.0/24,ssid
+ip-cidr,45.57.0.0/17,ssid
+ip-cidr,64.120.128.0/17,ssid
+ip-cidr,66.197.128.0/17,ssid
+ip-cidr,69.53.224.0/19,ssid
+ip-cidr,8.41.4.0/24,ssid

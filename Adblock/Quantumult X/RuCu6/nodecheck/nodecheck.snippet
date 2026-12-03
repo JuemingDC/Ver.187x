@@ -1,0 +1,23 @@
+# WayX ID: AD0363
+# Name: 节点检测工具
+# Description: 进行节点阻断、地理位置、节点解锁、入口落地查询。
+# Author: xream[https://github.com/xream], Keywos[https://github.com/Keywos], KOP-XIAO[https://github.com/KOP-XIAO], dcpengx[https://github.com/dcpengx], RavelloH[https://github.com/RavelloH], RuCu6[https://github.com/RuCu6]
+# Icon: https://rucu6.pages.dev/Icons/common/nodecheck.png
+# Updated: 2026-10-05 12:30
+
+# Updated: 2026-10-05 12:30
+# Converted by: chance
+# Category: 插件
+# Source: https://rucu6.pages.dev/Plugins/nodecheck.lpx
+
+# [filter_local]
+
+# [rewrite_local]
+
+# [task_local]
+event-interaction https://rucu6.pages.dev/Scripts/general/node-check.js, tag=节点阻断查询, enabled=true
+event-interaction https://rucu6.pages.dev/Scripts/general/network-in-out-query.js, tag=入口落地查询, enabled=true
+event-interaction https://rucu6.pages.dev/Scripts/general/location-detection.js, tag=地理位置查询, enabled=true
+event-interaction https://rucu6.pages.dev/Scripts/general/node-unlock-detection.js, tag=节点解锁查询, enabled=true
+
+# [mitm]

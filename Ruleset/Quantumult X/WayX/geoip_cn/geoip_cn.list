@@ -1,0 +1,11 @@
+# Name: geoip_cn
+# Updated: 2026-11-29 00:57:36 UTC
+# Converted by: chance
+# Source Authors: WayX
+# Category: general
+# Sources: https://manual.nssurge.com/rules/ip.html#geoip
+# Licenses: See .github/sources/rules.json and original source repositories
+# Rules: 1
+# Managed by: WayX Rule Aggregator
+
+geoip,cn,direct
