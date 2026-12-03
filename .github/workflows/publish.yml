@@ -44,3 +44,13 @@ jobs:
           fi
           git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'update released'
           git push origin HEAD:refs/heads/main
+      - name: Upload public resources
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: WayX-resources
+          if-no-files-found: error
+          path: |
+            Adblock/
+            Ruleset/
+            Module/
+            Boxjs/
