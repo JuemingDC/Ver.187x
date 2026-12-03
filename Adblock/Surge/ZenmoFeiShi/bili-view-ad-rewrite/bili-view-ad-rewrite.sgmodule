@@ -1,19 +1,12 @@
 #!name=B站gRPC数据包净化
-# WayX ID: AD0373
+#!category=Ver.187x
 # Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/bilibili.png
-# Icon Collection: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/ligeicon.json
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# Native QX review count: 0
 
 [Rule]
 # Name: B站gRPC数据包净化
-# Updated: 上游未标注
-# Copied by: chance
-# Source Authors: 怎么肥事
-# Category: Adblock
-# Managed by: WayX Native QX
+# Author: 怎么肥事
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/bili_view_ad_rewrite.snippet
 # Upstream name = B站gRPC数据包净化
 # Upstream author = 怎么肥事
@@ -26,8 +19,6 @@
 #   6. 广告转化追踪请求
 #   7. 广告数据上报
 #   8. 番剧/影视播放页底部"超大会员限时秒杀 一份价格两份权益"会员推广
-# Source declaration: ^https?:\/\/api\.bilibili\.com\/x\/vip\/window\/list\? url jsonjq-response-body .data.list = []
-# Source declaration: ^https?:\/\/api\.bilibili\.com\/x\/vip\/web\/vip_center\/(v2|modules) url jsonjq-response-body .data.benefits = [] | .data.welfare = null | .data.free_welfare = null | .data.draw_cards_welfare = null | .data.draw_cards_welfare_v2 = null
 
 [Map Local]
 ^https:\/\/cm\.bilibili\.com\/cm\/api\/(conversion|fees)\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"

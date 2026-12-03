@@ -1,16 +1,11 @@
 #!name=BuyiTunes
+#!category=Ver.187x
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# Native QX review count: 0
 
 [Rule]
 # Name: BuyiTunes
-# Updated: 2024-01-24
-# Copied by: chance
-# Source Authors: ddgksf2013
-# Category: Module
-# Managed by: WayX Native QX
+# Author: ddgksf2013
 # Source: https://ddgksf2013.top/scripts/buyitunes.vip.js
 # *********************************
 # > ScriptName        BuyiTunes多合一脚本[墨鱼版]

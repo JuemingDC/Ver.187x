@@ -1,19 +1,12 @@
 #!name=wxpuredominion
-# WayX ID: AD0395
+#!category=Ver.187x
 # Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/wechat.png
-# Icon Collection: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/ligeicon.json
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# Native QX review count: 0
 
 [Rule]
 # Name: wxpuredominion
-# Updated: 上游未标注
-# Copied by: chance
-# Source Authors: 怎么肥事
-# Category: Adblock
-# Managed by: WayX Native QX
+# Author: 怎么肥事
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/WxPureDominion.snippet
 //          2025/9/29
 //小桔充电

@@ -1,10 +1,6 @@
-# WayX ID: AD0102
 # Name: 吉祥航空
-# Updated: 上游未标注
-# Copied by: chance
-# Source Authors: 树先生
-# Category: Adblock
-# Managed by: WayX Native QX
+# Category: Ver.187x
+# Author: 树先生
 
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/jx.snippet
 # Upstream name = 吉祥航空
@@ -14,7 +10,6 @@
 
 # [rewrite_local]
 ^https:\/\/hoapp\.juneyaoair\.com\/data\/index\/getLoadPic url reject-dict
-# Source declaration: ^https:\/\/hoapp\.juneyaoair\.com\/data\/index\/getPictureList url jsonjq-response-body if (.objData | any(.picLocation == "POSITION_POP_INDEX" or .picLocation == "POSITION_MY_ADD")) then .objData = [] else . end
 ^https:\/\/hoapp\.juneyaoair\.com\/data\/index\/getPictureList url jsonjq-response-body 'if (.objData | any(.picLocation == "POSITION_POP_INDEX" or .picLocation == "POSITION_MY_ADD")) then .objData = [] else . end'
 
 # [mitm]

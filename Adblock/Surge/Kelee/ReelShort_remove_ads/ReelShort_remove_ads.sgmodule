@@ -1,8 +1,7 @@
 #!name=ReelShort去广告
+#!category=Ver.187x
 #!desc=移除开屏广告、为你推荐及各类弹窗，移除搜索栏填充词。
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# WayX ID: AD0268
 
 # Open URL: https://apps.apple.com/app/id1636235979
 # Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
@@ -11,8 +10,6 @@
 # Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ReelShort.png
 # Updated: 2026-10-02 13:57:49
 
-# Updated: 2026-10-02 13:57:49
-# Converted by: chance
 # Source: https://kelee.one/Tool/Loon/Lpx/ReelShort_remove_ads.lpx
 
 [Body Rewrite]

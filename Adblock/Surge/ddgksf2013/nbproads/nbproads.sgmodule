@@ -1,17 +1,11 @@
 #!name=NBPro净化[墨鱼版]
+#!category=Ver.187x
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# WayX ID: AD0047
-# Native QX review count: 0
 
 [Rule]
 # Name: NBPro净化[墨鱼版]
-# Updated: 2026-09-19
-# Copied by: chance
-# Source Authors: ddgksf2013
-# Category: Adblock
-# Managed by: WayX Native QX
+# Author: ddgksf2013
 # Source: https://ddgksf2013.top/rewrite/NBProAds.conf
 // ==UserScript==
 // @ScriptName        NBPro净化[墨鱼版]

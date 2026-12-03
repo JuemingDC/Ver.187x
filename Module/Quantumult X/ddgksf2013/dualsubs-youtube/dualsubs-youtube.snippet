@@ -1,9 +1,6 @@
 # Name: 🍿️ DualSubs: ▶️ YouTube
-# Updated: 上游未标注
-# Copied by: chance
-# Source Authors: DualSubs
-# Category: Module
-# Managed by: WayX Native QX
+# Category: Ver.187x
+# Author: DualSubs
 
 # Source: https://github.com/DualSubs/YouTube/releases/latest/download/DualSubs.YouTube.snippet
 # Upstream name = 🍿️ DualSubs: ▶️ YouTube
@@ -18,8 +15,6 @@
 
 #[rewrite_local]
 ^https:\/\/dualsubs\.github\.io\/api\/(?:get|set|delete)(?:\?.*)?$ url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ddgksf2013/dualsubs-youtube/api.js
-# [WayX] SOURCE INVALID: QX echo-response requires a local Data-relative resource; upstream remote resource is not supported by the official sample
-# Source declaration: ^https:\/\/dualsubs\.github\.io\/api\/YouTube(?:\?.*)?$ url echo-response application/json\r\nX-PreferencePanes-Version: 1.6.0 echo-response https://github.com/DualSubs/YouTube/releases/download/v1.6.0/DualSubs.YouTube.PreferencePanes.json
 ^https?:\/\/([\w-]+)\.googlevideo\.com\/initplayback(\?.*oad=.+)$ url reject-dict
 
 #[Script]

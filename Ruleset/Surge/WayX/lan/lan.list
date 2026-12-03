@@ -1,12 +1,12 @@
 # Name: lan
 # Updated: 2026-11-29 00:57:36 UTC
 # Converted by: chance
-# Source Authors: WayX
-# Category: general
+# Source Authors: Ver.187x
+# Category: Ver.187x
 # Sources: https://manual.nssurge.com/rules/ruleset.html#lan
 # Licenses: See .github/sources/rules.json and original source repositories
 # Rules: 14
-# Managed by: WayX Rule Aggregator
+# Managed by: Ver.187x Rule Aggregator
 
 DOMAIN-SUFFIX,local
 IP-CIDR,0.0.0.0/8,no-resolve

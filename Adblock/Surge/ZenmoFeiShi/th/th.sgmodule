@@ -1,19 +1,12 @@
 #!name=途虎养车净化
-# WayX ID: AD0390
+#!category=Ver.187x
 # Icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Tuhu.png
-# Icon Collection: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/icons-all.json
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# Native QX review count: 0
 
 [Rule]
 # Name: 途虎养车净化
-# Updated: 上游未标注
-# Copied by: chance
-# Source Authors: 怎么肥事
-# Category: Adblock
-# Managed by: WayX Native QX
+# Author: 怎么肥事
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/TH.snippet
 # Upstream name = 途虎养车净化
 # Upstream author = 怎么肥事

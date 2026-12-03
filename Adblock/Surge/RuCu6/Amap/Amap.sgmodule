@@ -1,15 +1,12 @@
 #!name=高德地图
+#!category=Ver.187x
 #!desc=缺德地图有治了。
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# WayX ID: AD0367
 
 # Author: RuCu6[https://github.com/RuCu6], kokoryh[https://github.com/kokoryh]
 # Icon: https://rucu6.pages.dev/Icons/app/amap.png
 # Updated: 2026-08-30 10:10
 
-# Updated: 2026-08-30 10:10
-# Converted by: chance
 # Source: https://rucu6.pages.dev/Plugins/amap.lpx
 
 [Rule]

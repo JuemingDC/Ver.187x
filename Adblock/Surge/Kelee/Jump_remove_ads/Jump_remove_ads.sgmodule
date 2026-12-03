@@ -1,8 +1,7 @@
 #!name=Jump去广告
+#!category=Ver.187x
 #!desc=移除Jump开屏广告
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# WayX ID: AD0205
 
 # Open URL: https://apps.apple.com/app/id1529434108
 # Author: MoonYuki[https://github.com/MoonYuki]
@@ -11,8 +10,6 @@
 # Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Jump.png
 # Updated: 2026-10-02 13:57:49
 
-# Updated: 2026-10-02 13:57:49
-# Converted by: chance
 # Source: https://kelee.one/Tool/Loon/Lpx/Jump_remove_ads.lpx
 
 [Rule]

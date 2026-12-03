@@ -1,5 +1,5 @@
-# WayX ID: AD0083
 # Name: 大众点评
+# Category: Ver.187x
 # Description: 某些APP要清除缓存或者重新安装拦截广告才会生效！
 # Author: 奶思
 # Homepage: https://github.com/fmz200/wool_scripts
@@ -10,9 +10,6 @@
 
 #############################################
 
-# Updated: 2026-11-11 21:17:23
-# Converted by: chance
-# Category: 去广告
 # Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partD/DianPing.lpx
 
 # [filter_local]
@@ -39,10 +36,8 @@
 (?i)^https?:\/\/ddplus\.meituan\.net\/v\d\/mss_\w+\/(?>ehc|titansx|ddblue|edfu)\/ url reject
 # 开屏广告
 # 大众点评
-# [WayX] QX Script V2 omitted unsupported options: timeout
 (?i)^https?:\/\/img\.meituan\.net\/(?>dpmobile|goodsawardpic)\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/DianPing/dianping.js
 # 大众点评
-# [WayX] QX Script V2 omitted unsupported options: timeout
 (?i)^https?:\/\/ddplus\.meituan\.net\/v\d\/mss_\w+\/picassovc url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/DianPing/dianping.js
 
 # [mitm]

@@ -1,15 +1,12 @@
 #!name=MyBlockAds
+#!category=Ver.187x
 #!desc=Walalala 自用去广告大合集。
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# WayX ID: AD0357
 
 # Author: RuCu6[https://github.com/RuCu6]
 # Icon: https://rucu6.pages.dev/Icons/app/walalala.png
 # Updated: 2026-10-07 10:00
 
-# Updated: 2026-10-07 10:00
-# Converted by: chance
 # Source: https://rucu6.pages.dev/Plugins/myblockads.lpx
 
 [Rule]

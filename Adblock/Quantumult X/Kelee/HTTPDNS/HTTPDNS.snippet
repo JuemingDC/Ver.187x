@@ -1,5 +1,5 @@
-# WayX ID: AD0088
 # Name: HTTPDNS拦截器
+# Category: Ver.187x
 # Description: 此插件是所有去广告插件的依赖，拦截常见的HTTPDNS服务，以确保这些请求都能够在Quantumult X的DNS框架下工作。
 # Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md], VirgilClyne[https://github.com/VirgilClyne]
 # Tags: 去广告, 依赖
@@ -7,9 +7,6 @@
 # Icon: https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120px/HTTPDNS.png
 # Updated: 2026-10-02 13:57:49
 
-# Updated: 2026-10-02 13:57:49
-# Converted by: chance
-# Category: 依赖
 # Source: https://kelee.one/Tool/Loon/Lpx/Block_HTTPDNS.lpx
 
 # [filter_local]
@@ -21,10 +18,6 @@ user-agent, httpsdns*, reject
 user-agent, Httpdns*, reject
 user-agent, Httpsdns*, reject
 
-# [WayX] Quantumult X unsupported Rule type commented out; Rule conversion does not use Script fallback
-# Source declaration: AND, ((URL-REGEX, ^http:\/\/119\.29\.29\.90\/d\?), (USER-AGENT, %E5%98%80%E5%97%92%E5%87%BA%E8%A1%8C*)), DIRECT
-# [WayX] Quantumult X unsupported Rule type commented out; Rule conversion does not use Script fallback
-# Source declaration: AND, ((URL-REGEX, ^http:\/\/119\.28\.28\.90\/d\?), (USER-AGENT, %E5%98%80%E5%97%92%E5%87%BA%E8%A1%8C*)), DIRECT
 
 host, yyapp-httpdns.gslb.yy.com, reject
 host, union-httpdns.gslb.yy.com, reject

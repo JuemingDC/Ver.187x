@@ -1,4 +1,5 @@
 #!name=SideStore Local Loopback
+#!category=Ver.187x
 #!desc=Reflect 10.7.0.1 back to this device for on-device developer tools. 使用 Surge IP Rewrite 为 SideStore 提供本机回环；需支持此功能的 Surge 版本。
 # author: chance
 # 模块分类：工具 / 本机回环 / SideStore

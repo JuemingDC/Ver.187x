@@ -1,5 +1,5 @@
-# WayX ID: AD0215
 # Name: 酷狗音乐去广告
+# Category: Ver.187x
 # Description: 移除开屏广告、应用各类弹窗、各类横幅广告、评论区广告和播放器界面广告。
 # Open URL: https://apps.apple.com/app/id472208016
 # Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
@@ -8,14 +8,9 @@
 # Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/KuGou.png
 # Updated: 2026-10-02 13:57:49
 
-# Updated: 2026-10-02 13:57:49
-# Converted by: chance
-# Category: 去广告
 # Source: https://kelee.one/Tool/Loon/Lpx/KuGou_remove_ads.lpx
 
-# [WayX] 上游错误 / UPSTREAM ERROR CORRECTED [jq-identity-end-whitespace]: inserted missing whitespace; original failed jq compilation, corrected program compiled successfully.
 # Original upstream jq: def namesToRemove:["AI帮唱","长相思2","K歌","小说","游戏"];def removeParentIfNameMatches:if type=="object"then with_entries(select(.value|(type=="object"and .name as $name|$name|IN(namesToRemove[])|not)))|map_values(removeParentIfNameMatches)else .end;removeParentIfNameMatches
-# Source declaration: response if ${url} ~= /^https:\/\/gateway(retry)?\.kugou\.com\/ocean\/v\d\/tab\/list_v\d/i then response.json.jq("def namesToRemove:[\"AI帮唱\",\"长相思2\",\"K歌\",\"小说\",\"游戏\"];def removeParentIfNameMatches:if type==\"object\"then with_entries(select(.value|(type==\"object\"and .name as $name|$name|IN(namesToRemove[])|not)))|map_values(removeParentIfNameMatches)else .end;removeParentIfNameMatches")
 
 # [filter_local]
 host, ads.service.kugou.com, reject

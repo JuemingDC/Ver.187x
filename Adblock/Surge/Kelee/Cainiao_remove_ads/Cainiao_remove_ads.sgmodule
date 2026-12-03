@@ -1,8 +1,7 @@
 #!name=菜鸟去广告
+#!category=Ver.187x
 #!desc=过滤菜鸟广告
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# WayX ID: AD0141
 
 # Open URL: https://apps.apple.com/app/id951610982
 # Author: 小白脸
@@ -11,8 +10,6 @@
 # Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Cainiao.png
 # Updated: 2026-10-02 13:57:49
 
-# Updated: 2026-10-02 13:57:49
-# Converted by: chance
 # Source: https://kelee.one/Tool/Loon/Lpx/Cainiao_remove_ads.lpx
 
 [URL Rewrite]

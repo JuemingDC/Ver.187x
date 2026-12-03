@@ -1,16 +1,11 @@
 #!name=RevenueCat
+#!category=Ver.187x
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# Native QX review count: 0
 
 [Rule]
 # Name: RevenueCat
-# Updated: 2024-07-08
-# Copied by: chance
-# Source Authors: ddgksf2013
-# Category: Module
-# Managed by: WayX Native QX
+# Author: ddgksf2013
 # Source: https://ddgksf2013.top/scripts/revenuecat.vip.js
 # *********************************
 # > ScriptName        𝐑𝐞𝐯𝐞𝐧𝐮𝐞𝐂𝐚𝐭多合一脚本[墨鱼版]

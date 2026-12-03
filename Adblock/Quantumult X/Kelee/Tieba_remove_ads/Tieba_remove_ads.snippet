@@ -1,5 +1,5 @@
-# WayX ID: AD0369
 # Name: 百度贴吧去广告
+# Category: Ver.187x
 # Description: 移除开屏广告、信息流广告和帖内广告，精简侧拉抽屉及我的页面。
 # Open URL: https://apps.apple.com/app/id477927812
 # Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md], app2smile[https://github.com/app2smile]
@@ -9,9 +9,6 @@
 # Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Tieba.png
 # Updated: 2026-10-02 13:57:49
 
-# Updated: 2026-10-02 13:57:49
-# Converted by: chance
-# Category: 去广告
 # Source: https://kelee.one/Tool/Loon/Lpx/Tieba_remove_ads.lpx
 
 # [filter_local]
@@ -40,9 +37,6 @@ ip-cidr, 180.76.76.200/32, reject
 
 (?i)^https?:\/\/tiebac\.baidu\.com\/c\/f\/sidebar\/home$ url jsonjq-response-body 'del(.game_center, .tools, .task_list, .vip_banner)'
 # ProtoBuf处理
-# [WayX] Quantumult X PluginObject uses declared defaults; source-client saved settings are not synchronized.
-# [WayX] Source Script argument transported through Quantumult X URL fragment _wayx_argument.
-# [WayX] QX Script V2 omitted unsupported options: binary_body_mode=true, timeout
 (?i)^https?:\/\/tieba(?:c)?\.baidu\.com\/c\/(f\/excellent\/personalized|f\/frs\/page|b\/ad\/adBid|f\/ad\/getFeedAd|f\/pb\/page|f\/frs\/generalTabList)\?cmd=\d+&format=protobuf url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Tieba_remove_ads/tieba-proto.js#_wayx_argument=%7B%22value%22%3A%7B%22per_filter_video_thread%22%3A%22true%22%7D%7D
 
 # [mitm]

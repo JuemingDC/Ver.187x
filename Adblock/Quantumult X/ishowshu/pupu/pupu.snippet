@@ -1,10 +1,6 @@
-# WayX ID: AD0107
 # Name: 朴朴超市
-# Updated: 上游未标注
-# Copied by: chance
-# Source Authors: 树先生
-# Category: Adblock
-# Managed by: WayX Native QX
+# Category: Ver.187x
+# Author: 树先生
 
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/pupu.snippet
 # Upstream name = 朴朴超市
@@ -13,16 +9,11 @@
 
 # 广告下发
 # [rewrite_local]
-# Source declaration: ^http:\/\/139\.196\.12\.179:8053\/httpdns\/ url REJECT
 ^http:\/\/139\.196\.12\.179:8053\/httpdns\/ url reject
-# Source declaration: ^http:\/\/106\.55\.220\.18:8053\/httpdns\/ url REJECT
 ^http:\/\/106\.55\.220\.18:8053\/httpdns\/ url reject
-# Source declaration: ^http:\/\/54\.222\.159\.138:8053\/httpdns\/ url REJECT
 ^http:\/\/54\.222\.159\.138:8053\/httpdns\/ url reject
-# Source declaration: ^http:\/\/101\.42\.130\.147\/httpdns\/resolve\/ url REJECT
 ^http:\/\/101\.42\.130\.147\/httpdns\/resolve\/ url reject
 # 主页实惠卡横幅
-# Source declaration: ^https:\/\/j1\.pupuapi\.com\/client\/member_card\/index\/my url REJECT
 ^https:\/\/j1\.pupuapi\.com\/client\/member_card\/index\/my url reject
 # 搜索框页面热榜
 ^https:\/\/j1\.pupuapi\.com\/client\/marketing\/advertisement\/hub\/camel\/search_input_ranking url reject-dict
@@ -36,16 +27,12 @@
 ^https:\/\/j1\.pupuapi\.com\/client\/member_card\/premium\/user_center url reject-dict
 
 # 消息中心促销消息未读提示
-# Source declaration: ^https:\/\/j1\.pupuapi\.com\/client\/notification\/message_center\/unread_number url jsonjq-response-body .data = []
 ^https:\/\/j1\.pupuapi\.com\/client\/notification\/message_center\/unread_number url jsonjq-response-body '.data = []'
 # 搜索热词
-# Source declaration: ^https:\/\/j1\.pupuapi\.com\/client\/search\/hot_keywords\/v3 url jsonjq-response-body .data = []
 ^https:\/\/j1\.pupuapi\.com\/client\/search\/hot_keywords\/v3 url jsonjq-response-body '.data = []'
 # 搜索结果页信息流横幅广告
-# Source declaration: ^https:\/\/j1\.pupuapi\.com\/client\/search\/hub\/search_box\/products\/v6 url jsonjq-response-body .data.feed_banner_cards = []
 ^https:\/\/j1\.pupuapi\.com\/client\/search\/hub\/search_box\/products\/v6 url jsonjq-response-body '.data.feed_banner_cards = []'
 # 下单页实惠卡开通推荐
-# Source declaration: ^https:\/\/j1\.pupuapi\.com\/client\/order_settlement\/detail url jsonjq-response-body .data.member_card_v2 = []
 ^https:\/\/j1\.pupuapi\.com\/client\/order_settlement\/detail url jsonjq-response-body '.data.member_card_v2 = []'
 
 # 开屏广告、首页横幅等

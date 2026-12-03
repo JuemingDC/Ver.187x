@@ -1,16 +1,11 @@
 #!name=Google人机
+#!category=Ver.187x
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# Native QX review count: 0
 
 [Rule]
 # Name: Google人机
-# Updated: 上游未标注
-# Copied by: chance
-# Source Authors: NobyDa
-# Category: Module
-# Managed by: WayX Native QX
+# Author: NobyDa
 # Source: https://raw.githubusercontent.com/NobyDa/Script/master/QuantumultX/Snippet/GoogleCAPTCHA.snippet
 # QuantumultX 远程重写配置片段
 # Google搜索人机验证解决方案

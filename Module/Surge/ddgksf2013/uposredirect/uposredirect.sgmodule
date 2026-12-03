@@ -1,16 +1,11 @@
 #!name=uposredirect
+#!category=Ver.187x
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# Native QX review count: 0
 
 [Rule]
 # Name: uposredirect
-# Updated: 上游未标注
-# Copied by: chance
-# Source Authors: 墨鱼 / ddgksf2013
-# Category: Module
-# Managed by: WayX Native QX
+# Author: 墨鱼 / ddgksf2013
 # Source: https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/Function/UposRedirect.conf
 ##########################################################################################
 # - 哔哩哔哩Upos服务器替换为腾讯Cos对象存储

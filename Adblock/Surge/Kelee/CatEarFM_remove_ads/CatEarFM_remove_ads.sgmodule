@@ -1,8 +1,7 @@
 #!name=猫耳FM去广告
+#!category=Ver.187x
 #!desc=移除开屏广告、青少年模式弹窗、首页顶部入口，替换底栏的直播入口为发现入口。
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# WayX ID: AD0143
 
 # Open URL: https://apps.apple.com/app/id1148465254
 # Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
@@ -11,8 +10,6 @@
 # Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/CatEarFM.png
 # Updated: 2026-10-02 13:57:49
 
-# Updated: 2026-10-02 13:57:49
-# Converted by: chance
 # Source: https://kelee.one/Tool/Loon/Lpx/CatEarFM_remove_ads.lpx
 
 [Body Rewrite]

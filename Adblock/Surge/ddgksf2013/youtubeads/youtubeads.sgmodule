@@ -1,19 +1,12 @@
 #!name=Youtube
-# WayX ID: AD0078
+#!category=Ver.187x
 # Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/Youtube.png
-# Icon Collection: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/ligeicon.json
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# Native QX review count: 0
 
 [Rule]
 # Name: Youtube
-# Updated: 2025-03-09
-# Copied by: chance
-# Source Authors: Maasea
-# Category: Adblock
-# Managed by: WayX Native QX
+# Author: Maasea
 # Source: https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/YoutubeAds.conf
 ########################################
 #应用名称：  Youtube Block AD

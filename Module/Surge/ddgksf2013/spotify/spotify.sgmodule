@@ -1,18 +1,12 @@
 #!name=Spotify
+#!category=Ver.187x
 # Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/spotify.png
-# Icon Collection: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/ligeicon.json
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# Native QX review count: 0
 
 [Rule]
 # Name: Spotify
-# Updated: 上游未标注
-# Copied by: chance
-# Source Authors: app2smile
-# Category: Module
-# Managed by: WayX Native QX
+# Author: app2smile
 # Source: https://raw.githubusercontent.com/app2smile/rules/master/module/spotify.conf
 # 2025.6.27 部分解锁premium,音质不能设置为超高(建议登录后再打开脚本,重启app等待脚本生效)
 # 仓库地址 https://github.com/app2smile/rules

@@ -1,10 +1,6 @@
-# WayX ID: AD0373
 # Name: B站gRPC数据包净化
-# Updated: 上游未标注
-# Copied by: chance
-# Source Authors: 怎么肥事
-# Category: Adblock
-# Managed by: WayX Native QX
+# Category: Ver.187x
+# Author: 怎么肥事
 
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/bili_view_ad_rewrite.snippet
 # Upstream name = B站gRPC数据包净化
@@ -28,9 +24,7 @@
 ^https:\/\/cm\.bilibili\.com\/cm\/api\/(conversion|fees)\/ url reject-dict
 ^https:\/\/dataflow\.biliapi\.com\/log\/pbmobile\/ url reject-200
 ^https:\/\/api-pt\.chuangyuejoy\.com\/ad\/ url reject-dict
-# Source declaration: ^https?:\/\/api\.bilibili\.com\/x\/vip\/window\/list\? url jsonjq-response-body .data.list = []
 ^https?:\/\/api\.bilibili\.com\/x\/vip\/window\/list\? url jsonjq-response-body '.data.list = []'
-# Source declaration: ^https?:\/\/api\.bilibili\.com\/x\/vip\/web\/vip_center\/(v2|modules) url jsonjq-response-body .data.benefits = [] | .data.welfare = null | .data.free_welfare = null | .data.draw_cards_welfare = null | .data.draw_cards_welfare_v2 = null
 ^https?:\/\/api\.bilibili\.com\/x\/vip\/web\/vip_center\/(v2|modules) url jsonjq-response-body '.data.benefits = [] | .data.welfare = null | .data.free_welfare = null | .data.draw_cards_welfare = null | .data.draw_cards_welfare_v2 = null'
 
 # [mitm]

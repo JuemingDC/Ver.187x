@@ -1,16 +1,11 @@
 #!name=Safari超级搜索
+#!category=Ver.187x
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# Native QX review count: 0
 
 [Rule]
 # Name: Safari超级搜索
-# Updated: 上游未标注
-# Copied by: chance
-# Source Authors: ddgksf2013
-# Category: Module
-# Managed by: WayX Native QX
+# Author: ddgksf2013
 # Source: https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/Html/Q-Search.conf
 ##############################################
 # - Safari 内输入以下格式命令快速指定搜索引擎

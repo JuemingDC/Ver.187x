@@ -1,8 +1,7 @@
 #!name=得物去广告
+#!category=Ver.187x
 #!desc=移除开屏广告、弹窗、搜索词填充、热搜榜、猜你想搜、推荐关注、推荐信息流，精简消息中心和我的页面。
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# WayX ID: AD0159
 
 # Open URL: https://apps.apple.com/app/id1012871328
 # Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
@@ -11,8 +10,6 @@
 # Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Dewu.png
 # Updated: 2026-10-02 13:57:49
 
-# Updated: 2026-10-02 13:57:49
-# Converted by: chance
 # Source: https://kelee.one/Tool/Loon/Lpx/Dewu_remove_ads.lpx
 
 [Body Rewrite]

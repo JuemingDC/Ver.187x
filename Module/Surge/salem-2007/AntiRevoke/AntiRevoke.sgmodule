@@ -1,4 +1,5 @@
 #!name=Apple证书屏蔽验证
+#!category=Ver.187x
 #!desc=精准屏蔽 Apple p12证书验证，让已过期证书能够继续使用
 # Upstream #!author=Salem
 # Upstream #!homepage=https://github.com/salem-2007/apple-cert-block
@@ -8,9 +9,7 @@
 # Upstream #!loon_version=3.2.0
 # Upstream #!system=iOS,iPadOS
 # Upstream #!update-url=https://raw.githubusercontent.com/salem-2007/apple-cert-block/main/AntiRevoke.plugin
-# Converted by: chance
 # Target: Surge
-#!category=WayX
 # 模块分类: 工具 / 证书状态检查屏蔽
 # Converted: 2026-10-30 (Asia/Shanghai)
 # Modified: 2026-10-30 (chance). 保留源 17 条精确域名拒绝规则、原注释和 3 个 MITM 主机；仅转换客户端格式。

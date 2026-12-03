@@ -1,8 +1,7 @@
 #!name=小宇宙去广告
+#!category=Ver.187x
 #!desc=移除开屏广告、搜索框推荐词和AI总结。
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# WayX ID: AD0153
 
 # Open URL: https://apps.apple.com/app/id1488894313
 # Author: wish
@@ -11,8 +10,6 @@
 # Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/CosmosPodcast.png
 # Updated: 2026-10-02 13:57:49
 
-# Updated: 2026-10-02 13:57:49
-# Converted by: chance
 # Source: https://kelee.one/Tool/Loon/Lpx/CosmosPodcast_remove_ads.lpx
 
 [Body Rewrite]

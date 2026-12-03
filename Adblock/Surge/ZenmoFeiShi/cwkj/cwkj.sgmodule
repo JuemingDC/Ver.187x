@@ -1,17 +1,11 @@
 #!name=畅玩空间
+#!category=Ver.187x
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# WayX ID: AD0374
-# Native QX review count: 0
 
 [Rule]
 # Name: 畅玩空间
-# Updated: 上游未标注
-# Copied by: chance
-# Source Authors: 怎么肥事
-# Category: Adblock
-# Managed by: WayX Native QX
+# Author: 怎么肥事
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Cwkj.snippet
 # Upstream name = 畅玩空间
 # Upstream author = 怎么肥事

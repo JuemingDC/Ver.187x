@@ -1,16 +1,11 @@
 #!name=google自动翻页
+#!category=Ver.187x
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# Native QX review count: 0
 
 [Rule]
 # Name: google自动翻页
-# Updated: 2024-01-01
-# Copied by: chance
-# Source Authors: 墨鱼 / ddgksf2013
-# Category: Module
-# Managed by: WayX Native QX
+# Author: 墨鱼 / ddgksf2013
 # Source: https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/Html/EndlessGoogle.conf
 // ==UserScript==
 // @ScriptName        google自动翻页

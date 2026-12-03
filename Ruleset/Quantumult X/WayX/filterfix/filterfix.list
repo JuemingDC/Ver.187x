@@ -2,11 +2,11 @@
 # Updated: 2026-11-25 07:01:01 UTC
 # Converted by: chance
 # Source Authors: 奶思 / fmz200
-# Category: general
+# Category: Ver.187x
 # Sources: https://github.com/fmz200/wool_scripts/raw/main/QuantumultX/filter/filterFix.list
 # Licenses: See .github/sources/rules.json and original source repositories
 # Rules: 63
-# Managed by: WayX Rule Aggregator
+# Managed by: Ver.187x Rule Aggregator
 
 # #!name=分流修正
 # #!desc=修正某些被分流到外区的国内网站，不要设置策略偏好

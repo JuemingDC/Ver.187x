@@ -1,18 +1,12 @@
 #!name=boxjs
+#!category=Ver.187x
 # Icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/BoxJS.png
-# Icon Collection: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/icons-all.json
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# Native QX review count: 0
 
 [Rule]
 # Name: boxjs
-# Updated: 上游未标注
-# Copied by: chance
-# Source Authors: chavyleung
-# Category: Module
-# Managed by: WayX Native QX
+# Author: chavyleung
 # Source: https://raw.githubusercontent.com/chavyleung/scripts/master/box/rewrite/boxjs.rewrite.quanx.conf
 
 [Script]

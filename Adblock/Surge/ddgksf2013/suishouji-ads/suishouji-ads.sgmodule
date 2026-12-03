@@ -1,17 +1,11 @@
 #!name=随手记
+#!category=Ver.187x
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# WayX ID: AD0060
-# Native QX review count: 0
 
 [Rule]
 # Name: 随手记
-# Updated: 上游未标注
-# Copied by: chance
-# Source Authors: ddgksf2013
-# Category: Adblock
-# Managed by: WayX Native QX
+# Author: ddgksf2013
 # Source: https://ddgksf2013.top/scripts/suishouji.ads.js
 # *********************************************
 # > 随手记_开屏广告

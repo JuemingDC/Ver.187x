@@ -1,17 +1,11 @@
 #!name=百度网盘
+#!category=Ver.187x
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# WayX ID: AD0012
-# Native QX review count: 0
 
 [Rule]
 # Name: 百度网盘
-# Updated: 上游未标注
-# Copied by: chance
-# Source Authors: ddgksf2013
-# Category: Adblock
-# Managed by: WayX Native QX
+# Author: ddgksf2013
 # Source: https://ddgksf2013.top/scripts/bdpan.ads.js
 # *********************************************
 # 百度网盘去广告脚本

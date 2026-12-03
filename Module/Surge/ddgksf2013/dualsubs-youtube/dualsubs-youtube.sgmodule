@@ -1,16 +1,11 @@
 #!name=🍿️ DualSubs: ▶️ YouTube
+#!category=Ver.187x
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# Native QX review count: 0
 
 [Rule]
 # Name: 🍿️ DualSubs: ▶️ YouTube
-# Updated: 上游未标注
-# Copied by: chance
-# Source Authors: DualSubs
-# Category: Module
-# Managed by: WayX Native QX
+# Author: DualSubs
 # Source: https://github.com/DualSubs/YouTube/releases/latest/download/DualSubs.YouTube.snippet
 # Upstream name = 🍿️ DualSubs: ▶️ YouTube
 # Upstream desc = YouTube 增强及双语字幕(歌词)
@@ -22,8 +17,6 @@
 # Upstream date = 2026-10-16 01:54:49
 # Upstream version = 1.6.0
 #[rewrite_local]
-# [WayX] SOURCE INVALID: QX echo-response requires a local Data-relative resource; upstream remote resource is not supported by the official sample
-# Source declaration: ^https:\/\/dualsubs\.github\.io\/api\/YouTube(?:\?.*)?$ url echo-response application/json\r\nX-PreferencePanes-Version: 1.6.0 echo-response https://github.com/DualSubs/YouTube/releases/download/v1.6.0/DualSubs.YouTube.PreferencePanes.json
 #[Script]
 # YouTube
 # 🍿️ DualSubs.YouTube.Player.request.json

@@ -1,16 +1,11 @@
 #!name=Emby增强[墨鱼整理版]
+#!category=Ver.187x
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# Native QX review count: 0
 
 [Rule]
 # Name: Emby增强[墨鱼整理版]
-# Updated: 2024-01-24
-# Copied by: chance
-# Source Authors: renzhipeng
-# Category: Module
-# Managed by: WayX Native QX
+# Author: renzhipeng
 # Source: https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/Function/EmbyPlugin.conf
 // ==UserScript==
 // @ScriptName        Emby增强[墨鱼整理版]
@@ -31,7 +26,6 @@
 # > 下载文件重命名
 # > 解决QX抓取某些公益服该请求乱码问题
 # Modified: 2026-11-01 (chance). Repair missing CRLF capture references; replace only an existing Accept-Encoding field.
-# Source declaration: \/Users\/\w{32}\/Items\/\d+\? url request-header (\r\n)Accept-Encoding:.+ request-header $Accept-Encoding: gzip, deflate, br
 
 [Header Rewrite]
 http-request \/Users\/\w{32}\/Items\/\d+\? header-replace Accept-Encoding gzip, deflate, br

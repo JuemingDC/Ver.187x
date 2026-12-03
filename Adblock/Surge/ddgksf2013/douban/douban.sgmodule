@@ -1,17 +1,11 @@
 #!name=豆瓣网页
+#!category=Ver.187x
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# WayX ID: AD0028
-# Native QX review count: 0
 
 [Rule]
 # Name: 豆瓣网页
-# Updated: 2024-01-31
-# Copied by: chance
-# Source Authors: ddgksf2013
-# Category: Adblock
-# Managed by: WayX Native QX
+# Author: ddgksf2013
 # Source: https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/Html/Douban.conf
 // ==UserScript==
 // @Name              豆瓣移动网页版去广告+快捷观影[墨鱼版]

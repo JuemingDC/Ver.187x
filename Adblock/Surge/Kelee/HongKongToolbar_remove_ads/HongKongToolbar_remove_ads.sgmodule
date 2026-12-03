@@ -1,7 +1,6 @@
 #!name=Hong Kong Toolbar去广告
+#!category=Ver.187x
 #!desc=移除开屏互动广告、直播前贴片广告及视频广告
-#!category=WayX
-# WayX ID: AD0189
 
 # Open URL: https://apps.apple.com/app/id735754930
 # Author: C.Hiang
@@ -10,8 +9,6 @@
 # Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/HongKongToolbar.png
 # Updated: 2026-10-02 13:57:49
 
-# Updated: 2026-10-02 13:57:49
-# Converted by: chance
 # Source: https://kelee.one/Tool/Loon/Lpx/HongKongToolbar_remove_ads.lpx
 
 [Rule]
