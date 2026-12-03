@@ -2,7 +2,7 @@ name: Publish WayX resources
 
 on:
   push:
-    branches: [incoming]
+    branches: [incoming, main]
   workflow_dispatch:
 
 permissions:
@@ -22,7 +22,7 @@ jobs:
       - name: Check and publish generated files
         shell: bash
         env:
-          INCOMING_COMMIT: ${{ github.event_name == 'push' && github.sha || 'refs/heads/incoming' }}
+          INCOMING_COMMIT: ${{ github.event_name == 'push' && github.ref_name == 'incoming' && github.sha || 'refs/heads/incoming' }}
         run: |
           git fetch --no-tags origin "$INCOMING_COMMIT"
           candidate=$(git rev-parse FETCH_HEAD)
@@ -39,6 +39,144 @@ jobs:
           '
           git read-tree --reset -u "$candidate"
           git restore --source=HEAD --staged --worktree -- .github
+          # Build the public index from this exact release; it is separate from the resource artifact.
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          
+          const sections = [
+            ['Adblock', '去广告'],
+            ['Ruleset', '分流规则'],
+            ['Module', '功能模块'],
+            ['Boxjs', '订阅'],
+          ];
+          const labels = { Kelee: '可莉', ddgksf2013: '墨鱼', ishowshu: '树先生', ZenmoFeiShi: '怎么肥事', fmz200: '奶思' };
+          const repo = process.env.GITHUB_REPOSITORY;
+          if (!/^[\w.-]+\/[\w.-]+$/.test(repo || '')) throw Error('Missing repository name');
+          const encode = (text) => encodeURIComponent(text).replace(/[!'()*]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase());
+          const safe = (text) => text.replace(/[^\S\r\n]+/g, ' ').replace(/[&<>|\x60*_\[\]~\\]/g, (c) => '&#' + c.charCodeAt(0) + ';');
+          const raw = (file) => 'https://raw.githubusercontent.com/' + repo + '/main/' + file.split('/').map(encode).join('/');
+          const link = (label, url) => '[' + label + '](' + url + ')';
+          const order = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
+          
+          function walk(directory) {
+            return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+              const file = directory + '/' + entry.name;
+              return entry.isDirectory() ? walk(file) : entry.isFile() ? [file] : [];
+            });
+          }
+          function nameFor(file, fallback) {
+            const text = fs.readFileSync(file, 'utf8');
+            if (file.endsWith('.json')) {
+              const { name } = JSON.parse(text);
+              return typeof name === 'string' && name.trim() ? name.trim().replace(/[\r\n]+/g, ' ') : fallback;
+            }
+            return text.match(/^#(?:[ \t]*Name[ \t]*:|!name[ \t]*=)[ \t]*([^\r\n]+)$/im)?.[1].trim() || fallback;
+          }
+          function resourceCell(file, name, kind) {
+            if (!file) return '—';
+            const url = raw(file);
+            let install;
+            if (file.endsWith('.snippet') || (kind === 'Ruleset' && file.startsWith('Ruleset/Quantumult X/'))) {
+              const key = kind === 'Ruleset' ? 'filter_remote' : 'rewrite_remote';
+              const tag = name.replace(/[,=|]/g, ' ').trim() || path.parse(file).name;
+              const descriptor = url + ', tag=' + tag + ', update-interval=86400, enabled=true';
+              install = link('导入', 'https://quantumult.app/x/open-app/add-resource?remote-resource=' + encode(JSON.stringify({ [key]: [descriptor] })));
+            } else if (file.endsWith('.sgmodule')) {
+              install = link('安装', 'https://surge.app/install-module?url=' + encode(url));
+            } else if (kind === 'Boxjs') {
+              install = link('订阅', 'https://boxjs.com/#/sub/add/' + encode(url));
+            }
+            return [install, link('Raw', url)].filter(Boolean).join(' · ');
+          }
+          function collect(kind) {
+            const rows = new Map();
+            const files = walk(kind).sort((a, b) => order.compare(a, b) || a.localeCompare(b, 'en'));
+            for (const file of files) {
+              const [, client, source, app] = file.split('/');
+              const { ext, name: stem } = path.parse(file);
+              if (kind === 'Boxjs') {
+                if (ext === '.json') rows.set(file, { source: '', app: stem, name: nameFor(file, stem), boxjs: file });
+                continue;
+              }
+              const target = client === 'Quantumult X' ? 'qx' : client === 'Surge' ? 'surge' : null;
+              const supported = kind === 'Ruleset'
+                ? target === 'qx' ? ext === '.list' : ['.list', '.dconf'].includes(ext)
+                : target === 'qx' ? ext === '.snippet' : ext === '.sgmodule';
+              if (!target || !source || !app || !supported) continue;
+              const key = source + '/' + app + '/' + stem;
+              const row = rows.get(key) || { source, app, name: stem };
+              if (row[target]) throw Error('Duplicate public index entry: ' + file);
+              row[target] = file;
+              if (target === 'qx' || !row.qx) row.name = nameFor(file, stem);
+              rows.set(key, row);
+            }
+            return [...rows.values()].sort((a, b) => order.compare(a.app, b.app) || order.compare(a.name, b.name));
+          }
+          function renderTable(rows, kind) {
+            if (kind === 'Boxjs') return [
+              '| 资源 | BoxJs |',
+              '| :--- | :--- |',
+              ...rows.map((row) => '| ' + safe(row.name) + ' | ' + resourceCell(row.boxjs, row.name, kind) + ' |'),
+            ];
+            return [
+              '| 资源 | Quantumult X | Surge |',
+              '| :--- | :--- | :--- |',
+              ...rows.map((row) => '| ' + safe(row.name) + ' | ' + resourceCell(row.qx, row.name, kind) + ' | ' + resourceCell(row.surge, row.name, kind) + ' |'),
+            ];
+          }
+          const resources = new Map(sections.map(([kind]) => [kind, collect(kind)]));
+          const lines = [
+            '> [!IMPORTANT]',
+            '> 仅自用内容，来源自网络，感谢原作者的付出。禁止传播。',
+            '',
+            '# Ver.187x',
+            '',
+            'Quantumult X · Surge · BoxJs',
+            '',
+            '| 资源 | 用途 | 条目 |',
+            '| :--- | :--- | ---: |',
+            ...sections.map(([kind, purpose]) => '| ' + link(kind, '#' + kind.toLowerCase()) + ' | ' + purpose + ' | ' + resources.get(kind).length + ' |'),
+            '',
+            '选对应客户端的「导入」或「安装」。手动添加时可打开 Raw 复制地址。',
+            '',
+          ];
+          for (const [kind] of sections) {
+            const rows = resources.get(kind);
+            if (!rows.length) throw Error('Empty public index: ' + kind);
+            lines.push('## ' + kind, '');
+            if (kind === 'Adblock' || kind === 'Module') {
+              const groups = new Map();
+              for (const row of rows) {
+                if (!groups.has(row.source)) groups.set(row.source, []);
+                groups.get(row.source).push(row);
+              }
+              for (const [source, items] of [...groups].sort(([a], [b]) => order.compare(a, b))) {
+                const label = labels[source] ? labels[source] + ' · ' + source : source;
+                lines.push('<details>', '<summary><strong>' + safe(label) + '</strong> · ' + items.length + ' 项</summary>', '');
+                if (items.length > 65) {
+                  const ranges = new Map();
+                  for (const item of items) {
+                    const initial = item.app[0].toUpperCase();
+                    const range = /^[A-F]$/.test(initial) ? 'A–F' : /^[G-L]$/.test(initial) ? 'G–L' : /^[M-R]$/.test(initial) ? 'M–R' : /^[S-Z]$/.test(initial) ? 'S–Z' : '数字与其他';
+                    if (!ranges.has(range)) ranges.set(range, []);
+                    ranges.get(range).push(item);
+                  }
+                  for (const [range, entries] of ranges) lines.push('### ' + range, '', ...renderTable(entries, kind), '');
+                } else lines.push(...renderTable(items, kind), '');
+                lines.push('</details>', '');
+              }
+            } else {
+              if (kind === 'Ruleset') lines.push('Surge 规则链接可用于手动订阅，具体规则类型以文件为准。', '');
+              lines.push(...renderTable(rows, kind), '');
+            }
+          }
+          const readme = lines.join('\n');
+          if (Buffer.byteLength(readme) >= 500 * 1024) console.warn('GitHub may display only the beginning of the README');
+          fs.writeFileSync('README.md', readme);
+          console.log('README indexed ' + [...resources.values()].reduce((n, rows) => n + rows.length, 0) + ' resources');
+          NODE
+          git add -- README.md
           if git diff --cached --quiet; then
             exit 0
           fi
