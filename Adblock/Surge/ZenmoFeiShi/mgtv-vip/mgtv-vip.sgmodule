@@ -1,19 +1,12 @@
 #!name=芒果tv解锁会员
-# WayX ID: AD0381
+#!category=Ver.187x
 # Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/mangguotv.png
-# Icon Collection: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/ligeicon.json
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# Native QX review count: 0
 
 [Rule]
 # Name: 芒果tv解锁会员
-# Updated: 上游未标注
-# Copied by: chance
-# Source Authors: 怎么肥事
-# Category: Adblock
-# Managed by: WayX Native QX
+# Author: 怎么肥事
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/mgtv_vip.snippet
 # Upstream name = 芒果tv解锁会员
 # Upstream author = 怎么肥事

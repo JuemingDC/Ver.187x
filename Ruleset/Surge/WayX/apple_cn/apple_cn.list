@@ -2,11 +2,11 @@
 # Updated: 2026-12-03 06:28:03 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, DustinWin, MetaCubeX, QuixoticHeart, Sukka, V2Fly
-# Category: app
+# Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Apple.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/iCloud.list ; https://raw.githubusercontent.com/DustinWin/ruleset_geodata/sing-box-ruleset/media.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/apple-tvplus.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/apple-update.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-companies.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-dev.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-entertainment.json ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/apple-cn.list ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/apple-proxy.list ; https://ruleset.skk.moe/List/non_ip/stream.conf
 # Licenses: See .github/sources/rules.json and original source repositories
 # Rules: 1856
-# Managed by: WayX Rule Aggregator
+# Managed by: Ver.187x Rule Aggregator
 
 DOMAIN,api.smoot.apple.cn
 DOMAIN,appleintelligencefeedback.care.apple.com

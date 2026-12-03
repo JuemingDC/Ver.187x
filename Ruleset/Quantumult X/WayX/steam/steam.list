@@ -2,11 +2,11 @@
 # Updated: 2026-12-03 06:28:03 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, MetaCubeX, V2Fly
-# Category: app
+# Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Steam.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/SteamCN.list ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-entertainment.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/steam@cn.json
 # Licenses: See .github/sources/rules.json and original source repositories
 # Rules: 80
-# Managed by: WayX Rule Aggregator
+# Managed by: Ver.187x Rule Aggregator
 
 host,a4e8s8k3.map2.ssl.hwcdn.net,ssid
 host,alibaba.cdn.steampipe.steamcontent.com,direct

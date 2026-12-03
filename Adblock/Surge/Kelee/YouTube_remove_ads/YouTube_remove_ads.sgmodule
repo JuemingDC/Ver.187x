@@ -1,9 +1,8 @@
 #!name=YouTube去广告
+#!category=Ver.187x
 #!desc=移除YouTube视频、瀑布流、搜索和Shorts中的广告，移除底栏的Shorts按钮和上传按钮，增加画中画及字幕翻译功能。移除YouTube Music底栏的上传、选段和升级按钮，增加歌词翻译，支持二者的后台播放。此插件需要启用MitM over HTTP/2和QUIC回退保护。支持Premium订阅用户使用，不支持tvOS设备。
-#!category=WayX
 #!arguments=blockUpload:false,blockShorts:false,blockImmersive:false,captionLang:zh-Hans,debug:false
 #!arguments-desc=blockUpload: 隐藏上传按钮 — true/false — 用于隐藏YouTube底栏的上传按钮\nblockShorts: 隐藏Shorts按钮 — true/false — 用于隐藏YouTube底栏的Shorts按钮\nblockImmersive: 隐藏选段按钮 — true/false — 用于隐藏YouTube Music底栏的选段按钮\ncaptionLang: 字幕翻译语言 — options=zh-Hans|zh-Hant|ja|ko|en|off — 需要把YouTube字幕翻译翻译为何种语言\ndebug: 启用调试模式 — true/false — 此插件的调试模式
-# WayX ID: AD0342
 
 # Open URL: https://apps.apple.com/app/id544007664
 # Author: Maasea[https://github.com/Maasea], VirgilClyne[https://github.com/VirgilClyne], Choler[https://github.com/Choler], DivineEngine[https://github.com/DivineEngine], app2smile[https://github.com/app2smile]
@@ -14,8 +13,6 @@
 # Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/YouTube.png
 # Updated: 2026-10-02 13:57:49
 
-# Updated: 2026-10-02 13:57:49
-# Converted by: chance
 # Source: https://kelee.one/Tool/Loon/Lpx/YouTube_remove_ads.lpx
 
 [Script]

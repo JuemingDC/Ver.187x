@@ -1,17 +1,11 @@
 #!name=JavDB应用
+#!category=Ver.187x
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# WayX ID: AD0035
-# Native QX review count: 0
 
 [Rule]
 # Name: JavDB应用
-# Updated: 上游未标注
-# Copied by: chance
-# Source Authors: ddgksf2013
-# Category: Adblock
-# Managed by: WayX Native QX
+# Author: ddgksf2013
 # Source: https://ddgksf2013.top/scripts/javdbapp.ads.js
 # *******
 # JAVDB IOS APP 去广告

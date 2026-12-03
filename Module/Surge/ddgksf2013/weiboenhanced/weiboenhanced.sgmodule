@@ -1,16 +1,11 @@
 #!name=微博净化[墨鱼版]
+#!category=Ver.187x
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# Native QX review count: 0
 
 [Rule]
 # Name: 微博净化[墨鱼版]
-# Updated: 2026-10-19
-# Copied by: chance
-# Source Authors: ddgksf2013
-# Category: Module
-# Managed by: WayX Native QX
+# Author: ddgksf2013
 # Source: https://ddgksf2013.top/rewrite/WeiboEnhanced.conf
 // ==UserScript==
 // @ScriptName        微博净化[墨鱼版]

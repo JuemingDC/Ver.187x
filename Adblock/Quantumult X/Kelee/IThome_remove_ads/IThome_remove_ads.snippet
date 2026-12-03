@@ -1,5 +1,5 @@
-# WayX ID: AD0198
 # Name: IT之家去广告
+# Category: Ver.187x
 # Description: 过滤IT之家信息流广告和文末广告，自定义移除置顶和轮播图，自定义移除项需在插件配置。
 # Open URL: https://apps.apple.com/app/id570610859
 # Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
@@ -8,9 +8,6 @@
 # Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/IThome.png
 # Updated: 2026-10-02 13:57:49
 
-# Updated: 2026-10-02 13:57:49
-# Converted by: chance
-# Category: 去广告
 # Source: https://kelee.one/Tool/Loon/Lpx/IThome_remove_ads.lpx
 
 # [filter_local]
@@ -18,8 +15,6 @@
 # [rewrite_local]
 (?i)^https?:\/\/dat\.ruanmei\.com\/ithome\/money\/acd\.json$ url reject
 # IT之家去广告
-# [WayX] Quantumult X PluginObject uses declared defaults; source-client saved settings are not synchronized.
-# [WayX] Source Script argument transported through Quantumult X URL fragment _wayx_argument.
 (?i)^https:\/\/napi\.ithome\.com\/api\/(news\/indexv2\/iphone\/\d+|topmenu\/getfeeds\?) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/IThome_remove_ads/IThome_remove_ads.js#_wayx_argument=%7B%22value%22%3A%7B%22removeAllBanners%22%3Afalse%2C%22removePinnedArticles%22%3Afalse%7D%7D
 
 # [mitm]

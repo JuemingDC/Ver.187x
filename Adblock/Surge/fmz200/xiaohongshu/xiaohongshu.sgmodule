@@ -1,17 +1,11 @@
 #!name=小红书
+#!category=Ver.187x
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# WayX ID: AD0087
-# Native QX review count: 0
 
 [Rule]
 # Name: 小红书
-# Updated: 上游未标注
-# Copied by: chance
-# Source Authors: 奶思 / fmz200
-# Category: Adblock
-# Managed by: WayX Native QX
+# Author: 奶思 / fmz200
 # Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partX/Xiaohongshu.snippet
 # Upstream name=小红书
 # Upstream desc=某些APP要清除缓存或者重新安装拦截广告才会生效！

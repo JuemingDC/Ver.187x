@@ -1,19 +1,12 @@
 #!name=腾讯视频净化
-# WayX ID: AD0066
+#!category=Ver.187x
 # Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/tengxunshipin.png
-# Icon Collection: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/ligeicon.json
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# Native QX review count: 0
 
 [Rule]
 # Name: 腾讯视频净化
-# Updated: 上游未标注
-# Copied by: chance
-# Source Authors: ZenmoFeiShi
-# Category: Adblock
-# Managed by: WayX Native QX
+# Author: ZenmoFeiShi
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/TxvideoAD.snippet
 # Upstream name = 腾讯视频净化
 # Upstream author = TG@ZenMoFiShi

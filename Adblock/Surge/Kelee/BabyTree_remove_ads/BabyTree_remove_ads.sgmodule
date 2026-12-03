@@ -1,8 +1,7 @@
 #!name=宝宝树孕育去广告
+#!category=Ver.187x
 #!desc=过滤宝宝树孕育广告
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# WayX ID: AD0128
 
 # Open URL: https://apps.apple.com/app/id523063187
 # Author: RuCu6[https://github.com/RuCu6]
@@ -11,8 +10,6 @@
 # Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/BabyTree.png
 # Updated: 2026-10-02 13:57:49
 
-# Updated: 2026-10-02 13:57:49
-# Converted by: chance
 # Source: https://kelee.one/Tool/Loon/Lpx/BabyTree_remove_ads.lpx
 
 [Rule]

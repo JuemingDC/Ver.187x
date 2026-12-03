@@ -1,19 +1,12 @@
 #!name=拼多多
-# WayX ID: AD0106
+#!category=Ver.187x
 # Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/pinduoduo.png
-# Icon Collection: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/ligeicon.json
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# Native QX review count: 0
 
 [Rule]
 # Name: 拼多多
-# Updated: 上游未标注
-# Copied by: chance
-# Source Authors: 树先生
-# Category: Adblock
-# Managed by: WayX Native QX
+# Author: 树先生
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/filter/pdd.snippet
 IP-CIDR,27.36.119.41/32,REJECT,no-resolve
 IP-CIDR,27.37.204.80/32,REJECT,no-resolve
@@ -123,11 +116,8 @@ DOMAIN,titan.pinduoduo.com,REJECT
 # 聊天页顶部0元下单推广入口
 # 订单页面顶部优惠券横幅推广及倒计时
 # 拼多多我的页面顶部红包入口、省钱卡、横幅广告（personal_banner:中间的横幅广告,monthly_card_entrance:省钱月卡,.personal_center_style_v2_vo.third_personal_icons_v2:现金大转盘等菜单,
-# Source declaration: ^https:\/\/api\.pinduoduo\.com\/api\/philo\/personal\/hub url jsonjq-response-body del(.personal_banner, .personal_center_style_v2_vo.third_personal_icons_v2) | .monthly_card_entrance.display = false
 # 首页底部优惠券推荐横条
-# Source declaration: ^https:\/\/api\.pinduoduo\.com\/api\/growth\/nagato\/app\/index\/gather url jsonjq-response-body del(.newer_index_banner.data)
 # 物流页面横幅广告
-# Source declaration: ^https:\/\/api\.pinduoduo\.com\/order\/\d+-\d+\/shipping url jsonjq-response-body del(.shipping.banner_above_recommend)
 # 拼多多首页简化(底部菜单、顶部分类)
 
 [Map Local]

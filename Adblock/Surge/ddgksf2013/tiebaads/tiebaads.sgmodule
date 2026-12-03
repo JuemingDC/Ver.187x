@@ -1,17 +1,11 @@
 #!name=百度贴吧净化[墨鱼版]
+#!category=Ver.187x
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# WayX ID: AD0063
-# Native QX review count: 0
 
 [Rule]
 # Name: 百度贴吧净化[墨鱼版]
-# Updated: 2025-05-13
-# Copied by: chance
-# Source Authors: app2smile
-# Category: Adblock
-# Managed by: WayX Native QX
+# Author: app2smile
 # Source: https://raw.githubusercontent.com/ddgksf2013/Rewrite/refs/heads/master/AdBlock/TieBaAds.conf
 // ==UserScript==
 // @ScriptName        百度贴吧净化[墨鱼版]
@@ -26,7 +20,6 @@
 // @Version           V1.0.03
 // @RewriteURL        https://raw.githubusercontent.com/ddgksf2013/Rewrite/refs/heads/master/AdBlock/TieBaAds.conf
 // ==/UserScript==
-# Source declaration: IP-CIDR,180.76.76.200/32,reject
 IP-CIDR,180.76.76.200/32,REJECT,no-resolve
 # > 首页搜索|进吧搜索@ddgksf2013
 # > 侧边抽屉栏@ddgksf2013

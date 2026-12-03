@@ -1,17 +1,11 @@
 #!name=微信小程序去除广告[墨鱼版]
+#!category=Ver.187x
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# WayX ID: AD0010
-# Native QX review count: 0
 
 [Rule]
 # Name: 微信小程序去除广告[墨鱼版]
-# Updated: 2023-09-13
-# Copied by: chance
-# Source Authors: ddgksf2013
-# Category: Adblock
-# Managed by: WayX Native QX
+# Author: ddgksf2013
 # Source: https://raw.githubusercontent.com/ddgksf2013/Rewrite/refs/heads/master/AdBlock/Applet.conf
 // ==UserScript==
 // @ScriptName        微信小程序去除广告[墨鱼版]

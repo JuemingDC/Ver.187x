@@ -1,17 +1,11 @@
 #!name=中国移动
+#!category=Ver.187x
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# WayX ID: AD0050
-# Native QX review count: 0
 
 [Rule]
 # Name: 中国移动
-# Updated: 上游未标注
-# Copied by: chance
-# Source Authors: Yuheng
-# Category: Adblock
-# Managed by: WayX Native QX
+# Author: Yuheng
 # Source: https://raw.githubusercontent.com/Yuheng0101/X/refs/heads/main/Scripts/ChinaMobile/NoAds.js
 # ****************************************
 # @name 广告移不动

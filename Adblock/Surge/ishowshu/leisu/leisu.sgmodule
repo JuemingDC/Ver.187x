@@ -1,17 +1,11 @@
 #!name=雷速体育
+#!category=Ver.187x
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# WayX ID: AD0105
-# Native QX review count: 0
 
 [Rule]
 # Name: 雷速体育
-# Updated: 上游未标注
-# Copied by: chance
-# Source Authors: 树先生
-# Category: Adblock
-# Managed by: WayX Native QX
+# Author: 树先生
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/leisu.snippet
 # Upstream name = 雷速体育
 # Upstream desc = 移除开屏和评论区广告

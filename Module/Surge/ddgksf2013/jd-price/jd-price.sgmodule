@@ -1,16 +1,11 @@
 #!name=京东历史比价
+#!category=Ver.187x
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# Native QX review count: 0
 
 [Rule]
 # Name: 京东历史比价
-# Updated: 上游未标注
-# Copied by: chance
-# Source Authors: wf021325
-# Category: Module
-# Managed by: WayX Native QX
+# Author: wf021325
 # Source: https://raw.githubusercontent.com/wf021325/qx/master/js/jd_price.js
 # 2024-09-16
 # 京东比价

@@ -1,10 +1,9 @@
 #!name=大众点评
+#!category=Ver.187x
 #!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
-#!category=WayX
 #!requirement=CORE_VERSION>=22
 #!arguments=davsdmpk_enable:true
 #!arguments-desc=davsdmpk_enable: 大众点评-脚本开关 — true/false
-# WayX ID: AD0083
 
 # Author: 奶思
 # Homepage: https://github.com/fmz200/wool_scripts
@@ -15,8 +14,6 @@
 
 #############################################
 
-# Updated: 2026-11-11 21:17:23
-# Converted by: chance
 # Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partD/DianPing.lpx
 
 [URL Rewrite]

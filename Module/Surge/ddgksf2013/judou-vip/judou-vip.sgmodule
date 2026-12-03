@@ -1,22 +1,15 @@
 #!name=句读
+#!category=Ver.187x
 #!desc=Native QX conversion · 1 declarations require review
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# Native QX review count: 1
 
 [Rule]
 # Name: 句读
-# Updated: 上游未标注
-# Copied by: chance
-# Source Authors: ddgksf2013
-# Category: Module
-# Managed by: WayX Native QX
+# Author: ddgksf2013
 # Source: https://ddgksf2013.top/scripts/judou.vip.js
 # *********************************
 # 句读 Pro
 # 2025.12.12V1.0.6
-# [WayX] REVIEW REQUIRED: Whole-header replacement is outside the supported CRLF-bounded single-field form
-# Source declaration: https://judouapp\.com/api/v\d/mine/profile url request-header (\r\n)If-None-Match:.+?(\r\n) request-header $1$2
 # *****************************
 
 [Script]

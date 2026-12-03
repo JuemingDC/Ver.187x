@@ -1,17 +1,11 @@
 #!name=T3出行
+#!category=Ver.187x
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# WayX ID: AD0388
-# Native QX review count: 0
 
 [Rule]
 # Name: T3出行
-# Updated: 上游未标注
-# Copied by: chance
-# Source Authors: 怎么肥事
-# Category: Adblock
-# Managed by: WayX Native QX
+# Author: 怎么肥事
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/T3.snippet
 # Upstream name = T3出行
 # Upstream author = 怎么肥事

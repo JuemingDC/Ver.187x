@@ -1,17 +1,11 @@
 #!name=哈啰净化
+#!category=Ver.187x
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# WayX ID: AD0376
-# Native QX review count: 0
 
 [Rule]
 # Name: 哈啰净化
-# Updated: 上游未标注
-# Copied by: chance
-# Source Authors: 怎么肥事
-# Category: Adblock
-# Managed by: WayX Native QX
+# Author: 怎么肥事
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/helloobike.snippet
 # Upstream name = 哈啰净化
 # Upstream author = TG@ZenMoFiShi

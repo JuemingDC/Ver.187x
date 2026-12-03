@@ -1,19 +1,12 @@
 #!name=高德地图
-# WayX ID: AD0090
+#!category=Ver.187x
 # Icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/GaodeMap.jpg
-# Icon Collection: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/icons-all.json
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# Native QX review count: 0
 
 [Rule]
 # Name: 高德地图
-# Updated: 上游未标注
-# Copied by: chance
-# Source Authors: 树先生
-# Category: Adblock
-# Managed by: WayX Native QX
+# Author: 树先生
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/amap-new.snippet
 # Upstream name = 高德地图
 # Upstream desc = 移除广告
@@ -38,15 +31,10 @@
 # 首页地图顶部横幅通知过滤
 # 打车页右上角悬浮广告
 # 订单页详情底部广告
-# Source declaration: ^https:\/\/m5-zb\.amap\.com\/ws\/promotion-web\/resource url jsonjq-response-body del(.data.banner, .data.popup)
 # 首页搜索框提示
-# Source declaration: ^https:\/\/m5\.amap\.com\/ws\/shield\/scene\/recommend url jsonjq-response-body .data.shadingWords = {}
 # 开屏广告
-# Source declaration: ^https:\/\/m5\.amap\.com\/ws\/valueadded\/alimama\/splash_screen\? url jsonjq-response-body .data.ad |= map(.set.setting.display_time = 0 | .creative |= map(.start_time = 3818332800 | .end_time = 3818419199))
 # 我的页面精简
-# Source declaration: ^https:\/\/m5\.amap\.com\/ws\/shield\/dsp\/profile\/index\/nodefaasv3\? url jsonjq-response-body .data.cardList |= map(select(.dataKey == (["MineNewFootprintCard","MineNewBEntranceCardV4","MineNewBEntranceCardV3"][])))
 # 首页地图图层推广
-# Source declaration: ^https:\/\/m5\.amap\.com\/ws\/faas\/amap-navigation\/main-page-aiqs url jsonjq-response-body .data.mapBizList |= map(select(IN(.dataKey; "UserAssetsVirtualCard", "FootPrintNewCityDialog", "PoiRecommendVirtualCard", "PersonalRecommendVirtualCard") | not))
 # 首页地图顶部横幅通知过滤
 #^https:\/\/m5\.amap\.com\/ws\/faas\/amap-navigation\/main-page-assets url jsonjq-response-body .data.msgs |= map(select(.category | IN(1, 2, 5, 24)))
 # 打车页面图标菜单

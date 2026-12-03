@@ -1,8 +1,7 @@
 #!name=36氪去广告
+#!category=Ver.187x
 #!desc=移除开屏广告、首页右上角运营位、信息流广告、文末广告，移除相关文章推荐、大家都在看及皮肤配置，精简搜索页面、我的页面及底栏。
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# WayX ID: AD0119
 
 # Open URL: https://apps.apple.com/app/id593394038
 # Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
@@ -11,8 +10,6 @@
 # Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/36Kr.png
 # Updated: 2026-10-02 13:57:49
 
-# Updated: 2026-10-02 13:57:49
-# Converted by: chance
 # Source: https://kelee.one/Tool/Loon/Lpx/36Kr_remove_ads.lpx
 
 [Rule]

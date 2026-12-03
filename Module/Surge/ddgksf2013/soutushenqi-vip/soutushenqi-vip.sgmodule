@@ -1,16 +1,11 @@
 #!name=搜图神器
+#!category=Ver.187x
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# Native QX review count: 0
 
 [Rule]
 # Name: 搜图神器
-# Updated: 上游未标注
-# Copied by: chance
-# Source Authors: ddgksf2013
-# Category: Module
-# Managed by: WayX Native QX
+# Author: ddgksf2013
 # Source: https://ddgksf2013.top/scripts/soutushenqi.vip.js
 # *************
 # 搜图神器 Pro

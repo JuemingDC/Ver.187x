@@ -1,17 +1,11 @@
 #!name=广告平台
+#!category=Ver.187x
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# WayX ID: AD0089
-# Native QX review count: 0
 
 [Rule]
 # Name: 广告平台
-# Updated: 上游未标注
-# Copied by: chance
-# Source Authors: 树先生
-# Category: Adblock
-# Managed by: WayX Native QX
+# Author: 树先生
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/filter/ad-platform.snippet
 # Upstream name = 广告平台
 # Upstream desc = 对一些app有奇特效果

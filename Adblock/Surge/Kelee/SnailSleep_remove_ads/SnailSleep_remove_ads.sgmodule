@@ -1,7 +1,6 @@
 #!name=蜗牛睡眠去广告
+#!category=Ver.187x
 #!desc=移除音乐页面横幅、日报告解决方案商品推广，移除我的页面服务推广。
-#!category=WayX
-# WayX ID: AD0287
 
 # Open URL: https://apps.apple.com/app/id1025313530
 # Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
@@ -10,8 +9,6 @@
 # Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/SnailSleep.png
 # Updated: 2026-10-02 13:57:49
 
-# Updated: 2026-10-02 13:57:49
-# Converted by: chance
 # Source: https://kelee.one/Tool/Loon/Lpx/SnailSleep_remove_ads.lpx
 
 [Rule]

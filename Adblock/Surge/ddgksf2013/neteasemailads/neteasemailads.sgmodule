@@ -1,17 +1,11 @@
 #!name=网易邮箱大师净化[墨鱼版]
+#!category=Ver.187x
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# WayX ID: AD0049
-# Native QX review count: 0
 
 [Rule]
 # Name: 网易邮箱大师净化[墨鱼版]
-# Updated: 2025-05-25
-# Copied by: chance
-# Source Authors: ddgksf2013
-# Category: Adblock
-# Managed by: WayX Native QX
+# Author: ddgksf2013
 # Source: https://raw.githubusercontent.com/ddgksf2013/Rewrite/refs/heads/master/AdBlock/NeteaseMailAds.conf
 // ==UserScript==
 // @ScriptName        网易邮箱大师净化[墨鱼版]

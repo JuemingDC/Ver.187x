@@ -1,17 +1,11 @@
 #!name=看东方
+#!category=Ver.187x
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# WayX ID: AD0091
-# Native QX review count: 0
 
 [Rule]
 # Name: 看东方
-# Updated: 上游未标注
-# Copied by: chance
-# Source Authors: 树先生
-# Category: Adblock
-# Managed by: WayX Native QX
+# Author: 树先生
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/bestv.snippet
 # Upstream name = 看东方
 # Upstream desc = 移除广告

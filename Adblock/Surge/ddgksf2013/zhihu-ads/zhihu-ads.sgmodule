@@ -1,17 +1,11 @@
 #!name=知乎
+#!category=Ver.187x
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# WayX ID: AD0079
-# Native QX review count: 0
 
 [Rule]
 # Name: 知乎
-# Updated: 上游未标注
-# Copied by: chance
-# Source Authors: ddgksf2013
-# Category: Adblock
-# Managed by: WayX Native QX
+# Author: ddgksf2013
 # Source: https://ddgksf2013.top/scripts/zhihu.ads.js
 # *********************************
 # 知乎净化助手2.0[墨鱼版]

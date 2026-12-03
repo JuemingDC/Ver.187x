@@ -1,8 +1,7 @@
 #!name=360摄像机去广告
+#!category=Ver.187x
 #!desc=移除开屏广告、首页推广、底栏商城入口及我的页面推广。
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# WayX ID: AD0118
 
 # Open URL: https://apps.apple.com/app/id958068931
 # Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
@@ -11,8 +10,6 @@
 # Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/360SmartCamera.png
 # Updated: 2026-10-02 13:57:49
 
-# Updated: 2026-10-02 13:57:49
-# Converted by: chance
 # Source: https://kelee.one/Tool/Loon/Lpx/360SmartCamera_remove_ads.lpx
 
 [Rule]

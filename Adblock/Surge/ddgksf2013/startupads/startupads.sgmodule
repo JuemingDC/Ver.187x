@@ -1,17 +1,11 @@
 #!name=墨鱼去开屏𝐕𝟐.𝟎
+#!category=Ver.187x
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# WayX ID: AD0059
-# Native QX review count: 0
 
 [Rule]
 # Name: 墨鱼去开屏𝐕𝟐.𝟎
-# Updated: 2026-08-29
-# Copied by: chance
-# Source Authors: ddgksf2013
-# Category: Adblock
-# Managed by: WayX Native QX
+# Author: ddgksf2013
 # Source: https://ddgksf2013.top/rewrite/StartUpAds.conf
 // ==UserScript==
 // @ScriptName        墨鱼去开屏𝐕𝟐.𝟎

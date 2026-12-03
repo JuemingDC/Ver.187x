@@ -1,19 +1,12 @@
 #!name=Soul
-# WayX ID: AD0109
+#!category=Ver.187x
 # Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/soul.png
-# Icon Collection: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/ligeicon.json
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# Native QX review count: 0
 
 [Rule]
 # Name: Soul
-# Updated: 上游未标注
-# Copied by: chance
-# Source Authors: 树先生
-# Category: Adblock
-# Managed by: WayX Native QX
+# Author: 树先生
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/soul.snippet
 # Upstream name = Soul
 # Upstream author = 树先生，怎么肥事, 奶思
@@ -60,17 +53,11 @@ DOMAIN,ssp.maplehaze.cn,REJECT
 # 星球页面派对的游戏栏
 # 派对的创建按钮广告提示
 # 派对页面的关注tab中我的关注推荐
-# Source declaration: ^https:\/\/chat-live\.soulapp\.cn\/live\/queryFollowRoomList url jsonjq-response-body .data.recUserFeedList = []
 # 派对页面的关注tab中猜你喜欢
-# Source declaration: ^https:\/\/chat-live\.soulapp\.cn\/square\/relation\/guideUserList url jsonjq-response-body .data.userDTOList = []
 # 星球页面
-# Source declaration: ^https:\/\/api-user\.soulapp\.cn\/v6\/planet\/config url jsonjq-response-body .data.showRedMind = false | .data.showLuckyBag = false | .data.coreCards |= map(select(.type != 27))
 # 派对列表中间横幅官方广告
-# Source declaration: ^https:\/\/chat-live\.soulapp\.cn\/chatroom\/chatClassifyRoomList url jsonjq-response-body .data.positionContentRespList = []
 # 我的页面tab
-# Source declaration: ^https:\/\/post\.soulapp\.cn\/homepage\/tabs\/v2 url jsonjq-response-body .data.selectedTagPool = {} | .data.headTabDTOList |= map(select(.tabCode != "STAR_TRAILS"))
 # 派对频道列表
-# Source declaration: ^https:\/\/chat-live\.soulapp\.cn\/chatroom\/getRoomTagInfo url jsonjq-response-body .data.res |= map(.iconConfig = null)
 # 私聊限制
 # 私聊阅后即焚
 

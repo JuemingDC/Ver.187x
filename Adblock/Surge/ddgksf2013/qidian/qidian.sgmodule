@@ -1,19 +1,12 @@
 #!name=起点
-# WayX ID: AD0054
+#!category=Ver.187x
 # Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/qidian.png
-# Icon Collection: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/ligeicon.json
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# Native QX review count: 0
 
 [Rule]
 # Name: 起点
-# Updated: 上游未标注
-# Copied by: chance
-# Source Authors: app2smile
-# Category: Adblock
-# Managed by: WayX Native QX
+# Author: app2smile
 # Source: https://raw.githubusercontent.com/app2smile/rules/master/module/qidian.conf
 #  起点App去广告
 # 仓库地址 https://github.com/app2smile/rules

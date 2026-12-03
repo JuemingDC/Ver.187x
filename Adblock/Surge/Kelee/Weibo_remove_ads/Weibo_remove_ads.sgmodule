@@ -1,8 +1,7 @@
 #!name=微博去广告
+#!category=Ver.187x
 #!desc=过滤微博广告及去除各部分推广模块
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# WayX ID: AD0319
 
 # Open URL: https://apps.apple.com/app/id350962117
 # Author: RuCu6[https://github.com/RuCu6], zmqcherish[https://github.com/zmqcherish]
@@ -11,8 +10,6 @@
 # Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Weibo.png
 # Updated: 2026-10-02 13:57:49
 
-# Updated: 2026-10-02 13:57:49
-# Converted by: chance
 # Source: https://kelee.one/Tool/Loon/Lpx/Weibo_remove_ads.lpx
 
 [Rule]

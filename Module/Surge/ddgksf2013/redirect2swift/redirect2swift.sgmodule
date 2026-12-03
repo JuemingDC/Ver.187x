@@ -1,6 +1,6 @@
 #!name=Redirect2Swift
+#!category=Ver.187x
 #!desc=TG外链接跳转Swiftgram
-#!category=WayX
 # Upstream author=ddgksf2013
 # Upstream attention=url scheme from@sooyaaabo
 # Upstream tgchannel=https://t.me/ddgksf2021
@@ -17,7 +17,4 @@
 [MITM]
 hostname = %APPEND% t.me
 
-# Managed by: WayX Native Surge
 # Source: https://ddgksf2013.top/module/Redirect2Swift.sgmodule
-# Updated: 上游未标注
-# Copied by: chance

@@ -1,8 +1,7 @@
 #!name=夸克去广告
+#!category=Ver.187x
 #!desc=移除阅读广告、各页面弹窗及横幅，精简我的页面。
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# WayX ID: AD0361
 
 # Open URL: https://apps.apple.com/app/id1160172628
 # Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
@@ -11,8 +10,6 @@
 # Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/QuarkBrowser.png
 # Updated: 2026-10-02 13:57:49
 
-# Updated: 2026-10-02 13:57:49
-# Converted by: chance
 # Source: https://kelee.one/Tool/Loon/Lpx/QuarkBrowser_remove_ads.lpx
 
 [Body Rewrite]

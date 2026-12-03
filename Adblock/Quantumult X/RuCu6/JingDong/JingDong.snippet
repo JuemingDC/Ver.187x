@@ -1,18 +1,13 @@
-# WayX ID: AD0114
 # Name: 京东
+# Category: Ver.187x
 # Description: 商品详情页面触发比价。
 # Author: 小白脸, githubdulong[https://github.com/githubdulong/Script], RuCu6[https://github.com/RuCu6], Maasea[https://github.com/Maasea/sgmodule]
 # Icon: https://rucu6.pages.dev/Icons/app/jingdong.png
 # Updated: 2026-08-30 10:10
 
-# Updated: 2026-08-30 10:10
-# Converted by: chance
-# Category: 去广告
 # Source: https://rucu6.pages.dev/Plugins/jingdong.lpx
 
 # [filter_local]
-# [WayX] Quantumult X unsupported Rule type commented out; Rule conversion does not use Script fallback
-# Source declaration: AND, ((DOMAIN, api.m.jd.com), (PROTOCOL, TCP)), REJECT-NO-DROP
 
 # [rewrite_local]
 (?i)^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(?:cartCouponRecommendGoods|intelligentRecommendSku|obtainGrowingInfo|recommendShop|searchBoxWord|stationPullService|uniformRecommend) url reject-dict
@@ -23,8 +18,6 @@
 # jingdong_noad
 (?i)^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(?:deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/JingDong/jingdong.js
 # jd_price
-# [WayX] Quantumult X PluginObject uses declared defaults; source-client saved settings are not synchronized.
-# [WayX] Source Script argument transported through Quantumult X URL fragment _wayx_argument.
 (?i)^https:\/\/in\.m\.jd\.com\/product\/graphext\/\d+\.html\? url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/JingDong/jd_price.js#_wayx_argument=%7B%22value%22%3A%7B%22Cookies%22%3A%22%22%7D%7D
 
 # [mitm]

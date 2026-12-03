@@ -1,17 +1,11 @@
 #!name=Bing首页简化[墨鱼版]
+#!category=Ver.187x
 #!desc=Native QX conversion
-#!category=WayX
 #!requirement=CORE_VERSION>=20
-# WayX ID: AD0016
-# Native QX review count: 0
 
 [Rule]
 # Name: Bing首页简化[墨鱼版]
-# Updated: 2023-12-18
-# Copied by: chance
-# Source Authors: 墨鱼 / ddgksf2013
-# Category: Adblock
-# Managed by: WayX Native QX
+# Author: 墨鱼 / ddgksf2013
 # Source: https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/BingSimplify.conf
 // ==UserScript==
 // @ScriptName        Bing首页简化[墨鱼版]

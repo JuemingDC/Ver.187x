@@ -1,13 +1,10 @@
-# WayX ID: AD0366
 # Name: YouTube
+# Category: Ver.187x
 # Description: 移除广告。
 # Author: Maasea[https://github.com/Maasea/sgmodule], RuCu6[https://github.com/RuCu6]
 # Icon: https://rucu6.pages.dev/Icons/app/youtube.png
 # Updated: 2026-08-30 10:10
 
-# Updated: 2026-08-30 10:10
-# Converted by: chance
-# Category: 插件
 # Source: https://rucu6.pages.dev/Plugins/youtube_maasea.lpx
 
 # [filter_local]
@@ -20,19 +17,12 @@
 # youtube 短链移除追踪参数
 (?i)(^https:\/\/youtu\.be\/[\w-]+)(?:\?si=\w+) url 302 $1
 # youtube_request_init
-# [WayX] Quantumult X PluginObject uses declared defaults; source-client saved settings are not synchronized.
-# [WayX] Source Script argument transported through Quantumult X URL fragment _wayx_argument.
-# [WayX] QX Script V2 omitted unsupported options: binary_body_mode=true
 # Disabled: upstream resource unavailable
 # (?i)^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.* url script-request-body https://rucu6.pages.dev/Scripts/youtube/request.js#_wayx_argument=%7B%22value%22%3A%7B%22captionLang%22%3A%22zh-Hans%22%7D%7D
 # youtube_request_log_event
-# [WayX] QX Script V2 omitted unsupported options: binary_body_mode=true
 # Disabled: upstream resource unavailable
 # (?i)^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event url script-request-body https://rucu6.pages.dev/Scripts/youtube/request.js
 # youtube_response
-# [WayX] Quantumult X PluginObject uses declared defaults; source-client saved settings are not synchronized.
-# [WayX] Source Script argument transported through Quantumult X URL fragment _wayx_argument.
-# [WayX] QX Script V2 omitted unsupported options: binary_body_mode=true
 # Disabled: upstream resource unavailable
 # (?i)^https:\/\/youtubei\.googleapis\.com\/(?:youtubei\/v1\/(?:browse|config|log_event|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch))(\?(.*))?$ url script-response-body https://rucu6.pages.dev/Scripts/youtube/response.js#_wayx_argument=%7B%22value%22%3A%7B%22blockImmersive%22%3Afalse%2C%22blockShorts%22%3Afalse%2C%22blockUpload%22%3Afalse%2C%22debug%22%3Afalse%2C%22captionLang%22%3A%22zh-Hans%22%7D%7D
 

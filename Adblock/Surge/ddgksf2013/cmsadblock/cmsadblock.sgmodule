@@ -1,9 +1,8 @@
 #!name=去廣告｜CMS_DEBUG
+#!category=Ver.187x
 #!desc=去除插入式廣告
-#!category=WayX
 #!arguments=option:false
 #!arguments-desc=option：彈窗通知
-# WayX ID: AD0023
 
 [URL Rewrite]
 # 去處暴風跑馬燈
@@ -34,7 +33,4 @@
 
 [MITM]
 hostname = %APPEND% v.cdnlz*.com, v.lzcdn*.com, vip*.lz-cdn*.com, vip.lzcdn*.com,*.ffzy*.com, *.rrcdnbf*.com, vip.kuaikan*.com, bfikuncdn.com, play.modujx*.com, vod.lyhuicheng.com, ukzy.ukubf*.com, *.wgslsw.com, askzycdn.com, t0.97img.com, *.bfbfhao.com, player.cl9987.com:188, v.ykv3.com, *.3sybf.com, bfnxxcdn.com, player.huangguam3u.com, leshiyuncdn.36s.top, m3u8.jiasu.buzz,m3u8.hmrvideo.com, m3u8.heimuertv.com
-# Managed by: WayX Native Surge
 # Source: https://raw.githubusercontent.com/Yswag/for-own-use/refs/heads/main/module/cmsAdblock.sgmodule
-# Updated: 上游未标注
-# Copied by: chance

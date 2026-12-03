@@ -1,4 +1,5 @@
 #!name=PingMe 签到
+#!category=Ver.187x
 #!desc=获取 PingMe 签到参数并定时执行签到
 # author=fmz200, converted for Surge
 
