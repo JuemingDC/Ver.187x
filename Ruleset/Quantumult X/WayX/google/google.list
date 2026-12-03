@@ -1,11 +1,11 @@
 # Name: google
-# Updated: 2026-12-03 06:28:03 UTC
+# Updated: 2026-12-03 23:50:03 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, MetaCubeX, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Google.list ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-communication.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-companies.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-dev.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/google-play.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/google-scholar.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/google-trust-services.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/google.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/googlefcm.json
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 900
+# Rules: 827
 # Managed by: Ver.187x Rule Aggregator
 
 host,c.android.clients.google.com,ssid
@@ -72,7 +72,6 @@ host,ssl-google-analytics.l.google.com,ssid
 host,staging.databe.floonet.goog,ssid
 host,www-google-analytics.l.google.com,ssid
 host,www-googletagmanager.l.google.com,ssid
-host,adservice.google.com,ssid
 host,alt1-mtalk.google.com,ssid
 host,alt2-mtalk.google.com,ssid
 host,alt3-mtalk.google.com,ssid
@@ -126,7 +125,6 @@ host,g1.gstatic.com,ssid
 host,g2.gstatic.com,ssid
 host,g3.gstatic.com,ssid
 host,google-ohttp-relay-safebrowsing.fastly-edge.com,ssid
-host,gtm.oasisfeng.com,ssid
 host,i.pki.goog,ssid
 host,imasdk.googleapis.com,ssid
 host,mtalk-dev.google.com,ssid
@@ -204,14 +202,10 @@ host,app-analytics-services.com,ssid
 host,app-measurement-cn.com,ssid
 host,app-measurement.com,ssid
 host,dartsearch-cn.net,ssid
-host,doubleclick-cn.net,ssid
 host,doubleclick.net,ssid
-host,gonglchuangl.net,ssid
 host,gongyichuangyi.net,ssid
 host,google-analytics-cn.com,ssid
 host,google-analytics.com,ssid
-host,googleadservices-cn.com,ssid
-host,googleadservices.com,ssid
 host,googleanalytics.com,ssid
 host,googleapis-cn.com,ssid
 host,googleapps-cn.com,ssid
@@ -222,7 +216,6 @@ host,googlesyndication-cn.com,ssid
 host,googlesyndication.com,ssid
 host,googletagmanager-cn.com,ssid
 host,googletagmanager.com,ssid
-host,googletagservices-cn.com,ssid
 host,googletagservices.com,ssid
 host,googletraveladservices-cn.com,ssid
 host,googletraveladservices.com,ssid
@@ -231,11 +224,6 @@ host,gstatic-cn.com,ssid
 host,qiao-cn.com,ssid
 host,recaptcha-cn.net,ssid
 host,recaptcha.net,ssid
-host-suffix,googleadapis.l.google.com,ssid
-host-suffix,pagead.l.google.com,ssid
-host-suffix,partnerad.l.google.com,ssid
-host-suffix,adservice.google.com,ssid
-host-suffix,analytics-alv.google.com,ssid
 host-suffix,blogspot.co.at,ssid
 host-suffix,blogspot.co.id,ssid
 host-suffix,blogspot.co.il,ssid
@@ -256,7 +244,6 @@ host-suffix,blogspot.com.mt,ssid
 host-suffix,blogspot.com.ng,ssid
 host-suffix,blogspot.com.tr,ssid
 host-suffix,blogspot.com.uy,ssid
-host-suffix,fcmatch.google.com,ssid
 host-suffix,firebase.google.com,ssid
 host-suffix,google.co.ao,ssid
 host-suffix,google.co.bw,ssid
@@ -341,9 +328,6 @@ host-suffix,google.com.vc,ssid
 host-suffix,google.com.vn,ssid
 host-suffix,googlecompare.co.uk,ssid
 host-suffix,howtogetmo.co.uk,ssid
-host-suffix,mail-ads.google.com,ssid
-host-suffix,marketingplatform.google.com,ssid
-host-suffix,mobileads.google.com,ssid
 host-suffix,play-fe.googleapis.com,ssid
 host-suffix,play-games.googleusercontent.com,ssid
 host-suffix,play-lh.googleusercontent.com,ssid
@@ -351,43 +335,22 @@ host-suffix,play.google.com,ssid
 host-suffix,play.googleapis.com,ssid
 host-suffix,thinkquarterly.co.uk,ssid
 host-suffix,womenwill.com.br,ssid
-host-suffix,0emm.com,ssid
 host-suffix,1e100.net,ssid
 host-suffix,1ucrs.com,ssid
 host-suffix,265.com,ssid
-host-suffix,2mdn-cn.net,ssid
-host-suffix,2mdn.net,ssid
 host-suffix,466453.com,ssid
 host-suffix,actifio.com,ssid
 host-suffix,adgoogle.net,ssid
-host-suffix,admeld.com,ssid
-host-suffix,admob-cn.com,ssid
-host-suffix,admob.com,ssid
-host-suffix,adsense.com,ssid
-host-suffix,adsensecustomsearchads.com,ssid
-host-suffix,adsenseformobileapps.com,ssid
-host-suffix,adtrafficquality.google,ssid
-host-suffix,advertisercommunity.com,ssid
-host-suffix,advertiserscommunity.com,ssid
-host-suffix,adwords-community.com,ssid
-host-suffix,adwords.com,ssid
-host-suffix,adwordsexpress.com,ssid
 host-suffix,android.com,ssid
 host-suffix,androidify.com,ssid
 host-suffix,angulardart.org,ssid
 host-suffix,api.ai,ssid
 host-suffix,apigee.com,ssid
-host-suffix,app-ads-services.com,ssid
-host-suffix,app-analytics-services-att.com,ssid
-host-suffix,app-analytics-services.com,ssid
-host-suffix,app-measurement-cn.com,ssid
-host-suffix,app-measurement.com,ssid
 host-suffix,app-measurement.net,ssid
 host-suffix,appbridge.ca,ssid
 host-suffix,appbridge.io,ssid
 host-suffix,appbridge.it,ssid
 host-suffix,appspot.com,ssid
-host-suffix,apture.com,ssid
 host-suffix,area120.com,ssid
 host-suffix,asp-cc.com,ssid
 host-suffix,autodraw.com,ssid
@@ -403,9 +366,7 @@ host-suffix,blogger.com,ssid
 host-suffix,blogspot.ae,ssid
 host-suffix,blogspot.al,ssid
 host-suffix,blogspot.am,ssid
-host-suffix,blogspot.ba,ssid
 host-suffix,blogspot.be,ssid
-host-suffix,blogspot.bg,ssid
 host-suffix,blogspot.bj,ssid
 host-suffix,blogspot.ca,ssid
 host-suffix,blogspot.cf,ssid
@@ -430,7 +391,6 @@ host-suffix,blogspot.jp,ssid
 host-suffix,blogspot.kr,ssid
 host-suffix,blogspot.li,ssid
 host-suffix,blogspot.lt,ssid
-host-suffix,blogspot.lu,ssid
 host-suffix,blogspot.md,ssid
 host-suffix,blogspot.mk,ssid
 host-suffix,blogspot.mx,ssid
@@ -447,10 +407,8 @@ host-suffix,blogspot.ru,ssid
 host-suffix,blogspot.se,ssid
 host-suffix,blogspot.sg,ssid
 host-suffix,blogspot.si,ssid
-host-suffix,blogspot.sk,ssid
 host-suffix,blogspot.sn,ssid
 host-suffix,blogspot.td,ssid
-host-suffix,blogspot.tw,ssid
 host-suffix,blogspot.ug,ssid
 host-suffix,blogspot.vn,ssid
 host-suffix,brocaproject.com,ssid
@@ -481,18 +439,15 @@ host-suffix,cobrasearch.com,ssid
 host-suffix,codespot.com,ssid
 host-suffix,conscrypt.com,ssid
 host-suffix,conscrypt.org,ssid
-host-suffix,cookiechoices.org,ssid
 host-suffix,coova.com,ssid
 host-suffix,coova.net,ssid
 host-suffix,coova.org,ssid
-host-suffix,crashlytics.com,ssid
 host-suffix,crossmediapanel.com,ssid
 host-suffix,crr.com,ssid
 host-suffix,cs4hs.com,ssid
 host-suffix,dart.dev,ssid
 host-suffix,dartlang.org,ssid
 host-suffix,dartpad.dev,ssid
-host-suffix,dartsearch.net,ssid
 host-suffix,dataliberation.org,ssid
 host-suffix,debug.com,ssid
 host-suffix,debugproject.com,ssid
@@ -502,10 +457,6 @@ host-suffix,devsitetest.how,ssid
 host-suffix,dialogflow.com,ssid
 host-suffix,digitalassetlinks.org,ssid
 host-suffix,docs.new,ssid
-host-suffix,doubleclick-cn.net,ssid
-host-suffix,doubleclick.cn,ssid
-host-suffix,doubleclick.com,ssid
-host-suffix,doubleclick.net,ssid
 host-suffix,episodic.com,ssid
 host-suffix,fastlane.ci,ssid
 host-suffix,fastlane.tools,ssid
@@ -560,8 +511,6 @@ host-suffix,googel.com,ssid
 host-suffix,googil.com,ssid
 host-suffix,googl.com,ssid
 host-suffix,google-access.net,ssid
-host-suffix,google-analytics-cn.com,ssid
-host-suffix,google-analytics.com,ssid
 host-suffix,google-syndication.com,ssid
 host-suffix,google.ad,ssid
 host-suffix,google.ae,ssid
@@ -679,13 +628,6 @@ host-suffix,google.vg,ssid
 host-suffix,google.vu,ssid
 host-suffix,google.ws,ssid
 host-suffix,googleacquisitionmigration.com,ssid
-host-suffix,googleadapis.com,ssid
-host-suffix,googleads-cn.com,ssid
-host-suffix,googleads.com,ssid
-host-suffix,googleadservices-cn.com,ssid
-host-suffix,googleadservices.com,ssid
-host-suffix,googleadsserving.cn,ssid
-host-suffix,googleanalytics.com,ssid
 host-suffix,googleapis.cn,ssid
 host-suffix,googleapis.com,ssid
 host-suffix,googleapps.com,ssid
@@ -696,7 +638,6 @@ host-suffix,googlecapital.com,ssid
 host-suffix,googlecert.net,ssid
 host-suffix,googlecnapps.cn,ssid
 host-suffix,googlecode.com,ssid
-host-suffix,googlecommerce.com,ssid
 host-suffix,googledanmark.com,ssid
 host-suffix,googledomains.com,ssid
 host-suffix,googledrive.com,ssid
@@ -707,8 +648,6 @@ host-suffix,googlefiber.net,ssid
 host-suffix,googlefinland.com,ssid
 host-suffix,googlemail.com,ssid
 host-suffix,googlemaps.com,ssid
-host-suffix,googleoptimize-cn.com,ssid
-host-suffix,googleoptimize.com,ssid
 host-suffix,googlepagecreator.com,ssid
 host-suffix,googlephotos.com,ssid
 host-suffix,googleplay.com,ssid
@@ -716,16 +655,7 @@ host-suffix,googleplus.com,ssid
 host-suffix,googlesource.com,ssid
 host-suffix,googlestore.com,ssid
 host-suffix,googlesverige.com,ssid
-host-suffix,googlesyndication-cn.com,ssid
-host-suffix,googlesyndication.com,ssid
-host-suffix,googletagmanager-cn.com,ssid
-host-suffix,googletagmanager.com,ssid
-host-suffix,googletagservices-cn.com,ssid
-host-suffix,googletagservices.com,ssid
-host-suffix,googletraveladservices-cn.com,ssid
-host-suffix,googletraveladservices.com,ssid
 host-suffix,googleusercontent.com,ssid
-host-suffix,googlevads-cn.com,ssid
 host-suffix,googleventures.com,ssid
 host-suffix,googlezip.net,ssid
 host-suffix,googlr.com,ssid
@@ -772,7 +702,6 @@ host-suffix,lanternal.com,ssid
 host-suffix,like.com,ssid
 host-suffix,madewithcode.com,ssid
 host-suffix,material.io,ssid
-host-suffix,mdialog.com,ssid
 host-suffix,meet.new,ssid
 host-suffix,mfg-inspector.com,ssid
 host-suffix,mobileview.page,ssid
@@ -796,7 +725,6 @@ host-suffix,orbitera.com,ssid
 host-suffix,page.link,ssid
 host-suffix,pagespeedmobilizer.com,ssid
 host-suffix,pageview.mobi,ssid
-host-suffix,panoramio.com,ssid
 host-suffix,partylikeits1986.org,ssid
 host-suffix,paxlicense.org,ssid
 host-suffix,picasa.com,ssid
@@ -851,7 +779,6 @@ host-suffix,tiltbrush.com,ssid
 host-suffix,txcloud.net,ssid
 host-suffix,txvia.com,ssid
 host-suffix,unfiltered.news,ssid
-host-suffix,urchin.com,ssid
 host-suffix,useplannr.com,ssid
 host-suffix,usvimosquito.com,ssid
 host-suffix,usvimosquitoproject.com,ssid

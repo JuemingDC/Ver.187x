@@ -1,18 +1,15 @@
 # Name: disney
-# Updated: 2026-12-03 06:28:03 UTC
+# Updated: 2026-12-03 23:50:03 UTC
 # Converted by: chance
 # Source Authors: ACL4SSR, Centralmatrix3, DustinWin, MetaCubeX, Sukka, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Disney.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/GlobalMedia.list ; https://raw.githubusercontent.com/DustinWin/ruleset_geodata/sing-box-ruleset/media.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-companies.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-entertainment.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/disney.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/espn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/hulu.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/starplus.json ; https://ruleset.skk.moe/List/non_ip/stream.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 249
+# Rules: 240
 # Managed by: Ver.187x Rule Aggregator
 
-host,disneyplus.com.ssl.sc.omtrdc.net,ssid
 host,espn.api.edge.bamgrid.com,ssid
 host,hulu.playback.edge.bamgrid.com,ssid
-host,cdn.registerdisney.go.com,ssid
-host,disney.my.sentry.io,ssid
 host,espn.hb.omtrdc.net,ssid
 host,espndotcom.tt.omtrdc.net,ssid
 host,hses.akamaized.net,ssid
@@ -34,11 +31,7 @@ host-suffix,disney.my.sentry.io,ssid
 host-suffix,execute-api.us-east-1.amazonaws.com,ssid
 host-suffix,20thcenturystudios.com.au,ssid
 host-suffix,20thcenturystudios.com.br,ssid
-host-suffix,bam.nr-data.net,ssid
 host-suffix,beautyandthebeastmusical.co.uk,ssid
-host-suffix,cdn.optimizely.com,ssid
-host-suffix,cws.conviva.com,ssid
-host-suffix,d9.flashtalking.com,ssid
 host-suffix,disney.co.il,ssid
 host-suffix,disney.co.jp,ssid
 host-suffix,disney.co.kr,ssid
@@ -59,7 +52,6 @@ host-suffix,disneytickets.co.uk,ssid
 host-suffix,disneyturkiye.com.tr,ssid
 host-suffix,espn.co.uk,ssid
 host-suffix,hsprepack.akamaized.net,ssid
-host-suffix,js-agent.newrelic.com,ssid
 host-suffix,112263.com,ssid
 host-suffix,20thcenturystudios.com,ssid
 host-suffix,20thcenturystudios.jp,ssid
@@ -72,7 +64,6 @@ host-suffix,babble.com,ssid
 host-suffix,babyzone.com,ssid
 host-suffix,bamgrid.com,ssid
 host-suffix,bamtech.net,ssid
-host-suffix,braze.com,ssid
 host-suffix,callhulu.com,ssid
 host-suffix,detpress.com,ssid
 host-suffix,dilcdn.com,ssid

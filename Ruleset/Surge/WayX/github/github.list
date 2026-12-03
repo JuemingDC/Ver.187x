@@ -1,11 +1,11 @@
 # Name: github
-# Updated: 2026-12-03 06:28:03 UTC
+# Updated: 2026-12-03 23:50:03 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, MetaCubeX, QuixoticHeart, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/GitHub.list ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-companies.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-dev.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/github.json ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/microsoft.list
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 61
+# Rules: 60
 # Managed by: Ver.187x Rule Aggregator
 
 DOMAIN,productionresultssa0.blob.core.windows.net
@@ -37,7 +37,6 @@ DOMAIN,github-production-user-asset-6210df.s3.amazonaws.com
 DOMAIN,github-api.arkoselabs.com
 DOMAIN,nix-community.github.io
 DOMAIN-SUFFIX,cafe.github.com
-DOMAIN-SUFFIX,collector.github.com
 DOMAIN-SUFFIX,atom.io
 DOMAIN-SUFFIX,dependabot.com
 DOMAIN-SUFFIX,gh.io

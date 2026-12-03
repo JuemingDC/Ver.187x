@@ -1,19 +1,15 @@
 # Name: facebook
-# Updated: 2026-12-03 06:28:03 UTC
+# Updated: 2026-12-03 23:50:03 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, MetaCubeX, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Facebook.list ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-communication.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-companies.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-dev.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-social-media-!cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/meta.json
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 567
+# Rules: 558
 # Managed by: Ver.187x Rule Aggregator
 
 host,developers.facebook.com,ssid
 host,fbcdn-a.akamaihd.net,ssid
-host-suffix,analytics.facebook.com,ssid
-host-suffix,graph-fallback.instagram.com,ssid
-host-suffix,graph.instagram.com,ssid
-host-suffix,pixel.facebook.com,ssid
 host-suffix,aboutfacebook.com,ssid
 host-suffix,accessfacebookfromschool.com,ssid
 host-suffix,accountkit.com,ssid
@@ -27,7 +23,6 @@ host-suffix,advancediddetection.com,ssid
 host-suffix,askfacebook.net,ssid
 host-suffix,askfacebook.org,ssid
 host-suffix,atdmt2.com,ssid
-host-suffix,atlasdmt.com,ssid
 host-suffix,atlasonepoint.com,ssid
 host-suffix,atmeta.com,ssid
 host-suffix,atscaleconference.com,ssid
@@ -44,7 +39,6 @@ host-suffix,cdninstagram.com,ssid
 host-suffix,celebgramme.com,ssid
 host-suffix,chickstagram.com,ssid
 host-suffix,china-facebook.com,ssid
-host-suffix,click-url.com,ssid
 host-suffix,como-hackearfacebook.com,ssid
 host-suffix,componentkit.org,ssid
 host-suffix,crowdtangle.com,ssid
@@ -144,7 +138,6 @@ host-suffix,facebook30.com,ssid
 host-suffix,facebook30.net,ssid
 host-suffix,facebook30.org,ssid
 host-suffix,facebook4business.com,ssid
-host-suffix,facebookads.com,ssid
 host-suffix,facebookadvertisingsecrets.com,ssid
 host-suffix,facebookappcenter.info,ssid
 host-suffix,facebookappcenter.net,ssid
@@ -333,7 +326,6 @@ host-suffix,fbrpms.com,ssid
 host-suffix,fbsbx.com,ssid
 host-suffix,fbsbx.net,ssid
 host-suffix,fbsupport-covid.net,ssid
-host-suffix,fbthirdpartypixel.com,ssid
 host-suffix,fbthirdpartypixel.net,ssid
 host-suffix,fbthirdpartypixel.org,ssid
 host-suffix,fburl.com,ssid
@@ -468,7 +460,6 @@ host-suffix,internet.org,ssid
 host-suffix,intgram.com,ssid
 host-suffix,kingstagram.com,ssid
 host-suffix,klik.me,ssid
-host-suffix,liverail.com,ssid
 host-suffix,liverail.tv,ssid
 host-suffix,lnstagram-help.com,ssid
 host-suffix,login-account.net,ssid

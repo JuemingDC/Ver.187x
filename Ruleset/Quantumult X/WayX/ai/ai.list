@@ -1,14 +1,13 @@
 # Name: ai
-# Updated: 2026-12-03 06:28:03 UTC
+# Updated: 2026-12-03 23:50:03 UTC
 # Converted by: chance
 # Source Authors: ACL4SSR, Centralmatrix3, DustinWin, MetaCubeX, QuixoticHeart, Sukka, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Claude.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Gemini.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/GlobalMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/OpenAI.list ; https://raw.githubusercontent.com/DustinWin/ruleset_geodata/sing-box-ruleset/ai.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/apple-intelligence.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-ai-!cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-communication.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-companies.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-dev.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-netdisk-!cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/github.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/google.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/meta.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/openai.json ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/apple-proxy.list ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/microsoft.list ; https://ruleset.skk.moe/List/ip/ai.conf ; https://ruleset.skk.moe/List/ip/stream.conf ; https://ruleset.skk.moe/List/non_ip/ai.conf ; https://ruleset.skk.moe/List/non_ip/stream.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 846
+# Rules: 828
 # Managed by: Ver.187x Rule Aggregator
 
-host,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe,ssid
 host,anthropic.com.cdn.cloudflare.net,ssid
 host,copilotprodattachments.blob.core.windows.net,ssid
 host,http-intake.logs.us5.datadoghq.com,ssid
@@ -22,7 +21,6 @@ host,apple-relay.mask.apple-dns.net,ssid
 host,appsgenaiserver-pa.clients.google.com,ssid
 host,appsgenaiserver-pa.clients6.google.com,ssid
 host,daily-cloudcode-pa.sandbox.googleapis.com,ssid
-host,gateway.ai.cloudflare.com,ssid
 host,geminiweb-pa.clients.google.com,ssid
 host,geminiweb-pa.clients6.google.com,ssid
 host,gspe1-ssl.ls.apple.com,ssid
@@ -34,9 +32,6 @@ host,production-copilot-host-westus.webpubsub.azure.com,ssid
 host,server.self-serve.windsurf.com,ssid
 host,webchannel-alkalimakersuite-pa.clients6.google.com,ssid
 host,ai.google.dev,ssid
-host,aicode.googleapis.com,ssid
-host,aida.googleapis.com,ssid
-host,aisandbox-pa.googleapis.com,ssid
 host,anthropic-com.ghost.io,ssid
 host,anthropic.auth0.com,ssid
 host,antigravity-pa.googleapis.com,ssid
@@ -50,29 +45,20 @@ host,appsgenaiserver-pa.googleapis.com,ssid
 host,bridge.claudeusercontent.com,ssid
 host,cloud.zed.dev,ssid
 host,cloudaicompanion.googleapis.com,ssid
-host,cloudcode-pa.googleapis.com,ssid
 host,copilot-proxy.githubusercontent.com,ssid
 host,copilot-telemetry-service.githubusercontent.com,ssid
 host,copilot-telemetry.githubusercontent.com,ssid
 host,copilot-workspace.githubnext.com,ssid
 host,daily-cloudcode-pa.googleapis.com,ssid
-host,jules.google.com,ssid
-host,makersuite.google.com,ssid
 host,notebooklm-pa.googleapis.com,ssid
 host,notebooklm.googleapis.com,ssid
 host,openai.qualtrics.com,ssid
-host,openaiapi-site.azureedge.net,ssid
 host,openaicom.imgix.net,ssid
 host,pplx-res.cloudinary.com,ssid
 host,production-openaicom-storage.azureedge.net,ssid
-host,robinfrontend-pa.googleapis.com,ssid
 host,servd-anthropic-website.b-cdn.net,ssid
 host,server.codeium.com,ssid
-host,antigravity-unleash.goog,ssid
-host,antigravity.google,ssid
 host,browser-intake-datadoghq.com,ssid
-host,claude.site,ssid
-host,openrouter.ai,ssid
 host-suffix,openai.com.cdn.cloudflare.net,ssid
 host-suffix,coderabbit.gallery.vsassets.io,ssid
 host-suffix,gateway.ai.cloudflare.com,ssid
@@ -84,7 +70,6 @@ host-suffix,aida.googleapis.com,ssid
 host-suffix,aidemos.meta.com,ssid
 host-suffix,aisandbox-pa.googleapis.com,ssid
 host-suffix,aistudio.google.com,ssid
-host-suffix,api.statsig.com,ssid
 host-suffix,apis.google.com,ssid
 host-suffix,bard.google.com,ssid
 host-suffix,challenges.cloudflare.com,ssid
@@ -93,7 +78,6 @@ host-suffix,client-api.arkoselabs.com,ssid
 host-suffix,cloudcode-pa.googleapis.com,ssid
 host-suffix,copilot.cloud.microsoft,ssid
 host-suffix,copilot.microsoft.com,ssid
-host-suffix,events.statsigapi.net,ssid
 host-suffix,flow.google.com,ssid
 host-suffix,geller-pa.googleapis.com,ssid
 host-suffix,gemini.google.com,ssid
@@ -187,7 +171,6 @@ host-suffix,elevenlabsusercontent.com,ssid
 host-suffix,envato-static.com,ssid
 host-suffix,envato.com,ssid
 host-suffix,envatousercontent.com,ssid
-host-suffix,featuregates.org,ssid
 host-suffix,flow.google,ssid
 host-suffix,g.ai,ssid
 host-suffix,gemini.google,ssid
@@ -256,7 +239,6 @@ host-suffix,poe.com,ssid
 host-suffix,poecdn.net,ssid
 host-suffix,pplx.ai,ssid
 host-suffix,qoder.com,ssid
-host-suffix,sentry.io,ssid
 host-suffix,sider.ai,ssid
 host-suffix,sora.com,ssid
 host-suffix,spicywriter.com,ssid

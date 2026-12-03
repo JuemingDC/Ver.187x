@@ -1,20 +1,18 @@
 # Name: x
-# Updated: 2026-12-03 06:28:03 UTC
+# Updated: 2026-12-03 23:50:03 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, MetaCubeX, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Twitter.list ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-social-media-!cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/twitter.json
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 27
+# Rules: 24
 # Managed by: Ver.187x Rule Aggregator
 
 host-suffix,twitter.map.fastly.net,ssid
-host-suffix,ads-twitter.com,ssid
 host-suffix,cms-twdigitalassets.com,ssid
 host-suffix,periscope.tv,ssid
 host-suffix,pscp.tv,ssid
 host-suffix,t.co,ssid
-host-suffix,tellapart.com,ssid
 host-suffix,tweetdeck.com,ssid
 host-suffix,twimg.co,ssid
 host-suffix,twimg.com,ssid
@@ -29,7 +27,6 @@ host-suffix,twitterinc.com,ssid
 host-suffix,twitteroauth.com,ssid
 host-suffix,twitterstat.us,ssid
 host-suffix,twtrdns.net,ssid
-host-suffix,twttr.com,ssid
 host-suffix,twttr.net,ssid
 host-suffix,twvid.com,ssid
 host-suffix,vine.co,ssid

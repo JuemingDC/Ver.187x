@@ -1,18 +1,15 @@
 # Name: disney
-# Updated: 2026-12-03 06:28:03 UTC
+# Updated: 2026-12-03 23:50:03 UTC
 # Converted by: chance
 # Source Authors: ACL4SSR, Centralmatrix3, DustinWin, MetaCubeX, Sukka, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Disney.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/GlobalMedia.list ; https://raw.githubusercontent.com/DustinWin/ruleset_geodata/sing-box-ruleset/media.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-companies.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-entertainment.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/disney.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/espn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/hulu.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/starplus.json ; https://ruleset.skk.moe/List/non_ip/stream.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 249
+# Rules: 240
 # Managed by: Ver.187x Rule Aggregator
 
-DOMAIN,disneyplus.com.ssl.sc.omtrdc.net
 DOMAIN,espn.api.edge.bamgrid.com
 DOMAIN,hulu.playback.edge.bamgrid.com
-DOMAIN,cdn.registerdisney.go.com
-DOMAIN,disney.my.sentry.io
 DOMAIN,espn.hb.omtrdc.net
 DOMAIN,espndotcom.tt.omtrdc.net
 DOMAIN,hses.akamaized.net
@@ -34,11 +31,7 @@ DOMAIN-SUFFIX,disney.my.sentry.io
 DOMAIN-SUFFIX,execute-api.us-east-1.amazonaws.com
 DOMAIN-SUFFIX,20thcenturystudios.com.au
 DOMAIN-SUFFIX,20thcenturystudios.com.br
-DOMAIN-SUFFIX,bam.nr-data.net
 DOMAIN-SUFFIX,beautyandthebeastmusical.co.uk
-DOMAIN-SUFFIX,cdn.optimizely.com
-DOMAIN-SUFFIX,cws.conviva.com
-DOMAIN-SUFFIX,d9.flashtalking.com
 DOMAIN-SUFFIX,disney.co.il
 DOMAIN-SUFFIX,disney.co.jp
 DOMAIN-SUFFIX,disney.co.kr
@@ -59,7 +52,6 @@ DOMAIN-SUFFIX,disneytickets.co.uk
 DOMAIN-SUFFIX,disneyturkiye.com.tr
 DOMAIN-SUFFIX,espn.co.uk
 DOMAIN-SUFFIX,hsprepack.akamaized.net
-DOMAIN-SUFFIX,js-agent.newrelic.com
 DOMAIN-SUFFIX,112263.com
 DOMAIN-SUFFIX,20thcenturystudios.com
 DOMAIN-SUFFIX,20thcenturystudios.jp
@@ -72,7 +64,6 @@ DOMAIN-SUFFIX,babble.com
 DOMAIN-SUFFIX,babyzone.com
 DOMAIN-SUFFIX,bamgrid.com
 DOMAIN-SUFFIX,bamtech.net
-DOMAIN-SUFFIX,braze.com
 DOMAIN-SUFFIX,callhulu.com
 DOMAIN-SUFFIX,detpress.com
 DOMAIN-SUFFIX,dilcdn.com

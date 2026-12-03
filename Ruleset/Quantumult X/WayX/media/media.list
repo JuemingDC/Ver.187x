@@ -1,11 +1,11 @@
 # Name: media
-# Updated: 2026-12-03 06:28:03 UTC
+# Updated: 2026-12-03 23:50:03 UTC
 # Converted by: chance
 # Source Authors: ACL4SSR, Centralmatrix3, DustinWin, MetaCubeX, Sukka, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/GlobalMedia.list ; https://raw.githubusercontent.com/DustinWin/ruleset_geodata/sing-box-ruleset/media.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-communication.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-companies.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-dev.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-entertainment.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-netdisk-!cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-password-management.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-social-media-!cn.json ; https://ruleset.skk.moe/List/ip/stream.conf ; https://ruleset.skk.moe/List/non_ip/stream.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 6752
+# Rules: 6559
 # Managed by: Ver.187x Rule Aggregator
 
 host,cdn.globalsigncdn.com.cdn.cloudflare.net,ssid
@@ -70,7 +70,6 @@ host,dnl-19.geo.kaspersky.com,ssid
 host,docker-pinata-support.s3.amazonaws.com,ssid
 host,e122475.dscg.akamaiedge.net,ssid
 host,ea.tt.omtrdc.net,ssid
-host,edge.api.brightcove.com,ssid
 host,edge.geo.kaspersky.com,ssid
 host,ereg.wip.adobe.com,ssid
 host,ereg.wip1.adobe.com,ssid
@@ -153,9 +152,6 @@ host,qualcomm.sc.omtrdc.net,ssid
 host,refresh-bkg.activation-v2.kaspersky.com,ssid
 host,report.ap.yandex-net.ru,ssid
 host,robloxcorp.s.llnwi.net,ssid
-host,roovza.inapps.appsflyersdk.com,ssid
-host,roovza.launches.appsflyersdk.com,ssid
-host,roovza.skadsdk.appsflyersdk.com,ssid
 host,s00.upd.kaspersky.com,ssid
 host,s01.upd.kaspersky.com,ssid
 host,s02.upd.kaspersky.com,ssid
@@ -187,7 +183,6 @@ host,ssl-lvlt.cdn.ea.com,ssid
 host,static-hamivideo.cdn.hinet.net,ssid
 host,stats.dev.telega.info,ssid
 host,t.ssp.hinet.net,ssid
-host,theater-kktv.cdn.hinet.net,ssid
 host,thumbnail-hamivideo.cdn.hinet.net,ssid
 host,tlmr-hamivideo2.cdn.hinet.net,ssid
 host,tvcastlive-hamivideo.cdn.hinet.net,ssid
@@ -266,11 +261,8 @@ host,api.mindbox.ru,ssid
 host,apm-misaka.biliapi.net,ssid
 host,assets.ppy.sh,ssid
 host,athome.fandango.com,ssid
-host,atv-ps.amazon.com,ssid
 host,avatargarenanow-a.akamaihd.net,ssid
-host,avodmp4s3ww-a.akamaihd.net,ssid
 host,b2.mail.ru,ssid
-host,bahamut.akamaized.net,ssid
 host,bbc.mp-pxcdn.com,ssid
 host,bcbolt446c5271-a.akamaihd.net,ssid
 host,bcbolthboa-a.akamaihd.net,ssid
@@ -297,18 +289,15 @@ host,content.jwplatform.com,ssid
 host,crl.globalsign.net,ssid
 host,crl.kaspersky.com,ssid
 host,crl.versign.net,ssid
-host,d151l6v8er5bdm.cloudfront.net,ssid
 host,d184dfn36gombl.cloudfront.net,ssid
 host,d1d0w7op819ely.cloudfront.net,ssid
 host,d1fijc56o1fzod.cloudfront.net,ssid
 host,d1g1f25tn8m2e6.cloudfront.net,ssid
-host,d1k2us671qcoau.cloudfront.net,ssid
 host,d1m7jfoe9zdc1j.cloudfront.net,ssid
 host,d1mhjrowxxagfy.cloudfront.net,ssid
 host,d1ndex63qxojbr.cloudfront.net,ssid
 host,d1nu566dreq9vj.cloudfront.net,ssid
 host,d1oca24q5dwo6d.cloudfront.net,ssid
-host,d1sgwhnao7452x.cloudfront.net,ssid
 host,d1ugi9qonif2a2.cloudfront.net,ssid
 host,d1unuk07s6td74.cloudfront.net,ssid
 host,d1v5ir2lpwr8os.cloudfront.net,ssid
@@ -324,7 +313,6 @@ host,d27xxe7juh1us6.cloudfront.net,ssid
 host,d28odxiw1asdj8.cloudfront.net,ssid
 host,d29vzk4ow07wi7.cloudfront.net,ssid
 host,d2aba1wr3818hz.cloudfront.net,ssid
-host,d2anahhhmp1ffz.cloudfront.net,ssid
 host,d2be40xdoc0in8.cloudfront.net,ssid
 host,d2dylwb3shzel1.cloudfront.net,ssid
 host,d2e2de1etea730.cloudfront.net,ssid
@@ -342,7 +330,6 @@ host,d349g9zuie06uo.cloudfront.net,ssid
 host,d36nr0u3xmc4mm.cloudfront.net,ssid
 host,d3aqoihi2n8ty8.cloudfront.net,ssid
 host,d3c27h4odz752x.cloudfront.net,ssid
-host,d3c7rimkq79yfu.cloudfront.net,ssid
 host,d3lh5kkip965lj.cloudfront.net,ssid
 host,d3nwj80emtnjeo.cloudfront.net,ssid
 host,d3stzm2eumvgb4.cloudfront.net,ssid
@@ -356,7 +343,6 @@ host,dashasiafox.akamaized.net,ssid
 host,dcb0z5ovq92mz.cloudfront.net,ssid
 host,ddacn6pr5v0tl.cloudfront.net,ssid
 host,ddpjwstwtpszg.cloudfront.net,ssid
-host,dfp6rglgjqszk.cloudfront.net,ssid
 host,dgeft87wbj63p.cloudfront.net,ssid
 host,dlgarenanow-a.akamaihd.net,ssid
 host,dlmobilegarena-a.akamaihd.net,ssid
@@ -388,7 +374,6 @@ host,gamedownloads-rockstargames-com.akamaized.net,ssid
 host,gog-cdn.akamaized.net,ssid
 host,gog.qtlglb.com,ssid
 host,hamifans.emome.net,ssid
-host,hamivideo.hinet.net,ssid
 host,hb.imgix.net,ssid
 host,hb4bbbbb.pmhcjk.com,ssid
 host,hboasia1-i.akamaihd.net,ssid
@@ -411,8 +396,6 @@ host,images-fe.ssl-images-amazon.com,ssid
 host,images-na.ssl-images-amazon.com,ssid
 host,incoming-telemetry.thunderbird.net,ssid
 host,informer.yandex.ru,ssid
-host,intl-rcd.iqiyi.com,ssid
-host,intl-subscription.iqiyi.com,ssid
 host,intl.iqiyi.com,ssid
 host,itvpnpmobile-a.akamaihd.net,ssid
 host,kktv-theater.kk.stream,ssid
@@ -450,8 +433,6 @@ host,origin-a.akamaihd.net,ssid
 host,osu.ppy.sh,ssid
 host,p-bstarstatic.akamaized.net,ssid
 host,p.bstarstatic.com,ssid
-host,p16-tiktok-dm-sticker-sign-sg.ibyteimg.com,ssid
-host,p16-tiktokcdn-com.akamaized.net,ssid
 host,pixel.rustore.ru,ssid
 host,pixel.yandex.com,ssid
 host,players.brightcove.net,ssid
@@ -464,7 +445,6 @@ host,r0.mail.ru,ssid
 host,r0.mradx.net,ssid
 host,r1.mail.ru,ssid
 host,reklama.mail.ru,ssid
-host,roovza-launches.appsflyersdk.com,ssid
 host,rs.mail.ru,ssid
 host,rtm.tnt-ea.com,ssid
 host,s3-ap-southeast-1.amazonaws.com,ssid
@@ -635,18 +615,14 @@ host,tubi.tv,ssid
 host,tubitv.com,ssid
 host,vudu.com,ssid
 host-suffix,prod.service.minerva.devices.a2z.com,ssid
-host-suffix,config.uca.cloud.unity3d.com,ssid
 host-suffix,hbo.com.c.footprint.net,ssid
-host-suffix,prd-lender.cdp.internal.unity3d.com,ssid
 host-suffix,psg.cdn.hgc.com.hk,ssid
 host-suffix,qualcomm.cn.cdn.cloudflare.net,ssid
 host-suffix,affinity.api.serifservices.com,ssid
-host-suffix,analytics.cloud.unity3d.com,ssid
 host-suffix,analytics.vpc.duolingo.com,ssid
 host-suffix,ani.gamer.com.tw,ssid
 host-suffix,api.gamer.com.tw,ssid
 host-suffix,bbcfmt.hs.llnwd.net,ssid
-host-suffix,cdp.cloud.unity3d.com,ssid
 host-suffix,cognito-identity.us-east-1.amazonaws.com,ssid
 host-suffix,dca-ll-livedazn-dznlivejp.s.llnwi.net,ssid
 host-suffix,debian.map.fastlydns.net,ssid
@@ -656,35 +632,20 @@ host-suffix,hbo.map.fastly.net,ssid
 host-suffix,hbomaxdash.s.llnwi.net,ssid
 host-suffix,hulu.hb.omtrdc.net,ssid
 host-suffix,hulu.sc.omtrdc.net,ssid
-host-suffix,mobileanalytics.us-east-1.amazonaws.com,ssid
 host-suffix,naver.com.akadns.net,ssid
 host-suffix,naverads.com.akadns.net,ssid
-host-suffix,perf-events.cloud.unity3d.com,ssid
 host-suffix,perf.cloud.unity3d.com,ssid
 host-suffix,s-bid.rmp.rakuten.com,ssid
 host-suffix,theater-kktv.cdn.hinet.net,ssid
 host-suffix,tidal-cms.s3.amazonaws.com,ssid
-host-suffix,tiktokcdn.com.akamaized.net,ssid
-host-suffix,tiktokv.com.edgekey.net,ssid
 host-suffix,1010.com.hk,ssid
 host-suffix,2gis.com.cy,ssid
 host-suffix,4gamers.com.tw,ssid
-host-suffix,a.mts.ru,ssid
 host-suffix,a2z.org.cn,ssid
 host-suffix,abematv.co.jp,ssid
 host-suffix,aboutamazon.co.uk,ssid
 host-suffix,aboutamazon.com.au,ssid
 host-suffix,acer.com.cn,ssid
-host-suffix,ad.mail.ru,ssid
-host-suffix,adfox.yandex.ru,ssid
-host-suffix,ads-api.duolingo.com,ssid
-host-suffix,ads.viqeo.tv,ssid
-host-suffix,ads.yahoo.com,ssid
-host-suffix,ads.yandex.ru,ssid
-host-suffix,adv.vk.com,ssid
-host-suffix,adv.yandex.com,ssid
-host-suffix,adv.yandex.ru,ssid
-host-suffix,advertising.adobe.com,ssid
 host-suffix,alexafund.com.cn,ssid
 host-suffix,alienware.co.cr,ssid
 host-suffix,alienware.co.il,ssid
@@ -695,7 +656,6 @@ host-suffix,alienware.com.au,ssid
 host-suffix,alienware.com.es,ssid
 host-suffix,alienware.com.my,ssid
 host-suffix,alienware.com.sg,ssid
-host-suffix,alt-ad.mail.ru,ssid
 host-suffix,altera.co.jp,ssid
 host-suffix,amazon.co.jp,ssid
 host-suffix,amazon.co.uk,ssid
@@ -722,13 +682,8 @@ host-suffix,amazonworkdocs.com.cn,ssid
 host-suffix,amd.com.cn,ssid
 host-suffix,amplifi.com.cn,ssid
 host-suffix,amzndns.co.uk,ssid
-host-suffix,an.yandex.ru,ssid
-host-suffix,analytics.vk.com,ssid
 host-suffix,antenna.co.kr,ssid
 host-suffix,appdynamics.co.uk,ssid
-host-suffix,appmetrica.yandex.com,ssid
-host-suffix,appmetrica.yandex.net,ssid
-host-suffix,appmetrica.yandex.ru,ssid
 host-suffix,appmetrica.yango.com,ssid
 host-suffix,asfiovnxocqpcry.com.cn,ssid
 host-suffix,asus.com.cn,ssid
@@ -743,7 +698,6 @@ host-suffix,bbc.net.uk,ssid
 host-suffix,bbci.co.uk,ssid
 host-suffix,bhent.co.kr,ssid
 host-suffix,bidi.net.uk,ssid
-host-suffix,bs.yandex.ru,ssid
 host-suffix,bushiroad.co.jp,ssid
 host-suffix,canon-ebm.com.hk,ssid
 host-suffix,canon-se.com.tw,ssid
@@ -765,13 +719,11 @@ host-suffix,cdn.jetbrains.com,ssid
 host-suffix,cht.com.tw,ssid
 host-suffix,chtf.org.tw,ssid
 host-suffix,cisco.com.cn,ssid
-host-suffix,clck.yandex.ru,ssid
 host-suffix,clickedu.co.uk,ssid
 host-suffix,collabora.co.uk,ssid
 host-suffix,content-ause1-ur-discovery1.uplynk.com,ssid
 host-suffix,counter.yandex.ru,ssid
 host-suffix,crypton.co.jp,ssid
-host-suffix,cws-hulu.conviva.com,ssid
 host-suffix,cygames.co.jp,ssid
 host-suffix,d151l6v8er5bdm.cloudfront.net,ssid
 host-suffix,d1k2us671qcoau.cloudfront.net,ssid
@@ -857,7 +809,6 @@ host-suffix,dlsite.com.tw,ssid
 host-suffix,dmm.co.jp,ssid
 host-suffix,drweb.co.jp,ssid
 host-suffix,dungeonkeeper.com.cn,ssid
-host-suffix,e.mindbox.ru,ssid
 host-suffix,eakorea.co.kr,ssid
 host-suffix,egdownload.fastly-edge.com,ssid
 host-suffix,eligens.com.br,ssid
@@ -866,10 +817,8 @@ host-suffix,faronics.co.uk,ssid
 host-suffix,faronics.com.au,ssid
 host-suffix,faronics.com.sg,ssid
 host-suffix,faronicswise.co.uk,ssid
-host-suffix,fls-na.amazon.com,ssid
 host-suffix,fortnite-vod.akamaized.net,ssid
 host-suffix,frontrow.com.cn,ssid
-host-suffix,g.mindbox.ru,ssid
 host-suffix,gamebase.com.tw,ssid
 host-suffix,gamefocus.co.kr,ssid
 host-suffix,gameover.com.hk,ssid
@@ -880,7 +829,6 @@ host-suffix,garena.co.th,ssid
 host-suffix,geforce.co.kr,ssid
 host-suffix,geforce.co.uk,ssid
 host-suffix,geforce.com.tw,ssid
-host-suffix,gemini.yahoo.com,ssid
 host-suffix,globalsign.co.uk,ssid
 host-suffix,globalsign.com.au,ssid
 host-suffix,globalsign.com.br,ssid
@@ -902,7 +850,6 @@ host-suffix,hewlett-packard.com.mx,ssid
 host-suffix,hewlett-packard.com.sg,ssid
 host-suffix,hikosen.co.jp,ssid
 host-suffix,hkbn.com.hk,ssid
-host-suffix,iads.unity3d.com,ssid
 host-suffix,ibkr.co.in,ssid
 host-suffix,ibkr.co.uk,ssid
 host-suffix,ibkr.com.au,ssid
@@ -944,7 +891,6 @@ host-suffix,interactivebrokers.com.hk,ssid
 host-suffix,interactivebrokers.com.sg,ssid
 host-suffix,intl-rcd.iqiyi.com,ssid
 host-suffix,intl-subscription.iqiyi.com,ssid
-host-suffix,intl.iqiyi.com,ssid
 host-suffix,intuit.co.uk,ssid
 host-suffix,intuit.com.au,ssid
 host-suffix,ird.co.jp,ssid
@@ -985,8 +931,6 @@ host-suffix,linefriends.com.tw,ssid
 host-suffix,lionhearts.co.kr,ssid
 host-suffix,litvfreepc.akamaized.net,ssid
 host-suffix,location-plus.nhk.jp,ssid
-host-suffix,log-upload-os.hoyoverse.com,ssid
-host-suffix,log.dzen.ru,ssid
 host-suffix,logicool.co.jp,ssid
 host-suffix,logitech.com.cn,ssid
 host-suffix,logitechg.com.cn,ssid
@@ -997,15 +941,11 @@ host-suffix,lpl.com.cn,ssid
 host-suffix,mageconf.com.ua,ssid
 host-suffix,mariokart.com.cn,ssid
 host-suffix,marketo.co.uk,ssid
-host-suffix,mc.yandex.ru,ssid
 host-suffix,medical-reserve.co.jp,ssid
 host-suffix,mega.co.nz,ssid
 host-suffix,megamon.co.kr,ssid
 host-suffix,metrics.duolingo.com,ssid
-host-suffix,metrics.viqeo.tv,ssid
-host-suffix,metrika.yandex.com,ssid
 host-suffix,metrika.yandex.net,ssid
-host-suffix,metrika.yandex.ru,ssid
 host-suffix,mi.kochudaho.me,ssid
 host-suffix,mi.mashiro.site,ssid
 host-suffix,mi.nakn.jp,ssid
@@ -1030,9 +970,6 @@ host-suffix,motorola.com.co,ssid
 host-suffix,motorola.com.pe,ssid
 host-suffix,motorola.com.pr,ssid
 host-suffix,mozilla.org.uk,ssid
-host-suffix,ms.dzen.ru,ssid
-host-suffix,ms.vk.com,ssid
-host-suffix,ms.vk.ru,ssid
 host-suffix,msk.ilnk.info,ssid
 host-suffix,msk.kitazawa.me,ssid
 host-suffix,nexon.co.jp,ssid
@@ -1062,7 +999,6 @@ host-suffix,nvidia.com.tw,ssid
 host-suffix,nvidia.com.ua,ssid
 host-suffix,nvidia.com.ve,ssid
 host-suffix,nwcdcloud.com.cn,ssid
-host-suffix,obs.mts.ru,ssid
 host-suffix,odnoklassniki.co.ee,ssid
 host-suffix,ootbstudio.co.kr,ssid
 host-suffix,openbook.org.tw,ssid
@@ -1091,15 +1027,11 @@ host-suffix,quickbooks.co.za,ssid
 host-suffix,quickbooks.com.au,ssid
 host-suffix,quickbooks.com.br,ssid
 host-suffix,quickbooksgetconnected.co.za,ssid
-host-suffix,r.mail.ru,ssid
-host-suffix,radar.imgsmail.ru,ssid
 host-suffix,redtube.com.br,ssid
-host-suffix,relap.mail.ru,ssid
 host-suffix,riotgames.co.kr,ssid
 host-suffix,roblox-api.arkoselabs.com,ssid
 host-suffix,roblox.co.jp,ssid
 host-suffix,roblox.co.uk,ssid
-host-suffix,s.mindbox.ru,ssid
 host-suffix,sagemaker.com.cn,ssid
 host-suffix,samsung.com.cn,ssid
 host-suffix,samsungeshop.com.cn,ssid
@@ -1163,15 +1095,10 @@ host-suffix,spotify-com.akamaized.net,ssid
 host-suffix,stmicroelectronics.com.cn,ssid
 host-suffix,supermariobros.com.cn,ssid
 host-suffix,supersmashbros.com.cn,ssid
-host-suffix,target.my.com,ssid
-host-suffix,target.vk.ru,ssid
 host-suffix,tegrazone.co.kr,ssid
 host-suffix,tgdaily.co.kr,ssid
 host-suffix,theclub.com.hk,ssid
-host-suffix,top-fwz1.mail.ru,ssid
 host-suffix,tra-ww000-cp.akamaized.net,ssid
-host-suffix,tracker-api.my.com,ssid
-host-suffix,tracker.my.com,ssid
 host-suffix,tv.naver.com,ssid
 host-suffix,tver.co.jp,ssid
 host-suffix,tvlicensing.co.uk,ssid
@@ -1184,7 +1111,6 @@ host-suffix,ucoz.com.ro,ssid
 host-suffix,ui.com.cn,ssid
 host-suffix,umamusume.akamaized.net,ssid
 host-suffix,unext.co.jp,ssid
-host-suffix,unityads.unity3d.com,ssid
 host-suffix,uum.com.cn,ssid
 host-suffix,verisign.co.in,ssid
 host-suffix,verisign.co.uk,ssid
@@ -1241,7 +1167,6 @@ host-suffix,yahoo.com.bd,ssid
 host-suffix,yahoo.com.bo,ssid
 host-suffix,yahoo.com.br,ssid
 host-suffix,yahoo.com.bz,ssid
-host-suffix,yahoo.com.cn,ssid
 host-suffix,yahoo.com.co,ssid
 host-suffix,yahoo.com.do,ssid
 host-suffix,yahoo.com.ec,ssid
@@ -1288,7 +1213,6 @@ host-suffix,yango.co.il,ssid
 host-suffix,yb.uncn.jp,ssid
 host-suffix,yostar-pictures.co.jp,ssid
 host-suffix,yostar.co.jp,ssid
-host-suffix,ysm.yahoo.com,ssid
 host-suffix,zeetv.co.uk,ssid
 host-suffix,01.org,ssid
 host-suffix,1-account.com,ssid
@@ -1346,7 +1270,6 @@ host-suffix,2kct.onl,ssid
 host-suffix,2kgames.com,ssid
 host-suffix,2ksports.com,ssid
 host-suffix,2kweb.online,ssid
-host-suffix,2o7.net,ssid
 host-suffix,30d.jp,ssid
 host-suffix,360autodesk.com,ssid
 host-suffix,360nexus.com,ssid
@@ -1375,7 +1298,6 @@ host-suffix,7tv.io,ssid
 host-suffix,8008206616.com,ssid
 host-suffix,9anime.cz,ssid
 host-suffix,9anime.id,ssid
-host-suffix,9anime.to,ssid
 host-suffix,9anime.ws,ssid
 host-suffix,9ineverse.com,ssid
 host-suffix,a2z.com,ssid
@@ -1412,13 +1334,8 @@ host-suffix,activisionblizzard.com,ssid
 host-suffix,activisionblizzardmedia.com,ssid
 host-suffix,adam.jp,ssid
 host-suffix,adbecrsl.com,ssid
-host-suffix,addthis.com,ssid
-host-suffix,addthiscdn.com,ssid
-host-suffix,addthisedge.com,ssid
 host-suffix,addtodropbox.com,ssid
-host-suffix,adfox.ru,ssid
 host-suffix,adinst.com,ssid
-host-suffix,admetrica.ru,ssid
 host-suffix,adobe-aemassets-value.com,ssid
 host-suffix,adobe-audience-finder.com,ssid
 host-suffix,adobe-video-partner-finder.com,ssid
@@ -1454,17 +1371,12 @@ host-suffix,adobespark.com,ssid
 host-suffix,adobess.com,ssid
 host-suffix,adobestats.io,ssid
 host-suffix,adobestock.com,ssid
-host-suffix,adobetag.com,ssid
-host-suffix,adobetarget.com,ssid
 host-suffix,adobetcstrialdvd.com,ssid
 host-suffix,adobetechcomm.com,ssid
 host-suffix,adobetechcommcallback.com,ssid
 host-suffix,adobetechcommdemo.com,ssid
 host-suffix,adobexdplatform.com,ssid
-host-suffix,ads-pixiv.net,ssid
 host-suffix,ads.yandex,ssid
-host-suffix,adsadvisor.io,ssid
-host-suffix,adsgram.ai,ssid
 host-suffix,adskcloud.com,ssid
 host-suffix,adskcloud.net,ssid
 host-suffix,adskeng.net,ssid
@@ -1559,7 +1471,6 @@ host-suffix,alpinelinux.org,ssid
 host-suffix,altera.com,ssid
 host-suffix,alteraforum.com,ssid
 host-suffix,amaaozn.com,ssid
-host-suffix,amazon-adsystem.com,ssid
 host-suffix,amazon-fashions.com,ssid
 host-suffix,amazon-jp-recruiting.com,ssid
 host-suffix,amazon-lantern.com,ssid
@@ -1690,7 +1601,6 @@ host-suffix,apiok.ru,ssid
 host-suffix,app-dynamics.com,ssid
 host-suffix,appcloud.com,ssid
 host-suffix,appdomain.cloud,ssid
-host-suffix,appdynamics.com,ssid
 host-suffix,appdynamics.de,ssid
 host-suffix,appdynamics.fr,ssid
 host-suffix,appdynamics.info,ssid
@@ -1700,7 +1610,6 @@ host-suffix,appexchange.com,ssid
 host-suffix,appget.com,ssid
 host-suffix,appmedia.jp,ssid
 host-suffix,appsmail.ru,ssid
-host-suffix,apptracer.ru,ssid
 host-suffix,architectural-cadcam.com,ssid
 host-suffix,archiveofourown.com,ssid
 host-suffix,archiveofourown.net,ssid
@@ -1730,7 +1639,6 @@ host-suffix,as-hp.ca,ssid
 host-suffix,askubuntu.com,ssid
 host-suffix,assemblesystems.com,ssid
 host-suffix,assetsadobe.com,ssid
-host-suffix,assoc-amazon.cn,ssid
 host-suffix,associates-amazon.com,ssid
 host-suffix,asus.com,ssid
 host-suffix,asuscloud.com,ssid
@@ -1956,7 +1864,6 @@ host-suffix,awssecworkshops.com,ssid
 host-suffix,awsstatic.cn,ssid
 host-suffix,awsstatic.com,ssid
 host-suffix,awsthinkbox.com,ssid
-host-suffix,awstrack.me,ssid
 host-suffix,awstrust.com,ssid
 host-suffix,awswaf.com,ssid
 host-suffix,ayudanintendo.com,ssid
@@ -1990,7 +1897,6 @@ host-suffix,battlefieldv.com,ssid
 host-suffix,battlefront2.com,ssid
 host-suffix,battlefrontii.com,ssid
 host-suffix,battlelog.com,ssid
-host-suffix,bbc.co,ssid
 host-suffix,bbc.com,ssid
 host-suffix,bbci.co,ssid
 host-suffix,bcbits.com,ssid
@@ -2006,7 +1912,6 @@ host-suffix,beget.email,ssid
 host-suffix,beget.hosting,ssid
 host-suffix,beget.pro,ssid
 host-suffix,beget.ru,ssid
-host-suffix,beget.tech,ssid
 host-suffix,begetcdn.cloud,ssid
 host-suffix,behance.net,ssid
 host-suffix,behindthescreenz.com,ssid
@@ -2022,7 +1927,6 @@ host-suffix,best4bim.com,ssid
 host-suffix,bestbim.com,ssid
 host-suffix,bestclouddrive.com,ssid
 host-suffix,bestdori.com,ssid
-host-suffix,bestsrv.de,ssid
 host-suffix,betterbim.com,ssid
 host-suffix,betterwithautodesk.com,ssid
 host-suffix,beyondcore.com,ssid
@@ -2030,7 +1934,6 @@ host-suffix,bget.ru,ssid
 host-suffix,bgm.tv,ssid
 host-suffix,bigbeans.solutions,ssid
 host-suffix,biggggg.com,ssid
-host-suffix,bilibili.tv,ssid
 host-suffix,biliintl.com,ssid
 host-suffix,bim-360.com,ssid
 host-suffix,bim360.com,ssid
@@ -2060,7 +1963,6 @@ host-suffix,bitwarden.com,ssid
 host-suffix,bitwarden.eu,ssid
 host-suffix,bitwarden.net,ssid
 host-suffix,bizmrg.com,ssid
-host-suffix,bizographics.com,ssid
 host-suffix,bk.ru,ssid
 host-suffix,blackboxgames.com,ssid
 host-suffix,blizzard.com,ssid
@@ -2108,7 +2010,6 @@ host-suffix,bridgebim.com,ssid
 host-suffix,brightline.tv,ssid
 host-suffix,brni.com,ssid
 host-suffix,broadcom.com,ssid
-host-suffix,bronto.com,ssid
 host-suffix,bsky.app,ssid
 host-suffix,bsky.network,ssid
 host-suffix,bsky.social,ssid
@@ -2117,7 +2018,6 @@ host-suffix,btwrdn.com,ssid
 host-suffix,bucketeer.jp,ssid
 host-suffix,budatt.com,ssid
 host-suffix,buddymedia.com,ssid
-host-suffix,bugsnag.com,ssid
 host-suffix,bugzilla.org,ssid
 host-suffix,buicha.social,ssid
 host-suffix,building3dcontent.com,ssid
@@ -2143,7 +2043,6 @@ host-suffix,bwh88.net,ssid
 host-suffix,bwh89.net,ssid
 host-suffix,bwhstatus.com,ssid
 host-suffix,bystys.tech,ssid
-host-suffix,bytedapm.com,ssid
 host-suffix,byteoversea.com,ssid
 host-suffix,c-ij.com,ssid
 host-suffix,c4assets.com,ssid
@@ -2346,7 +2245,6 @@ host-suffix,clashmini.com,ssid
 host-suffix,clashofclans.com,ssid
 host-suffix,clashroyale.com,ssid
 host-suffix,clashroyaleapp.com,ssid
-host-suffix,clck.ru,ssid
 host-suffix,clco.cc,ssid
 host-suffix,clearlinux.org,ssid
 host-suffix,click-sec.com,ssid
@@ -2438,7 +2336,6 @@ host-suffix,cpan.org,ssid
 host-suffix,cpedge.com,ssid
 host-suffix,crankplayer.com,ssid
 host-suffix,crashbandicoot.com,ssid
-host-suffix,crashlytics.com,ssid
 host-suffix,crates.io,ssid
 host-suffix,createspace.com,ssid
 host-suffix,createwhatsnext.com,ssid
@@ -2455,7 +2352,6 @@ host-suffix,crosswalk-project.net,ssid
 host-suffix,crsed.net,ssid
 host-suffix,crunchyroll.com,ssid
 host-suffix,crysis.jp,ssid
-host-suffix,cs.co,ssid
 host-suffix,csifund.org,ssid
 host-suffix,cubicmotion.com,ssid
 host-suffix,cubicodyssey.game,ssid
@@ -2467,7 +2363,6 @@ host-suffix,custhelp.com,ssid
 host-suffix,customercontrolpanel.de,ssid
 host-suffix,cve.org,ssid
 host-suffix,cxacg.com,ssid
-host-suffix,cxhub.ru,ssid
 host-suffix,cybercrimecon.com,ssid
 host-suffix,cyberpunk.net,ssid
 host-suffix,cybersport.ru,ssid
@@ -2631,7 +2526,6 @@ host-suffix,delltechnologies.com,ssid
 host-suffix,delltechnologiescapital.com,ssid
 host-suffix,delltechnologiesworld.com,ssid
 host-suffix,demandware.com,ssid
-host-suffix,demdex.net,ssid
 host-suffix,demonware.net,ssid
 host-suffix,demoprint.com,ssid
 host-suffix,denfaminicogamer.jp,ssid
@@ -2764,7 +2658,6 @@ host-suffix,dlaf.jp,ssid
 host-suffix,dlsite.com,ssid
 host-suffix,dlsite.jp,ssid
 host-suffix,dlsitestudio.com,ssid
-host-suffix,dm-event.net,ssid
 host-suffix,dmc.nico,ssid
 host-suffix,dmcdn.net,ssid
 host-suffix,dmit.io,ssid
@@ -3198,7 +3091,6 @@ host-suffix,getpersonas.com,ssid
 host-suffix,getpocket.com,ssid
 host-suffix,getprintersupports.com,ssid
 host-suffix,getsafety.com,ssid
-host-suffix,getsentry.com,ssid
 host-suffix,getws1.com,ssid
 host-suffix,getwsone.com,ssid
 host-suffix,getzola.org,ssid
@@ -3293,7 +3185,6 @@ host-suffix,gogo-load.com,ssid
 host-suffix,gogoanime.vc,ssid
 host-suffix,gogoanime.wiki,ssid
 host-suffix,gogoanime3.co,ssid
-host-suffix,gogocdn.net,ssid
 host-suffix,gogotaku.info,ssid
 host-suffix,goicq.org,ssid
 host-suffix,gooblox.com,ssid
@@ -3334,7 +3225,6 @@ host-suffix,group-ib.ae,ssid
 host-suffix,group-ib.com,ssid
 host-suffix,group-ib.de,ssid
 host-suffix,group-ib.eu,ssid
-host-suffix,group-ib.ru,ssid
 host-suffix,group-ib.sg,ssid
 host-suffix,group-ib.us,ssid
 host-suffix,groupib.ae,ssid
@@ -3437,7 +3327,6 @@ host-suffix,hewlett-packard.mobi,ssid
 host-suffix,hewlettpackard.enterprises,ssid
 host-suffix,hex.pm,ssid
 host-suffix,hexdocs.pm,ssid
-host-suffix,heywire.com,ssid
 host-suffix,hh.by,ssid
 host-suffix,hh.kz,ssid
 host-suffix,hh.ru,ssid
@@ -3908,9 +3797,7 @@ host-suffix,ip73.com,ssid
 host-suffix,ipleadership.org,ssid
 host-suffix,iprad-ryoma.com,ssid
 host-suffix,ipstatp.com,ssid
-host-suffix,iq.com,ssid
 host-suffix,iskoot.com,ssid
-host-suffix,isnssdk.com,ssid
 host-suffix,isomorphiclabs.com,ssid
 host-suffix,istorytell.com,ssid
 host-suffix,it-territory.com,ssid
@@ -4284,11 +4171,8 @@ host-suffix,market.ru,ssid
 host-suffix,marketing-cloud.com,ssid
 host-suffix,marketing-nirvana.com,ssid
 host-suffix,marketingcloud.com,ssid
-host-suffix,marketo.com,ssid
-host-suffix,marketo.net,ssid
 host-suffix,marketo.tv,ssid
 host-suffix,marketodesigner.com,ssid
-host-suffix,marketolive.com,ssid
 host-suffix,markingmenus.com,ssid
 host-suffix,masseffect.com,ssid
 host-suffix,masseffectarchives.com,ssid
@@ -4341,7 +4225,6 @@ host-suffix,mediumquality.ru,ssid
 host-suffix,meetsmartbook.com,ssid
 host-suffix,mega.io,ssid
 host-suffix,mega.nz,ssid
-host-suffix,megaad.nz,ssid
 host-suffix,megafon.cloud,ssid
 host-suffix,megafon.com,ssid
 host-suffix,megafon.ru,ssid
@@ -4494,7 +4377,6 @@ host-suffix,mozilla.ro,ssid
 host-suffix,mozillabd.org,ssid
 host-suffix,mozillademos.org,ssid
 host-suffix,mozillafactory.org,ssid
-host-suffix,mozillafoundation.org,ssid
 host-suffix,mozillaignite.org,ssid
 host-suffix,mozillalabs.com,ssid
 host-suffix,mozillaquebec.org,ssid
@@ -4503,7 +4385,6 @@ host-suffix,mozillians.org,ssid
 host-suffix,mozit.cloud,ssid
 host-suffix,mpgw-my.com,ssid
 host-suffix,mpv.io,ssid
-host-suffix,mradx.net,ssid
 host-suffix,mrgcdn.ru,ssid
 host-suffix,msi.cn,ssid
 host-suffix,msi.com,ssid
@@ -4522,8 +4403,6 @@ host-suffix,mudbox3d.com,ssid
 host-suffix,mudvod.tv,ssid
 host-suffix,multifon.ru,ssid
 host-suffix,multiplydiversity.com,ssid
-host-suffix,muscdn.com,ssid
-host-suffix,musical.ly,ssid
 host-suffix,musixmatch.com,ssid
 host-suffix,muumuu-domain.com,ssid
 host-suffix,muvluv-girls-garden.com,ssid
@@ -4539,7 +4418,6 @@ host-suffix,my.com,ssid
 host-suffix,my.games,ssid
 host-suffix,my1stflame.com,ssid
 host-suffix,my5.tv,ssid
-host-suffix,myadx.net,ssid
 host-suffix,myautocad.com,ssid
 host-suffix,myautodeskbenefits.com,ssid
 host-suffix,mycdn.me,ssid
@@ -4576,7 +4454,6 @@ host-suffix,myteamspeak.com,ssid
 host-suffix,mythicentertainment.com,ssid
 host-suffix,mythicentertainment.net,ssid
 host-suffix,mythicgames.com,ssid
-host-suffix,mytopf.com,ssid
 host-suffix,mytrk.link,ssid
 host-suffix,mytvsuper.com,ssid
 host-suffix,mzl.la,ssid
@@ -4755,7 +4632,6 @@ host-suffix,noxygames.com,ssid
 host-suffix,nunuyy.cc,ssid
 host-suffix,nuro.jp,ssid
 host-suffix,nutaku.com,ssid
-host-suffix,nutaku.net,ssid
 host-suffix,nvidia.asia,ssid
 host-suffix,nvidia.at,ssid
 host-suffix,nvidia.be,ssid
@@ -4829,9 +4705,7 @@ host-suffix,olevodtv.com,ssid
 host-suffix,omakase.in,ssid
 host-suffix,omekinteractive.com,ssid
 host-suffix,omnitek.tv,ssid
-host-suffix,omniture.com,ssid
 host-suffix,omobi.cc,ssid
-host-suffix,omtrdc.net,ssid
 host-suffix,on-media.ru,ssid
 host-suffix,onamae-desktop.com,ssid
 host-suffix,onamae-office.com,ssid
@@ -4871,7 +4745,6 @@ host-suffix,oracle.com,ssid
 host-suffix,oraclecloud.com,ssid
 host-suffix,oraclefoundation.org,ssid
 host-suffix,oracleimg.com,ssid
-host-suffix,oracleinfinity.io,ssid
 host-suffix,oranum.com,ssid
 host-suffix,origin.com,ssid
 host-suffix,origin.tv,ssid
@@ -5026,7 +4899,6 @@ host-suffix,pokemonwifi.net,ssid
 host-suffix,popcap.com,ssid
 host-suffix,popcornjs.org,ssid
 host-suffix,popmechanic.io,ssid
-host-suffix,popmechanic.ru,ssid
 host-suffix,porkbun.com,ssid
 host-suffix,porngub.com,ssid
 host-suffix,pornhub-deutsch.net,ssid
@@ -5157,7 +5029,6 @@ host-suffix,qwant.it,ssid
 host-suffix,r-project.org,ssid
 host-suffix,r01.ru,ssid
 host-suffix,r2modman.com,ssid
-host-suffix,rabbitcounter.com,ssid
 host-suffix,rabota.by,ssid
 host-suffix,radeon.com,ssid
 host-suffix,radgametools.com,ssid
@@ -5170,7 +5041,6 @@ host-suffix,raspberrypi.org,ssid
 host-suffix,raspbian.org,ssid
 host-suffix,rateyourmusic.com,ssid
 host-suffix,ravensoftware.com,ssid
-host-suffix,ravm.tv,ssid
 host-suffix,rayark.download,ssid
 host-suffix,rayark.net,ssid
 host-suffix,razer.com,ssid
@@ -5187,7 +5057,6 @@ host-suffix,rbx.com,ssid
 host-suffix,rbxcdn.com,ssid
 host-suffix,rbxinfra.net,ssid
 host-suffix,rbxlabs.com,ssid
-host-suffix,rbxtrk.com,ssid
 host-suffix,rdtcdn.com,ssid
 host-suffix,reachthefinals.com,ssid
 host-suffix,readthedocs-hosted.com,ssid
@@ -5225,7 +5094,6 @@ host-suffix,renshu.com,ssid
 host-suffix,replit.com,ssid
 host-suffix,report-megafon.ru,ssid
 host-suffix,repotama.com,ssid
-host-suffix,researchintel.com,ssid
 host-suffix,resella.jp,ssid
 host-suffix,resellablue.com,ssid
 host-suffix,respawnbyrazer.com,ssid
@@ -5336,8 +5204,6 @@ host-suffix,salesforceiq.com,ssid
 host-suffix,salesforceliveagent.com,ssid
 host-suffix,salesforcemarketingcloud.com,ssid
 host-suffix,samsung.com,ssid
-host-suffix,samsungadhub.com,ssid
-host-suffix,samsungads.com,ssid
 host-suffix,samsungapps.com,ssid
 host-suffix,samsungcloud.com,ssid
 host-suffix,samsungcloudcn.com,ssid
@@ -5368,7 +5234,6 @@ host-suffix,savoycomputing.com,ssid
 host-suffix,sayeasy.eu,ssid
 host-suffix,sc-cdn.net,ssid
 host-suffix,sc-gw.com,ssid
-host-suffix,sc-static.net,ssid
 host-suffix,scala-lang.org,ssid
 host-suffix,scala-sbt.org,ssid
 host-suffix,scaleform.com,ssid
@@ -5406,7 +5271,6 @@ host-suffix,selectelix.ru,ssid
 host-suffix,selectelpro.ru,ssid
 host-suffix,sendvid.com,ssid
 host-suffix,sensorynetworks.com,ssid
-host-suffix,sentry-cdn.com,ssid
 host-suffix,sentry.dev,ssid
 host-suffix,seo-dash.net,ssid
 host-suffix,seodirector.ai,ssid
@@ -5418,7 +5282,6 @@ host-suffix,servercore.live,ssid
 host-suffix,serverfault.com,ssid
 host-suffix,services-exchange.com,ssid
 host-suffix,serviceshp.com,ssid
-host-suffix,serving-sys.com,ssid
 host-suffix,setka.ru,ssid
 host-suffix,sfdcstatic.com,ssid
 host-suffix,sferum-dev.ru,ssid
@@ -5496,7 +5359,6 @@ host-suffix,slack-imgs.com,ssid
 host-suffix,slack-msgs.com,ssid
 host-suffix,slack-redir.net,ssid
 host-suffix,slack.com,ssid
-host-suffix,slackb.com,ssid
 host-suffix,slackcertified.com,ssid
 host-suffix,slackdemo.com,ssid
 host-suffix,slackhq.com,ssid
@@ -5525,7 +5387,6 @@ host-suffix,smotreshka.tv,ssid
 host-suffix,snap-dev.net,ssid
 host-suffix,snap-telemetry.io,ssid
 host-suffix,snap.com,ssid
-host-suffix,snapads.com,ssid
 host-suffix,snapchat.com,ssid
 host-suffix,snapcraft.io,ssid
 host-suffix,snapdragon.cn,ssid
@@ -5542,7 +5403,6 @@ host-suffix,snow.me,ssid
 host-suffix,snowcorp.com,ssid
 host-suffix,snowmiku.com,ssid
 host-suffix,socailcam.com,ssid
-host-suffix,socdm.com,ssid
 host-suffix,social.com,ssid
 host-suffix,socialcam.com,ssid
 host-suffix,socialcammail.com,ssid
@@ -5694,7 +5554,6 @@ host-suffix,statuspage.io,ssid
 host-suffix,steamdb.info,ssid
 host-suffix,steaminventoryhelper.com,ssid
 host-suffix,steampeek.hu,ssid
-host-suffix,steamunlocked.net,ssid
 host-suffix,steelbrick.com,ssid
 host-suffix,stellasora.global,ssid
 host-suffix,stellasora.jp,ssid
@@ -5722,7 +5581,6 @@ host-suffix,sun.com,ssid
 host-suffix,sundanceignite2016.com,ssid
 host-suffix,sundayready.com,ssid
 host-suffix,supercell.com,ssid
-host-suffix,supercell.net,ssid
 host-suffix,supercellcreators.com,ssid
 host-suffix,supercellgames.com,ssid
 host-suffix,supercellid.com,ssid
@@ -5733,7 +5591,6 @@ host-suffix,supermariogalaxy.com,ssid
 host-suffix,supermariorun.com,ssid
 host-suffix,superpapermario.com,ssid
 host-suffix,supersmashbros.cn,ssid
-host-suffix,supersrv.de,ssid
 host-suffix,superuser.com,ssid
 host-suffix,support-uber.com,ssid
 host-suffix,supr.cl,ssid
@@ -5797,8 +5654,6 @@ host-suffix,tegrazone.kr,ssid
 host-suffix,tehnodom.com,ssid
 host-suffix,teinon.net,ssid
 host-suffix,tele2.ru,ssid
-host-suffix,telega.info,ssid
-host-suffix,telega.me,ssid
 host-suffix,telerik.com,ssid
 host-suffix,temp-mail.org,ssid
 host-suffix,templatemonster.com,ssid
@@ -5853,29 +5708,7 @@ host-suffix,tiberiumalliances.com,ssid
 host-suffix,tiburon.com,ssid
 host-suffix,tidal.com,ssid
 host-suffix,tidalhifi.com,ssid
-host-suffix,tik-tokapi.com,ssid
-host-suffix,tiktok-minis.com,ssid
-host-suffix,tiktok-row.net,ssid
-host-suffix,tiktok.com,ssid
 host-suffix,tiktok.us,ssid
-host-suffix,tiktokcdn-eu.com,ssid
-host-suffix,tiktokcdn-us.com,ssid
-host-suffix,tiktokcdn.com,ssid
-host-suffix,tiktokd.net,ssid
-host-suffix,tiktokd.org,ssid
-host-suffix,tiktokeu-cdn.com,ssid
-host-suffix,tiktokglobalshopv.com,ssid
-host-suffix,tiktokminis.us,ssid
-host-suffix,tiktokrow-cdn.com,ssid
-host-suffix,tiktokshop.com,ssid
-host-suffix,tiktokstaticb.com,ssid
-host-suffix,tiktokv.com,ssid
-host-suffix,tiktokv.eu,ssid
-host-suffix,tiktokv.us,ssid
-host-suffix,tiktokvapp.com,ssid
-host-suffix,tiktokw.com,ssid
-host-suffix,tiktokw.eu,ssid
-host-suffix,tiktokw.us,ssid
 host-suffix,tilda.cc,ssid
 host-suffix,tilda.ru,ssid
 host-suffix,tilda.ws,ssid
@@ -5912,7 +5745,6 @@ host-suffix,townwifi.jp,ssid
 host-suffix,toy-cadcam.com,ssid
 host-suffix,toy-people.com,ssid
 host-suffix,toycadcam.com,ssid
-host-suffix,trace-flow.ru,ssid
 host-suffix,transfer.it,ssid
 host-suffix,trbcdn.net,ssid
 host-suffix,trello.com,ssid
@@ -5935,14 +5767,9 @@ host-suffix,trydesign.com,ssid
 host-suffix,tsi.ai,ssid
 host-suffix,tspline.com,ssid
 host-suffix,tsplines.com,ssid
-host-suffix,ttcdn-us.com,ssid
-host-suffix,ttlivecdn.com,ssid
-host-suffix,ttoverseaus.net,ssid
 host-suffix,ttvnw.net,ssid
-host-suffix,ttwstatic.com,ssid
 host-suffix,tube8.com,ssid
 host-suffix,tube8.fr,ssid
-host-suffix,tubemogul.com,ssid
 host-suffix,turbo.com,ssid
 host-suffix,turbopages.org,ssid
 host-suffix,turbotax.com,ssid
@@ -5985,7 +5812,6 @@ host-suffix,uchilk.ru,ssid
 host-suffix,ucoz.ae,ssid
 host-suffix,ucoz.club,ssid
 host-suffix,ucoz.co,ssid
-host-suffix,ucoz.com,ssid
 host-suffix,ucoz.de,ssid
 host-suffix,ucoz.es,ssid
 host-suffix,ucoz.fr,ssid
@@ -6010,12 +5836,10 @@ host-suffix,uhub.com,ssid
 host-suffix,ui-portal.de,ssid
 host-suffix,ui.com,ssid
 host-suffix,uicdn.com,ssid
-host-suffix,uimserv.net,ssid
 host-suffix,uisp.com,ssid
 host-suffix,ukit.ai,ssid
 host-suffix,ukit.com,ssid
 host-suffix,ukit.group,ssid
-host-suffix,ukit.me,ssid
 host-suffix,ukoz.ru,ssid
 host-suffix,ulol.com,ssid
 host-suffix,ultimaforever.com,ssid
@@ -6046,7 +5870,6 @@ host-suffix,userapi.com,ssid
 host-suffix,userapi.ru,ssid
 host-suffix,userdrive.org,ssid
 host-suffix,usersdrive.com,ssid
-host-suffix,usocial.pro,ssid
 host-suffix,uverse.com,ssid
 host-suffix,uweb.ru,ssid
 host-suffix,uwn.com,ssid
@@ -6102,7 +5925,6 @@ host-suffix,verizonbusinessfios.com,ssid
 host-suffix,verizondigitalmedia.com,ssid
 host-suffix,verizonenterprise.com,ssid
 host-suffix,verizonfios.com,ssid
-host-suffix,verizonmedia.com,ssid
 host-suffix,verizonwireless.com,ssid
 host-suffix,versly.com,ssid
 host-suffix,vezet.ru,ssid
@@ -6146,7 +5968,6 @@ host-suffix,visual-arts.jp,ssid
 host-suffix,viu.com,ssid
 host-suffix,viu.tv,ssid
 host-suffix,vivox.com,ssid
-host-suffix,vk-analytics.ru,ssid
 host-suffix,vk-apps.com,ssid
 host-suffix,vk-apps.ru,ssid
 host-suffix,vk-cdn.me,ssid
@@ -6163,8 +5984,6 @@ host-suffix,vk.link,ssid
 host-suffix,vk.me,ssid
 host-suffix,vk.ru,ssid
 host-suffix,vk.team,ssid
-host-suffix,vkcache.com,ssid
-host-suffix,vkcdnservice.com,ssid
 host-suffix,vkclips.app,ssid
 host-suffix,vkcloud-static.kz,ssid
 host-suffix,vkcloud-static.ru,ssid
@@ -6291,13 +6110,10 @@ host-suffix,webflow.io,ssid
 host-suffix,webhosting.com,ssid
 host-suffix,weblate.org,ssid
 host-suffix,webmademovies.org,ssid
-host-suffix,webnovel.com,ssid
 host-suffix,webpass.net,ssid
 host-suffix,website-files.com,ssid
 host-suffix,webtoons.com,ssid
 host-suffix,webtoonscorp.com,ssid
-host-suffix,webvisor.com,ssid
-host-suffix,webvisor.org,ssid
 host-suffix,weinvoiceit.com,ssid
 host-suffix,westerndigital.com,ssid
 host-suffix,wetv.vip,ssid
@@ -6311,7 +6127,6 @@ host-suffix,whatisworkspaceone.com,ssid
 host-suffix,wheel-soft.com,ssid
 host-suffix,wheelpop.com,ssid
 host-suffix,whispersystems.org,ssid
-host-suffix,whitesaas.com,ssid
 host-suffix,wholecitiesfoundation.org,ssid
 host-suffix,wholefoods.com,ssid
 host-suffix,wholefoodsmarket.com,ssid
@@ -6391,7 +6206,6 @@ host-suffix,wwtbam.com,ssid
 host-suffix,www8-hp.com,ssid
 host-suffix,x.co,ssid
 host-suffix,x.org,ssid
-host-suffix,xandr.com,ssid
 host-suffix,xdsummit.com,ssid
 host-suffix,xenoblade.com,ssid
 host-suffix,xeon.com,ssid
@@ -6425,7 +6239,6 @@ host-suffix,xn--mts47c3w9b1qr.net,ssid
 host-suffix,xn--ztsq84g.cn,ssid
 host-suffix,xo.com,ssid
 host-suffix,xposed.info,ssid
-host-suffix,xrea.com,ssid
 host-suffix,xscale.com,ssid
 host-suffix,xtom.au,ssid
 host-suffix,xtom.com,ssid
@@ -6443,7 +6256,6 @@ host-suffix,xuite.net,ssid
 host-suffix,ya.cc,ssid
 host-suffix,ya.ru,ssid
 host-suffix,yadi.sk,ssid
-host-suffix,yads.tech,ssid
 host-suffix,yahoo.ae,ssid
 host-suffix,yahoo.am,ssid
 host-suffix,yahoo.as,ssid
@@ -6581,16 +6393,13 @@ host-suffix,yandex.tr,ssid
 host-suffix,yandex.travel,ssid
 host-suffix,yandex.ua,ssid
 host-suffix,yandex.uz,ssid
-host-suffix,yandexadexchange.net,ssid
 host-suffix,yandexcloud.net,ssid
 host-suffix,yandexcom.net,ssid
 host-suffix,yandexdataschool.com,ssid
 host-suffix,yandexdataschool.ru,ssid
 host-suffix,yandexgo.com,ssid
 host-suffix,yandexlyceum.ru,ssid
-host-suffix,yandexmetrica.com,ssid
 host-suffix,yandexwebcache.net,ssid
-host-suffix,yango-ads.com,ssid
 host-suffix,yango-b2b.com,ssid
 host-suffix,yango-team.com,ssid
 host-suffix,yango-tech.com,ssid
@@ -6681,8 +6490,6 @@ host-suffix,zscalertwo.net,ssid
 host-suffix,zscloud.net,ssid
 host-suffix,zsh.org,ssid
 host-suffix,ztrendlab.com,ssid
-host-suffix,zynga.com,ssid
-host-suffix,zyngaplayersupport.com,ssid
 host-suffix,zyngapoker.com,ssid
 host-suffix,amazon,ssid
 host-suffix,aws,ssid
