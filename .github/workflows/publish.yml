@@ -21,10 +21,11 @@ jobs:
           ref: main
       - name: Check and publish generated files
         shell: bash
+        env:
+          INCOMING_COMMIT: ${{ github.event_name == 'push' && github.sha || 'refs/heads/incoming' }}
         run: |
-          git fetch --no-tags origin refs/heads/incoming
+          git fetch --no-tags origin "$INCOMING_COMMIT"
           candidate=$(git rev-parse FETCH_HEAD)
-          git diff --exit-code HEAD "$candidate" -- .github
           git ls-tree -rz "$candidate" | node -e '
             const entries = require("node:fs").readFileSync(0,"utf8").split("\0").filter(Boolean);
             for (const entry of entries) {
@@ -37,6 +38,7 @@ jobs:
                 throw Error("Missing release directory: " + dir);
           '
           git read-tree --reset -u "$candidate"
+          git restore --source=HEAD --staged --worktree -- .github
           if git diff --cached --quiet; then
             exit 0
           fi
