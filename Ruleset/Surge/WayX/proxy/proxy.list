@@ -1,11 +1,11 @@
 # Name: proxy
-# Updated: 2026-12-04 09:55:01 UTC
+# Updated: 2026-12-04 12:31:59 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, Loyalsoldier, MetaCubeX, Sukka, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Global.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/proxy.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/geolocation-!cn.json ; https://ruleset.skk.moe/List/non_ip/global.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 19710
+# Rules: 19713
 # Managed by: Ver.187x Rule Aggregator
 
 DOMAIN,epc-de-agent-proxy.germanywestcentral.cloudapp.azure.com
@@ -13538,6 +13538,7 @@ DOMAIN-SUFFIX,qfulibl.com
 DOMAIN-SUFFIX,qfulibl.net
 DOMAIN-SUFFIX,qfulibl.org
 DOMAIN-SUFFIX,qfulibl.xyz
+DOMAIN-SUFFIX,qgcmz.com
 DOMAIN-SUFFIX,qi-gong.me
 DOMAIN-SUFFIX,qiandao.today
 DOMAIN-SUFFIX,qianglie.com
@@ -17699,6 +17700,7 @@ DOMAIN-SUFFIX,w6un.com
 DOMAIN-SUFFIX,waffle1999.com
 DOMAIN-SUFFIX,wahas.com
 DOMAIN-SUFFIX,waifu2x.net
+DOMAIN-SUFFIX,waifulabs.com
 DOMAIN-SUFFIX,waigaobu.com
 DOMAIN-SUFFIX,waikeung.org
 DOMAIN-SUFFIX,wailaike.net
@@ -18550,6 +18552,7 @@ DOMAIN-SUFFIX,xn--r8jwklh769h2mc880dk1o431a.com
 DOMAIN-SUFFIX,xn--r8jwklh769hk43amcfoyl3z3a.com
 DOMAIN-SUFFIX,xn--sgt856gbjl.cc
 DOMAIN-SUFFIX,xn--sjqr38j.com
+DOMAIN-SUFFIX,xn--tiq30f9x7a5ym3tz.com
 DOMAIN-SUFFIX,xn--tkry91n.com
 DOMAIN-SUFFIX,xn--u2u927b.com
 DOMAIN-SUFFIX,xn--ubt498knmf.com
