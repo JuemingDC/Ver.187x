@@ -1,11 +1,11 @@
 # Name: proxy
-# Updated: 2026-12-03 23:50:03 UTC
+# Updated: 2026-12-03 23:58:47 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, Loyalsoldier, MetaCubeX, Sukka, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Global.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/proxy.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/master/resouces/proxy.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/geolocation-!cn.json ; https://ruleset.skk.moe/List/non_ip/global.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 25285
+# Rules: 25520
 # Managed by: Ver.187x Rule Aggregator
 
 host,www.quora.com.cdn.cloudflare.net,ssid
@@ -20,6 +20,7 @@ host,ecapi-pchome.cdn.hinet.net,ssid
 host,elib.maruzen.co.jp,ssid
 host,fontshop-prod-responsive-images.s3.amazonaws.com,ssid
 host,funko.my.site.com,ssid
+host,gitlab-assets.oss-cn-hongkong.aliyuncs.com,ssid
 host,nurofensk-prod-env.eu-west-1.elasticbeanstalk.com,ssid
 host,public-us-pingsx.api.clonoth.com,ssid
 host,standchartbank.sc.omtrdc.net,ssid
@@ -36,6 +37,7 @@ host,xapi.ozon.com.kz,ssid
 host,zeenews-fonts.s3.amazonaws.com,ssid
 host,zftksc.cdn-settings.appsflyersdk.com,ssid
 host,zftksc.launches.appsflyersdk.com,ssid
+host,account-cn.alibabacloud.com,ssid
 host,acd89244c803f7181.awsglobalaccelerator.com,ssid
 host,ad-channel.diwodiwo.xyz,ssid
 host,ad-display.diwodiwo.xyz,ssid
@@ -60,6 +62,7 @@ host,angle.com.tw,ssid
 host,anime-rule34-world.b-cdn.net,ssid
 host,aod-pod-uk-live.akamaized.net,ssid
 host,api-p.videomarket.jp,ssid
+host,api.alibabacloud.com,ssid
 host,api.githubcopilot.com,ssid
 host,api.groq.com,ssid
 host,api.together.xyz,ssid
@@ -78,6 +81,7 @@ host,bybit.ada.support,ssid
 host,ccmdl.adobe.com,ssid
 host,chinapower.csis.org,ssid
 host,cloud.oracle.com,ssid
+host,cn.alibabacloud.com,ssid
 host,community.oneplus.com,ssid
 host,console.groq.com,ssid
 host,courses.myecnu.org,ssid
@@ -101,6 +105,7 @@ host,himalaya-exchange.zendesk.com,ssid
 host,holoxx.f5.si,ssid
 host,hub.slarker.me,ssid
 host,imperial.insendi.com,ssid
+host,izattime.qcomgeo2.com,ssid
 host,live-patreon-marketing.pantheonsite.io,ssid
 host,loyalnost-adv.ozon.ru,ssid
 host,marketing-info.wildberries.ru,ssid
@@ -115,17 +120,31 @@ host,ntp-b.nist.gov,ssid
 host,ntp-c.colorado.edu,ssid
 host,ntp-d.nist.gov,ssid
 host,ntp-wwv.nist.gov,ssid
+host,ntp.aliyun.com,ssid
+host,ntp.tencent.com,ssid
 host,ntp.time.nl,ssid
 host,ntp.ubuntu.com,ssid
 host,ntp0.ntp-servers.net,ssid
+host,ntp1.aliyun.com,ssid
 host,ntp1.ntp-servers.net,ssid
+host,ntp1.tencent.com,ssid
 host,ntp1.time.nl,ssid
+host,ntp2.aliyun.com,ssid
 host,ntp2.ntp-servers.net,ssid
+host,ntp2.tencent.com,ssid
 host,ntp2.time.nl,ssid
+host,ntp3.aliyun.com,ssid
 host,ntp3.ntp-servers.net,ssid
+host,ntp3.tencent.com,ssid
+host,ntp4.aliyun.com,ssid
 host,ntp4.ntp-servers.net,ssid
+host,ntp4.tencent.com,ssid
+host,ntp5.aliyun.com,ssid
 host,ntp5.ntp-servers.net,ssid
+host,ntp5.tencent.com,ssid
+host,ntp6.aliyun.com,ssid
 host,ntp6.ntp-servers.net,ssid
+host,ntp7.aliyun.com,ssid
 host,ntp7.ntp-servers.net,ssid
 host,ntppool1.time.nl,ssid
 host,ntppool2.time.nl,ssid
@@ -152,6 +171,7 @@ host,rsshub2.asailor.org,ssid
 host,sentry.ozon.ru,ssid
 host,sentry.wb.ru,ssid
 host,stats.avito.ru,ssid
+host,status.alibabacloud.com,ssid
 host,straitsx-826709081262441084-b790f87a2ae6fd417434295.freshchat.com,ssid
 host,throneproj.github.io,ssid
 host,time-a-b.nist.gov,ssid
@@ -175,6 +195,7 @@ host,time.facebook.com,ssid
 host,time.google.com,ssid
 host,time.nist.gov,ssid
 host,time.windows.com,ssid
+host,time.xtracloud.net,ssid
 host,time1.facebook.com,ssid
 host,time1.google.com,ssid
 host,time2.facebook.com,ssid
@@ -204,12 +225,14 @@ host,vs-hls-push-uk-live.akamaized.net,ssid
 host,vs-hls-pushb-uk-live.akamaized.net,ssid
 host,web-analytics.wildberries.ru,ssid
 host,widgets.stripst.com,ssid
+host,www.entrust.cn,ssid
 host,xapi.ozon.by,ssid
 host,xapi.ozon.com,ssid
 host,xapi.ozon.kz,ssid
 host,xapi.ozon.ru,ssid
 host,xapi.ozonru.me,ssid
 host,xtls.github.io,ssid
+host,xtratime.qcomgeo2.com,ssid
 host,yangzhi.app,ssid
 host-suffix,aiv-cdn.net.c.footprint.net,ssid
 host-suffix,library.usc.cuhk.edu.hk,ssid
@@ -224,8 +247,10 @@ host-suffix,ntp2.jst.mfeed.ad.jp,ssid
 host-suffix,ntp2.v6.mfeed.ad.jp,ssid
 host-suffix,ntp3.jst.mfeed.ad.jp,ssid
 host-suffix,ntp3.v6.mfeed.ad.jp,ssid
+host-suffix,oemssl.cn.cdn.cloudflare.net,ssid
 host-suffix,s2csntp.miz.nao.ac.jp,ssid
 host-suffix,s3.dualstack.us-west-2.amazonaws.com,ssid
+host-suffix,sectigochina.com.cdn.cloudflare.net,ssid
 host-suffix,1989report.hkja.org.hk,ssid
 host-suffix,9oju31.launches.appsflyersdk.com,ssid
 host-suffix,a248.e.akamai.net,ssid
@@ -242,6 +267,7 @@ host-suffix,blog.sina.com.tw,ssid
 host-suffix,blog.youthwant.com.tw,ssid
 host-suffix,cbs.ntu.edu.tw,ssid
 host-suffix,cdn.assets.lfpcontent.com,ssid
+host-suffix,cn.pool.ntp.org,ssid
 host-suffix,cn.theaustralian.com.au,ssid
 host-suffix,docs.cfw.lbyczf.com,ssid
 host-suffix,ebook.hyread.com.tw,ssid
@@ -268,6 +294,8 @@ host-suffix,news.tvbs.com.tw,ssid
 host-suffix,ntp-os01.ocn.ad.jp,ssid
 host-suffix,ntp-tk01.ocn.ad.jp,ssid
 host-suffix,ntp-tk02.ocn.ad.jp,ssid
+host-suffix,ntp.neu.edu.cn,ssid
+host-suffix,ntp.ntsc.ac.cn,ssid
 host-suffix,ntp.ring.gr.jp,ssid
 host-suffix,ntp.tohoku.ac.jp,ssid
 host-suffix,ntp.tut.ac.jp,ssid
@@ -419,6 +447,12 @@ host-suffix,akcdn.com.cn,ssid
 host-suffix,akita-bank.co.jp,ssid
 host-suffix,alfera.com.hk,ssid
 host-suffix,alfera.com.my,ssid
+host-suffix,alibabacloud.co.in,ssid
+host-suffix,alibabacloud.com.au,ssid
+host-suffix,alibabacloud.com.hk,ssid
+host-suffix,alibabacloud.com.my,ssid
+host-suffix,alibabacloud.com.sg,ssid
+host-suffix,alibabacloud.com.tw,ssid
 host-suffix,alicejapan.co.jp,ssid
 host-suffix,alliance.org.hk,ssid
 host-suffix,alphabet.co.hu,ssid
@@ -745,6 +779,8 @@ host-suffix,cloud.dify.ai,ssid
 host-suffix,cloud.mail.ru,ssid
 host-suffix,cmi.org.tw,ssid
 host-suffix,cmmedia.com.tw,ssid
+host-suffix,cn-cdn1.skymansion.net,ssid
+host-suffix,cn.eset.com,ssid
 host-suffix,cn.fmnnow.com,ssid
 host-suffix,cn.sandscotaicentral.com,ssid
 host-suffix,cn.shafaqna.com,ssid
@@ -1188,6 +1224,7 @@ host-suffix,hsbc.com.au,ssid
 host-suffix,hsbc.com.bd,ssid
 host-suffix,hsbc.com.bh,ssid
 host-suffix,hsbc.com.br,ssid
+host-suffix,hsbc.com.cn,ssid
 host-suffix,hsbc.com.eg,ssid
 host-suffix,hsbc.com.hk,ssid
 host-suffix,hsbc.com.mo,ssid
@@ -1201,6 +1238,8 @@ host-suffix,hsbc.com.tw,ssid
 host-suffix,hsbc.com.uy,ssid
 host-suffix,hsbc.com.vn,ssid
 host-suffix,hsbcamanah.com.my,ssid
+host-suffix,hsbcinsurance.com.cn,ssid
+host-suffix,hsbcqh.com.cn,ssid
 host-suffix,hst.net.tw,ssid
 host-suffix,htanime.epizy.com,ssid
 host-suffix,hudatoriq.web.id,ssid
@@ -1441,6 +1480,7 @@ host-suffix,mcdonalds.co.kr,ssid
 host-suffix,mcdonalds.co.nz,ssid
 host-suffix,mcdonalds.co.uk,ssid
 host-suffix,mcdonalds.com.au,ssid
+host-suffix,mcdonalds.com.cn,ssid
 host-suffix,mcdonalds.com.hk,ssid
 host-suffix,mcdonalds.com.lb,ssid
 host-suffix,mcdonalds.com.my,ssid
@@ -1640,6 +1680,7 @@ host-suffix,ntp.fiord.ru,ssid
 host-suffix,ntp.nat.ms,ssid
 host-suffix,ntp.nic.cz,ssid
 host-suffix,ntp.nict.jp,ssid
+host-suffix,ntp.org.cn,ssid
 host-suffix,ntp.ripe.net,ssid
 host-suffix,ntp.ufe.cz,ssid
 host-suffix,ntp1.wakwak.com,ssid
@@ -1914,6 +1955,7 @@ host-suffix,starbucks.co.uk,ssid
 host-suffix,starbucks.co.za,ssid
 host-suffix,starbucks.com.ar,ssid
 host-suffix,starbucks.com.bn,ssid
+host-suffix,starbucks.com.cn,ssid
 host-suffix,starbucks.com.co,ssid
 host-suffix,starbucks.com.cy,ssid
 host-suffix,starbucks.com.gr,ssid
@@ -3093,6 +3135,7 @@ host-suffix,3xplanet.net,ssid
 host-suffix,3xplanetimg.com,ssid
 host-suffix,3xxx.pro,ssid
 host-suffix,40000sao.com,ssid
+host-suffix,4008-517-517.cn,ssid
 host-suffix,400caocao.com,ssid
 host-suffix,404museum.com,ssid
 host-suffix,40momporntube.com,ssid
@@ -3461,6 +3504,7 @@ host-suffix,91cg96.com,ssid
 host-suffix,91cg97.com,ssid
 host-suffix,91cg98.com,ssid
 host-suffix,91cg99.com,ssid
+host-suffix,91cy.app,ssid
 host-suffix,91dasai.com,ssid
 host-suffix,91dy.club,ssid
 host-suffix,91fans.org,ssid
@@ -3778,6 +3822,7 @@ host-suffix,99pp99.com,ssid
 host-suffix,99quse.cc,ssid
 host-suffix,99re.com,ssid
 host-suffix,99thz.cc,ssid
+host-suffix,99thz.com,ssid
 host-suffix,9bis.com,ssid
 host-suffix,9bis.net,ssid
 host-suffix,9cache.com,ssid
@@ -3902,6 +3947,7 @@ host-suffix,a-normal-day.com,ssid
 host-suffix,a-teenz.com,ssid
 host-suffix,a1av.xyz,ssid
 host-suffix,a7sex.com,ssid
+host-suffix,aa77kk.com,ssid
 host-suffix,aaa.com,ssid
 host-suffix,aaapp.cyou,ssid
 host-suffix,aabb1802.com,ssid
@@ -3967,8 +4013,10 @@ host-suffix,acgww.cyou,ssid
 host-suffix,achievementanalytics.com,ssid
 host-suffix,acjj.net,ssid
 host-suffix,aclweb.org,ssid
+host-suffix,acm.org,ssid
 host-suffix,acmedia365.com,ssid
 host-suffix,acousticbrainz.org,ssid
+host-suffix,acs.org,ssid
 host-suffix,actalis.com,ssid
 host-suffix,actalis.it,ssid
 host-suffix,actfortibet.org,ssid
@@ -4189,11 +4237,13 @@ host-suffix,ai-wen.net,ssid
 host-suffix,ai.dev,ssid
 host-suffix,ai7995.site,ssid
 host-suffix,ai91porn.cc,ssid
+host-suffix,aiaa.org,ssid
 host-suffix,aiasahi.jp,ssid
 host-suffix,aicoin.com,ssid
 host-suffix,aicu.cc,ssid
 host-suffix,aihub.top,ssid
 host-suffix,aimei133.com,ssid
+host-suffix,aimoon.com,ssid
 host-suffix,aimsciences.org,ssid
 host-suffix,aiosearch.com,ssid
 host-suffix,aipa111.life,ssid
@@ -4400,6 +4450,8 @@ host-suffix,akadeem.net,ssid
 host-suffix,akademiye.org,ssid
 host-suffix,akadns.com,ssid
 host-suffix,akadns6.net,ssid
+host-suffix,akadns88.net,ssid
+host-suffix,akadns99.net,ssid
 host-suffix,akaeai.com,ssid
 host-suffix,akafms.net,ssid
 host-suffix,akagtm.org,ssid
@@ -4420,6 +4472,7 @@ host-suffix,akamai-sucks.net,ssid
 host-suffix,akamai-thailand.com,ssid
 host-suffix,akamai-thailand.net,ssid
 host-suffix,akamai-trials.com,ssid
+host-suffix,akamai.com,ssid
 host-suffix,akamai.net,ssid
 host-suffix,akamaiedge.net,ssid
 host-suffix,akamaientrypoint.net,ssid
@@ -4486,6 +4539,9 @@ host-suffix,alforattv.net,ssid
 host-suffix,alhayat.com,ssid
 host-suffix,alhs.link,ssid
 host-suffix,alhs.xyz,ssid
+host-suffix,alibabacloud.com,ssid
+host-suffix,alibabacloudsso.com,ssid
+host-suffix,alicloud.com,ssid
 host-suffix,aliengu.com,ssid
 host-suffix,alive.bar,ssid
 host-suffix,aljazeera.com,ssid
@@ -4652,6 +4708,7 @@ host-suffix,amodoll.com,ssid
 host-suffix,amoiist.com,ssid
 host-suffix,amourangels.com,ssid
 host-suffix,amplience.com,ssid
+host-suffix,ams.org,ssid
 host-suffix,ams02.space,ssid
 host-suffix,amsterdamhotescort.com,ssid
 host-suffix,amsterdamluxescort.com,ssid
@@ -4741,6 +4798,7 @@ host-suffix,annas-archive.org,ssid
 host-suffix,annas-archive.pk,ssid
 host-suffix,annatam.com,ssid
 host-suffix,annualpelvicexam.com,ssid
+host-suffix,annualreviews.org,ssid
 host-suffix,anobii.com,ssid
 host-suffix,anon-v.com,ssid
 host-suffix,anon-v.lol,ssid
@@ -4831,6 +4889,8 @@ host-suffix,appsonebay.net,ssid
 host-suffix,appspot-preview.com,ssid
 host-suffix,appyq.com,ssid
 host-suffix,apress.com,ssid
+host-suffix,aps.org,ssid
+host-suffix,aptdn.net,ssid
 host-suffix,aptoide.com,ssid
 host-suffix,aqdlt.net,ssid
 host-suffix,arabianchicks.com,ssid
@@ -4887,10 +4947,12 @@ host-suffix,arvanstorage.ir,ssid
 host-suffix,arweave.org,ssid
 host-suffix,arxiv.org,ssid
 host-suffix,arzon.jp,ssid
+host-suffix,as.mr,ssid
 host-suffix,asacp.org,ssid
 host-suffix,asagaku.com,ssid
 host-suffix,asahi.com,ssid
 host-suffix,asahicom.jp,ssid
+host-suffix,ascelibrary.org,ssid
 host-suffix,asdfg.jp,ssid
 host-suffix,asebay.com,ssid
 host-suffix,asexdoll.com,ssid
@@ -4943,8 +5005,11 @@ host-suffix,ask.com,ssid
 host-suffix,asknudes.com,ssid
 host-suffix,askstudent.com,ssid
 host-suffix,askynz.net,ssid
+host-suffix,asm.org,ssid
+host-suffix,asme.org,ssid
 host-suffix,asmhentai.com,ssid
 host-suffix,asminternational.org,ssid
+host-suffix,asmr.gay,ssid
 host-suffix,asmrbuluo.com,ssid
 host-suffix,asn-online.org,ssid
 host-suffix,aspbjournals.org,ssid
@@ -4959,6 +5024,7 @@ host-suffix,assimp.org,ssid
 host-suffix,assistirhentai.com,ssid
 host-suffix,assoass.com,ssid
 host-suffix,assylum.com,ssid
+host-suffix,astm.org,ssid
 host-suffix,astrill.com,ssid
 host-suffix,astrill.org,ssid
 host-suffix,atb.su,ssid
@@ -5114,6 +5180,7 @@ host-suffix,avstar09.me,ssid
 host-suffix,avstar1.com,ssid
 host-suffix,avstar2.com,ssid
 host-suffix,avstar3.com,ssid
+host-suffix,avstar4.com,ssid
 host-suffix,avstar5.com,ssid
 host-suffix,avstar6.com,ssid
 host-suffix,avstar8.com,ssid
@@ -5328,6 +5395,7 @@ host-suffix,bbgevent.com,ssid
 host-suffix,bbgwatch.com,ssid
 host-suffix,bbhub.io,ssid
 host-suffix,bbkz.com,ssid
+host-suffix,bblmw.com,ssid
 host-suffix,bbnradio.org,ssid
 host-suffix,bbqm1.xyz,ssid
 host-suffix,bbr.ru,ssid
@@ -5627,6 +5695,8 @@ host-suffix,bilibili309.xyz,ssid
 host-suffix,bilibili310.xyz,ssid
 host-suffix,bilibili311.xyz,ssid
 host-suffix,bilibili312.xyz,ssid
+host-suffix,bilinovel.com,ssid
+host-suffix,biliplus.com,ssid
 host-suffix,biliworld.com,ssid
 host-suffix,bill-safe.com,ssid
 host-suffix,billmelater.com,ssid
@@ -5660,6 +5730,8 @@ host-suffix,binancezh.co,ssid
 host-suffix,binancezh.com,ssid
 host-suffix,binancezh.info,ssid
 host-suffix,binancezh.ink,ssid
+host-suffix,binancezh.kim,ssid
+host-suffix,binancezh.link,ssid
 host-suffix,binancezh.live,ssid
 host-suffix,binancezh.mobi,ssid
 host-suffix,binancezh.net,ssid
@@ -5930,6 +6002,7 @@ host-suffix,bmdru.com,ssid
 host-suffix,bmfinn.com,ssid
 host-suffix,bmi.ir,ssid
 host-suffix,bmia.org,ssid
+host-suffix,bmj.com,ssid
 host-suffix,bml.info,ssid
 host-suffix,bmw-abudhabi.com,ssid
 host-suffix,bmw-adventskalender.com,ssid
@@ -6463,6 +6536,7 @@ host-suffix,bromo.com,ssid
 host-suffix,brookings.edu,ssid
 host-suffix,brourou.com,ssid
 host-suffix,browser.run,ssid
+host-suffix,browserleaks.com,ssid
 host-suffix,browserleaks.org,ssid
 host-suffix,brucewang.net,ssid
 host-suffix,brutalbdsmtube.com,ssid
@@ -6475,6 +6549,7 @@ host-suffix,bscdnweb.com,ssid
 host-suffix,bsi.ir,ssid
 host-suffix,bsky.chat,ssid
 host-suffix,bspb.ru,ssid
+host-suffix,bstatic.com,ssid
 host-suffix,bsw.jp,ssid
 host-suffix,bsxm1213.pro,ssid
 host-suffix,bt2mag.com,ssid
@@ -6790,6 +6865,7 @@ host-suffix,calgon.nl,ssid
 host-suffix,calgon.pt,ssid
 host-suffix,calgon.ru,ssid
 host-suffix,calgon.tv,ssid
+host-suffix,calgoncarbon-china.com,ssid
 host-suffix,calgoncarbon.com,ssid
 host-suffix,calgonit.com,ssid
 host-suffix,calibre-ebook.com,ssid
@@ -6799,6 +6875,7 @@ host-suffix,cam4.jp,ssid
 host-suffix,cam4.sg,ssid
 host-suffix,cam69.com,ssid
 host-suffix,cambb.xxx,ssid
+host-suffix,cambridge.org,ssid
 host-suffix,cambridgedigital.net,ssid
 host-suffix,cambridgemaths.org,ssid
 host-suffix,cambridgeschoolshakespeare.com,ssid
@@ -6875,6 +6952,7 @@ host-suffix,cartoonscity.com,ssid
 host-suffix,cartoonsexfantazy.com,ssid
 host-suffix,cartoontube.com,ssid
 host-suffix,cartoonville.net,ssid
+host-suffix,cas.org,ssid
 host-suffix,casadeltibetbcn.org,ssid
 host-suffix,cash.app,ssid
 host-suffix,cash2.com,ssid
@@ -7035,7 +7113,12 @@ host-suffix,certsign.ro,ssid
 host-suffix,certum.pl,ssid
 host-suffix,ceskeporno.cz,ssid
 host-suffix,cex.io,ssid
+host-suffix,cf-china.info,ssid
 host-suffix,cf-ipfs.com,ssid
+host-suffix,cf-ns.com,ssid
+host-suffix,cf-ns.net,ssid
+host-suffix,cf-ns.site,ssid
+host-suffix,cf-ns.tech,ssid
 host-suffix,cfake.com,ssid
 host-suffix,cfargotunnel.com,ssid
 host-suffix,cfdata.org,ssid
@@ -7044,6 +7127,10 @@ host-suffix,cfna.com,ssid
 host-suffix,cfos.de,ssid
 host-suffix,cfr.org,ssid
 host-suffix,cfsh99.com,ssid
+host-suffix,cftest5.cn,ssid
+host-suffix,cftest6.cn,ssid
+host-suffix,cftest7.com,ssid
+host-suffix,cftest8.com,ssid
 host-suffix,cftfc.com,ssid
 host-suffix,cfulibl.cc,ssid
 host-suffix,cfulibl.com,ssid
@@ -7173,6 +7260,7 @@ host-suffix,chinainterimgov.org,ssid
 host-suffix,chinalaborwatch.org,ssid
 host-suffix,chinalawandpolicy.com,ssid
 host-suffix,chinalawtranslate.com,ssid
+host-suffix,chinamule.com,ssid
 host-suffix,chinamz.org,ssid
 host-suffix,chinanewscenter.com,ssid
 host-suffix,chinarightsia.org,ssid
@@ -7229,6 +7317,7 @@ host-suffix,chuangb15.xyz,ssid
 host-suffix,chubbypornonly.com,ssid
 host-suffix,chubold.com,ssid
 host-suffix,chubun.com,ssid
+host-suffix,chuizi.net,ssid
 host-suffix,chuneo.xyz,ssid
 host-suffix,chunja19.net,ssid
 host-suffix,chuokoron.jp,ssid
@@ -7384,6 +7473,7 @@ host-suffix,cla-assistant.io,ssid
 host-suffix,clamwin.com,ssid
 host-suffix,claravenger.com,ssid
 host-suffix,clarionproject.org,ssid
+host-suffix,clarivate.com,ssid
 host-suffix,clashmi.app,ssid
 host-suffix,clashparty.org,ssid
 host-suffix,clashverge.dev,ssid
@@ -7417,6 +7507,7 @@ host-suffix,clipsex.asia,ssid
 host-suffix,clitgames.com,ssid
 host-suffix,cloakpoint.com,ssid
 host-suffix,cloudconvert.com,ssid
+host-suffix,cloudflare-cn.com,ssid
 host-suffix,cloudflare-dns.com,ssid
 host-suffix,cloudflare-ech.com,ssid
 host-suffix,cloudflare-esni.com,ssid
@@ -7431,22 +7522,31 @@ host-suffix,cloudflare.net,ssid
 host-suffix,cloudflare.pay,ssid
 host-suffix,cloudflare.tv,ssid
 host-suffix,cloudflareaccess.com,ssid
+host-suffix,cloudflareanycast.net,ssid
 host-suffix,cloudflareapps.com,ssid
 host-suffix,cloudflarebolt.com,ssid
 host-suffix,cloudflarebrowser.com,ssid
 host-suffix,cloudflarechallenge.com,ssid
+host-suffix,cloudflarechina.cn,ssid
 host-suffix,cloudflareclient.com,ssid
+host-suffix,cloudflarecn.net,ssid
 host-suffix,cloudflarecp.com,ssid
+host-suffix,cloudflareglobal.net,ssid
+host-suffix,cloudflareinsights-cn.com,ssid
 host-suffix,cloudflareok.com,ssid
 host-suffix,cloudflarepartners.com,ssid
+host-suffix,cloudflareperf.com,ssid
 host-suffix,cloudflareportal.com,ssid
 host-suffix,cloudflarepreview.com,ssid
+host-suffix,cloudflareprod.com,ssid
 host-suffix,cloudflareregistrar.com,ssid
 host-suffix,cloudflareresearch.com,ssid
 host-suffix,cloudflareresolve.com,ssid
 host-suffix,cloudflaressl.com,ssid
+host-suffix,cloudflarestaging.com,ssid
 host-suffix,cloudflarestatus.com,ssid
 host-suffix,cloudflarestorage.com,ssid
+host-suffix,cloudflarestoragegw.com,ssid
 host-suffix,cloudflarestream.com,ssid
 host-suffix,cloudflaresupport.com,ssid
 host-suffix,cloudflaretest.com,ssid
@@ -7480,6 +7580,7 @@ host-suffix,cmule.org,ssid
 host-suffix,cmx.im,ssid
 host-suffix,cn-proxy.com,ssid
 host-suffix,cn6.eu,ssid
+host-suffix,cnabc.com,ssid
 host-suffix,cnbc.com,ssid
 host-suffix,cnbccouncils.com,ssid
 host-suffix,cnbcfm.com,ssid
@@ -7776,6 +7877,7 @@ host-suffix,ctinsider.com,ssid
 host-suffix,ctotires.com,ssid
 host-suffix,ctowc.org,ssid
 host-suffix,ctwant.com,ssid
+host-suffix,ctyun.online,ssid
 host-suffix,cu.ru,ssid
 host-suffix,cuckfilmswifefuck.com,ssid
 host-suffix,cuckold69.com,ssid
@@ -8114,6 +8216,7 @@ host-suffix,didilist.com,ssid
 host-suffix,difangwenge.org,ssid
 host-suffix,digicert-cn.com,ssid
 host-suffix,digicert-validation.com,ssid
+host-suffix,digicert.cn,ssid
 host-suffix,digicert.eu,ssid
 host-suffix,digiland.tw,ssid
 host-suffix,digisfera.com,ssid
@@ -8643,6 +8746,7 @@ host-suffix,ebay.at,ssid
 host-suffix,ebay.be,ssid
 host-suffix,ebay.ca,ssid
 host-suffix,ebay.ch,ssid
+host-suffix,ebay.cn,ssid
 host-suffix,ebay.com,ssid
 host-suffix,ebay.de,ssid
 host-suffix,ebay.es,ssid
@@ -8795,6 +8899,7 @@ host-suffix,eboobstore.com,ssid
 host-suffix,ebookbrowse.com,ssid
 host-suffix,ebookee.com,ssid
 host-suffix,ebsco.com,ssid
+host-suffix,ebscohost.com,ssid
 host-suffix,ebtcbank.com,ssid
 host-suffix,ebuyer.com,ssid
 host-suffix,ecbsn.com,ssid
@@ -8818,6 +8923,7 @@ host-suffix,edgeapp.net,ssid
 host-suffix,edgecastcdn.net,ssid
 host-suffix,edgecompute.app,ssid
 host-suffix,edgekey.net,ssid
+host-suffix,edgekey88.net,ssid
 host-suffix,edgemeplease.com,ssid
 host-suffix,edicypages.com,ssid
 host-suffix,edigest.hk,ssid
@@ -8858,6 +8964,7 @@ host-suffix,ehv.cc,ssid
 host-suffix,ehwiki.org,ssid
 host-suffix,eic-av.com,ssid
 host-suffix,eighteen-store18x.jp,ssid
+host-suffix,eilieili.cc,ssid
 host-suffix,eireinikotaerukai.com,ssid
 host-suffix,eisbb.com,ssid
 host-suffix,eiu.com,ssid
@@ -8910,6 +9017,7 @@ host-suffix,emblstatic.net,ssid
 host-suffix,embr.in,ssid
 host-suffix,embs.org,ssid
 host-suffix,emcs.org,ssid
+host-suffix,emerald.com,ssid
 host-suffix,emojipedia.org,ssid
 host-suffix,empero-right.mom,ssid
 host-suffix,empfil.com,ssid
@@ -8954,6 +9062,7 @@ host-suffix,enfamil.pt,ssid
 host-suffix,enfasmart.com,ssid
 host-suffix,engadget.com,ssid
 host-suffix,engagedaily.org,ssid
+host-suffix,engineeringvillage.com,ssid
 host-suffix,englishforeveryone.org,ssid
 host-suffix,englishpen.org,ssid
 host-suffix,enjoyasianporn.com,ssid
@@ -9667,6 +9776,7 @@ host-suffix,fgirl.ch,ssid
 host-suffix,fgmtv.net,ssid
 host-suffix,fgmtv.org,ssid
 host-suffix,fhreports.net,ssid
+host-suffix,fi11.com,ssid
 host-suffix,fi11av1.com,ssid
 host-suffix,fi11tv1.com,ssid
 host-suffix,fiat24.com,ssid
@@ -9953,6 +10063,7 @@ host-suffix,fontshop.com,ssid
 host-suffix,fontsinuse.com,ssid
 host-suffix,fontsource.org,ssid
 host-suffix,fooooo.com,ssid
+host-suffix,footseen.com,ssid
 host-suffix,footstockings.com,ssid
 host-suffix,footwiball.com,ssid
 host-suffix,forabank.ru,ssid
@@ -10410,6 +10521,7 @@ host-suffix,furbo.org,ssid
 host-suffix,furhhdl.org,ssid
 host-suffix,furinkan.com,ssid
 host-suffix,furl.net,ssid
+host-suffix,furrybar.com,ssid
 host-suffix,furrypornvideos.com,ssid
 host-suffix,furuke.com,ssid
 host-suffix,fuskator.com,ssid
@@ -10424,23 +10536,33 @@ host-suffix,futu1.com,ssid
 host-suffix,futu2.com,ssid
 host-suffix,futu3.com,ssid
 host-suffix,futu4.com,ssid
+host-suffix,futu5.com,ssid
 host-suffix,futu6.com,ssid
 host-suffix,futu7.com,ssid
 host-suffix,futu8.com,ssid
 host-suffix,futu9.com,ssid
+host-suffix,futuau.com,ssid
 host-suffix,futubull.cn,ssid
 host-suffix,futuchain.com,ssid
+host-suffix,futuesop.com,ssid
+host-suffix,futufin.com,ssid
 host-suffix,futuhk.com,ssid
 host-suffix,futuhk1.com,ssid
 host-suffix,futuhk2.com,ssid
 host-suffix,futuhkapp.com,ssid
+host-suffix,futuhn.com,ssid
 host-suffix,futuholdings.com,ssid
 host-suffix,futuinc.com,ssid
+host-suffix,futuniuniu.com,ssid
+host-suffix,futunn.com,ssid
 host-suffix,futuoa.com,ssid
 host-suffix,futurechinaforum.org,ssid
 host-suffix,futuremessage.org,ssid
 host-suffix,futureshop.ca,ssid
 host-suffix,futusg.com,ssid
+host-suffix,futustatic.com,ssid
+host-suffix,fututrade.com,ssid
+host-suffix,fututrustee.com,ssid
 host-suffix,fux.com,ssid
 host-suffix,fuxporn.com,ssid
 host-suffix,fuyin.net,ssid
@@ -10496,6 +10618,7 @@ host-suffix,gamewtb.com,ssid
 host-suffix,gamma.app,ssid
 host-suffix,gamousa.com,ssid
 host-suffix,gandhara.ru,ssid
+host-suffix,gandi.net,ssid
 host-suffix,ganges.com,ssid
 host-suffix,ganjing.com,ssid
 host-suffix,ganjing.world,ssid
@@ -10516,6 +10639,7 @@ host-suffix,gaozhisheng.org,ssid
 host-suffix,gaozs18.buzz,ssid
 host-suffix,gardennetworks.com,ssid
 host-suffix,gardennetworks.org,ssid
+host-suffix,garmin.com,ssid
 host-suffix,garotaporno.com,ssid
 host-suffix,gartlive.com,ssid
 host-suffix,gartner.com,ssid
@@ -11156,6 +11280,7 @@ host-suffix,haori888.com,ssid
 host-suffix,happ.info,ssid
 host-suffix,happ.su,ssid
 host-suffix,happy-porn.com,ssid
+host-suffix,happy-vpn.com,ssid
 host-suffix,happymeal.com,ssid
 host-suffix,happymealdigital.com,ssid
 host-suffix,haproxy.com,ssid
@@ -11235,10 +11360,12 @@ host-suffix,heartbreakers.gallery,ssid
 host-suffix,heartbreakers.info,ssid
 host-suffix,heartyit.com,ssid
 host-suffix,heavenlyhentai.com,ssid
+host-suffix,heavenlywind.cc,ssid
 host-suffix,heavy-r.com,ssid
 host-suffix,heavyfetish.com,ssid
 host-suffix,hec.su,ssid
 host-suffix,hecaitou.net,ssid
+host-suffix,hechaji.com,ssid
 host-suffix,hegre-art.com,ssid
 host-suffix,hegre.com,ssid
 host-suffix,heiguab.top,ssid
@@ -11426,6 +11553,7 @@ host-suffix,hexieshe.xyz,ssid
 host-suffix,hexxeh.net,ssid
 host-suffix,heydoga.com,ssid
 host-suffix,heydouga.com,ssid
+host-suffix,heyuedi.com,ssid
 host-suffix,heyzo.com,ssid
 host-suffix,hfulibl.cc,ssid
 host-suffix,hfulibl.com,ssid
@@ -11672,6 +11800,7 @@ host-suffix,hotamateurblowjobs.com,ssid
 host-suffix,hotasianbabes.com,ssid
 host-suffix,hotav.tv,ssid
 host-suffix,hotcandyland.com,ssid
+host-suffix,hotcoin.com,ssid
 host-suffix,hotcool.tw,ssid
 host-suffix,hotcrp.com,ssid
 host-suffix,hotcuckoldwife.com,ssid
@@ -11847,6 +11976,7 @@ host-suffix,hsex.men,ssid
 host-suffix,hsex.tv,ssid
 host-suffix,hsforms.com,ssid
 host-suffix,hsforms.net,ssid
+host-suffix,hshsxkj.com,ssid
 host-suffix,hsjp.net,ssid
 host-suffix,hsselite.com,ssid
 host-suffix,hstern.net,ssid
@@ -11878,6 +12008,7 @@ host-suffix,huarenporn.com,ssid
 host-suffix,huarun.win,ssid
 host-suffix,huashangnews.com,ssid
 host-suffix,huashundg.com,ssid
+host-suffix,huati.cc,ssid
 host-suffix,huaxia-news.com,ssid
 host-suffix,huaxiabao.org,ssid
 host-suffix,huaxin-lls.xyz,ssid
@@ -11999,6 +12130,7 @@ host-suffix,ibtimes.com,ssid
 host-suffix,ibvpn.com,ssid
 host-suffix,icams.com,ssid
 host-suffix,icann.org,ssid
+host-suffix,icbcmoscow.ru,ssid
 host-suffix,iccf.com,ssid
 host-suffix,icedrive.net,ssid
 host-suffix,icegay.tv,ssid
@@ -12006,11 +12138,13 @@ host-suffix,icegaytube.tv,ssid
 host-suffix,iceporn.com,ssid
 host-suffix,iceporncasting.com,ssid
 host-suffix,icerocket.com,ssid
+host-suffix,icevirtuallibrary.com,ssid
 host-suffix,icfcdn.com,ssid
 host-suffix,ichigocandy.com,ssid
 host-suffix,ichineseporn.com,ssid
 host-suffix,icij.org,ssid
 host-suffix,icl-fi.org,ssid
+host-suffix,icntv.xyz,ssid
 host-suffix,icoco.com,ssid
 host-suffix,iconfinder.com,ssid
 host-suffix,iconpaper.org,ssid
@@ -12019,6 +12153,7 @@ host-suffix,icuminside.com,ssid
 host-suffix,idaiwan.com,ssid
 host-suffix,idarkdoll.com,ssid
 host-suffix,idcflare.com,ssid
+host-suffix,iddddg.com,ssid
 host-suffix,ideal-teens.com,ssid
 host-suffix,ideapocket.com,ssid
 host-suffix,idelreal.org,ssid
@@ -12059,6 +12194,7 @@ host-suffix,ieee-tems.org,ssid
 host-suffix,ieee-uffc.org,ssid
 host-suffix,ieee-vics.org,ssid
 host-suffix,ieee.ca,ssid
+host-suffix,ieee.org,ssid
 host-suffix,ieee.tv,ssid
 host-suffix,ieeeaps.org,ssid
 host-suffix,ieeecsc.org,ssid
@@ -12106,6 +12242,7 @@ host-suffix,igcd.net,ssid
 host-suffix,igfw.net,ssid
 host-suffix,igfw.tech,ssid
 host-suffix,igi-global.com,ssid
+host-suffix,igkbroker.com,ssid
 host-suffix,igmg.de,ssid
 host-suffix,ign.jp,ssid
 host-suffix,ignitedetroit.net,ssid
@@ -12305,6 +12442,7 @@ host-suffix,influxdata.com,ssid
 host-suffix,info-graf.fr,ssid
 host-suffix,infocert.digital,ssid
 host-suffix,infocert.it,ssid
+host-suffix,infoq.com,ssid
 host-suffix,informer.com,ssid
 host-suffix,informs.org,ssid
 host-suffix,infosec.exchange,ssid
@@ -12374,10 +12512,12 @@ host-suffix,inxian.com,ssid
 host-suffix,inxporn.com,ssid
 host-suffix,ioinformatics.org,ssid
 host-suffix,iooog.sbs,ssid
+host-suffix,iop.org,ssid
 host-suffix,iownyour.biz,ssid
 host-suffix,iownyour.org,ssid
 host-suffix,ip.gs,ssid
 host-suffix,ip.sb,ssid
+host-suffix,ip138.com,ssid
 host-suffix,ipac.global,ssid
 host-suffix,ipalter.com,ssid
 host-suffix,ipdefenseforum.com,ssid
@@ -12455,6 +12595,7 @@ host-suffix,issitedownrightnow.com,ssid
 host-suffix,issquaredown.com,ssid
 host-suffix,issquareup.com,ssid
 host-suffix,issuu.com,ssid
+host-suffix,istarshine.com,ssid
 host-suffix,istatmenus.app,ssid
 host-suffix,istef.info,ssid
 host-suffix,istiqlalhewer.com,ssid
@@ -12475,6 +12616,9 @@ host-suffix,itcfonts.com,ssid
 host-suffix,itemdb.com,ssid
 host-suffix,itemfix.com,ssid
 host-suffix,itiger.com,ssid
+host-suffix,itigergrowth.com,ssid
+host-suffix,itigergrowtha.com,ssid
+host-suffix,itigerup.com,ssid
 host-suffix,itripto.com,ssid
 host-suffix,itsbetterwhenyouwinit.com,ssid
 host-suffix,itsfuck.com,ssid
@@ -12518,12 +12662,15 @@ host-suffix,jackjia.com,ssid
 host-suffix,jade-net-home.com,ssid
 host-suffix,jadult.net,ssid
 host-suffix,jamaat.org,ssid
+host-suffix,jamanetwork.com,ssid
 host-suffix,jambotube.com,ssid
 host-suffix,jamestown.org,ssid
 host-suffix,jamyangnorbu.com,ssid
 host-suffix,jan.ai,ssid
 host-suffix,jandyx.com,ssid
 host-suffix,janor6.net,ssid
+host-suffix,janrain.biz,ssid
+host-suffix,janrainservices.com,ssid
 host-suffix,janwongphoto.com,ssid
 host-suffix,japan-forward.com,ssid
 host-suffix,japan-illgames.com,ssid
@@ -12880,6 +13027,7 @@ host-suffix,jfulibl.xyz,ssid
 host-suffix,jgg18.xyz,ssid
 host-suffix,jgoodies.com,ssid
 host-suffix,jhelab.org,ssid
+host-suffix,jhxl.org,ssid
 host-suffix,jhzyw.xyz,ssid
 host-suffix,jiangweiping.com,ssid
 host-suffix,jiaochuanba25.buzz,ssid
@@ -12888,6 +13036,7 @@ host-suffix,jiaoyou8.com,ssid
 host-suffix,jiayoulu.com,ssid
 host-suffix,jieav.com,ssid
 host-suffix,jiehua.cz,ssid
+host-suffix,jiepang.com,ssid
 host-suffix,jieshibaobao.com,ssid
 host-suffix,jifangge.com,ssid
 host-suffix,jigglegifs.com,ssid
@@ -13031,6 +13180,7 @@ host-suffix,jsfiddle.net,ssid
 host-suffix,jshell.net,ssid
 host-suffix,jspm.io,ssid
 host-suffix,jsr.io,ssid
+host-suffix,jstor.org,ssid
 host-suffix,jstv00.com,ssid
 host-suffix,jstv01.com,ssid
 host-suffix,jstv02.com,ssid
@@ -13229,6 +13379,7 @@ host-suffix,kaotic.com,ssid
 host-suffix,karafarinbank.ir,ssid
 host-suffix,karayou.com,ssid
 host-suffix,kards.com,ssid
+host-suffix,karger.com,ssid
 host-suffix,karinahart.com,ssid
 host-suffix,karing.app,ssid
 host-suffix,karkhung.com,ssid
@@ -13634,6 +13785,7 @@ host-suffix,kubankredit.ru,ssid
 host-suffix,kucoin.com,ssid
 host-suffix,kucoin.plus,ssid
 host-suffix,kui.name,ssid
+host-suffix,kuke.com,ssid
 host-suffix,kukuku.uk,ssid
 host-suffix,kum.com,ssid
 host-suffix,kun.im,ssid
@@ -13687,6 +13839,7 @@ host-suffix,lantern.io,ssid
 host-suffix,lantosfoundation.org,ssid
 host-suffix,laogai.org,ssid
 host-suffix,laogairesearch.org,ssid
+host-suffix,laohu8.com,ssid
 host-suffix,laomiu.com,ssid
 host-suffix,laosijifuli9009.top,ssid
 host-suffix,laowang.vip,ssid
@@ -13713,10 +13866,14 @@ host-suffix,lavteam.org,ssid
 host-suffix,laxd.com,ssid
 host-suffix,lazymike.com,ssid
 host-suffix,lbank.info,ssid
+host-suffix,lbctrl.com,ssid
 host-suffix,lbfmaddiction.com,ssid
+host-suffix,lbkrs.com,ssid
 host-suffix,lbtube.com,ssid
 host-suffix,lcgirls.com,ssid
+host-suffix,ldmnq.com,ssid
 host-suffix,ldoceonline.com,ssid
+host-suffix,ldplayer.net,ssid
 host-suffix,ldplayer.tw,ssid
 host-suffix,ldstatic.com,ssid
 host-suffix,le-vpn.com,ssid
@@ -13830,6 +13987,7 @@ host-suffix,libsolutions.app,ssid
 host-suffix,libsolutions.domains,ssid
 host-suffix,libsolutions.net,ssid
 host-suffix,licensebuttons.net,ssid
+host-suffix,lidecheng.com,ssid
 host-suffix,lifemiles.com,ssid
 host-suffix,lifeselector.com,ssid
 host-suffix,lifesitenews.com,ssid
@@ -13904,9 +14062,11 @@ host-suffix,littleasians.com,ssid
 host-suffix,littlesexdolls.com,ssid
 host-suffix,liu-xiaobo.org,ssid
 host-suffix,liudejun.com,ssid
+host-suffix,liuhanyu.com,ssid
 host-suffix,liuhefabu.club,ssid
 host-suffix,liujianshu.com,ssid
 host-suffix,liuxiaobo.net,ssid
+host-suffix,liuxiaotong.com,ssid
 host-suffix,liveauction.com,ssid
 host-suffix,livecamclips.com,ssid
 host-suffix,livecoin.net,ssid
@@ -13954,6 +14114,7 @@ host-suffix,localazy.com,ssid
 host-suffix,localbitcoins.com,ssid
 host-suffix,localbitcoinschain.com,ssid
 host-suffix,localdomain.ws,ssid
+host-suffix,localizecdn.com,ssid
 host-suffix,localizejs.com,ssid
 host-suffix,localizestatus.com,ssid
 host-suffix,localpresshk.com,ssid
@@ -13978,6 +14139,7 @@ host-suffix,loibus505.top,ssid
 host-suffix,loibus606.top,ssid
 host-suffix,lokinet.org,ssid
 host-suffix,lolhentai.net,ssid
+host-suffix,loli.net,ssid
 host-suffix,lolibus.cc,ssid
 host-suffix,lolibus.top,ssid
 host-suffix,lolislove.info,ssid
@@ -14051,6 +14213,7 @@ host-suffix,lsmkorean.org,ssid
 host-suffix,lsmradio.com,ssid
 host-suffix,lsmwebcast.com,ssid
 host-suffix,lspimg.com,ssid
+host-suffix,lsplayer.com,ssid
 host-suffix,lss55.com,ssid
 host-suffix,lsxszzg.com,ssid
 host-suffix,lthgav.buzz,ssid
@@ -14106,6 +14269,7 @@ host-suffix,lzmtnews.org,ssid
 host-suffix,m-power.com,ssid
 host-suffix,m8008.com,ssid
 host-suffix,ma1lib.org,ssid
+host-suffix,maa.plus,ssid
 host-suffix,maa1800.com,ssid
 host-suffix,maa1801.com,ssid
 host-suffix,maa1802.com,ssid
@@ -14491,7 +14655,9 @@ host-suffix,mcadforums.com,ssid
 host-suffix,mcaf.ee,ssid
 host-suffix,mcafee.com,ssid
 host-suffix,mcbank.ru,ssid
+host-suffix,mcd.cn,ssid
 host-suffix,mcd.com,ssid
+host-suffix,mcdchina.net,ssid
 host-suffix,mcdindia.com,ssid
 host-suffix,mcdindonesia.com,ssid
 host-suffix,mcdonalds-online.com,ssid
@@ -15014,6 +15180,7 @@ host-suffix,miniso.by,ssid
 host-suffix,miniso.ca,ssid
 host-suffix,miniso.cn,ssid
 host-suffix,miniso.co,ssid
+host-suffix,miniso.com,ssid
 host-suffix,miniso.ge,ssid
 host-suffix,miniso.ie,ssid
 host-suffix,miniso.jp,ssid
@@ -15319,7 +15486,10 @@ host-suffix,monstercockland.com,ssid
 host-suffix,monstersexporn.net,ssid
 host-suffix,monthlyav.com,ssid
 host-suffix,moodyz.com,ssid
+host-suffix,moomoo.com,ssid
 host-suffix,moomoobull.com,ssid
+host-suffix,moomooequity.com,ssid
+host-suffix,moomootrustee.com,ssid
 host-suffix,moon.fm,ssid
 host-suffix,moonbbs.com,ssid
 host-suffix,moonbbs.info,ssid
@@ -15686,6 +15856,7 @@ host-suffix,nationalreview.com,ssid
 host-suffix,nationsonline.org,ssid
 host-suffix,nationthailand.com,ssid
 host-suffix,nationwide.com,ssid
+host-suffix,nature.com,ssid
 host-suffix,naturemag.org,ssid
 host-suffix,naughty.com,ssid
 host-suffix,naughtyamerica.com,ssid
@@ -15739,6 +15910,7 @@ host-suffix,nesaporn.com,ssid
 host-suffix,nesaporn.mobi,ssid
 host-suffix,netalert.me,ssid
 host-suffix,netarabic.com,ssid
+host-suffix,netbirds.com,ssid
 host-suffix,netfapx.com,ssid
 host-suffix,netflav.com,ssid
 host-suffix,netflav1.com,ssid
@@ -15915,6 +16087,7 @@ host-suffix,nike.cn,ssid
 host-suffix,nike.com,ssid
 host-suffix,nike.gy,ssid
 host-suffix,nike.hk,ssid
+host-suffix,nike.host,ssid
 host-suffix,nike.shop,ssid
 host-suffix,nike.us,ssid
 host-suffix,nike.xn--hxt814e,ssid
@@ -16047,6 +16220,7 @@ host-suffix,nikey.com,ssid
 host-suffix,nikezoom.com,ssid
 host-suffix,nikkan-gendai.com,ssid
 host-suffix,nikkansports.com,ssid
+host-suffix,nikke-en.com,ssid
 host-suffix,nikkei.com,ssid
 host-suffix,nikkei.jp,ssid
 host-suffix,nikkei4946.com,ssid
@@ -16350,6 +16524,7 @@ host-suffix,ocreampies.com,ssid
 host-suffix,ocsp-certum.com,ssid
 host-suffix,ocsp-responder.com,ssid
 host-suffix,october-review.org,ssid
+host-suffix,oecd-ilibrary.org,ssid
 host-suffix,oed.com,ssid
 host-suffix,oemssl.cn,ssid
 host-suffix,oex.com,ssid
@@ -16377,6 +16552,7 @@ host-suffix,oiktv.com,ssid
 host-suffix,oiobbs.com,ssid
 host-suffix,oizoblog.com,ssid
 host-suffix,ok.xxx,ssid
+host-suffix,okaapps.com,ssid
 host-suffix,okayfreedom.com,ssid
 host-suffix,okazudouga.tokyo,ssid
 host-suffix,okbank.ru,ssid
@@ -16384,6 +16560,7 @@ host-suffix,okcoin.com,ssid
 host-suffix,okex.com,ssid
 host-suffix,okk.tw,ssid
 host-suffix,okkisokuho.com,ssid
+host-suffix,oklink.com,ssid
 host-suffix,oknovrossiu.ru,ssid
 host-suffix,okpool.me,ssid
 host-suffix,okx-dns.com,ssid
@@ -16525,6 +16702,7 @@ host-suffix,oppainorakuen.com,ssid
 host-suffix,opte.org,ssid
 host-suffix,optica.org,ssid
 host-suffix,optimumssl.com,ssid
+host-suffix,opus-gaming.com,ssid
 host-suffix,orbank.ru,ssid
 host-suffix,orbstack.dev,ssid
 host-suffix,oreil.ly,ssid
@@ -16551,6 +16729,7 @@ host-suffix,orsm.net,ssid
 host-suffix,orzistic.org,ssid
 host-suffix,osakamotion.net,ssid
 host-suffix,osano.com,ssid
+host-suffix,osapublishing.org,ssid
 host-suffix,osfoora.com,ssid
 host-suffix,osiri-suki-club.com,ssid
 host-suffix,osl.com,ssid
@@ -16567,6 +16746,7 @@ host-suffix,otokonokoland.com,ssid
 host-suffix,otpbank.ru,ssid
 host-suffix,otto.de,ssid
 host-suffix,oudoll.com,ssid
+host-suffix,oup.com,ssid
 host-suffix,ouplaw.com,ssid
 host-suffix,ourdearamy.com,ssid
 host-suffix,oursexgames.com,ssid
@@ -16584,6 +16764,7 @@ host-suffix,overdrive.com,ssid
 host-suffix,overleaf.com,ssid
 host-suffix,overplay.net,ssid
 host-suffix,overthumbs.com,ssid
+host-suffix,ovid.com,ssid
 host-suffix,ovpn.com,ssid
 host-suffix,ovpnleaktest.com,ssid
 host-suffix,ow.ly,ssid
@@ -16591,12 +16772,15 @@ host-suffix,owl.li,ssid
 host-suffix,owltail.com,ssid
 host-suffix,ownaj.com,ssid
 host-suffix,oxfordaasc.com,ssid
+host-suffix,oxfordartonline.com,ssid
+host-suffix,oxfordbibliographies.com,ssid
 host-suffix,oxfordclinicalpsych.com,ssid
 host-suffix,oxforddnb.com,ssid
 host-suffix,oxfordfirstsource.com,ssid
 host-suffix,oxfordhandbooks.com,ssid
 host-suffix,oxfordlawtrove.com,ssid
 host-suffix,oxfordmedicine.com,ssid
+host-suffix,oxfordmusiconline.com,ssid
 host-suffix,oxfordpoliticstrove.com,ssid
 host-suffix,oxfordre.com,ssid
 host-suffix,oxfordreference.com,ssid
@@ -16645,6 +16829,7 @@ host-suffix,ozonsport.ru,ssid
 host-suffix,ozonstatus.ru,ssid
 host-suffix,ozonusercontent.com,ssid
 host-suffix,ozvoice.org,ssid
+host-suffix,ozxw.com,ssid
 host-suffix,ozyoyo.com,ssid
 host-suffix,pa9pal.com,ssid
 host-suffix,paaypal.com,ssid
@@ -17041,6 +17226,7 @@ host-suffix,physicalexam.info,ssid
 host-suffix,physiology.org,ssid
 host-suffix,piaotia.com,ssid
 host-suffix,picacg2022.com,ssid
+host-suffix,picacgp.com,ssid
 host-suffix,picacgy.com,ssid
 host-suffix,picacn.xyz,ssid
 host-suffix,picacomic.com,ssid
@@ -17199,6 +17385,7 @@ host-suffix,plusporn.net,ssid
 host-suffix,plzpf.com,ssid
 host-suffix,pmatehunter.com,ssid
 host-suffix,pmates.com,ssid
+host-suffix,pnas.org,ssid
 host-suffix,po-kaki-to.com,ssid
 host-suffix,po2b.com,ssid
 host-suffix,pobeda.page,ssid
@@ -17599,6 +17786,7 @@ host-suffix,povpornonly.com,ssid
 host-suffix,povr.com,ssid
 host-suffix,power.com,ssid
 host-suffix,powerapple.com,ssid
+host-suffix,powercx.com,ssid
 host-suffix,powerofresolve.ca,ssid
 host-suffix,powerofresolve.com,ssid
 host-suffix,powerphoto.org,ssid
@@ -17716,6 +17904,7 @@ host-suffix,propertyguru.com,ssid
 host-suffix,propertysex.com,ssid
 host-suffix,proporn.com,ssid
 host-suffix,proptiger.com,ssid
+host-suffix,proquest.com,ssid
 host-suffix,pros.ee,ssid
 host-suffix,prosciana.com,ssid
 host-suffix,prosiben.de,ssid
@@ -17743,6 +17932,7 @@ host-suffix,proxytunnel.net,ssid
 host-suffix,proxz.com,ssid
 host-suffix,proyectoclubes.com,ssid
 host-suffix,prozz.net,ssid
+host-suffix,prts.plus,ssid
 host-suffix,prvbank.ru,ssid
 host-suffix,psb-ocenka.ru,ssid
 host-suffix,psb.ru,ssid
@@ -17956,6 +18146,7 @@ host-suffix,qianglie.com,ssid
 host-suffix,qiangwaikan.com,ssid
 host-suffix,qiangyou.org,ssid
 host-suffix,qianmo.tw,ssid
+host-suffix,qiao-cn.com,ssid
 host-suffix,qidian.ca,ssid
 host-suffix,qienkuen.org,ssid
 host-suffix,qinav.com,ssid
@@ -18090,6 +18281,7 @@ host-suffix,qtweeter.com,ssid
 host-suffix,quad9.net,ssid
 host-suffix,quakemachinex.com,ssid
 host-suffix,quannengshen.org,ssid
+host-suffix,quantil.com,ssid
 host-suffix,questionablequesting.com,ssid
 host-suffix,quickiepage.com,ssid
 host-suffix,quicktake.video,ssid
@@ -18178,6 +18370,7 @@ host-suffix,rapidssl.com,ssid
 host-suffix,rapidvpn.com,ssid
 host-suffix,rarbg.is,ssid
 host-suffix,rarbg.me,ssid
+host-suffix,rarbg.to,ssid
 host-suffix,rarbgaccess.org,ssid
 host-suffix,rarbgaccessed.org,ssid
 host-suffix,rarbgget.org,ssid
@@ -18616,6 +18809,7 @@ host-suffix,rrtis.com,ssid
 host-suffix,rs1024.com,ssid
 host-suffix,rs2022.com,ssid
 host-suffix,rsb.ru,ssid
+host-suffix,rsc.org,ssid
 host-suffix,rsdlmonitor.com,ssid
 host-suffix,rsf-chinese.org,ssid
 host-suffix,rsf.org,ssid
@@ -18770,6 +18964,7 @@ host-suffix,safeliner.tech,ssid
 host-suffix,safepal.com,ssid
 host-suffix,safervpn.com,ssid
 host-suffix,sage-observability.tech,ssid
+host-suffix,sagepub.com,ssid
 host-suffix,sagernet.org,ssid
 host-suffix,saintyculture.com,ssid
 host-suffix,saiq.me,ssid
@@ -18885,10 +19080,12 @@ host-suffix,schwab.com,ssid
 host-suffix,schwabassetmanagement.com,ssid
 host-suffix,schwabcdn.com,ssid
 host-suffix,schwabplan.com,ssid
+host-suffix,sci-hub.ee,ssid
 host-suffix,sci-hub.se,ssid
 host-suffix,sci-hub.st,ssid
 host-suffix,science.com,ssid
 host-suffix,science.org,ssid
+host-suffix,sciencedirect.com,ssid
 host-suffix,sciencedirectassets.com,ssid
 host-suffix,sciencemag.org,ssid
 host-suffix,sciencenets.com,ssid
@@ -18902,6 +19099,7 @@ host-suffix,scmp.com,ssid
 host-suffix,scmpchinese.com,ssid
 host-suffix,scnsrc.me,ssid
 host-suffix,scolle.net,ssid
+host-suffix,scopus.com,ssid
 host-suffix,scoreclassics.com,ssid
 host-suffix,scorediscounts.club,ssid
 host-suffix,scoregroup.com,ssid
@@ -18942,6 +19140,7 @@ host-suffix,secretgarden.no,ssid
 host-suffix,secretsline.biz,ssid
 host-suffix,secretubes.com,ssid
 host-suffix,sectigo.com,ssid
+host-suffix,sectigochina.com,ssid
 host-suffix,secure-paypal.info,ssid
 host-suffix,securepaypal.info,ssid
 host-suffix,secureservercdn.net,ssid
@@ -19443,6 +19642,7 @@ host-suffix,shopee.sg,ssid
 host-suffix,shopee.tw,ssid
 host-suffix,shopee.vn,ssid
 host-suffix,shopeemobile.com,ssid
+host-suffix,shopeesz.com,ssid
 host-suffix,shopibay.net,ssid
 host-suffix,shopify.com,ssid
 host-suffix,shopify.dev,ssid
@@ -19577,12 +19777,14 @@ host-suffix,shwchurch3.com,ssid
 host-suffix,shwebank.com,ssid
 host-suffix,shymysex.com,ssid
 host-suffix,shywifeswap.com,ssid
+host-suffix,siam.org,ssid
 host-suffix,sibreal.org,ssid
 host-suffix,sibsoc.ru,ssid
 host-suffix,siddharthasintent.org,ssid
 host-suffix,sidelinesnews.com,ssid
 host-suffix,sidelinessportseatery.com,ssid
 host-suffix,sierrafriendsoftibet.org,ssid
+host-suffix,sifangclub.com,ssid
 host-suffix,sigcomm.org,ssid
 host-suffix,sigmoidoscopeexam.com,ssid
 host-suffix,signalprocessingsociety.org,ssid
@@ -19935,6 +20137,7 @@ host-suffix,spiceworksstatic.com,ssid
 host-suffix,spicybigtits.com,ssid
 host-suffix,spideroak.com,ssid
 host-suffix,spiderpool.com,ssid
+host-suffix,spiedigitallibrary.org,ssid
 host-suffix,spike.com,ssid
 host-suffix,spiritofecstasy.com,ssid
 host-suffix,spizoo.com,ssid
@@ -19949,6 +20152,8 @@ host-suffix,spreaker.com,ssid
 host-suffix,spring.io,ssid
 host-suffix,spring.net,ssid
 host-suffix,spring4u.info,ssid
+host-suffix,springer.com,ssid
+host-suffix,springerlink.com,ssid
 host-suffix,springernature.com,ssid
 host-suffix,springwood.me,ssid
 host-suffix,sproutcore.com,ssid
@@ -20180,6 +20385,7 @@ host-suffix,stc-server.com,ssid
 host-suffix,stealthex.io,ssid
 host-suffix,steamladder.com,ssid
 host-suffix,steamofporn.com,ssid
+host-suffix,steampp.net,ssid
 host-suffix,steamygamer.com,ssid
 host-suffix,steel-storm.com,ssid
 host-suffix,steemit.com,ssid
@@ -20620,6 +20826,7 @@ host-suffix,taknai.com,ssid
 host-suffix,takporn.com,ssid
 host-suffix,talentlens.com,ssid
 host-suffix,taleofthenight.com,ssid
+host-suffix,talk853.com,ssid
 host-suffix,talkatone.com,ssid
 host-suffix,talkboxapp.com,ssid
 host-suffix,talkcc.com,ssid
@@ -20628,10 +20835,12 @@ host-suffix,talksport.com,ssid
 host-suffix,tamiaode.tk,ssid
 host-suffix,tamilsexvideos.cc,ssid
 host-suffix,tanc.org,ssid
+host-suffix,tandfonline.com,ssid
 host-suffix,tanflix.com,ssid
 host-suffix,tangben.com,ssid
 host-suffix,tangren.us,ssid
 host-suffix,tanks.gg,ssid
+host-suffix,tantaly.com,ssid
 host-suffix,taoil-cn.sbs,ssid
 host-suffix,taoism.net,ssid
 host-suffix,taolun.info,ssid
@@ -20806,6 +21015,7 @@ host-suffix,tgutube.com,ssid
 host-suffix,thai-xxx.com,ssid
 host-suffix,thai69.com,ssid
 host-suffix,thaichix.com,ssid
+host-suffix,thaicn.com,ssid
 host-suffix,thaicuties.com,ssid
 host-suffix,thaigirls.net,ssid
 host-suffix,thaigirls100.net,ssid
@@ -20938,6 +21148,7 @@ host-suffix,thetrackernetwork.com,ssid
 host-suffix,thetranny.com,ssid
 host-suffix,thetread.com,ssid
 host-suffix,thetrotskymovie.com,ssid
+host-suffix,thetype.cloud,ssid
 host-suffix,thetype.com,ssid
 host-suffix,theverge.com,ssid
 host-suffix,thevirtualsexreview.com,ssid
@@ -20989,6 +21200,7 @@ host-suffix,thuhole.com,ssid
 host-suffix,thumbnailseries.com,ssid
 host-suffix,thywords.com,ssid
 host-suffix,thz7.net,ssid
+host-suffix,thzu.cc,ssid
 host-suffix,tiananmenduizhi.com,ssid
 host-suffix,tiananmenmother.org,ssid
 host-suffix,tiananmenuniv.com,ssid
@@ -21103,7 +21315,11 @@ host-suffix,tiendabestbuy.com,ssid
 host-suffix,tiffany-towers.com,ssid
 host-suffix,tig-ol-bitties.live,ssid
 host-suffix,tigerbbs.cn,ssid
+host-suffix,tigerbbs.com,ssid
+host-suffix,tigerbrokers.com,ssid
+host-suffix,tigerbrokers.net,ssid
 host-suffix,tigerbrokers.nz,ssid
+host-suffix,tigerfintech.com,ssid
 host-suffix,tigervpn.com,ssid
 host-suffix,timdir.com,ssid
 host-suffix,time-messenger.ru,ssid
@@ -21159,6 +21375,7 @@ host-suffix,tkcs-collins.com,ssid
 host-suffix,tksex.com,ssid
 host-suffix,tktube.com,ssid
 host-suffix,tl.gd,ssid
+host-suffix,tl88.net,ssid
 host-suffix,tmagazine.com,ssid
 host-suffix,tmdfish.com,ssid
 host-suffix,tmei-taoyuan.com,ssid
@@ -22077,6 +22294,7 @@ host-suffix,ucanews.com,ssid
 host-suffix,ucdc1998.org,ssid
 host-suffix,uchicago.edu,ssid
 host-suffix,ucla.edu,ssid
+host-suffix,udacity.com,ssid
 host-suffix,udemy.com,ssid
 host-suffix,udemycdn.com,ssid
 host-suffix,uderzo.it,ssid
@@ -22121,6 +22339,7 @@ host-suffix,umbank.ru,ssid
 host-suffix,umblr.com,ssid
 host-suffix,umich.edu,ssid
 host-suffix,umsoplaneta.com,ssid
+host-suffix,un.org,ssid
 host-suffix,unblock-us.com,ssid
 host-suffix,unblockdmm.com,ssid
 host-suffix,unblocker.yt,ssid
@@ -23049,6 +23268,7 @@ host-suffix,wbmotivator.ru,ssid
 host-suffix,wbpay.ru,ssid
 host-suffix,wbr.by,ssid
 host-suffix,wbrep.ru,ssid
+host-suffix,wbrks.com,ssid
 host-suffix,wbstatic.net,ssid
 host-suffix,wbstatic.ru,ssid
 host-suffix,wbtek.ru,ssid
@@ -23061,6 +23281,7 @@ host-suffix,wdfiles.com,ssid
 host-suffix,weareebay.com,ssid
 host-suffix,wearehairy.com,ssid
 host-suffix,wearn.com,ssid
+host-suffix,weather.com,ssid
 host-suffix,weav.xyz,ssid
 host-suffix,web2project.net,ssid
 host-suffix,web3modal.org,ssid
@@ -23078,6 +23299,7 @@ host-suffix,webgirlsonline.net,ssid
 host-suffix,webjb.org,ssid
 host-suffix,weblagu.com,ssid
 host-suffix,webmoneyinfo.com,ssid
+host-suffix,webofknowledge.com,ssid
 host-suffix,webofscience.com,ssid
 host-suffix,webpack.de,ssid
 host-suffix,webrush.net,ssid
@@ -23125,6 +23347,7 @@ host-suffix,wen21.xyz,ssid
 host-suffix,wengewang.com,ssid
 host-suffix,wengewang.org,ssid
 host-suffix,wenhui.ch,ssid
+host-suffix,wenweipo.com,ssid
 host-suffix,wenxuecity.com,ssid
 host-suffix,wenyunchao.com,ssid
 host-suffix,wenzhao.ca,ssid
@@ -23133,6 +23356,7 @@ host-suffix,westernshugdensociety.org,ssid
 host-suffix,westernunion.ru,ssid
 host-suffix,westernwolves.com,ssid
 host-suffix,westkit.net,ssid
+host-suffix,westlaw.com,ssid
 host-suffix,westpoint.edu,ssid
 host-suffix,wet-ass-pussy.com,ssid
 host-suffix,wetandpuffy.com,ssid
@@ -23281,6 +23505,7 @@ host-suffix,wildeberris.ru,ssid
 host-suffix,wildfanny.com,ssid
 host-suffix,wildfreevideos.com,ssid
 host-suffix,wildxxxhardcore.com,ssid
+host-suffix,wiley.com,ssid
 host-suffix,wiliberes.ru,ssid
 host-suffix,willberiess.ru,ssid
 host-suffix,willberis.ru,ssid
@@ -23381,6 +23606,7 @@ host-suffix,worldjournal.com,ssid
 host-suffix,worldofslaves.io,ssid
 host-suffix,worldpopulationreview.com,ssid
 host-suffix,worldpornvideos.com,ssid
+host-suffix,worldscientific.com,ssid
 host-suffix,worldsex.com,ssid
 host-suffix,worldvpn.net,ssid
 host-suffix,wow-life.net,ssid
@@ -23418,6 +23644,7 @@ host-suffix,wtfpeople.com,ssid
 host-suffix,wto.org,ssid
 host-suffix,wufafangwen.com,ssid
 host-suffix,wuguoguang.com,ssid
+host-suffix,wujie.net,ssid
 host-suffix,wujieliulan.com,ssid
 host-suffix,wukangrui.net,ssid
 host-suffix,wunderground.com,ssid
@@ -23884,9 +24111,11 @@ host-suffix,xiaod.in,ssid
 host-suffix,xiaofu.me,ssid
 host-suffix,xiaogirls.com,ssid
 host-suffix,xiaohexie.com,ssid
+host-suffix,xiaohu8.com,ssid
 host-suffix,xiaolan.me,ssid
 host-suffix,xiaoma.org,ssid
 host-suffix,xiaomi.eu,ssid
+host-suffix,xiaomiflash.com,ssid
 host-suffix,xiaoou.io,ssid
 host-suffix,xiaoou.tv,ssid
 host-suffix,xiaoshuobb.life,ssid
@@ -23965,6 +24194,7 @@ host-suffix,xn--202-4g6em5t.com,ssid
 host-suffix,xn--203-4g6em5t.com,ssid
 host-suffix,xn--204-4g6em5t.com,ssid
 host-suffix,xn--205-4g6em5t.com,ssid
+host-suffix,xn--2vxsp6vi4j.com,ssid
 host-suffix,xn--3et96bj49ahpq.com,ssid
 host-suffix,xn--4gq171p.com,ssid
 host-suffix,xn--4vq475g.com,ssid
@@ -24022,6 +24252,7 @@ host-suffix,xn--q41am8x.com,ssid
 host-suffix,xn--qoq462m.com,ssid
 host-suffix,xn--r8jwklh769h2mc880dk1o431a.com,ssid
 host-suffix,xn--r8jwklh769hk43amcfoyl3z3a.com,ssid
+host-suffix,xn--sgt856gbjl.cc,ssid
 host-suffix,xn--sjqr38j.com,ssid
 host-suffix,xn--tkry91n.com,ssid
 host-suffix,xn--u2u927b.com,ssid
@@ -24433,6 +24664,7 @@ host-suffix,yamoon.club,ssid
 host-suffix,yanghengjun.com,ssid
 host-suffix,yangjianli.com,ssid
 host-suffix,yangzhi.org,ssid
+host-suffix,yantaqu.com,ssid
 host-suffix,yaohubaba.com,ssid
 host-suffix,yaoimangaonline.com,ssid
 host-suffix,yaoiotaku.com,ssid
@@ -24459,6 +24691,7 @@ host-suffix,yepporn.com,ssid
 host-suffix,yes-news.com,ssid
 host-suffix,yes.xxx,ssid
 host-suffix,yesasia.com,ssid
+host-suffix,yeshen.com,ssid
 host-suffix,yespornfree.com,ssid
 host-suffix,yespornplease.com,ssid
 host-suffix,yespornpleasexxx.com,ssid
@@ -24828,6 +25061,7 @@ host-suffix,zhenlibu.info,ssid
 host-suffix,zhenlibu1984.com,ssid
 host-suffix,zhenxiang.biz,ssid
 host-suffix,zhijianfengyi.cn,ssid
+host-suffix,zhijianfengyi.com,ssid
 host-suffix,zhimeishe888.com,ssid
 host-suffix,zhinengluyou.com,ssid
 host-suffix,zhizhu.top,ssid
@@ -25155,6 +25389,7 @@ host-suffix,mil,ssid
 host-suffix,mini,ssid
 host-suffix,mit,ssid
 host-suffix,mn,ssid
+host-suffix,ms,ssid
 host-suffix,mx,ssid
 host-suffix,my,ssid
 host-suffix,network,ssid

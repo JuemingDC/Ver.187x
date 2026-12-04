@@ -1,11 +1,11 @@
 # Name: media
-# Updated: 2026-12-03 23:50:03 UTC
+# Updated: 2026-12-03 23:58:47 UTC
 # Converted by: chance
 # Source Authors: ACL4SSR, Centralmatrix3, DustinWin, MetaCubeX, Sukka, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/GlobalMedia.list ; https://raw.githubusercontent.com/DustinWin/ruleset_geodata/sing-box-ruleset/media.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-communication.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-companies.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-dev.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-entertainment.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-netdisk-!cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-password-management.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-social-media-!cn.json ; https://ruleset.skk.moe/List/ip/stream.conf ; https://ruleset.skk.moe/List/non_ip/stream.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 6559
+# Rules: 6598
 # Managed by: Ver.187x Rule Aggregator
 
 host,cdn.globalsigncdn.com.cdn.cloudflare.net,ssid
@@ -152,6 +152,9 @@ host,qualcomm.sc.omtrdc.net,ssid
 host,refresh-bkg.activation-v2.kaspersky.com,ssid
 host,report.ap.yandex-net.ru,ssid
 host,robloxcorp.s.llnwi.net,ssid
+host,roovza.inapps.appsflyersdk.com,ssid
+host,roovza.launches.appsflyersdk.com,ssid
+host,roovza.skadsdk.appsflyersdk.com,ssid
 host,s00.upd.kaspersky.com,ssid
 host,s01.upd.kaspersky.com,ssid
 host,s02.upd.kaspersky.com,ssid
@@ -396,7 +399,6 @@ host,images-fe.ssl-images-amazon.com,ssid
 host,images-na.ssl-images-amazon.com,ssid
 host,incoming-telemetry.thunderbird.net,ssid
 host,informer.yandex.ru,ssid
-host,intl.iqiyi.com,ssid
 host,itvpnpmobile-a.akamaihd.net,ssid
 host,kktv-theater.kk.stream,ssid
 host,kp-config-smart-tv.akamaized.net,ssid
@@ -433,6 +435,8 @@ host,origin-a.akamaihd.net,ssid
 host,osu.ppy.sh,ssid
 host,p-bstarstatic.akamaized.net,ssid
 host,p.bstarstatic.com,ssid
+host,p16-tiktok-dm-sticker-sign-sg.ibyteimg.com,ssid
+host,p16-tiktokcdn-com.akamaized.net,ssid
 host,pixel.rustore.ru,ssid
 host,pixel.yandex.com,ssid
 host,players.brightcove.net,ssid
@@ -445,6 +449,7 @@ host,r0.mail.ru,ssid
 host,r0.mradx.net,ssid
 host,r1.mail.ru,ssid
 host,reklama.mail.ru,ssid
+host,roovza-launches.appsflyersdk.com,ssid
 host,rs.mail.ru,ssid
 host,rtm.tnt-ea.com,ssid
 host,s3-ap-southeast-1.amazonaws.com,ssid
@@ -638,6 +643,8 @@ host-suffix,perf.cloud.unity3d.com,ssid
 host-suffix,s-bid.rmp.rakuten.com,ssid
 host-suffix,theater-kktv.cdn.hinet.net,ssid
 host-suffix,tidal-cms.s3.amazonaws.com,ssid
+host-suffix,tiktokcdn.com.akamaized.net,ssid
+host-suffix,tiktokv.com.edgekey.net,ssid
 host-suffix,1010.com.hk,ssid
 host-suffix,2gis.com.cy,ssid
 host-suffix,4gamers.com.tw,ssid
@@ -891,6 +898,7 @@ host-suffix,interactivebrokers.com.hk,ssid
 host-suffix,interactivebrokers.com.sg,ssid
 host-suffix,intl-rcd.iqiyi.com,ssid
 host-suffix,intl-subscription.iqiyi.com,ssid
+host-suffix,intl.iqiyi.com,ssid
 host-suffix,intuit.co.uk,ssid
 host-suffix,intuit.com.au,ssid
 host-suffix,ird.co.jp,ssid
@@ -1934,6 +1942,7 @@ host-suffix,bget.ru,ssid
 host-suffix,bgm.tv,ssid
 host-suffix,bigbeans.solutions,ssid
 host-suffix,biggggg.com,ssid
+host-suffix,bilibili.tv,ssid
 host-suffix,biliintl.com,ssid
 host-suffix,bim-360.com,ssid
 host-suffix,bim360.com,ssid
@@ -2043,6 +2052,7 @@ host-suffix,bwh88.net,ssid
 host-suffix,bwh89.net,ssid
 host-suffix,bwhstatus.com,ssid
 host-suffix,bystys.tech,ssid
+host-suffix,bytedapm.com,ssid
 host-suffix,byteoversea.com,ssid
 host-suffix,c-ij.com,ssid
 host-suffix,c4assets.com,ssid
@@ -3797,6 +3807,7 @@ host-suffix,ip73.com,ssid
 host-suffix,ipleadership.org,ssid
 host-suffix,iprad-ryoma.com,ssid
 host-suffix,ipstatp.com,ssid
+host-suffix,iq.com,ssid
 host-suffix,iskoot.com,ssid
 host-suffix,isomorphiclabs.com,ssid
 host-suffix,istorytell.com,ssid
@@ -4403,6 +4414,8 @@ host-suffix,mudbox3d.com,ssid
 host-suffix,mudvod.tv,ssid
 host-suffix,multifon.ru,ssid
 host-suffix,multiplydiversity.com,ssid
+host-suffix,muscdn.com,ssid
+host-suffix,musical.ly,ssid
 host-suffix,musixmatch.com,ssid
 host-suffix,muumuu-domain.com,ssid
 host-suffix,muvluv-girls-garden.com,ssid
@@ -5708,7 +5721,28 @@ host-suffix,tiberiumalliances.com,ssid
 host-suffix,tiburon.com,ssid
 host-suffix,tidal.com,ssid
 host-suffix,tidalhifi.com,ssid
+host-suffix,tik-tokapi.com,ssid
+host-suffix,tiktok-minis.com,ssid
+host-suffix,tiktok-row.net,ssid
+host-suffix,tiktok.com,ssid
 host-suffix,tiktok.us,ssid
+host-suffix,tiktokcdn-eu.com,ssid
+host-suffix,tiktokcdn-us.com,ssid
+host-suffix,tiktokcdn.com,ssid
+host-suffix,tiktokd.net,ssid
+host-suffix,tiktokd.org,ssid
+host-suffix,tiktokeu-cdn.com,ssid
+host-suffix,tiktokglobalshopv.com,ssid
+host-suffix,tiktokminis.us,ssid
+host-suffix,tiktokrow-cdn.com,ssid
+host-suffix,tiktokshop.com,ssid
+host-suffix,tiktokstaticb.com,ssid
+host-suffix,tiktokv.com,ssid
+host-suffix,tiktokv.eu,ssid
+host-suffix,tiktokv.us,ssid
+host-suffix,tiktokvapp.com,ssid
+host-suffix,tiktokw.eu,ssid
+host-suffix,tiktokw.us,ssid
 host-suffix,tilda.cc,ssid
 host-suffix,tilda.ru,ssid
 host-suffix,tilda.ws,ssid
@@ -5767,7 +5801,11 @@ host-suffix,trydesign.com,ssid
 host-suffix,tsi.ai,ssid
 host-suffix,tspline.com,ssid
 host-suffix,tsplines.com,ssid
+host-suffix,ttcdn-us.com,ssid
+host-suffix,ttlivecdn.com,ssid
+host-suffix,ttoverseaus.net,ssid
 host-suffix,ttvnw.net,ssid
+host-suffix,ttwstatic.com,ssid
 host-suffix,tube8.com,ssid
 host-suffix,tube8.fr,ssid
 host-suffix,turbo.com,ssid
@@ -6110,6 +6148,7 @@ host-suffix,webflow.io,ssid
 host-suffix,webhosting.com,ssid
 host-suffix,weblate.org,ssid
 host-suffix,webmademovies.org,ssid
+host-suffix,webnovel.com,ssid
 host-suffix,webpass.net,ssid
 host-suffix,website-files.com,ssid
 host-suffix,webtoons.com,ssid

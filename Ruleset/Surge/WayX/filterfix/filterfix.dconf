@@ -1,11 +1,11 @@
 # Name: filterfix
-# Updated: 2026-11-25 07:01:01 UTC
+# Updated: 2026-12-03 23:58:47 UTC
 # Converted by: chance
 # Source Authors: 奶思 / fmz200
 # Category: Ver.187x
 # Sources: https://github.com/fmz200/wool_scripts/raw/main/QuantumultX/filter/filterFix.list
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 63
+# Rules: 60
 # Managed by: Ver.187x Rule Aggregator
 
 # #!name=分流修正
@@ -58,7 +58,6 @@
 # Include this file in the profile [Rule] section with #!include.
 # PROXY must refer to an existing proxy or policy group in that profile.
 [Rule]
-DOMAIN,ad.12306.cn,DIRECT
 DOMAIN-KEYWORD,anti-ad.net,DIRECT
 DOMAIN,log.mmstat.com,DIRECT
 DOMAIN,sycm.mmstat.com,DIRECT
@@ -94,7 +93,6 @@ DOMAIN-KEYWORD,weather-edge.apple.com,DIRECT
 DOMAIN-KEYWORD,weather-adge.apple.com,DIRECT
 DOMAIN-SUFFIX,weather-data.apple.com,DIRECT
 DOMAIN-SUFFIX,weather-map.apple.com,DIRECT
-DOMAIN-SUFFIX,weather-analytics-events.apple.com,DIRECT
 DOMAIN-KEYWORD,buy.itunes.apple.com,DIRECT
 DOMAIN-KEYWORD,icloud.com,DIRECT
 DOMAIN-KEYWORD,api.smoot.apple.com,DIRECT
@@ -114,7 +112,6 @@ DOMAIN,analytics.strava.com,DIRECT
 DOMAIN,fairplay.l.qq.com,DIRECT
 DOMAIN,livew.l.qq.com,DIRECT
 DOMAIN,vd.l.qq.com,DIRECT
-DOMAIN,vi.l.qq.com,DIRECT
 DOMAIN,msg.umeng.com,DIRECT
 DOMAIN,msg.umengcloud.com,DIRECT
 DOMAIN-KEYWORD,aw-s.tripcdn.com,DIRECT
