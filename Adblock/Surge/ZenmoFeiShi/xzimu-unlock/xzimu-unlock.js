@@ -1467,7 +1467,7 @@
                 synthetic = true;
                 payload = value.response;
             }
-            else if (config.phase === 'echo')
+            else if (config.phase === 'echo' && (true))
                 synthetic = true;
             const out = message(payload, synthetic);
             if (synthetic) {

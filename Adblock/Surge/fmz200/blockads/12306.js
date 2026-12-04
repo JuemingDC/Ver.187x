@@ -1340,7 +1340,7 @@
                 synthetic = true;
                 payload = value.response;
             }
-            else
+            else if ((true))
                 synthetic = true;
             const out = message(payload, synthetic);
             if (synthetic) {

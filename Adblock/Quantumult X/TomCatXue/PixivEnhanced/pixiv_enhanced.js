@@ -4390,8 +4390,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                 synthetic = true;
                 payload = value.response;
             }
-            else
-                ;
+            else if (config.phase === 'echo' && (value && typeof value === 'object' && (own(value, 'status') || own(value, 'statusCode'))))
+                synthetic = true;
             const out = message(payload, synthetic);
             if (synthetic) {
                 {

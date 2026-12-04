@@ -3503,7 +3503,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                 synthetic = true;
                 payload = value.response;
             }
-            else
+            else if ((true))
                 synthetic = true;
             const out = message(payload, synthetic);
             if (synthetic) {
