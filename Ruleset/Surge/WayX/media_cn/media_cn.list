@@ -1,26 +1,18 @@
 # Name: media_cn
-# Updated: 2026-12-03 23:58:47 UTC
+# Updated: 2026-12-04 08:58:41 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, MetaCubeX, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaMedia.list ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-ai-cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-collaborate-cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-companies.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-dev-cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-dev.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-documents-cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-entertainment-cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-entertainment.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-netdisk-cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-social-media-cn.json
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 1459
+# Rules: 1417
 # Managed by: Ver.187x Rule Aggregator
 
 DOMAIN,aqqmusic.tc.qq.com
-DOMAIN,intel-cache.m.iqiyi.com
-DOMAIN,intel-cache.video.iqiyi.com
 DOMAIN,ai.zhaomi.cn
-DOMAIN,apiintl.biliapi.net
-DOMAIN,apilog-web.acfun.cn
 DOMAIN,cueme-api.quark.cn
 DOMAIN,end-api.shallow.ink
 DOMAIN,end.shallow.ink
-DOMAIN,log3-applog-hl.fqnovel.com
-DOMAIN,log3-applog.fqnovel.com
-DOMAIN,log5-applog-hl.fqnovel.com
-DOMAIN,log5-applog.fqnovel.com
 DOMAIN,p1-juejin.byteimg.com
 DOMAIN,p2-juejin.byteimg.com
 DOMAIN,p3-ad-sign.byteimg.com
@@ -35,19 +27,10 @@ DOMAIN,p7-juejin.byteimg.com
 DOMAIN,p8-juejin.byteimg.com
 DOMAIN,p9-ad-sign.byteimg.com
 DOMAIN,p9-juejin.byteimg.com
-DOMAIN,rtlog3-applog-hl.fqnovel.com
-DOMAIN,rtlog3-applog.fqnovel.com
-DOMAIN,rtlog5-applog-hl.fqnovel.com
-DOMAIN,rtlog5-applog.fqnovel.com
 DOMAIN,upos-hz-mirrorakam.akamaized.net
-DOMAIN,wlog.kuaishou.com
 DOMAIN,ykimg.alicdn.com
 DOMAIN-SUFFIX,music.163.com.163jiasu.com
-DOMAIN-SUFFIX,statis.api.3g.youku.com
-DOMAIN-SUFFIX,inter.ptqy.gitv.tv
 DOMAIN-SUFFIX,music.tc.qq.com
-DOMAIN-SUFFIX,s-adashx.ut.youku.com
-DOMAIN-SUFFIX,v6-adashx.ut.youku.com
 DOMAIN-SUFFIX,37.com.cn
 DOMAIN-SUFFIX,aliwx.com.cn
 DOMAIN-SUFFIX,arknights.com.cn
@@ -70,7 +53,6 @@ DOMAIN-SUFFIX,hunyuan.tencent.com
 DOMAIN-SUFFIX,hypergryph.com.cn
 DOMAIN-SUFFIX,hz.netease.com
 DOMAIN-SUFFIX,ign.com.cn
-DOMAIN-SUFFIX,inter.iqiyi.com
 DOMAIN-SUFFIX,jvcsmart.com.cn
 DOMAIN-SUFFIX,kg.qq.com
 DOMAIN-SUFFIX,linyaps.org.cn
@@ -351,7 +333,6 @@ DOMAIN-SUFFIX,bisheng.cn
 DOMAIN-SUFFIX,bishengcompiler.cn
 DOMAIN-SUFFIX,blogjava.net
 DOMAIN-SUFFIX,book118.com
-DOMAIN-SUFFIX,boxdouyin.com
 DOMAIN-SUFFIX,brawlstars.cn
 DOMAIN-SUFFIX,bsbsb.top
 DOMAIN-SUFFIX,building.fun
@@ -475,18 +456,6 @@ DOMAIN-SUFFIX,doubaoapps.com
 DOMAIN-SUFFIX,doubaocdn.com
 DOMAIN-SUFFIX,douding.cn
 DOMAIN-SUFFIX,doudou.com
-DOMAIN-SUFFIX,douyin.com
-DOMAIN-SUFFIX,douyinact.com
-DOMAIN-SUFFIX,douyinact.net
-DOMAIN-SUFFIX,douyincdn.com
-DOMAIN-SUFFIX,douyinec.com
-DOMAIN-SUFFIX,douyinfe.com
-DOMAIN-SUFFIX,douyinliving.com
-DOMAIN-SUFFIX,douyinmusicpromotion.com
-DOMAIN-SUFFIX,douyinpay.com
-DOMAIN-SUFFIX,douyinpic.com
-DOMAIN-SUFFIX,douyinstatic.com
-DOMAIN-SUFFIX,douyinvod.com
 DOMAIN-SUFFIX,douyu.com
 DOMAIN-SUFFIX,douyu.tv
 DOMAIN-SUFFIX,douyucdn.cn
@@ -729,12 +698,6 @@ DOMAIN-SUFFIX,hzdtv.tv
 DOMAIN-SUFFIX,hzman.net
 DOMAIN-SUFFIX,i3839.com
 DOMAIN-SUFFIX,ibidian.com
-DOMAIN-SUFFIX,idouyinliving.com
-DOMAIN-SUFFIX,idouyinpic.com
-DOMAIN-SUFFIX,idouyinstatic.com
-DOMAIN-SUFFIX,idouyinvod.com
-DOMAIN-SUFFIX,iesdouyin.com
-DOMAIN-SUFFIX,iesdouyin.net
 DOMAIN-SUFFIX,ieshuodong.cn
 DOMAIN-SUFFIX,ieshuodong.net
 DOMAIN-SUFFIX,igetget.cn
@@ -1002,7 +965,6 @@ DOMAIN-SUFFIX,octavedge.com
 DOMAIN-SUFFIX,oend.net
 DOMAIN-SUFFIX,okjike.com
 DOMAIN-SUFFIX,okjk.co
-DOMAIN-SUFFIX,open-douyin.com
 DOMAIN-SUFFIX,openkylin.top
 DOMAIN-SUFFIX,openmidas.com
 DOMAIN-SUFFIX,openvela.com
@@ -1431,8 +1393,6 @@ DOMAIN-WILDCARD,?*-mihayo.akamaized.net
 DOMAIN-KEYWORD,douyin
 IP-CIDR,101.71.154.241/32,no-resolve
 IP-CIDR,103.126.92.132/31,no-resolve
-IP-CIDR,103.126.92.132/32,no-resolve
-IP-CIDR,103.126.92.133/32,no-resolve
 IP-CIDR,103.44.56.0/22,no-resolve
 IP-CIDR,106.11.0.0/16,no-resolve
 IP-CIDR,112.13.119.17/32,no-resolve
@@ -1450,8 +1410,6 @@ IP-CIDR,182.92.170.253/32,no-resolve
 IP-CIDR,193.112.159.225/32,no-resolve
 IP-CIDR,223.119.62.224/28,no-resolve
 IP-CIDR,223.252.199.66/31,no-resolve
-IP-CIDR,223.252.199.66/32,no-resolve
-IP-CIDR,223.252.199.67/32,no-resolve
 IP-CIDR,23.40.241.251/32,no-resolve
 IP-CIDR,23.40.242.10/32,no-resolve
 IP-CIDR,39.105.175.128/32,no-resolve

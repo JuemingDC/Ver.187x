@@ -1,26 +1,18 @@
 # Name: media_cn
-# Updated: 2026-12-03 23:58:47 UTC
+# Updated: 2026-12-04 08:58:41 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, MetaCubeX, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaMedia.list ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-ai-cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-collaborate-cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-companies.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-dev-cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-dev.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-documents-cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-entertainment-cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-entertainment.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-netdisk-cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-social-media-cn.json
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 1459
+# Rules: 1417
 # Managed by: Ver.187x Rule Aggregator
 
 host,aqqmusic.tc.qq.com,direct
-host,intel-cache.m.iqiyi.com,direct
-host,intel-cache.video.iqiyi.com,direct
 host,ai.zhaomi.cn,direct
-host,apiintl.biliapi.net,direct
-host,apilog-web.acfun.cn,direct
 host,cueme-api.quark.cn,direct
 host,end-api.shallow.ink,direct
 host,end.shallow.ink,direct
-host,log3-applog-hl.fqnovel.com,direct
-host,log3-applog.fqnovel.com,direct
-host,log5-applog-hl.fqnovel.com,direct
-host,log5-applog.fqnovel.com,direct
 host,p1-juejin.byteimg.com,direct
 host,p2-juejin.byteimg.com,direct
 host,p3-ad-sign.byteimg.com,direct
@@ -35,19 +27,10 @@ host,p7-juejin.byteimg.com,direct
 host,p8-juejin.byteimg.com,direct
 host,p9-ad-sign.byteimg.com,direct
 host,p9-juejin.byteimg.com,direct
-host,rtlog3-applog-hl.fqnovel.com,direct
-host,rtlog3-applog.fqnovel.com,direct
-host,rtlog5-applog-hl.fqnovel.com,direct
-host,rtlog5-applog.fqnovel.com,direct
 host,upos-hz-mirrorakam.akamaized.net,direct
-host,wlog.kuaishou.com,direct
 host,ykimg.alicdn.com,direct
 host-suffix,music.163.com.163jiasu.com,direct
-host-suffix,statis.api.3g.youku.com,direct
-host-suffix,inter.ptqy.gitv.tv,direct
 host-suffix,music.tc.qq.com,direct
-host-suffix,s-adashx.ut.youku.com,direct
-host-suffix,v6-adashx.ut.youku.com,direct
 host-suffix,37.com.cn,direct
 host-suffix,aliwx.com.cn,direct
 host-suffix,arknights.com.cn,direct
@@ -70,7 +53,6 @@ host-suffix,hunyuan.tencent.com,direct
 host-suffix,hypergryph.com.cn,direct
 host-suffix,hz.netease.com,direct
 host-suffix,ign.com.cn,direct
-host-suffix,inter.iqiyi.com,direct
 host-suffix,jvcsmart.com.cn,direct
 host-suffix,kg.qq.com,direct
 host-suffix,linyaps.org.cn,direct
@@ -351,7 +333,6 @@ host-suffix,bisheng.cn,direct
 host-suffix,bishengcompiler.cn,direct
 host-suffix,blogjava.net,direct
 host-suffix,book118.com,direct
-host-suffix,boxdouyin.com,direct
 host-suffix,brawlstars.cn,direct
 host-suffix,bsbsb.top,direct
 host-suffix,building.fun,direct
@@ -475,18 +456,6 @@ host-suffix,doubaoapps.com,direct
 host-suffix,doubaocdn.com,direct
 host-suffix,douding.cn,direct
 host-suffix,doudou.com,direct
-host-suffix,douyin.com,direct
-host-suffix,douyinact.com,direct
-host-suffix,douyinact.net,direct
-host-suffix,douyincdn.com,direct
-host-suffix,douyinec.com,direct
-host-suffix,douyinfe.com,direct
-host-suffix,douyinliving.com,direct
-host-suffix,douyinmusicpromotion.com,direct
-host-suffix,douyinpay.com,direct
-host-suffix,douyinpic.com,direct
-host-suffix,douyinstatic.com,direct
-host-suffix,douyinvod.com,direct
 host-suffix,douyu.com,direct
 host-suffix,douyu.tv,direct
 host-suffix,douyucdn.cn,direct
@@ -729,12 +698,6 @@ host-suffix,hzdtv.tv,direct
 host-suffix,hzman.net,direct
 host-suffix,i3839.com,direct
 host-suffix,ibidian.com,direct
-host-suffix,idouyinliving.com,direct
-host-suffix,idouyinpic.com,direct
-host-suffix,idouyinstatic.com,direct
-host-suffix,idouyinvod.com,direct
-host-suffix,iesdouyin.com,direct
-host-suffix,iesdouyin.net,direct
 host-suffix,ieshuodong.cn,direct
 host-suffix,ieshuodong.net,direct
 host-suffix,igetget.cn,direct
@@ -1002,7 +965,6 @@ host-suffix,octavedge.com,direct
 host-suffix,oend.net,direct
 host-suffix,okjike.com,direct
 host-suffix,okjk.co,direct
-host-suffix,open-douyin.com,direct
 host-suffix,openkylin.top,direct
 host-suffix,openmidas.com,direct
 host-suffix,openvela.com,direct
@@ -1431,8 +1393,6 @@ host-wildcard,?*-mihayo.akamaized.net,direct
 host-keyword,douyin,direct
 ip-cidr,101.71.154.241/32,direct
 ip-cidr,103.126.92.132/31,direct
-ip-cidr,103.126.92.132/32,direct
-ip-cidr,103.126.92.133/32,direct
 ip-cidr,103.44.56.0/22,direct
 ip-cidr,106.11.0.0/16,direct
 ip-cidr,112.13.119.17/32,direct
@@ -1450,8 +1410,6 @@ ip-cidr,182.92.170.253/32,direct
 ip-cidr,193.112.159.225/32,direct
 ip-cidr,223.119.62.224/28,direct
 ip-cidr,223.252.199.66/31,direct
-ip-cidr,223.252.199.66/32,direct
-ip-cidr,223.252.199.67/32,direct
 ip-cidr,23.40.241.251/32,direct
 ip-cidr,23.40.242.10/32,direct
 ip-cidr,39.105.175.128/32,direct
