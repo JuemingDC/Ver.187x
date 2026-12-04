@@ -1,11 +1,11 @@
 # Name: proxy
-# Updated: 2026-12-04 09:55:01 UTC
+# Updated: 2026-12-04 12:31:59 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, Loyalsoldier, MetaCubeX, Sukka, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Global.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/proxy.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/geolocation-!cn.json ; https://ruleset.skk.moe/List/non_ip/global.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 19695
+# Rules: 19698
 # Managed by: Ver.187x Rule Aggregator
 
 host,epc-de-agent-proxy.germanywestcentral.cloudapp.azure.com,ssid
@@ -13524,6 +13524,7 @@ host-suffix,qfulibl.com,ssid
 host-suffix,qfulibl.net,ssid
 host-suffix,qfulibl.org,ssid
 host-suffix,qfulibl.xyz,ssid
+host-suffix,qgcmz.com,ssid
 host-suffix,qi-gong.me,ssid
 host-suffix,qiandao.today,ssid
 host-suffix,qianglie.com,ssid
@@ -17685,6 +17686,7 @@ host-suffix,w6un.com,ssid
 host-suffix,waffle1999.com,ssid
 host-suffix,wahas.com,ssid
 host-suffix,waifu2x.net,ssid
+host-suffix,waifulabs.com,ssid
 host-suffix,waigaobu.com,ssid
 host-suffix,waikeung.org,ssid
 host-suffix,wailaike.net,ssid
@@ -18536,6 +18538,7 @@ host-suffix,xn--r8jwklh769h2mc880dk1o431a.com,ssid
 host-suffix,xn--r8jwklh769hk43amcfoyl3z3a.com,ssid
 host-suffix,xn--sgt856gbjl.cc,ssid
 host-suffix,xn--sjqr38j.com,ssid
+host-suffix,xn--tiq30f9x7a5ym3tz.com,ssid
 host-suffix,xn--tkry91n.com,ssid
 host-suffix,xn--u2u927b.com,ssid
 host-suffix,xn--ubt498knmf.com,ssid
