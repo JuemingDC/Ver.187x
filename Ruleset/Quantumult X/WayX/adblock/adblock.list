@@ -1,11 +1,11 @@
 # Name: adblock
-# Updated: 2026-12-03 23:50:03 UTC
+# Updated: 2026-12-03 23:58:47 UTC
 # Converted by: chance
 # Source Authors: 217heidai, Centralmatrix3, HaGeZi, TG-Twilight, limbopro, privacy-protection-tools
 # Category: Ver.187x
 # Sources: https://raw.githubusercontent.com/217heidai/adblockfilters/main/rules/adblockloon.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Advertising.list ; https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET-Only.Ads.list ; https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/light-onlydomains.txt ; https://raw.githubusercontent.com/limbopro/Adblock4limbo/main/Adblock4limbo_surge.list ; https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/master/anti-ad-surge.txt
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 330603
+# Rules: 330604
 # Managed by: Ver.187x Rule Aggregator
 
 host,adx.op.cp18.ott.cibntv.net,reject
@@ -202573,6 +202573,7 @@ host-suffix,weare.ballymoregroup.com,reject
 host-suffix,weareknitters.co.uk,reject
 host-suffix,weasel.madebytune.be,reject
 host-suffix,weasel.sharethegoods.ca,reject
+host-suffix,weather-analytics-events.apple.com,reject
 host-suffix,weather.fixitpro.ro,reject
 host-suffix,weave.lostloom.com,reject
 host-suffix,web-ads.10sq.net,reject

@@ -1,38 +1,27 @@
 # Name: media_cn
-# Updated: 2026-12-03 23:50:03 UTC
+# Updated: 2026-12-03 23:58:47 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, MetaCubeX, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaMedia.list ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-ai-cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-collaborate-cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-companies.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-dev-cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-dev.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-documents-cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-entertainment-cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-entertainment.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-netdisk-cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-social-media-cn.json
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 1520
+# Rules: 1459
 # Managed by: Ver.187x Rule Aggregator
 
 host,aqqmusic.tc.qq.com,direct
-host,gitlab-assets.oss-cn-hongkong.aliyuncs.com,direct
 host,intel-cache.m.iqiyi.com,direct
 host,intel-cache.video.iqiyi.com,direct
-host,roovza.inapps.appsflyersdk.com,direct
-host,roovza.launches.appsflyersdk.com,direct
-host,roovza.skadsdk.appsflyersdk.com,direct
-host,account-cn.alibabacloud.com,direct
 host,ai.zhaomi.cn,direct
-host,api.alibabacloud.com,direct
 host,apiintl.biliapi.net,direct
 host,apilog-web.acfun.cn,direct
-host,cn.alibabacloud.com,direct
 host,cueme-api.quark.cn,direct
 host,end-api.shallow.ink,direct
 host,end.shallow.ink,direct
-host,intl-rcd.iqiyi.com,direct
-host,intl-subscription.iqiyi.com,direct
 host,log3-applog-hl.fqnovel.com,direct
 host,log3-applog.fqnovel.com,direct
 host,log5-applog-hl.fqnovel.com,direct
 host,log5-applog.fqnovel.com,direct
 host,p1-juejin.byteimg.com,direct
-host,p16-tiktok-dm-sticker-sign-sg.ibyteimg.com,direct
-host,p16-tiktokcdn-com.akamaized.net,direct
 host,p2-juejin.byteimg.com,direct
 host,p3-ad-sign.byteimg.com,direct
 host,p3-juejin.byteimg.com,direct
@@ -46,12 +35,10 @@ host,p7-juejin.byteimg.com,direct
 host,p8-juejin.byteimg.com,direct
 host,p9-ad-sign.byteimg.com,direct
 host,p9-juejin.byteimg.com,direct
-host,roovza-launches.appsflyersdk.com,direct
 host,rtlog3-applog-hl.fqnovel.com,direct
 host,rtlog3-applog.fqnovel.com,direct
 host,rtlog5-applog-hl.fqnovel.com,direct
 host,rtlog5-applog.fqnovel.com,direct
-host,status.alibabacloud.com,direct
 host,upos-hz-mirrorakam.akamaized.net,direct
 host,wlog.kuaishou.com,direct
 host,ykimg.alicdn.com,direct
@@ -60,16 +47,8 @@ host-suffix,statis.api.3g.youku.com,direct
 host-suffix,inter.ptqy.gitv.tv,direct
 host-suffix,music.tc.qq.com,direct
 host-suffix,s-adashx.ut.youku.com,direct
-host-suffix,tiktokcdn.com.akamaized.net,direct
-host-suffix,tiktokv.com.edgekey.net,direct
 host-suffix,v6-adashx.ut.youku.com,direct
 host-suffix,37.com.cn,direct
-host-suffix,alibabacloud.co.in,direct
-host-suffix,alibabacloud.com.au,direct
-host-suffix,alibabacloud.com.hk,direct
-host-suffix,alibabacloud.com.my,direct
-host-suffix,alibabacloud.com.sg,direct
-host-suffix,alibabacloud.com.tw,direct
 host-suffix,aliwx.com.cn,direct
 host-suffix,arknights.com.cn,direct
 host-suffix,baltamatica.org.cn,direct
@@ -92,7 +71,6 @@ host-suffix,hypergryph.com.cn,direct
 host-suffix,hz.netease.com,direct
 host-suffix,ign.com.cn,direct
 host-suffix,inter.iqiyi.com,direct
-host-suffix,intl.iqiyi.com,direct
 host-suffix,jvcsmart.com.cn,direct
 host-suffix,kg.qq.com,direct
 host-suffix,linyaps.org.cn,direct
@@ -267,9 +245,6 @@ host-suffix,aixifan.com,direct
 host-suffix,aki-game.com,direct
 host-suffix,aki-game2.com,direct
 host-suffix,ali213.net,direct
-host-suffix,alibabacloud.com,direct
-host-suffix,alibabacloudsso.com,direct
-host-suffix,alicloud.com,direct
 host-suffix,alicloudccp.com,direct
 host-suffix,aligames.com,direct
 host-suffix,alipan.com,direct
@@ -351,7 +326,6 @@ host-suffix,bilibili.cn,direct
 host-suffix,bilibili.co,direct
 host-suffix,bilibili.com,direct
 host-suffix,bilibili.net,direct
-host-suffix,bilibili.tv,direct
 host-suffix,bilibiligame.cn,direct
 host-suffix,bilibiligame.co,direct
 host-suffix,bilibiligame.net,direct
@@ -385,7 +359,6 @@ host-suffix,buke999.com,direct
 host-suffix,butterfly-static.cn,direct
 host-suffix,butterflyai.cn,direct
 host-suffix,bx1k.com,direct
-host-suffix,bytedapm.com,direct
 host-suffix,bytednsdoc.com,direct
 host-suffix,c-t.work,direct
 host-suffix,cbjq.com,direct
@@ -697,7 +670,6 @@ host-suffix,hbooker.com,direct
 host-suffix,hdslb.com,direct
 host-suffix,hdslb.org,direct
 host-suffix,hdyxgame.com,direct
-host-suffix,heavenlywind.cc,direct
 host-suffix,heiyan.com,direct
 host-suffix,heiyanimg.com,direct
 host-suffix,hero.com,direct
@@ -787,7 +759,6 @@ host-suffix,inke.cn,direct
 host-suffix,inkuai.com,direct
 host-suffix,inkwai.com,direct
 host-suffix,instreet.com,direct
-host-suffix,iq.com,direct
 host-suffix,iqiyi.com,direct
 host-suffix,iqiyipic.com,direct
 host-suffix,ishuqi.com,direct
@@ -899,7 +870,6 @@ host-suffix,lanzouy.com,direct
 host-suffix,lanzov.com,direct
 host-suffix,laohu.com,direct
 host-suffix,lazyer.net,direct
-host-suffix,ldmnq.com,direct
 host-suffix,le.com,direct
 host-suffix,leautolink.com,direct
 host-suffix,lecloud.com,direct
@@ -925,7 +895,6 @@ host-suffix,lizhiinc.com,direct
 host-suffix,longtugame.com,direct
 host-suffix,lovengame.com,direct
 host-suffix,lrts.me,direct
-host-suffix,lsplayer.com,direct
 host-suffix,ludosuperstar.cn,direct
 host-suffix,ludoworld.net,direct
 host-suffix,luojilab.com,direct
@@ -1001,8 +970,6 @@ host-suffix,mszdld.net,direct
 host-suffix,mtime.cn,direct
 host-suffix,mtime.com,direct
 host-suffix,mting.info,direct
-host-suffix,muscdn.com,direct
-host-suffix,musical.ly,direct
 host-suffix,muwai.com,direct
 host-suffix,muyewx.com,direct
 host-suffix,my4399.com,direct
@@ -1020,7 +987,6 @@ host-suffix,nextstudios.com,direct
 host-suffix,nextvid.net,direct
 host-suffix,nextworkshop.net,direct
 host-suffix,nia-teams.com,direct
-host-suffix,nikke-en.com,direct
 host-suffix,nikkigames.cn,direct
 host-suffix,nlark.com,direct
 host-suffix,nnthink.com,direct
@@ -1250,27 +1216,6 @@ host-suffix,tidb.ai,direct
 host-suffix,tidb.net,direct
 host-suffix,tidbcloud.com,direct
 host-suffix,tieba.com,direct
-host-suffix,tik-tokapi.com,direct
-host-suffix,tiktok-minis.com,direct
-host-suffix,tiktok-row.net,direct
-host-suffix,tiktok.com,direct
-host-suffix,tiktokcdn-eu.com,direct
-host-suffix,tiktokcdn-us.com,direct
-host-suffix,tiktokcdn.com,direct
-host-suffix,tiktokd.net,direct
-host-suffix,tiktokd.org,direct
-host-suffix,tiktokeu-cdn.com,direct
-host-suffix,tiktokglobalshopv.com,direct
-host-suffix,tiktokminis.us,direct
-host-suffix,tiktokrow-cdn.com,direct
-host-suffix,tiktokshop.com,direct
-host-suffix,tiktokstaticb.com,direct
-host-suffix,tiktokv.com,direct
-host-suffix,tiktokv.eu,direct
-host-suffix,tiktokv.us,direct
-host-suffix,tiktokvapp.com,direct
-host-suffix,tiktokw.eu,direct
-host-suffix,tiktokw.us,direct
 host-suffix,tikv.org,direct
 host-suffix,timibase.com,direct
 host-suffix,tingbook.com,direct
@@ -1285,10 +1230,6 @@ host-suffix,tracup.com,direct
 host-suffix,trae.cn,direct
 host-suffix,trae.guru,direct
 host-suffix,tritoninfo.net,direct
-host-suffix,ttcdn-us.com,direct
-host-suffix,ttlivecdn.com,direct
-host-suffix,ttoverseaus.net,direct
-host-suffix,ttwstatic.com,direct
 host-suffix,tuchong.com,direct
 host-suffix,tuer123.com,direct
 host-suffix,tuyoo.com,direct
@@ -1333,7 +1274,6 @@ host-suffix,wcbygame.com,direct
 host-suffix,wcdn.cn,direct
 host-suffix,we4399.com,direct
 host-suffix,webgame163.com,direct
-host-suffix,webnovel.com,direct
 host-suffix,weboss.hk,direct
 host-suffix,wegame.com,direct
 host-suffix,wegamedeveloper.com,direct
@@ -1421,7 +1361,6 @@ host-suffix,xyzfm.space,direct
 host-suffix,xzw.com,direct
 host-suffix,yamibo.com,direct
 host-suffix,ycgame.com,direct
-host-suffix,yeshen.com,direct
 host-suffix,yeyou.com,direct
 host-suffix,yeyoucdn.com,direct
 host-suffix,ygduoyi.com,direct

@@ -2,22 +2,22 @@
 # DESC: Converted from Shadowrocket/Surge module to Quantumult X filter list.
 # SOURCE: https://raw.githubusercontent.com/ttyyss2233/Tool/main/shadowrocket/mokuai/Apns.module
 # Modified: 2026-10-27 (chance). Route proxy actions through the ssid policy group.
-# TOTAL: 12
-# HOST: 3
+# Modified: 2026-12-04 (chance). The shared akadns.net suffix is managed by the Apple ruleset; use native QX IP rules.
+# TOTAL: 11
+# HOST: 2
 # IP-CIDR: 5
 # IP6-CIDR: 4
 
 HOST-SUFFIX,push.apple.com,ssid
-HOST-SUFFIX,akadns.net,ssid
 HOST-KEYWORD,apple.com.edgekey.net,ssid
 
-IP-CIDR,17.249.0.0/16,ssid,no-resolve
-IP-CIDR,17.252.0.0/16,ssid,no-resolve
-IP-CIDR,17.57.144.0/22,ssid,no-resolve
-IP-CIDR,17.188.128.0/18,ssid,no-resolve
-IP-CIDR,17.188.20.0/23,ssid,no-resolve
+IP-CIDR,17.249.0.0/16,ssid
+IP-CIDR,17.252.0.0/16,ssid
+IP-CIDR,17.57.144.0/22,ssid
+IP-CIDR,17.188.128.0/18,ssid
+IP-CIDR,17.188.20.0/23,ssid
 
-IP6-CIDR,2620:149:a44::/48,ssid,no-resolve
-IP6-CIDR,2403:300:a42::/48,ssid,no-resolve
-IP6-CIDR,2403:300:a51::/48,ssid,no-resolve
-IP6-CIDR,2a01:b740:a42::/48,ssid,no-resolve
+IP6-CIDR,2620:149:a44::/48,ssid
+IP6-CIDR,2403:300:a42::/48,ssid
+IP6-CIDR,2403:300:a51::/48,ssid
+IP6-CIDR,2a01:b740:a42::/48,ssid

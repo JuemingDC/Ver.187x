@@ -1,38 +1,27 @@
 # Name: media_cn
-# Updated: 2026-12-03 23:50:03 UTC
+# Updated: 2026-12-03 23:58:47 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, MetaCubeX, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaMedia.list ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-ai-cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-collaborate-cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-companies.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-dev-cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-dev.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-documents-cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-entertainment-cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-entertainment.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-netdisk-cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-social-media-cn.json
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 1520
+# Rules: 1459
 # Managed by: Ver.187x Rule Aggregator
 
 DOMAIN,aqqmusic.tc.qq.com
-DOMAIN,gitlab-assets.oss-cn-hongkong.aliyuncs.com
 DOMAIN,intel-cache.m.iqiyi.com
 DOMAIN,intel-cache.video.iqiyi.com
-DOMAIN,roovza.inapps.appsflyersdk.com
-DOMAIN,roovza.launches.appsflyersdk.com
-DOMAIN,roovza.skadsdk.appsflyersdk.com
-DOMAIN,account-cn.alibabacloud.com
 DOMAIN,ai.zhaomi.cn
-DOMAIN,api.alibabacloud.com
 DOMAIN,apiintl.biliapi.net
 DOMAIN,apilog-web.acfun.cn
-DOMAIN,cn.alibabacloud.com
 DOMAIN,cueme-api.quark.cn
 DOMAIN,end-api.shallow.ink
 DOMAIN,end.shallow.ink
-DOMAIN,intl-rcd.iqiyi.com
-DOMAIN,intl-subscription.iqiyi.com
 DOMAIN,log3-applog-hl.fqnovel.com
 DOMAIN,log3-applog.fqnovel.com
 DOMAIN,log5-applog-hl.fqnovel.com
 DOMAIN,log5-applog.fqnovel.com
 DOMAIN,p1-juejin.byteimg.com
-DOMAIN,p16-tiktok-dm-sticker-sign-sg.ibyteimg.com
-DOMAIN,p16-tiktokcdn-com.akamaized.net
 DOMAIN,p2-juejin.byteimg.com
 DOMAIN,p3-ad-sign.byteimg.com
 DOMAIN,p3-juejin.byteimg.com
@@ -46,12 +35,10 @@ DOMAIN,p7-juejin.byteimg.com
 DOMAIN,p8-juejin.byteimg.com
 DOMAIN,p9-ad-sign.byteimg.com
 DOMAIN,p9-juejin.byteimg.com
-DOMAIN,roovza-launches.appsflyersdk.com
 DOMAIN,rtlog3-applog-hl.fqnovel.com
 DOMAIN,rtlog3-applog.fqnovel.com
 DOMAIN,rtlog5-applog-hl.fqnovel.com
 DOMAIN,rtlog5-applog.fqnovel.com
-DOMAIN,status.alibabacloud.com
 DOMAIN,upos-hz-mirrorakam.akamaized.net
 DOMAIN,wlog.kuaishou.com
 DOMAIN,ykimg.alicdn.com
@@ -60,16 +47,8 @@ DOMAIN-SUFFIX,statis.api.3g.youku.com
 DOMAIN-SUFFIX,inter.ptqy.gitv.tv
 DOMAIN-SUFFIX,music.tc.qq.com
 DOMAIN-SUFFIX,s-adashx.ut.youku.com
-DOMAIN-SUFFIX,tiktokcdn.com.akamaized.net
-DOMAIN-SUFFIX,tiktokv.com.edgekey.net
 DOMAIN-SUFFIX,v6-adashx.ut.youku.com
 DOMAIN-SUFFIX,37.com.cn
-DOMAIN-SUFFIX,alibabacloud.co.in
-DOMAIN-SUFFIX,alibabacloud.com.au
-DOMAIN-SUFFIX,alibabacloud.com.hk
-DOMAIN-SUFFIX,alibabacloud.com.my
-DOMAIN-SUFFIX,alibabacloud.com.sg
-DOMAIN-SUFFIX,alibabacloud.com.tw
 DOMAIN-SUFFIX,aliwx.com.cn
 DOMAIN-SUFFIX,arknights.com.cn
 DOMAIN-SUFFIX,baltamatica.org.cn
@@ -92,7 +71,6 @@ DOMAIN-SUFFIX,hypergryph.com.cn
 DOMAIN-SUFFIX,hz.netease.com
 DOMAIN-SUFFIX,ign.com.cn
 DOMAIN-SUFFIX,inter.iqiyi.com
-DOMAIN-SUFFIX,intl.iqiyi.com
 DOMAIN-SUFFIX,jvcsmart.com.cn
 DOMAIN-SUFFIX,kg.qq.com
 DOMAIN-SUFFIX,linyaps.org.cn
@@ -267,9 +245,6 @@ DOMAIN-SUFFIX,aixifan.com
 DOMAIN-SUFFIX,aki-game.com
 DOMAIN-SUFFIX,aki-game2.com
 DOMAIN-SUFFIX,ali213.net
-DOMAIN-SUFFIX,alibabacloud.com
-DOMAIN-SUFFIX,alibabacloudsso.com
-DOMAIN-SUFFIX,alicloud.com
 DOMAIN-SUFFIX,alicloudccp.com
 DOMAIN-SUFFIX,aligames.com
 DOMAIN-SUFFIX,alipan.com
@@ -351,7 +326,6 @@ DOMAIN-SUFFIX,bilibili.cn
 DOMAIN-SUFFIX,bilibili.co
 DOMAIN-SUFFIX,bilibili.com
 DOMAIN-SUFFIX,bilibili.net
-DOMAIN-SUFFIX,bilibili.tv
 DOMAIN-SUFFIX,bilibiligame.cn
 DOMAIN-SUFFIX,bilibiligame.co
 DOMAIN-SUFFIX,bilibiligame.net
@@ -385,7 +359,6 @@ DOMAIN-SUFFIX,buke999.com
 DOMAIN-SUFFIX,butterfly-static.cn
 DOMAIN-SUFFIX,butterflyai.cn
 DOMAIN-SUFFIX,bx1k.com
-DOMAIN-SUFFIX,bytedapm.com
 DOMAIN-SUFFIX,bytednsdoc.com
 DOMAIN-SUFFIX,c-t.work
 DOMAIN-SUFFIX,cbjq.com
@@ -697,7 +670,6 @@ DOMAIN-SUFFIX,hbooker.com
 DOMAIN-SUFFIX,hdslb.com
 DOMAIN-SUFFIX,hdslb.org
 DOMAIN-SUFFIX,hdyxgame.com
-DOMAIN-SUFFIX,heavenlywind.cc
 DOMAIN-SUFFIX,heiyan.com
 DOMAIN-SUFFIX,heiyanimg.com
 DOMAIN-SUFFIX,hero.com
@@ -787,7 +759,6 @@ DOMAIN-SUFFIX,inke.cn
 DOMAIN-SUFFIX,inkuai.com
 DOMAIN-SUFFIX,inkwai.com
 DOMAIN-SUFFIX,instreet.com
-DOMAIN-SUFFIX,iq.com
 DOMAIN-SUFFIX,iqiyi.com
 DOMAIN-SUFFIX,iqiyipic.com
 DOMAIN-SUFFIX,ishuqi.com
@@ -899,7 +870,6 @@ DOMAIN-SUFFIX,lanzouy.com
 DOMAIN-SUFFIX,lanzov.com
 DOMAIN-SUFFIX,laohu.com
 DOMAIN-SUFFIX,lazyer.net
-DOMAIN-SUFFIX,ldmnq.com
 DOMAIN-SUFFIX,le.com
 DOMAIN-SUFFIX,leautolink.com
 DOMAIN-SUFFIX,lecloud.com
@@ -925,7 +895,6 @@ DOMAIN-SUFFIX,lizhiinc.com
 DOMAIN-SUFFIX,longtugame.com
 DOMAIN-SUFFIX,lovengame.com
 DOMAIN-SUFFIX,lrts.me
-DOMAIN-SUFFIX,lsplayer.com
 DOMAIN-SUFFIX,ludosuperstar.cn
 DOMAIN-SUFFIX,ludoworld.net
 DOMAIN-SUFFIX,luojilab.com
@@ -1001,8 +970,6 @@ DOMAIN-SUFFIX,mszdld.net
 DOMAIN-SUFFIX,mtime.cn
 DOMAIN-SUFFIX,mtime.com
 DOMAIN-SUFFIX,mting.info
-DOMAIN-SUFFIX,muscdn.com
-DOMAIN-SUFFIX,musical.ly
 DOMAIN-SUFFIX,muwai.com
 DOMAIN-SUFFIX,muyewx.com
 DOMAIN-SUFFIX,my4399.com
@@ -1020,7 +987,6 @@ DOMAIN-SUFFIX,nextstudios.com
 DOMAIN-SUFFIX,nextvid.net
 DOMAIN-SUFFIX,nextworkshop.net
 DOMAIN-SUFFIX,nia-teams.com
-DOMAIN-SUFFIX,nikke-en.com
 DOMAIN-SUFFIX,nikkigames.cn
 DOMAIN-SUFFIX,nlark.com
 DOMAIN-SUFFIX,nnthink.com
@@ -1250,27 +1216,6 @@ DOMAIN-SUFFIX,tidb.ai
 DOMAIN-SUFFIX,tidb.net
 DOMAIN-SUFFIX,tidbcloud.com
 DOMAIN-SUFFIX,tieba.com
-DOMAIN-SUFFIX,tik-tokapi.com
-DOMAIN-SUFFIX,tiktok-minis.com
-DOMAIN-SUFFIX,tiktok-row.net
-DOMAIN-SUFFIX,tiktok.com
-DOMAIN-SUFFIX,tiktokcdn-eu.com
-DOMAIN-SUFFIX,tiktokcdn-us.com
-DOMAIN-SUFFIX,tiktokcdn.com
-DOMAIN-SUFFIX,tiktokd.net
-DOMAIN-SUFFIX,tiktokd.org
-DOMAIN-SUFFIX,tiktokeu-cdn.com
-DOMAIN-SUFFIX,tiktokglobalshopv.com
-DOMAIN-SUFFIX,tiktokminis.us
-DOMAIN-SUFFIX,tiktokrow-cdn.com
-DOMAIN-SUFFIX,tiktokshop.com
-DOMAIN-SUFFIX,tiktokstaticb.com
-DOMAIN-SUFFIX,tiktokv.com
-DOMAIN-SUFFIX,tiktokv.eu
-DOMAIN-SUFFIX,tiktokv.us
-DOMAIN-SUFFIX,tiktokvapp.com
-DOMAIN-SUFFIX,tiktokw.eu
-DOMAIN-SUFFIX,tiktokw.us
 DOMAIN-SUFFIX,tikv.org
 DOMAIN-SUFFIX,timibase.com
 DOMAIN-SUFFIX,tingbook.com
@@ -1285,10 +1230,6 @@ DOMAIN-SUFFIX,tracup.com
 DOMAIN-SUFFIX,trae.cn
 DOMAIN-SUFFIX,trae.guru
 DOMAIN-SUFFIX,tritoninfo.net
-DOMAIN-SUFFIX,ttcdn-us.com
-DOMAIN-SUFFIX,ttlivecdn.com
-DOMAIN-SUFFIX,ttoverseaus.net
-DOMAIN-SUFFIX,ttwstatic.com
 DOMAIN-SUFFIX,tuchong.com
 DOMAIN-SUFFIX,tuer123.com
 DOMAIN-SUFFIX,tuyoo.com
@@ -1333,7 +1274,6 @@ DOMAIN-SUFFIX,wcbygame.com
 DOMAIN-SUFFIX,wcdn.cn
 DOMAIN-SUFFIX,we4399.com
 DOMAIN-SUFFIX,webgame163.com
-DOMAIN-SUFFIX,webnovel.com
 DOMAIN-SUFFIX,weboss.hk
 DOMAIN-SUFFIX,wegame.com
 DOMAIN-SUFFIX,wegamedeveloper.com
@@ -1421,7 +1361,6 @@ DOMAIN-SUFFIX,xyzfm.space
 DOMAIN-SUFFIX,xzw.com
 DOMAIN-SUFFIX,yamibo.com
 DOMAIN-SUFFIX,ycgame.com
-DOMAIN-SUFFIX,yeshen.com
 DOMAIN-SUFFIX,yeyou.com
 DOMAIN-SUFFIX,yeyoucdn.com
 DOMAIN-SUFFIX,ygduoyi.com

@@ -1,11 +1,11 @@
 # Name: filterfix
-# Updated: 2026-11-25 07:01:01 UTC
+# Updated: 2026-12-03 23:58:47 UTC
 # Converted by: chance
 # Source Authors: 奶思 / fmz200
 # Category: Ver.187x
 # Sources: https://github.com/fmz200/wool_scripts/raw/main/QuantumultX/filter/filterFix.list
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 63
+# Rules: 60
 # Managed by: Ver.187x Rule Aggregator
 
 # #!name=分流修正
@@ -55,7 +55,6 @@
 # > 路由器后台
 # > 天翼网关
 
-host,ad.12306.cn,direct
 host-keyword,anti-ad.net,direct
 host,log.mmstat.com,direct
 host,sycm.mmstat.com,direct
@@ -91,7 +90,6 @@ host-keyword,weather-edge.apple.com,direct
 host-keyword,weather-adge.apple.com,direct
 host-suffix,weather-data.apple.com,direct
 host-suffix,weather-map.apple.com,direct
-host-suffix,weather-analytics-events.apple.com,direct
 host-keyword,buy.itunes.apple.com,direct
 host-keyword,icloud.com,direct
 host-keyword,api.smoot.apple.com,direct
@@ -111,7 +109,6 @@ host,analytics.strava.com,direct
 host,fairplay.l.qq.com,direct
 host,livew.l.qq.com,direct
 host,vd.l.qq.com,direct
-host,vi.l.qq.com,direct
 host,msg.umeng.com,direct
 host,msg.umengcloud.com,direct
 host-keyword,aw-s.tripcdn.com,direct
