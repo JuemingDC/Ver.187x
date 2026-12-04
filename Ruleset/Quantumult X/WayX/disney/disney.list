@@ -1,15 +1,13 @@
 # Name: disney
-# Updated: 2026-12-03 23:50:03 UTC
+# Updated: 2026-12-04 08:58:41 UTC
 # Converted by: chance
 # Source Authors: ACL4SSR, Centralmatrix3, DustinWin, MetaCubeX, Sukka, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Disney.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/GlobalMedia.list ; https://raw.githubusercontent.com/DustinWin/ruleset_geodata/sing-box-ruleset/media.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-companies.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-entertainment.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/disney.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/espn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/hulu.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/starplus.json ; https://ruleset.skk.moe/List/non_ip/stream.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 240
+# Rules: 233
 # Managed by: Ver.187x Rule Aggregator
 
-host,espn.api.edge.bamgrid.com,ssid
-host,hulu.playback.edge.bamgrid.com,ssid
 host,espn.hb.omtrdc.net,ssid
 host,espndotcom.tt.omtrdc.net,ssid
 host,hses.akamaized.net,ssid
@@ -21,11 +19,6 @@ host,hses5.akamaized.net,ssid
 host,hses6.akamaized.net,ssid
 host,hses7.akamaized.net,ssid
 host-suffix,disneyplus.com.ssl.sc.omtrdc.net,ssid
-host-suffix,star.api.edge.bamgrid.com,ssid
-host-suffix,star.connections.edge.bamgrid.com,ssid
-host-suffix,star.content.edge.bamgrid.com,ssid
-host-suffix,star.playback.edge.bamgrid.com,ssid
-host-suffix,cdn.registerdisney.go.com,ssid
 host-suffix,disney-portal.my.onetrust.com,ssid
 host-suffix,disney.my.sentry.io,ssid
 host-suffix,execute-api.us-east-1.amazonaws.com,ssid
