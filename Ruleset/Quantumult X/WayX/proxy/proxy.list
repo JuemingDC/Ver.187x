@@ -1,11 +1,11 @@
 # Name: proxy
-# Updated: 2026-12-04 12:31:59 UTC
+# Updated: 2026-12-05 05:41:01 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, Loyalsoldier, MetaCubeX, Sukka, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Global.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/proxy.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/geolocation-!cn.json ; https://ruleset.skk.moe/List/non_ip/global.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 19698
+# Rules: 19701
 # Managed by: Ver.187x Rule Aggregator
 
 host,epc-de-agent-proxy.germanywestcentral.cloudapp.azure.com,ssid
@@ -4196,6 +4196,8 @@ host-suffix,bybit-global.com,ssid
 host-suffix,bybit.biz,ssid
 host-suffix,bybit.cloud,ssid
 host-suffix,bybit.com,ssid
+host-suffix,bybit.kz,ssid
+host-suffix,bybit.org,ssid
 host-suffix,bybitglobal.com,ssid
 host-suffix,bycbe.com,ssid
 host-suffix,bycsi.com,ssid
@@ -18065,6 +18067,7 @@ host-suffix,wsjmediakit.com,ssid
 host-suffix,wsjplus.com,ssid
 host-suffix,wsjshop.com,ssid
 host-suffix,wsjwine.com,ssid
+host-suffix,wsot2022.com,ssid
 host-suffix,wtbn.org,ssid
 host-suffix,wtfpass.com,ssid
 host-suffix,wtfpeople.com,ssid
