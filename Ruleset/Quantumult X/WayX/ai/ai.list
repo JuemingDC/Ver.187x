@@ -1,17 +1,18 @@
 # Name: ai
-# Updated: 2026-12-04 09:55:01 UTC
+# Updated: 2026-12-05 05:41:01 UTC
 # Converted by: chance
 # Source Authors: ACL4SSR, Centralmatrix3, MetaCubeX, QuixoticHeart, Sukka, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Claude.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Gemini.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/GlobalMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/OpenAI.list ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-companies.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-dev.json ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/apple-proxy.list ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/microsoft.list ; https://ruleset.skk.moe/List/ip/ai.conf ; https://ruleset.skk.moe/List/ip/stream.conf ; https://ruleset.skk.moe/List/non_ip/ai.conf ; https://ruleset.skk.moe/List/non_ip/stream.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 810
+# Rules: 815
 # Managed by: Ver.187x Rule Aggregator
 
 host,anthropic.com.cdn.cloudflare.net,ssid
 host,copilotprodattachments.blob.core.windows.net,ssid
 host,http-intake.logs.us5.datadoghq.com,ssid
 host,o1158394.ingest.us.sentry.io,ssid
+host,o207216.ingest.us.sentry.io,ssid
 host,o33249.ingest.us.sentry.io,ssid
 host,alkalicore-pa.clients6.google.com,ssid
 host,apple-relay.mask.apple-dns.net,ssid
@@ -21,6 +22,7 @@ host,daily-cloudcode-pa.sandbox.googleapis.com,ssid
 host,geminiweb-pa.clients.google.com,ssid
 host,geminiweb-pa.clients6.google.com,ssid
 host,gspe1-ssl.ls.apple.com,ssid
+host,o207216.ingest.sentry.io,ssid
 host,o33249.ingest.sentry.io,ssid
 host,o4504926511693824.ingest.sentry.io,ssid
 host,ppl-ai-file-upload.s3.amazonaws.com,ssid
@@ -221,6 +223,7 @@ host-suffix,poe.com,ssid
 host-suffix,poecdn.net,ssid
 host-suffix,pplx.ai,ssid
 host-suffix,qoder.com,ssid
+host-suffix,searchgpt.com,ssid
 host-suffix,sider.ai,ssid
 host-suffix,sora.com,ssid
 host-suffix,spicywriter.com,ssid
@@ -307,6 +310,7 @@ ip-cidr,172.132.24.11/32,ssid
 ip-cidr,172.166.108.88/32,ssid
 ip-cidr,172.167.99.101/32,ssid
 ip-cidr,172.169.250.133/32,ssid
+ip-cidr,172.171.96.166/32,ssid
 ip-cidr,172.172.179.197/32,ssid
 ip-cidr,172.173.91.17/32,ssid
 ip-cidr,172.176.115.233/32,ssid
@@ -552,6 +556,7 @@ ip-cidr,20.29.109.127/32,ssid
 ip-cidr,20.29.73.138/32,ssid
 ip-cidr,20.29.78.164/32,ssid
 ip-cidr,20.29.94.5/32,ssid
+ip-cidr,20.3.97.14/32,ssid
 ip-cidr,20.37.248.26/32,ssid
 ip-cidr,20.37.47.202/32,ssid
 ip-cidr,20.38.171.133/32,ssid
