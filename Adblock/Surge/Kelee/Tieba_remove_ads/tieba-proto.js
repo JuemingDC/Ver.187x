@@ -1113,7 +1113,7 @@
             } throw new Error("Unreachable"); }; B2(d1, FA); return s2(_3); })();
             ;
             return __rtProvider;
-        }), { TextDecoder: typeof TextDecoder === 'undefined' ? undefined : TextDecoder }), http: typeof $httpClient === 'undefined' ? undefined : $httpClient, task: typeof $task === 'undefined' ? undefined : $task, store: typeof $persistentStore === 'undefined' ? undefined : $persistentStore, notify: typeof $notification === 'undefined' ? undefined : $notification, argument: typeof $argument === 'undefined' ? undefined : $argument, script: typeof $script === 'undefined' ? undefined : $script, environment: typeof $environment === 'undefined' ? undefined : $environment, compression: undefined, aes: undefined, global: globalThis, url: undefined };
+        }), { TextDecoder: typeof TextDecoder === 'undefined' ? undefined : TextDecoder }), http: typeof $httpClient === 'undefined' ? undefined : $httpClient, task: typeof $task === 'undefined' ? undefined : $task, store: typeof $persistentStore === 'undefined' ? undefined : $persistentStore, notify: typeof $notification === 'undefined' ? undefined : $notification, argument: typeof $argument === 'undefined' ? undefined : $argument, script: typeof $script === 'undefined' ? undefined : $script, environment: typeof $environment === 'undefined' ? undefined : $environment, utils: typeof $utils === 'undefined' ? undefined : $utils, compression: undefined, aes: undefined, global: globalThis, setTimeout: typeof setTimeout === 'undefined' ? undefined : setTimeout, url: undefined };
     if ((__rtHost.response === undefined ? 'request' : 'response') !== "response")
         throw new Error('Unregistered HTTP source/target declaration');
     const __rtConfig = { "apiPlan": { "source": { "responseStatus": "status", "responseTrailers": "h2_trailers", "scriptStartTime": "date", "binaryField": "body", "store": { "style": "store", "read": "read", "write": "write", "remove": null, "undefinedDeletes": true }, "http": { "responseTrailers": "h2_trailers", "style": "callback", "root": "$httpClient", "optionsRoot": null, "redirect": "auto-redirect", "cookie": "auto-cookie", "tls": "insecure", "policy": "node", "timeoutMs": 1, "directPolicy": "DIRECT", "defaults": { "redirect": true, "cookie": true, "tls": true } }, "notification": { "root": "$notification.post", "open": "openUrl", "media": "mediaUrl", "action": null, "openAction": null, "stringLink": true, "delay": true }, "completion": { "statusEncoding": "number", "synthetic": "response" }, "argument": "typed" }, "target": { "responseStatus": "status", "responseTrailers": "trailers", "scriptStartTime": "epoch-seconds", "binaryField": "body", "store": { "style": "store", "read": "read", "write": "write", "remove": null, "undefinedDeletes": false }, "http": { "responseTrailers": "trailers", "style": "callback", "root": "$httpClient", "optionsRoot": null, "redirect": "auto-redirect", "cookie": "auto-cookie", "tls": "insecure", "policy": "policy", "timeoutMs": 1000, "directPolicy": "DIRECT", "defaults": { "redirect": true, "cookie": true, "tls": false } }, "notification": { "root": "$notification.post", "open": "url", "media": "media-url", "action": "action", "openAction": "open-url", "stringLink": false, "delay": false }, "completion": { "statusEncoding": "number", "synthetic": "response" }, "argument": "string" }, "qxHttp": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "methods": ["get", "post", "put", "delete", "head", "options", "patch"] }, "argumentSchema": { "kind": "object", "enumValues": { "per_filter_video_thread": ["true", "false"] }, "fields": { "per_filter_video_thread": "string" } } };
@@ -3355,6 +3355,10 @@
                 if (!own(result, 'path'))
                     result.path = rawPath(originalRequest);
             }
+            ;
+            if (requestRole && false && false && !own(result, 'id') && host.request && typeof host.request.sessionIndex === 'string') {
+                result.id = host.request.sessionIndex;
+            }
             const nativeHeaders = value.headers;
             if (nativeHeaders !== undefined)
                 result.headers = headerView(nativeHeaders);
@@ -3412,6 +3416,7 @@
                 out.body = bytes(out.body);
             }
             {
+                ;
                 if (own(out, 'h2_trailers') && true && true && true && !synthetic)
                     out.trailers = out.h2_trailers;
                 for (const key of ['h2_trailers', 'node', 'policy'])
@@ -3486,8 +3491,15 @@
             const mapped = {};
             for (const semantic of ['redirect', 'cookie', 'tls'])
                 mapped[target.http[semantic]] = own(options, http[semantic]) ? options[http[semantic]] : http.defaults[semantic];
-            if (own(options, http.policy))
-                mapped["policy"] = options[http.policy] === http.directPolicy ? "DIRECT" : options[http.policy];
+            if (own(options, http.policy)) {
+                const policyValue = options[http.policy];
+                if (policyValue === http.directPolicy)
+                    mapped["policy"] = "DIRECT";
+                else if (typeof policyValue === 'string' && policyValue.includes(','))
+                    mapped['policy-descriptor'] = policyValue;
+                else
+                    mapped["policy"] = policyValue;
+            }
             if (style === 'callback' && input['body-base64'] && true) {
                 if (typeof input.body !== 'string')
                     fail('body-base64 requires a String body');
@@ -3630,6 +3642,15 @@
             const run = (method, value) => {
                 const input = byteView(value);
                 ;
+                if (method === 'ungzip' && host.utils && typeof host.utils.ungzip === 'function') {
+                    const nativeResult = host.utils.ungzip(input);
+                    if (nativeResult === null || nativeResult === undefined) {
+                        const error = new Error('invalid gzip data');
+                        error.code = 'DECOMPRESSION_FAILED';
+                        throw error;
+                    }
+                    return nativeResult;
+                }
                 try {
                     if (!provider)
                         provider = host.compression();
@@ -3739,6 +3760,8 @@
             };
             return { aes: { encrypt: (data, options) => run('encrypt', data, options), decrypt: (data, options) => run('decrypt', data, options) } };
         })(host, config);
+        if (typeof host.global.setInterval === 'undefined' && typeof host.setTimeout === 'function')
+            overlay.setInterval = host.setTimeout;
         overlay.TextDecoder = host.codecs.TextDecoder;
         let standards;
         for (const name of ['URL', 'URLSearchParams']) {

@@ -246,7 +246,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                 out += alphabet[(word >>> 18) & 63] + alphabet[(word >>> 12) & 63] + (i + 1 < s.length ? alphabet[(word >>> 6) & 63] : '=') + (i + 2 < s.length ? alphabet[word & 63] : '=');
             } return out; }
             return { TextEncoder, TextDecoder, atob, btoa };
-        })((undefined), { TextDecoder: typeof TextDecoder === 'undefined' ? undefined : TextDecoder }), response: typeof $response === 'undefined' ? undefined : $response, done: $done, task: typeof $task === 'undefined' ? undefined : $task, prefs: typeof $prefs === 'undefined' ? undefined : $prefs, notifyQx: typeof $notify === 'undefined' ? undefined : $notify, environment: typeof $environment === 'undefined' ? undefined : $environment, script: typeof $script === 'undefined' ? undefined : $script, compression: undefined, aes: undefined, global: globalThis, url: (function (codecs) {
+        })((undefined), { TextDecoder: typeof TextDecoder === 'undefined' ? undefined : TextDecoder }), response: typeof $response === 'undefined' ? undefined : $response, done: $done, task: typeof $task === 'undefined' ? undefined : $task, prefs: typeof $prefs === 'undefined' ? undefined : $prefs, notifyQx: typeof $notify === 'undefined' ? undefined : $notify, environment: typeof $environment === 'undefined' ? undefined : $environment, script: typeof $script === 'undefined' ? undefined : $script, compression: undefined, aes: undefined, global: globalThis, setTimeout: typeof setTimeout === 'undefined' ? undefined : setTimeout, url: (function (codecs) {
             const TextEncoder = codecs.TextEncoder, TextDecoder = codecs.TextDecoder;
             var __rtProvider = (() => { var A2 = Object.create; var Q = Object.defineProperty; var s2 = Object.getOwnPropertyDescriptor; var n2 = Object.getOwnPropertyNames; var i2 = Object.getPrototypeOf, F2 = Object.prototype.hasOwnProperty; var E2 = (u, e) => () => (u && (e = u(u = 0)), e); var w = (u, e) => () => (e || u((e = { exports: {} }).exports, e), e.exports), R1 = (u, e) => { for (var t in e)
                 Q(u, t, { get: e[t], enumerable: !0 }); }, L1 = (u, e, t, r) => { if (e && typeof e == "object" || typeof e == "function")
@@ -1477,7 +1477,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                 return status(Number(m[1]));
             return fail('invalid HTTP status');
         };
-        const statusLine = value => { const code = status(value); return typeof value === 'string' && /^HTTP\/[\d.]+\s+\d{3}\s+\S/.test(value) ? value : 'HTTP/1.1 ' + code + ' ' + ({ 200: 'OK', 201: 'Created', 204: 'No Content', 301: 'Moved Permanently', 302: 'Found', 304: 'Not Modified', 400: 'Bad Request', 401: 'Unauthorized', 403: 'Forbidden', 404: 'Not Found', 500: 'Internal Server Error', 502: 'Bad Gateway' }[code] || 'Status'); };
+        const statusLine = value => { const code = status(value); return typeof value === 'string' && /^HTTP\/[\d.]+\s+\d{3}\s+\S/.test(value) ? value : 'HTTP/1.1 ' + code + ' ' + ({ 200: 'OK', 201: 'Created', 202: 'Accepted', 204: 'No Content', 206: 'Partial Content', 301: 'Moved Permanently', 302: 'Found', 303: 'See Other', 304: 'Not Modified', 307: 'Temporary Redirect', 308: 'Permanent Redirect', 400: 'Bad Request', 401: 'Unauthorized', 403: 'Forbidden', 404: 'Not Found', 405: 'Method Not Allowed', 408: 'Request Timeout', 409: 'Conflict', 410: 'Gone', 415: 'Unsupported Media Type', 422: 'Unprocessable Entity', 429: 'Too Many Requests', 500: 'Internal Server Error', 502: 'Bad Gateway', 503: 'Service Unavailable', 504: 'Gateway Timeout' }[code] || 'Status'); };
         function trailers(value) {
             if (Array.isArray(value))
                 return value.map(row => {
@@ -1516,6 +1516,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                     result.scheme = originalRequest[1].toLowerCase();
                 if (!own(result, 'path'))
                     result.path = rawPath(originalRequest);
+            }
+            ;
+            if (requestRole && false && true && !own(result, 'id') && host.request && typeof host.request.sessionIndex === 'string') {
+                result.id = host.request.sessionIndex;
             }
             const nativeHeaders = value.headers;
             if (nativeHeaders !== undefined)
@@ -1660,8 +1664,13 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             const mapped = {};
             for (const semantic of ['redirect', 'cookie', 'tls'])
                 mapped[target.http[semantic]] = own(options, http[semantic]) ? options[http[semantic]] : http.defaults[semantic];
-            if (own(options, http.policy))
-                mapped["policy"] = options[http.policy] === http.directPolicy ? "direct" : options[http.policy];
+            if (own(options, http.policy)) {
+                const policyValue = options[http.policy];
+                if (policyValue === http.directPolicy)
+                    mapped["policy"] = "direct";
+                else
+                    mapped["policy"] = policyValue;
+            }
             if (style === 'callback' && input['body-base64'] && true) {
                 if (typeof input.body !== 'string')
                     fail('body-base64 requires a String body');
@@ -1863,6 +1872,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             const run = (method, value) => {
                 const input = byteView(value);
                 ;
+                ;
                 try {
                     if (!provider)
                         provider = host.compression();
@@ -1972,6 +1982,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             };
             return { aes: { encrypt: (data, options) => run('encrypt', data, options), decrypt: (data, options) => run('decrypt', data, options) } };
         })(host, config);
+        if (typeof host.global.setInterval === 'undefined' && typeof host.setTimeout === 'function')
+            overlay.setInterval = host.setTimeout;
         overlay.TextDecoder = host.codecs.TextDecoder;
         let standards;
         for (const name of ['URL', 'URLSearchParams']) {

@@ -156,6 +156,12 @@
                 if (!own(result, 'path'))
                     result.path = rawPath(originalRequest);
             }
+            if (!own(result, 'sessionIndex') && host.request && typeof host.request.id === 'string') {
+                result.sessionIndex = host.request.id;
+            }
+            if (requestRole && false && false && !own(result, 'id') && host.request && typeof host.request.sessionIndex === 'string') {
+                result.id = host.request.sessionIndex;
+            }
             const nativeHeaders = value.headers;
             if (nativeHeaders !== undefined)
                 result.headers = headerView(nativeHeaders);
@@ -212,6 +218,7 @@
                 out.body = bytes(out.body);
             }
             {
+                ;
                 if (own(out, 'h2_trailers') && false && true && true && !synthetic)
                     out.trailers = out.h2_trailers;
                 for (const key of ['h2_trailers', 'node', 'policy'])
@@ -295,6 +302,7 @@
         const overlay = {
             $request: request, $response: response, $done: done
         };
+        ;
         ;
         return run.call(host.global, overlay);
     });
