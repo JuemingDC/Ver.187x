@@ -70,7 +70,7 @@ http-response-jq ^https:\/\/m5\.amap\.com\/ws\/shield\/dsp\/profile\/index\/node
 http-response-jq ^https:\/\/m5\.amap\.com\/ws\/faas\/amap-navigation\/main-page-aiqs '.data.mapBizList |= map(select(IN(.dataKey; "UserAssetsVirtualCard", "FootPrintNewCityDialog", "PoiRecommendVirtualCard", "PersonalRecommendVirtualCard") | not))'
 
 [Script]
-wayx_qx_header_6f7a803c41 = type=http-request,pattern=^http:\/\/amdc\.m\.taobao\.com\/amdc\/mobileDispatch,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ishowshu/amap/request-rewrite-amdc-.m-.taobao-.com-amdc-mobileDispatch.js,requires-body=false,full-header-mode=true
+qx_header_6f7a803c41 = type=http-request,pattern=^http:\/\/amdc\.m\.taobao\.com\/amdc\/mobileDispatch,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ishowshu/amap/request-rewrite-amdc-.m-.taobao-.com-amdc-mobileDispatch.js,requires-body=false,full-header-mode=true
 ishowshu_amap_1 = type=http-response,pattern=^https:\/\/m5-zb\.amap\.com\/ws\/boss\/car\/order\/content_info,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ishowshu/amap/amap-new.js,requires-body=true
 ishowshu_amap_2 = type=http-response,pattern=^https:\/\/info\.amap\.com\/ws\/shield\/search\/poi\/detail,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ishowshu/amap/amap-new.js,requires-body=true
 ishowshu_amap_3 = type=http-response,pattern=^https:\/\/m5\.amap\.com\/ws\/shield\/search_poi\/search\/sp,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ishowshu/amap/amap-new.js,requires-body=true

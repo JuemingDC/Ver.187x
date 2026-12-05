@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-only; ScriptHub derivative. */
 (function () {
-    const __wayxHost = { request: typeof $request === 'undefined' ? undefined : $request, codecs: (function (legacy, native = {}) {
+    const __rtHost = { request: typeof $request === 'undefined' ? undefined : $request, codecs: (function (legacy, native = {}) {
             let legacyProvider;
             const text = value => { if (typeof value === 'symbol')
                 throw new TypeError('Cannot convert a Symbol to a string'); return String(value); };
@@ -188,11 +188,11 @@
             } return out; }
             return { TextEncoder, TextDecoder, atob, btoa };
         })((undefined), { TextDecoder: typeof TextDecoder === 'undefined' ? undefined : TextDecoder }), response: typeof $response === 'undefined' ? undefined : $response, done: $done, task: typeof $task === 'undefined' ? undefined : $task, prefs: typeof $prefs === 'undefined' ? undefined : $prefs, notifyQx: typeof $notify === 'undefined' ? undefined : $notify, environment: typeof $environment === 'undefined' ? undefined : $environment, script: typeof $script === 'undefined' ? undefined : $script, compression: undefined, aes: undefined, global: globalThis, url: undefined };
-    if ((__wayxHost.response === undefined ? 'request' : 'response') !== "response")
+    if ((__rtHost.response === undefined ? 'request' : 'response') !== "response")
         throw new Error('Unregistered HTTP source/target declaration');
-    const __wayxConfig = { "apiPlan": { "source": { "responseStatus": "status", "responseTrailers": "h2_trailers", "scriptStartTime": "date", "binaryField": "body", "store": { "style": "store", "read": "read", "write": "write", "remove": null, "undefinedDeletes": true }, "http": { "responseTrailers": "h2_trailers", "style": "callback", "root": "$httpClient", "optionsRoot": null, "redirect": "auto-redirect", "cookie": "auto-cookie", "tls": "insecure", "policy": "node", "timeoutMs": 1, "directPolicy": "DIRECT", "defaults": { "redirect": true, "cookie": true, "tls": true } }, "notification": { "root": "$notification.post", "open": "openUrl", "media": "mediaUrl", "action": null, "openAction": null, "stringLink": true, "delay": true }, "completion": { "statusEncoding": "number", "synthetic": "response" }, "argument": "typed" }, "target": { "responseStatus": "statusCode", "responseTrailers": null, "scriptStartTime": "absent", "binaryField": "bodyBytes", "store": { "style": "prefs", "read": "valueForKey", "write": "setValueForKey", "remove": "removeValueForKey", "undefinedDeletes": false }, "http": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "notification": { "root": "$notify", "open": "open-url", "media": "media-url", "action": null, "openAction": null, "stringLink": false, "delay": false }, "completion": { "statusEncoding": "line", "synthetic": "flat" }, "argument": "absent" }, "qxHttp": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "methods": ["get", "post", "put", "delete", "head", "options", "patch"] } };
-    const __wayxRunSource = (0, function (__wayxScope) {
-        with (__wayxScope) {
+    const __rtConfig = { "apiPlan": { "source": { "responseStatus": "status", "responseTrailers": "h2_trailers", "scriptStartTime": "date", "binaryField": "body", "store": { "style": "store", "read": "read", "write": "write", "remove": null, "undefinedDeletes": true }, "http": { "responseTrailers": "h2_trailers", "style": "callback", "root": "$httpClient", "optionsRoot": null, "redirect": "auto-redirect", "cookie": "auto-cookie", "tls": "insecure", "policy": "node", "timeoutMs": 1, "directPolicy": "DIRECT", "defaults": { "redirect": true, "cookie": true, "tls": true } }, "notification": { "root": "$notification.post", "open": "openUrl", "media": "mediaUrl", "action": null, "openAction": null, "stringLink": true, "delay": true }, "completion": { "statusEncoding": "number", "synthetic": "response" }, "argument": "typed" }, "target": { "responseStatus": "statusCode", "responseTrailers": null, "scriptStartTime": "absent", "binaryField": "bodyBytes", "store": { "style": "prefs", "read": "valueForKey", "write": "setValueForKey", "remove": "removeValueForKey", "undefinedDeletes": false }, "http": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "notification": { "root": "$notify", "open": "open-url", "media": "media-url", "action": null, "openAction": null, "stringLink": false, "delay": false }, "completion": { "statusEncoding": "line", "synthetic": "flat" }, "argument": "absent" }, "qxHttp": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "methods": ["get", "post", "put", "delete", "head", "options", "patch"] } };
+    const __rtRunSource = (0, function (__rtScope) {
+        with (__rtScope) {
             return (function () {
                 const base64 = (() => { var r = function (r) { this.message = r; }; (r.prototype = new Error).name = "InvalidCharacterError"; var t = function (t) { throw new r(t); }, e = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/", a = /[\t\n\f\r ]/g; return { encode: function (r) { r = String(r), /[^\0-\xFF]/.test(r) && t("The string to be encoded contains characters outside of the Latin1 range."); for (var a, n, c, o, h = r.length % 3, d = "", i = -1, A = r.length - h; ++i < A;)
                         a = r.charCodeAt(i) << 16, n = r.charCodeAt(++i) << 8, c = r.charCodeAt(++i), d += e.charAt((o = a + n + c) >> 18 & 63) + e.charAt(o >> 12 & 63) + e.charAt(o >> 6 & 63) + e.charAt(63 & o); return 2 == h ? (a = r.charCodeAt(i) << 8, n = r.charCodeAt(++i), d += e.charAt((o = a + n) >> 10) + e.charAt(o >> 4 & 63) + e.charAt(o << 2 & 63) + "=") : 1 == h && (o = r.charCodeAt(i), d += e.charAt(o >> 2) + e.charAt(o << 4 & 63) + "=="), d; }, decode: function (r) { var n = (r = String(r).replace(a, "")).length; n % 4 == 0 && (n = (r = r.replace(/==?$/, "")).length), (n % 4 == 1 || /[^+a-zA-Z0-9/]/.test(r)) && t("Invalid character: the string to be decoded is not correctly encoded."); for (var c, o, h = 0, d = "", i = -1; ++i < n;)
@@ -326,9 +326,9 @@
             }).call(this);
         }
     });
-    const __wayxApplyApis = (0, function (config, host, run) {
+    const __rtApplyApis = (0, function (config, host, run) {
         const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
-        const fail = message => { throw new TypeError('WayX API: ' + message); };
+        const fail = message => { throw new TypeError('Converter API: ' + message); };
         const source = config.apiPlan.source;
         const target = config.apiPlan.target;
         const headers = (function (headers) {
@@ -737,13 +737,13 @@
         }
         let argument = undefined;
         const env = host.environment || {}, variables = env.variables;
-        let payload = variables && own(variables, '_wayx_argument') ? variables._wayx_argument : undefined;
+        let payload = variables && own(variables, '_rt_argument') ? variables._rt_argument : undefined;
         if (payload === undefined && typeof env.sourcePath === 'string') {
             const fragment = env.sourcePath.indexOf('#');
             if (fragment >= 0)
                 for (const part of env.sourcePath.slice(fragment + 1).split('&')) {
                     const eq = part.indexOf('=');
-                    if (eq >= 0 && part.slice(0, eq) === '_wayx_argument') {
+                    if (eq >= 0 && part.slice(0, eq) === '_rt_argument') {
                         payload = decodeURIComponent(part.slice(eq + 1));
                         break;
                     }
@@ -937,7 +937,7 @@
                 throw error;
             try {
                 if (typeof console !== 'undefined' && typeof console.log === 'function')
-                    console.log('[WayX] HTTP script failed; ' + (attempted ? 'completion already submitted' : 'passing through unchanged'), error);
+                    console.log('[CONV] HTTP script failed; ' + (attempted ? 'completion already submitted' : 'passing through unchanged'), error);
             }
             catch { }
             if (!attempted)
@@ -950,8 +950,8 @@
         catch (error) {
             return recover(error);
         }
-    })(__wayxHost.done, __wayxGuardDone => {
-        __wayxHost.done = __wayxGuardDone;
-        return __wayxApplyApis(__wayxConfig, __wayxHost, __wayxRunSource);
+    })(__rtHost.done, __rtGuardDone => {
+        __rtHost.done = __rtGuardDone;
+        return __rtApplyApis(__rtConfig, __rtHost, __rtRunSource);
     });
 })();

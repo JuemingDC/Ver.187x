@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-only; ScriptHub derivative. */
 (function () {
-    const __wayxHost = { request: typeof $request === 'undefined' ? undefined : $request, response: typeof $response === 'undefined' ? undefined : $response, done: $done, codecs: (function (legacy, native = {}) {
+    const __rtHost = { request: typeof $request === 'undefined' ? undefined : $request, response: typeof $response === 'undefined' ? undefined : $response, done: $done, codecs: (function (legacy, native = {}) {
             let legacyProvider;
             const text = value => { if (typeof value === 'symbol')
                 throw new TypeError('Cannot convert a Symbol to a string'); return String(value); };
@@ -188,11 +188,11 @@
             } return out; }
             return { TextEncoder, TextDecoder, atob, btoa };
         })((undefined), { TextDecoder: typeof TextDecoder === 'undefined' ? undefined : TextDecoder }), http: typeof $httpClient === 'undefined' ? undefined : $httpClient, task: typeof $task === 'undefined' ? undefined : $task, store: typeof $persistentStore === 'undefined' ? undefined : $persistentStore, notify: typeof $notification === 'undefined' ? undefined : $notification, environment: typeof $environment === 'undefined' ? undefined : $environment, global: globalThis, url: undefined, argument: typeof $argument === 'undefined' ? undefined : $argument };
-    if ((__wayxHost.response === undefined ? 'request' : 'response') !== "response")
+    if ((__rtHost.response === undefined ? 'request' : 'response') !== "response")
         throw new Error('Unregistered HTTP source/target declaration');
-    const __wayxConfig = { "apiPlan": { "source": { "responseStatus": "statusCode", "responseTrailers": null, "scriptStartTime": "absent", "binaryField": "bodyBytes", "store": { "style": "prefs", "read": "valueForKey", "write": "setValueForKey", "remove": "removeValueForKey", "undefinedDeletes": false }, "http": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "notification": { "root": "$notify", "open": "open-url", "media": "media-url", "action": null, "openAction": null, "stringLink": false, "delay": false }, "completion": { "statusEncoding": "line", "synthetic": "flat" }, "argument": "absent" }, "target": { "responseStatus": "status", "responseTrailers": "trailers", "scriptStartTime": "epoch-seconds", "binaryField": "body", "store": { "style": "store", "read": "read", "write": "write", "remove": null, "undefinedDeletes": false }, "http": { "responseTrailers": "trailers", "style": "callback", "root": "$httpClient", "optionsRoot": null, "redirect": "auto-redirect", "cookie": "auto-cookie", "tls": "insecure", "policy": "policy", "timeoutMs": 1000, "directPolicy": "DIRECT", "defaults": { "redirect": true, "cookie": true, "tls": false } }, "notification": { "root": "$notification.post", "open": "url", "media": "media-url", "action": "action", "openAction": "open-url", "stringLink": false, "delay": false }, "completion": { "statusEncoding": "number", "synthetic": "response" }, "argument": "string" }, "qxHttp": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "methods": ["get", "post", "put", "delete", "head", "options", "patch"] } };
-    if ("surge" === 'surge' && typeof __wayxHost.argument === 'string' && __wayxHost.argument.startsWith("wayx_qx_header_v1=")) {
-        const p = JSON.parse(decodeURIComponent(__wayxHost.argument.slice(18)));
+    const __rtConfig = { "apiPlan": { "source": { "responseStatus": "statusCode", "responseTrailers": null, "scriptStartTime": "absent", "binaryField": "bodyBytes", "store": { "style": "prefs", "read": "valueForKey", "write": "setValueForKey", "remove": "removeValueForKey", "undefinedDeletes": false }, "http": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "notification": { "root": "$notify", "open": "open-url", "media": "media-url", "action": null, "openAction": null, "stringLink": false, "delay": false }, "completion": { "statusEncoding": "line", "synthetic": "flat" }, "argument": "absent" }, "target": { "responseStatus": "status", "responseTrailers": "trailers", "scriptStartTime": "epoch-seconds", "binaryField": "body", "store": { "style": "store", "read": "read", "write": "write", "remove": null, "undefinedDeletes": false }, "http": { "responseTrailers": "trailers", "style": "callback", "root": "$httpClient", "optionsRoot": null, "redirect": "auto-redirect", "cookie": "auto-cookie", "tls": "insecure", "policy": "policy", "timeoutMs": 1000, "directPolicy": "DIRECT", "defaults": { "redirect": true, "cookie": true, "tls": false } }, "notification": { "root": "$notification.post", "open": "url", "media": "media-url", "action": "action", "openAction": "open-url", "stringLink": false, "delay": false }, "completion": { "statusEncoding": "number", "synthetic": "response" }, "argument": "string" }, "qxHttp": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "methods": ["get", "post", "put", "delete", "head", "options", "patch"] } };
+    if ("surge" === 'surge' && typeof __rtHost.argument === 'string' && __rtHost.argument.startsWith("qx_header_v1=")) {
+        const p = JSON.parse(decodeURIComponent(__rtHost.argument.slice(13)));
         if (!(function (p, r) {
             const re = new RegExp(p.pattern, p.flags), headers = Array.isArray(r.headers) ? r.headers : Object.keys(r.headers || {}).map(field => ({ field, value: r.headers[field] }));
             if (p.kind === 'method')
@@ -201,12 +201,12 @@
                 return headers.some(h => String(h.field).toLowerCase() === p.field.toLowerCase() && re.test(String(h.value)));
             const path = String(r.url || '').replace(/^[a-z]+:\/\/[^/]+/i, '').split('#')[0] || '/';
             return [String(r.method || ''), path, ...headers.flatMap(h => [String(h.field), String(h.value)])].some(value => re.test(value));
-        })(p, __wayxHost.request))
-            return __wayxHost.done({});
-        __wayxHost.argument = undefined;
+        })(p, __rtHost.request))
+            return __rtHost.done({});
+        __rtHost.argument = undefined;
     }
-    const __wayxRunSource = (0, function (__wayxScope) {
-        with (__wayxScope) {
+    const __rtRunSource = (0, function (__rtScope) {
+        with (__rtScope) {
             return (function () {
                 const version = 'V2.0.142';
                 const mainConfig = { isDebug: !1, author: "ddgksf2013", removeHomeVip: !0, removeHomeCreatorTask: !0, removeRelate: !0, removeGood: !0, removeFollow: !0, modifyMenus: !0, removeRelateItem: !1, removeRecommendItem: !0, removeRewardItem: !0, removeLiveMedia: !0, removeNextVideo: !1, removePinedTrending: !0, removeInterestFriendInTopic: !1, removeInterestTopic: !1, removeInterestUser: !0, removeLvZhou: !0, removeSearchWindow: !0, profileSkin1: null, profileSkin2: null, tabIconVersion: 0, tabIconPath: "" }, itemMenusConfig = { creator_task: !1, mblog_menus_custom: !1, mblog_menus_video_later: !0, mblog_menus_comment_manager: !0, mblog_menus_avatar_widget: !1, mblog_menus_card_bg: !1, mblog_menus_long_picture: !0, mblog_menus_delete: !0, mblog_menus_edit: !0, mblog_menus_edit_history: !0, mblog_menus_edit_video: !0, mblog_menus_sticking: !0, mblog_menus_open_reward: !0, mblog_menus_novelty: !1, mblog_menus_favorite: !0, mblog_menus_promote: !0, mblog_menus_modify_visible: !0, mblog_menus_copy_url: !0, mblog_menus_follow: !0, mblog_menus_video_feedback: !0, mblog_menus_shield: !0, mblog_menus_report: !0, mblog_menus_apeal: !0, mblog_menus_home: !0 }, modifyCardsUrls = ["/cardlist", "video/community_tab", "searchall"], modifyStatusesUrls = ["statuses/friends/timeline", "statuses_unread_hot_timeline", "statuses/unread_friends_timeline", "statuses/unread_hot_timeline", "groups/timeline", "statuses/friends_timeline"], otherUrls = { "/profile/me": "removeHome", "/statuses/extend": "itemExtendHandler", "/video/remind_info": "removeVideoRemind", "/checkin/show": "removeCheckin", "/live/media_homelist": "removeMediaHomelist", "/container_detail": "removeComments", "/container/get_item": "containerHandler", "/profile/container_timeline": "userHandler", "/video/tiny_stream_video_list": "nextVideoHandler", "/2/statuses/video_mixtimeline": "nextVideoHandler", "video/tiny_stream_mid_detail": "nextVideoHandler", "/!/client/light_skin": "tabSkinHandler", "/littleskin/preview": "skinPreviewHandler", "/search/finder": "removeSearchMain", "/search/container_timeline": "removeSearch", "/search/container_discover": "removeSearch", "/2/flowpage": "removeMsgAd", "/2/page?": "removePage", "/statuses/unread_topic_timeline": "topicHandler", "/square&pageDataType/": "squareHandler", "/statuses/container_timeline_topic": "removeMain", "/statuses/container_timeline": "removeMainTab", "wbapplua/wbpullad.lua": "removeLuaScreenAds", "interface/sdk/sdkad.php": "removePhpScreenAds", "a=trends": "removeTopics", user_center: "modifiedUserCenter", "a=get_coopen_ads": "removeIntlOpenAds", "php?a=search_topic": "removeSearchTopic", "ad/realtime": "removeRealtimeAd", "ad/preload": "removeAdPreload", "php?a=open_app": "removeAdBanner" };
@@ -458,9 +458,9 @@
             }).call(this);
         }
     });
-    const __wayxApplyApis = (0, function (config, host, run) {
+    const __rtApplyApis = (0, function (config, host, run) {
         const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
-        const fail = message => { throw new TypeError('WayX API: ' + message); };
+        const fail = message => { throw new TypeError('Converter API: ' + message); };
         const source = config.apiPlan.source;
         const target = config.apiPlan.target;
         const headers = (function (headers) {
@@ -941,7 +941,7 @@
                 throw error;
             try {
                 if (typeof console !== 'undefined' && typeof console.log === 'function')
-                    console.log('[WayX] HTTP script failed; ' + (attempted ? 'completion already submitted' : 'passing through unchanged'), error);
+                    console.log('[CONV] HTTP script failed; ' + (attempted ? 'completion already submitted' : 'passing through unchanged'), error);
             }
             catch { }
             if (!attempted)
@@ -954,8 +954,8 @@
         catch (error) {
             return recover(error);
         }
-    })(__wayxHost.done, __wayxGuardDone => {
-        __wayxHost.done = __wayxGuardDone;
-        return __wayxApplyApis(__wayxConfig, __wayxHost, __wayxRunSource);
+    })(__rtHost.done, __rtGuardDone => {
+        __rtHost.done = __rtGuardDone;
+        return __rtApplyApis(__rtConfig, __rtHost, __rtRunSource);
     });
 })();

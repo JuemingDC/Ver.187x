@@ -59,7 +59,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */
 (function () {
-    const __wayxHost = { request: typeof $request === 'undefined' ? undefined : $request, response: typeof $response === 'undefined' ? undefined : $response, done: $done, codecs: (function (legacy, native = {}) {
+    const __rtHost = { request: typeof $request === 'undefined' ? undefined : $request, response: typeof $response === 'undefined' ? undefined : $response, done: $done, codecs: (function (legacy, native = {}) {
             let legacyProvider;
             const text = value => { if (typeof value === 'symbol')
                 throw new TypeError('Cannot convert a Symbol to a string'); return String(value); };
@@ -1196,7 +1196,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             return module.exports;
         }), aes: undefined, global: globalThis, url: (function (codecs) {
             const TextEncoder = codecs.TextEncoder, TextDecoder = codecs.TextDecoder;
-            var __wayxProvider = (() => { var A2 = Object.create; var Q = Object.defineProperty; var s2 = Object.getOwnPropertyDescriptor; var n2 = Object.getOwnPropertyNames; var i2 = Object.getPrototypeOf, F2 = Object.prototype.hasOwnProperty; var E2 = (u, e) => () => (u && (e = u(u = 0)), e); var w = (u, e) => () => (e || u((e = { exports: {} }).exports, e), e.exports), R1 = (u, e) => { for (var t in e)
+            var __rtProvider = (() => { var A2 = Object.create; var Q = Object.defineProperty; var s2 = Object.getOwnPropertyDescriptor; var n2 = Object.getOwnPropertyNames; var i2 = Object.getPrototypeOf, F2 = Object.prototype.hasOwnProperty; var E2 = (u, e) => () => (u && (e = u(u = 0)), e); var w = (u, e) => () => (e || u((e = { exports: {} }).exports, e), e.exports), R1 = (u, e) => { for (var t in e)
                 Q(u, t, { get: e[t], enumerable: !0 }); }, L1 = (u, e, t, r) => { if (e && typeof e == "object" || typeof e == "function")
                 for (let s of n2(e))
                     !F2.call(u, s) && s !== t && Q(u, s, { get: () => e[s], enumerable: !(r = s2(e, s)) || r.enumerable }); return u; }; var o2 = (u, e, t) => (t = u != null ? A2(i2(u)) : {}, L1(e || !u || !u.__esModule ? Q(t, "default", { value: u, enumerable: !0 }) : t, u)), I1 = u => L1(Q({}, "__esModule", { value: !0 }), u); var K = w(f => {
@@ -2252,13 +2252,13 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                 P.percentDecodeBytes = t2.percentDecodeBytes;
             }); var m6 = {}; R1(m6, { URL: () => i1.URL, URLSearchParams: () => i1.URLSearchParams }); var i1 = o2(r2()); return I1(m6); })();
             ;
-            return __wayxProvider;
+            return __rtProvider;
         }) };
-    if ((__wayxHost.response === undefined ? 'request' : 'response') !== "request")
+    if ((__rtHost.response === undefined ? 'request' : 'response') !== "request")
         throw new Error('Unregistered HTTP source/target declaration');
-    const __wayxConfig = { "apiPlan": { "source": { "responseStatus": "status", "responseTrailers": "h2_trailers", "scriptStartTime": "date", "binaryField": "body", "store": { "style": "store", "read": "read", "write": "write", "remove": null, "undefinedDeletes": true }, "http": { "responseTrailers": "h2_trailers", "style": "callback", "root": "$httpClient", "optionsRoot": null, "redirect": "auto-redirect", "cookie": "auto-cookie", "tls": "insecure", "policy": "node", "timeoutMs": 1, "directPolicy": "DIRECT", "defaults": { "redirect": true, "cookie": true, "tls": true } }, "notification": { "root": "$notification.post", "open": "openUrl", "media": "mediaUrl", "action": null, "openAction": null, "stringLink": true, "delay": true }, "completion": { "statusEncoding": "number", "synthetic": "response" }, "argument": "typed" }, "target": { "responseStatus": "status", "responseTrailers": "trailers", "scriptStartTime": "epoch-seconds", "binaryField": "body", "store": { "style": "store", "read": "read", "write": "write", "remove": null, "undefinedDeletes": false }, "http": { "responseTrailers": "trailers", "style": "callback", "root": "$httpClient", "optionsRoot": null, "redirect": "auto-redirect", "cookie": "auto-cookie", "tls": "insecure", "policy": "policy", "timeoutMs": 1000, "directPolicy": "DIRECT", "defaults": { "redirect": true, "cookie": true, "tls": false } }, "notification": { "root": "$notification.post", "open": "url", "media": "media-url", "action": "action", "openAction": "open-url", "stringLink": false, "delay": false }, "completion": { "statusEncoding": "number", "synthetic": "response" }, "argument": "string" }, "qxHttp": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "methods": ["get", "post", "put", "delete", "head", "options", "patch"] } };
-    const __wayxRunSource = (0, function (__wayxScope) {
-        with (__wayxScope) {
+    const __rtConfig = { "apiPlan": { "source": { "responseStatus": "status", "responseTrailers": "h2_trailers", "scriptStartTime": "date", "binaryField": "body", "store": { "style": "store", "read": "read", "write": "write", "remove": null, "undefinedDeletes": true }, "http": { "responseTrailers": "h2_trailers", "style": "callback", "root": "$httpClient", "optionsRoot": null, "redirect": "auto-redirect", "cookie": "auto-cookie", "tls": "insecure", "policy": "node", "timeoutMs": 1, "directPolicy": "DIRECT", "defaults": { "redirect": true, "cookie": true, "tls": true } }, "notification": { "root": "$notification.post", "open": "openUrl", "media": "mediaUrl", "action": null, "openAction": null, "stringLink": true, "delay": true }, "completion": { "statusEncoding": "number", "synthetic": "response" }, "argument": "typed" }, "target": { "responseStatus": "status", "responseTrailers": "trailers", "scriptStartTime": "epoch-seconds", "binaryField": "body", "store": { "style": "store", "read": "read", "write": "write", "remove": null, "undefinedDeletes": false }, "http": { "responseTrailers": "trailers", "style": "callback", "root": "$httpClient", "optionsRoot": null, "redirect": "auto-redirect", "cookie": "auto-cookie", "tls": "insecure", "policy": "policy", "timeoutMs": 1000, "directPolicy": "DIRECT", "defaults": { "redirect": true, "cookie": true, "tls": false } }, "notification": { "root": "$notification.post", "open": "url", "media": "media-url", "action": "action", "openAction": "open-url", "stringLink": false, "delay": false }, "completion": { "statusEncoding": "number", "synthetic": "response" }, "argument": "string" }, "qxHttp": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "methods": ["get", "post", "put", "delete", "head", "options", "patch"] } };
+    const __rtRunSource = (0, function (__rtScope) {
+        with (__rtScope) {
             return (function () {
                 const NAME = "network-info";
                 const $ = new Env(NAME);
@@ -3976,9 +3976,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             }).call(this);
         }
     });
-    const __wayxApplyApis = (0, function (config, host, run) {
+    const __rtApplyApis = (0, function (config, host, run) {
         const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
-        const fail = message => { throw new TypeError('WayX API: ' + message); };
+        const fail = message => { throw new TypeError('Converter API: ' + message); };
         const source = config.apiPlan.source;
         const target = config.apiPlan.target;
         const headers = (function (headers) {
@@ -4488,5 +4488,5 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         overlay.global = global;
         return run.call(global, scope);
     });
-    return __wayxApplyApis(__wayxConfig, __wayxHost, __wayxRunSource);
+    return __rtApplyApis(__rtConfig, __rtHost, __rtRunSource);
 })();

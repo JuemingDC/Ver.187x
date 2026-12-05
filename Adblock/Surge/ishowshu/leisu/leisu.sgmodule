@@ -45,5 +45,5 @@ DOMAIN-SUFFIX,optaim.com,REJECT
 hostname = %APPEND% s3plus.meituan.net, img1.360buyimg.com, app-gateway.leisuapi.com
 
 [Script]
-wayx_qx_header_d426b70ab4 = type=http-request,pattern=^https:\/\/s3plus\.meituan\.net\/,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ishowshu/leisu/request-rewrite-img1-.360buyimg-.com-pop-jfs-t1.js,requires-body=false,full-header-mode=true
-wayx_qx_header_745a39b595 = type=http-request,pattern=^https:\/\/img1\.360buyimg\.com\/pop\/jfs\/t1,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ishowshu/leisu/request-rewrite-img1-.360buyimg-.com-pop-jfs-t1.js,requires-body=false,full-header-mode=true
+qx_header_d426b70ab4 = type=http-request,pattern=^https:\/\/s3plus\.meituan\.net\/,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ishowshu/leisu/request-rewrite-img1-.360buyimg-.com-pop-jfs-t1.js,requires-body=false,full-header-mode=true
+qx_header_745a39b595 = type=http-request,pattern=^https:\/\/img1\.360buyimg\.com\/pop\/jfs\/t1,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ishowshu/leisu/request-rewrite-img1-.360buyimg-.com-pop-jfs-t1.js,requires-body=false,full-header-mode=true

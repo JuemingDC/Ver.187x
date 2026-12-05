@@ -2,7 +2,7 @@
 (function () {
     if ((typeof $response === 'undefined') !== false)
         throw new Error('Unregistered HTTP source/target declaration');
-    function __wayxRunSource($request, $response, $done) {
+    function __rtRunSource($request, $response, $done) {
         const url = $request.url;
         if (!$response.body)
             $done({});
@@ -22,7 +22,7 @@
             }
         }
     }
-    function __wayxBinary(value) {
+    function __rtBinary(value) {
         if (ArrayBuffer.isView(value))
             return true;
         try {
@@ -33,7 +33,7 @@
             return false;
         }
     }
-    function __wayxBytes(value) {
+    function __rtBytes(value) {
         let length;
         try {
             length = Object.getOwnPropertyDescriptor(ArrayBuffer.prototype, 'byteLength').get.call(value);
@@ -47,9 +47,9 @@
             const get = name => Object.getOwnPropertyDescriptor(typed ? proto : DataView.prototype, name).get.call(value);
             return new Uint8Array(get('buffer'), get('byteOffset'), get('byteLength'));
         }
-        throw new TypeError('WayX API: binary body requires BufferSource');
+        throw new TypeError('Converter API: binary body requires BufferSource');
     }
-    const __wayxDecodeText = (value, body) => (function (value, data, decoder) {
+    const __rtDecodeText = (value, body) => (function (value, data, decoder) {
         const headers = value.headers || {};
         const header = name => headers[Object.keys(headers).find(key => key.toLowerCase() === name)];
         const type = String(header('content-type') || '');
@@ -250,24 +250,24 @@
         } return out; }
         return { TextEncoder, TextDecoder, atob, btoa };
     })(undefined, { TextDecoder: globalThis.TextDecoder }).TextDecoder);
-    function __wayxView(value, phase) {
+    function __rtView(value, phase) {
         if (value === undefined)
             return undefined;
         const result = Object.assign({}, value);
         if (typeof value.body !== 'string') {
-            const data = __wayxBinary(value.bodyBytes) ? value.bodyBytes : value.body;
-            if (__wayxBinary(data)) {
-                const body = __wayxBytes(data);
-                result.body = (typeof $response === 'undefined' ? 'request' : 'response') === phase && ["response"].includes(phase) ? __wayxDecodeText(value, body) : body;
+            const data = __rtBinary(value.bodyBytes) ? value.bodyBytes : value.body;
+            if (__rtBinary(data)) {
+                const body = __rtBytes(data);
+                result.body = (typeof $response === 'undefined' ? 'request' : 'response') === phase && ["response"].includes(phase) ? __rtDecodeText(value, body) : body;
             }
         }
         delete result.bodyBytes;
         return result;
     }
-    function __wayxMapResult(value) {
+    function __rtMapResult(value) {
         const result = value == null ? {} : Object.assign({}, value);
-        if (__wayxBinary(result.body)) {
-            const data = __wayxBytes(result.body);
+        if (__rtBinary(result.body)) {
+            const data = __rtBytes(result.body);
             result.bodyBytes = data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength);
             delete result.body;
         }
@@ -295,7 +295,7 @@
                 throw error;
             try {
                 if (typeof console !== 'undefined' && typeof console.log === 'function')
-                    console.log('[WayX] HTTP script failed; ' + (attempted ? 'completion already submitted' : 'passing through unchanged'), error);
+                    console.log('[CONV] HTTP script failed; ' + (attempted ? 'completion already submitted' : 'passing through unchanged'), error);
             }
             catch { }
             if (!attempted)
@@ -308,5 +308,5 @@
         catch (error) {
             return recover(error);
         }
-    })($done, __wayxGuardDone => __wayxRunSource.call(globalThis, __wayxView(typeof $request === 'undefined' ? undefined : $request, "request"), __wayxView(typeof $response === 'undefined' ? undefined : $response, "response"), value => __wayxGuardDone(value, __wayxMapResult)));
+    })($done, __rtGuardDone => __rtRunSource.call(globalThis, __rtView(typeof $request === 'undefined' ? undefined : $request, "request"), __rtView(typeof $response === 'undefined' ? undefined : $response, "response"), value => __rtGuardDone(value, __rtMapResult)));
 })();
