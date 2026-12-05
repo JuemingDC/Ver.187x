@@ -29,4 +29,4 @@ DOMAIN,dspvideo.umeng.com,REJECT
 hostname = %APPEND% img1.360buyimg.com, dl-ct-hz.imou.com, dl-cm-hz.imou.com
 
 [Script]
-wayx_qx_header_8c56e891da = type=http-request,pattern=^https:\/\/img1\.360buyimg\.com\/pop\/jfs\/t1,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ishowshu/lecheng/request-rewrite-img1-.360buyimg-.com-pop-jfs-t1.js,requires-body=false,full-header-mode=true
+qx_header_8c56e891da = type=http-request,pattern=^https:\/\/img1\.360buyimg\.com\/pop\/jfs\/t1,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ishowshu/lecheng/request-rewrite-img1-.360buyimg-.com-pop-jfs-t1.js,requires-body=false,full-header-mode=true

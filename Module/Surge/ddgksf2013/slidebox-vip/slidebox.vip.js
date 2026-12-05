@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-only; ScriptHub derivative. */
 (function () {
-    const __wayxHost = { request: typeof $request === 'undefined' ? undefined : $request, response: typeof $response === 'undefined' ? undefined : $response, done: $done, codecs: (function (legacy, native = {}) {
+    const __rtHost = { request: typeof $request === 'undefined' ? undefined : $request, response: typeof $response === 'undefined' ? undefined : $response, done: $done, codecs: (function (legacy, native = {}) {
             let legacyProvider;
             const text = value => { if (typeof value === 'symbol')
                 throw new TypeError('Cannot convert a Symbol to a string'); return String(value); };
@@ -188,11 +188,11 @@
             } return out; }
             return { TextEncoder, TextDecoder, atob, btoa };
         })((undefined), { TextDecoder: typeof TextDecoder === 'undefined' ? undefined : TextDecoder }), http: typeof $httpClient === 'undefined' ? undefined : $httpClient, task: typeof $task === 'undefined' ? undefined : $task, store: typeof $persistentStore === 'undefined' ? undefined : $persistentStore, notify: typeof $notification === 'undefined' ? undefined : $notification, environment: typeof $environment === 'undefined' ? undefined : $environment, global: globalThis, url: undefined, argument: typeof $argument === 'undefined' ? undefined : $argument };
-    if ((__wayxHost.response === undefined ? 'request' : 'response') !== "response")
+    if ((__rtHost.response === undefined ? 'request' : 'response') !== "response")
         throw new Error('Unregistered HTTP source/target declaration');
-    const __wayxConfig = { "apiPlan": { "source": { "responseStatus": "statusCode", "responseTrailers": null, "scriptStartTime": "absent", "binaryField": "bodyBytes", "store": { "style": "prefs", "read": "valueForKey", "write": "setValueForKey", "remove": "removeValueForKey", "undefinedDeletes": false }, "http": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "notification": { "root": "$notify", "open": "open-url", "media": "media-url", "action": null, "openAction": null, "stringLink": false, "delay": false }, "completion": { "statusEncoding": "line", "synthetic": "flat" }, "argument": "absent" }, "target": { "responseStatus": "status", "responseTrailers": "trailers", "scriptStartTime": "epoch-seconds", "binaryField": "body", "store": { "style": "store", "read": "read", "write": "write", "remove": null, "undefinedDeletes": false }, "http": { "responseTrailers": "trailers", "style": "callback", "root": "$httpClient", "optionsRoot": null, "redirect": "auto-redirect", "cookie": "auto-cookie", "tls": "insecure", "policy": "policy", "timeoutMs": 1000, "directPolicy": "DIRECT", "defaults": { "redirect": true, "cookie": true, "tls": false } }, "notification": { "root": "$notification.post", "open": "url", "media": "media-url", "action": "action", "openAction": "open-url", "stringLink": false, "delay": false }, "completion": { "statusEncoding": "number", "synthetic": "response" }, "argument": "string" }, "qxHttp": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "methods": ["get", "post", "put", "delete", "head", "options", "patch"] } };
-    if ("surge" === 'surge' && typeof __wayxHost.argument === 'string' && __wayxHost.argument.startsWith("wayx_qx_header_v1=")) {
-        const p = JSON.parse(decodeURIComponent(__wayxHost.argument.slice(18)));
+    const __rtConfig = { "apiPlan": { "source": { "responseStatus": "statusCode", "responseTrailers": null, "scriptStartTime": "absent", "binaryField": "bodyBytes", "store": { "style": "prefs", "read": "valueForKey", "write": "setValueForKey", "remove": "removeValueForKey", "undefinedDeletes": false }, "http": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "notification": { "root": "$notify", "open": "open-url", "media": "media-url", "action": null, "openAction": null, "stringLink": false, "delay": false }, "completion": { "statusEncoding": "line", "synthetic": "flat" }, "argument": "absent" }, "target": { "responseStatus": "status", "responseTrailers": "trailers", "scriptStartTime": "epoch-seconds", "binaryField": "body", "store": { "style": "store", "read": "read", "write": "write", "remove": null, "undefinedDeletes": false }, "http": { "responseTrailers": "trailers", "style": "callback", "root": "$httpClient", "optionsRoot": null, "redirect": "auto-redirect", "cookie": "auto-cookie", "tls": "insecure", "policy": "policy", "timeoutMs": 1000, "directPolicy": "DIRECT", "defaults": { "redirect": true, "cookie": true, "tls": false } }, "notification": { "root": "$notification.post", "open": "url", "media": "media-url", "action": "action", "openAction": "open-url", "stringLink": false, "delay": false }, "completion": { "statusEncoding": "number", "synthetic": "response" }, "argument": "string" }, "qxHttp": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "methods": ["get", "post", "put", "delete", "head", "options", "patch"] } };
+    if ("surge" === 'surge' && typeof __rtHost.argument === 'string' && __rtHost.argument.startsWith("qx_header_v1=")) {
+        const p = JSON.parse(decodeURIComponent(__rtHost.argument.slice(13)));
         if (!(function (p, r) {
             const re = new RegExp(p.pattern, p.flags), headers = Array.isArray(r.headers) ? r.headers : Object.keys(r.headers || {}).map(field => ({ field, value: r.headers[field] }));
             if (p.kind === 'method')
@@ -201,12 +201,12 @@
                 return headers.some(h => String(h.field).toLowerCase() === p.field.toLowerCase() && re.test(String(h.value)));
             const path = String(r.url || '').replace(/^[a-z]+:\/\/[^/]+/i, '').split('#')[0] || '/';
             return [String(r.method || ''), path, ...headers.flatMap(h => [String(h.field), String(h.value)])].some(value => re.test(value));
-        })(p, __wayxHost.request))
-            return __wayxHost.done({});
-        __wayxHost.argument = undefined;
+        })(p, __rtHost.request))
+            return __rtHost.done({});
+        __rtHost.argument = undefined;
     }
-    const __wayxRunSource = (0, function (__wayxScope) {
-        with (__wayxScope) {
+    const __rtRunSource = (0, function (__rtScope) {
+        with (__rtScope) {
             return (function () {
                 var version_ = 'jsjiami.com.v7', _0x191f = (function () { return [...[version_, 'qutjPslGjXViTnaqTmAAwikV.GxcuoMUkmQlh.v7==', 'B3ddMJddKvxcUsddJInG', 'BdZdNmkfAq', 'W7PJWOq8W6eh', 'mSkImSolWOy', 'o8kXW6xdICot', 'oSkRomosqq', 'qWhcOCoK', 'W7Lwv8k4W5iJemkSWQhdTIO', 'W7rXWOCgW7rc', 'qvhcJ8kRcq', 'WR7dRbL5WONcICkGWPpdMmkaW7DxWQ7dMqhdRfxcJJ80d8oqWP8fW4PEeSkzyctcH8kLW6VdKa', 'WQ4GkbbB', 'DSkJWOudW4K', 'WOFcV8kqea05WPPd', 'W5fquvtcINdcNCo4wq', 'hmkEoCo7', 'WRlcHwyHgq', 'AgFdJXRdMG', 'v2KgjCkS', 'lCoSW6ZcM8oA', 'oSonWO4c', 'gvFcJ8kqWPi', 'oCodWO8faa', 'aKFcK8kwWOJdQW', 'omk7omkuW5qcWOeSWRhcHuFcVfi', 'rJpdSCkgEW', 'u8o0W5FdRSkWwmk3W5za', 'W6PlvSk/W4KLhmk/WRa', 'o3rFWPKuWOPvWOPbW50AW79SlCkSWQhdKG3cRbO', 'WO7cOIS1W53dIW', 'WR7cPCoGWQDAWQpcLt1RjCotscC', 'fCkSWOhcSSoKbCkFW7ThdmkkWPG', 'W4ffW5lcJsi', 'W5CSW7xcVeW', 'FL3dNXJdOG', 'pCooWRuQnq', 'WPhcO8ksdsu', 'a0BcJ34n', 'W6VcLYLpW4m', 'lKznWO3dIW', 'fmkqomoXEG'], ...(function () { return [...['mhH3WPNdNmktFK0J', 'FwxdNHxdHG', 'cNvnWO/dOa', 'lwHCWOKDWO1fWP1cW55t', 'Emo+WR3cGmkknvdcH3xcLCkZ', 'W7SNWQmIjG', 'sSo6WRbXWRPJW7y', 'W7iFc8kEbG', 'W7D2WOmeW6nE', 'BgtcM8kEfa', 'wCooW45EWOLNkCky', 'eCoXW7u2qq', 'E3/cHCkcawZcHq', 'zqFdUX1MvKddTCkCW4/cHCoZW5K', 'hufRWORdMW', 'c14FWPS0', 'wZlcPmoQBa', 'WOzdWRuXcmkuW7pcRMO3W6NcVmop', 'F8oxsmosWQO', 'mSk+bmoUEq', 'wCkPW4/dHSoMC8oM', 'WPOpzum', 'WOZcKM8nerb+W6eC', 'W5VdU8opca', 'oSk4W4xdOSop', 'cSknamoiEG', 'WQSqwmom', 'yNedl8kI', 'xqCNW6hcLq', 'd8oNWOZdO8oaWODNeHm', 'gsRcIfdcL3tdP8kQwhpdUW9s', 'W6mgW6dcM3a', 'pmkxW5tdK8o3', 'p8oLW5dcLmo5', 'W4/dVmowatS', 'W7CUA8o+W67dL3y', 'WOvbWRq3dmkEW7BcR2yaW4NcN8oX', 'WPRcVSkLcW', 'kwfuWPNdQq', 'W5/dVCkEhmoLWR3cM8kjAG', 'o3rFWPKuWOPvWOPbW50AW79wimk1W6VdLH/cSW48odDFW5ddSCoZdNKOW5BcUd4', 'fs7cG1/cMx3dPSkprvVdLrDP', 'efNdUCk4lsKypCoHnCkHWPNcOW'], ...(function () { return ['W6hdOSoOdGS', 's8ouW7njWO9Nkmkr', 'oSk4m8kDW5yeW7mdWOFcJ0FcMG', 'x8kmW5/dP8ok', 'yCkoAmogWRZcSNfBW6ZdKa/dTSkj', 'W4SRWPlcQmoHW4blW60lua3cMCoOW6pdLZO', 'nCkiEcOC', 'W442WP3cOSo7', 'W43cTdX9', 'W6tdPtlcNZ0', 'gKFcJSkf', 'lmoCWOWaaq', 'ESkQWPSNW7O', 'A8oNB8oa', 'pmkLiCo3WPm', 'W7TEFSkfW4e', 'qwNdTSkDWPq', 'wSkIWP5hfqZcK8kaFmkTACo3W4S', 'WPGykdvV', 'WPquACoZW4W', 'g8oLW4f2WQVcK3tcRcnkW6u8cq', 'sNlcKCk7fG', 'q8oIW5ddRSkMrCkWW5Xk', 'w8krW7JdSSoO', 't3hdNW0', 'wZhcT8oesW', 'W7nxsCk+W5i', 'W4qWWOZcVSoH', 'W4SehCkJka', 'lL1LWQNdSG', 'WRSlmbXD', 'iCkLimobWQq', 'g8ogWRjtWPLNW7ribHJcVG', 'cSoKWOzpWOu', 'xby3WPNdKSkwExKj', 'ENVcOSkqgG', 'WPFdICk/mSo+WPhcMG', 'W6nfW7lcVWu', 'W5SwW6DIx8oy', 'nwS0WO0W', 'WOWVuvmg']; }())]; }())]; }());
                 var _0xf8625e = _0x3001;
@@ -366,9 +366,9 @@
             }).call(this);
         }
     });
-    const __wayxApplyApis = (0, function (config, host, run) {
+    const __rtApplyApis = (0, function (config, host, run) {
         const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
-        const fail = message => { throw new TypeError('WayX API: ' + message); };
+        const fail = message => { throw new TypeError('Converter API: ' + message); };
         const source = config.apiPlan.source;
         const target = config.apiPlan.target;
         const headers = (function (headers) {
@@ -849,7 +849,7 @@
                 throw error;
             try {
                 if (typeof console !== 'undefined' && typeof console.log === 'function')
-                    console.log('[WayX] HTTP script failed; ' + (attempted ? 'completion already submitted' : 'passing through unchanged'), error);
+                    console.log('[CONV] HTTP script failed; ' + (attempted ? 'completion already submitted' : 'passing through unchanged'), error);
             }
             catch { }
             if (!attempted)
@@ -862,8 +862,8 @@
         catch (error) {
             return recover(error);
         }
-    })(__wayxHost.done, __wayxGuardDone => {
-        __wayxHost.done = __wayxGuardDone;
-        return __wayxApplyApis(__wayxConfig, __wayxHost, __wayxRunSource);
+    })(__rtHost.done, __rtGuardDone => {
+        __rtHost.done = __rtGuardDone;
+        return __rtApplyApis(__rtConfig, __rtHost, __rtRunSource);
     });
 })();

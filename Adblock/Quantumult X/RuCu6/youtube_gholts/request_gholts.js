@@ -1,10 +1,10 @@
 /* SPDX-License-Identifier: GPL-3.0-only; ScriptHub derivative. */
 (function () {
-    const __wayxHost = { request: typeof $request === 'undefined' ? undefined : $request, response: typeof $response === 'undefined' ? undefined : $response, done: $done, prefs: typeof $prefs === 'undefined' ? undefined : $prefs, environment: typeof $environment === 'undefined' ? undefined : $environment, global: globalThis };
-    if ((__wayxHost.response === undefined ? 'request' : 'response') !== "request")
+    const __rtHost = { request: typeof $request === 'undefined' ? undefined : $request, response: typeof $response === 'undefined' ? undefined : $response, done: $done, prefs: typeof $prefs === 'undefined' ? undefined : $prefs, environment: typeof $environment === 'undefined' ? undefined : $environment, global: globalThis };
+    if ((__rtHost.response === undefined ? 'request' : 'response') !== "request")
         throw new Error('Unregistered HTTP source/target declaration');
-    const __wayxConfig = { "apiPlan": { "target": { "responseStatus": "statusCode", "responseTrailers": null, "scriptStartTime": "absent", "binaryField": "bodyBytes", "store": { "style": "prefs", "read": "valueForKey", "write": "setValueForKey", "remove": "removeValueForKey", "undefinedDeletes": false }, "http": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "notification": { "root": "$notify", "open": "open-url", "media": "media-url", "action": null, "openAction": null, "stringLink": false, "delay": false }, "completion": { "statusEncoding": "line", "synthetic": "flat" }, "argument": "absent" } } };
-    const __wayxRunSource = (0, function (__wayxScope) {
+    const __rtConfig = { "apiPlan": { "target": { "responseStatus": "statusCode", "responseTrailers": null, "scriptStartTime": "absent", "binaryField": "bodyBytes", "store": { "style": "prefs", "read": "valueForKey", "write": "setValueForKey", "remove": "removeValueForKey", "undefinedDeletes": false }, "http": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "notification": { "root": "$notify", "open": "open-url", "media": "media-url", "action": null, "openAction": null, "stringLink": false, "delay": false }, "completion": { "statusEncoding": "line", "synthetic": "flat" }, "argument": "absent" } } };
+    const __rtRunSource = (0, function (__rtScope) {
         return (function ($persistentStore, $argument, $request, $done) {
             (() => {
                 const CONFIG_KEY = "YouTubeConfig";
@@ -474,11 +474,11 @@
                 }
                 requestMain();
             })();
-        }).call(this, Object.prototype.hasOwnProperty.call(__wayxScope, "$persistentStore") ? __wayxScope["$persistentStore"] : (typeof $persistentStore === 'undefined' ? undefined : $persistentStore), Object.prototype.hasOwnProperty.call(__wayxScope, "$argument") ? __wayxScope["$argument"] : (typeof $argument === 'undefined' ? undefined : $argument), Object.prototype.hasOwnProperty.call(__wayxScope, "$request") ? __wayxScope["$request"] : (typeof $request === 'undefined' ? undefined : $request), Object.prototype.hasOwnProperty.call(__wayxScope, "$done") ? __wayxScope["$done"] : (typeof $done === 'undefined' ? undefined : $done));
+        }).call(this, Object.prototype.hasOwnProperty.call(__rtScope, "$persistentStore") ? __rtScope["$persistentStore"] : (typeof $persistentStore === 'undefined' ? undefined : $persistentStore), Object.prototype.hasOwnProperty.call(__rtScope, "$argument") ? __rtScope["$argument"] : (typeof $argument === 'undefined' ? undefined : $argument), Object.prototype.hasOwnProperty.call(__rtScope, "$request") ? __rtScope["$request"] : (typeof $request === 'undefined' ? undefined : $request), Object.prototype.hasOwnProperty.call(__rtScope, "$done") ? __rtScope["$done"] : (typeof $done === 'undefined' ? undefined : $done));
     });
-    const __wayxApplyApis = (0, function (config, host, run) {
+    const __rtApplyApis = (0, function (config, host, run) {
         const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
-        const fail = message => { throw new TypeError('WayX API: ' + message); };
+        const fail = message => { throw new TypeError('Converter API: ' + message); };
         const target = config.apiPlan.target;
         const headers = (function (headers) {
             if (headers === undefined || headers === null)
@@ -723,13 +723,13 @@
         ;
         let argument = undefined;
         const env = host.environment || {}, variables = env.variables;
-        let payload = variables && own(variables, '_wayx_argument') ? variables._wayx_argument : undefined;
+        let payload = variables && own(variables, '_rt_argument') ? variables._rt_argument : undefined;
         if (payload === undefined && typeof env.sourcePath === 'string') {
             const fragment = env.sourcePath.indexOf('#');
             if (fragment >= 0)
                 for (const part of env.sourcePath.slice(fragment + 1).split('&')) {
                     const eq = part.indexOf('=');
-                    if (eq >= 0 && part.slice(0, eq) === '_wayx_argument') {
+                    if (eq >= 0 && part.slice(0, eq) === '_rt_argument') {
                         payload = decodeURIComponent(part.slice(eq + 1));
                         break;
                     }
@@ -772,7 +772,7 @@
                 throw error;
             try {
                 if (typeof console !== 'undefined' && typeof console.log === 'function')
-                    console.log('[WayX] HTTP script failed; ' + (attempted ? 'completion already submitted' : 'passing through unchanged'), error);
+                    console.log('[CONV] HTTP script failed; ' + (attempted ? 'completion already submitted' : 'passing through unchanged'), error);
             }
             catch { }
             if (!attempted)
@@ -785,8 +785,8 @@
         catch (error) {
             return recover(error);
         }
-    })(__wayxHost.done, __wayxGuardDone => {
-        __wayxHost.done = __wayxGuardDone;
-        return __wayxApplyApis(__wayxConfig, __wayxHost, __wayxRunSource);
+    })(__rtHost.done, __rtGuardDone => {
+        __rtHost.done = __rtGuardDone;
+        return __rtApplyApis(__rtConfig, __rtHost, __rtRunSource);
     });
 })();

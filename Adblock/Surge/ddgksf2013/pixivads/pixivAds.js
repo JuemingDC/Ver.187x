@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-only; ScriptHub derivative. */
 (function () {
-    const __wayxHost = { request: typeof $request === 'undefined' ? undefined : $request, response: typeof $response === 'undefined' ? undefined : $response, done: $done, codecs: (function (legacy, native = {}) {
+    const __rtHost = { request: typeof $request === 'undefined' ? undefined : $request, response: typeof $response === 'undefined' ? undefined : $response, done: $done, codecs: (function (legacy, native = {}) {
             let legacyProvider;
             const text = value => { if (typeof value === 'symbol')
                 throw new TypeError('Cannot convert a Symbol to a string'); return String(value); };
@@ -188,11 +188,11 @@
             } return out; }
             return { TextEncoder, TextDecoder, atob, btoa };
         })((undefined), { TextDecoder: typeof TextDecoder === 'undefined' ? undefined : TextDecoder }), http: typeof $httpClient === 'undefined' ? undefined : $httpClient, task: typeof $task === 'undefined' ? undefined : $task, store: typeof $persistentStore === 'undefined' ? undefined : $persistentStore, notify: typeof $notification === 'undefined' ? undefined : $notification, environment: typeof $environment === 'undefined' ? undefined : $environment, global: globalThis, url: undefined, argument: typeof $argument === 'undefined' ? undefined : $argument };
-    if ((__wayxHost.response === undefined ? 'request' : 'response') !== "response")
+    if ((__rtHost.response === undefined ? 'request' : 'response') !== "response")
         throw new Error('Unregistered HTTP source/target declaration');
-    const __wayxConfig = { "apiPlan": { "source": { "responseStatus": "statusCode", "responseTrailers": null, "scriptStartTime": "absent", "binaryField": "bodyBytes", "store": { "style": "prefs", "read": "valueForKey", "write": "setValueForKey", "remove": "removeValueForKey", "undefinedDeletes": false }, "http": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "notification": { "root": "$notify", "open": "open-url", "media": "media-url", "action": null, "openAction": null, "stringLink": false, "delay": false }, "completion": { "statusEncoding": "line", "synthetic": "flat" }, "argument": "absent" }, "target": { "responseStatus": "status", "responseTrailers": "trailers", "scriptStartTime": "epoch-seconds", "binaryField": "body", "store": { "style": "store", "read": "read", "write": "write", "remove": null, "undefinedDeletes": false }, "http": { "responseTrailers": "trailers", "style": "callback", "root": "$httpClient", "optionsRoot": null, "redirect": "auto-redirect", "cookie": "auto-cookie", "tls": "insecure", "policy": "policy", "timeoutMs": 1000, "directPolicy": "DIRECT", "defaults": { "redirect": true, "cookie": true, "tls": false } }, "notification": { "root": "$notification.post", "open": "url", "media": "media-url", "action": "action", "openAction": "open-url", "stringLink": false, "delay": false }, "completion": { "statusEncoding": "number", "synthetic": "response" }, "argument": "string" }, "qxHttp": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "methods": ["get", "post", "put", "delete", "head", "options", "patch"] } };
-    if ("surge" === 'surge' && typeof __wayxHost.argument === 'string' && __wayxHost.argument.startsWith("wayx_qx_header_v1=")) {
-        const p = JSON.parse(decodeURIComponent(__wayxHost.argument.slice(18)));
+    const __rtConfig = { "apiPlan": { "source": { "responseStatus": "statusCode", "responseTrailers": null, "scriptStartTime": "absent", "binaryField": "bodyBytes", "store": { "style": "prefs", "read": "valueForKey", "write": "setValueForKey", "remove": "removeValueForKey", "undefinedDeletes": false }, "http": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "notification": { "root": "$notify", "open": "open-url", "media": "media-url", "action": null, "openAction": null, "stringLink": false, "delay": false }, "completion": { "statusEncoding": "line", "synthetic": "flat" }, "argument": "absent" }, "target": { "responseStatus": "status", "responseTrailers": "trailers", "scriptStartTime": "epoch-seconds", "binaryField": "body", "store": { "style": "store", "read": "read", "write": "write", "remove": null, "undefinedDeletes": false }, "http": { "responseTrailers": "trailers", "style": "callback", "root": "$httpClient", "optionsRoot": null, "redirect": "auto-redirect", "cookie": "auto-cookie", "tls": "insecure", "policy": "policy", "timeoutMs": 1000, "directPolicy": "DIRECT", "defaults": { "redirect": true, "cookie": true, "tls": false } }, "notification": { "root": "$notification.post", "open": "url", "media": "media-url", "action": "action", "openAction": "open-url", "stringLink": false, "delay": false }, "completion": { "statusEncoding": "number", "synthetic": "response" }, "argument": "string" }, "qxHttp": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "methods": ["get", "post", "put", "delete", "head", "options", "patch"] } };
+    if ("surge" === 'surge' && typeof __rtHost.argument === 'string' && __rtHost.argument.startsWith("qx_header_v1=")) {
+        const p = JSON.parse(decodeURIComponent(__rtHost.argument.slice(13)));
         if (!(function (p, r) {
             const re = new RegExp(p.pattern, p.flags), headers = Array.isArray(r.headers) ? r.headers : Object.keys(r.headers || {}).map(field => ({ field, value: r.headers[field] }));
             if (p.kind === 'method')
@@ -201,12 +201,12 @@
                 return headers.some(h => String(h.field).toLowerCase() === p.field.toLowerCase() && re.test(String(h.value)));
             const path = String(r.url || '').replace(/^[a-z]+:\/\/[^/]+/i, '').split('#')[0] || '/';
             return [String(r.method || ''), path, ...headers.flatMap(h => [String(h.field), String(h.value)])].some(value => re.test(value));
-        })(p, __wayxHost.request))
-            return __wayxHost.done({});
-        __wayxHost.argument = undefined;
+        })(p, __rtHost.request))
+            return __rtHost.done({});
+        __rtHost.argument = undefined;
     }
-    const __wayxRunSource = (0, function (__wayxScope) {
-        with (__wayxScope) {
+    const __rtRunSource = (0, function (__rtScope) {
+        with (__rtScope) {
             return (function () {
                 (function (_0x342e39, _0x5e7f19) { const _0x3bcfa7 = { _0x4bd559: 0x54b, _0x117a90: 0x52f, _0x5e09be: 0x53e, _0x3bfba8: 0x526, _0x3f9542: 0x547, _0x72dddf: 0x54f, _0x1ce23d: 0x559, _0x43b7de: 0x540, _0x163de7: 0x534, _0x3962e3: 0x530, _0x5510f8: 0x542, _0x3b6c4b: 0x53c, _0x5aab3c: 0x476, _0x2b44e7: 0x473, _0x4f8d39: 0x472, _0x2322aa: 0x546, _0x37374a: 0x545, _0x46a5fa: 0x561, _0x3bfd78: 0x478, _0x40ef39: 0x46a, _0x51ba5c: 0x462, _0x1bc57d: 0x465, _0xc4b40b: 0x467, _0x2f0f94: 0x45a, _0x462e3e: 0x480, _0x173bf9: 0x46e, _0x29484e: 0x46d, _0x243b6e: 0x571, _0x517f67: 0x57f, _0xfad18e: 0x498, _0x1ee47b: 0x4a3, _0x34da05: 0x487, _0x3e3087: 0x481, _0x1d2f6a: 0x481 }, _0x3b453f = { _0x2b99fc: 0x3b0 }, _0xb044a0 = { _0xb6cb97: 0x2c2 }, _0x4f8ffb = _0x342e39(); function _0x213234(_0x576d22, _0x1ba6ba, _0x16b8cf, _0x241050) { return _0x4558(_0x241050 - _0xb044a0._0xb6cb97, _0x576d22); } function _0x5b47ff(_0xd973b8, _0x379683, _0x1a968e, _0x4e1b94) { return _0x4558(_0x1a968e - _0x3b453f._0x2b99fc, _0x4e1b94); } while (!![]) {
                     try {
@@ -304,9 +304,9 @@
             }).call(this);
         }
     });
-    const __wayxApplyApis = (0, function (config, host, run) {
+    const __rtApplyApis = (0, function (config, host, run) {
         const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
-        const fail = message => { throw new TypeError('WayX API: ' + message); };
+        const fail = message => { throw new TypeError('Converter API: ' + message); };
         const source = config.apiPlan.source;
         const target = config.apiPlan.target;
         const headers = (function (headers) {
@@ -787,7 +787,7 @@
                 throw error;
             try {
                 if (typeof console !== 'undefined' && typeof console.log === 'function')
-                    console.log('[WayX] HTTP script failed; ' + (attempted ? 'completion already submitted' : 'passing through unchanged'), error);
+                    console.log('[CONV] HTTP script failed; ' + (attempted ? 'completion already submitted' : 'passing through unchanged'), error);
             }
             catch { }
             if (!attempted)
@@ -800,8 +800,8 @@
         catch (error) {
             return recover(error);
         }
-    })(__wayxHost.done, __wayxGuardDone => {
-        __wayxHost.done = __wayxGuardDone;
-        return __wayxApplyApis(__wayxConfig, __wayxHost, __wayxRunSource);
+    })(__rtHost.done, __rtGuardDone => {
+        __rtHost.done = __rtGuardDone;
+        return __rtApplyApis(__rtConfig, __rtHost, __rtRunSource);
     });
 })();

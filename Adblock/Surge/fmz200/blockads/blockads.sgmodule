@@ -6414,7 +6414,7 @@ http-response ^https?:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getfeedflowi
 http-response ^https?:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getchoicegoodsinfos infoData fmz200
 
 [Script]
-wayx_qx_header_825b675dfb = type=http-request,pattern=^https:\/\/gw\.xiaocantech\.com\/rpc,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/fmz200/blockads/request-rewrite-gw-.xiaocantech-.com-rpc.js,requires-body=false,full-header-mode=true
+qx_header_825b675dfb = type=http-request,pattern=^https:\/\/gw\.xiaocantech\.com\/rpc,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/fmz200/blockads/request-rewrite-gw-.xiaocantech-.com-rpc.js,requires-body=false,full-header-mode=true
 fmz200_blockads_1 = type=http-request,pattern=^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/fmz200/blockads/12306.js,requires-body=true
 fmz200_blockads_2 = type=http-response,pattern=^https?:\/\/api\.u51\.com\/liabilitygateway\/api\/v\d\/homepage\/liabilityline,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/fmz200/blockads/51card.js,requires-body=true
 fmz200_blockads_3 = type=http-response,pattern=^https?:\/\/api\.u51\.com\/generic-config-gateway\/api\/v\d\/guanjia\/me-tab2\/config,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/fmz200/blockads/51card.js,requires-body=true

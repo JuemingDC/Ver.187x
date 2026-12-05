@@ -2,14 +2,14 @@
 (function () {
     if ((typeof $response === 'undefined') !== false)
         throw new Error('Unregistered HTTP source/target declaration');
-    function __wayxRunSource($request, $response, $done) {
+    function __rtRunSource($request, $response, $done) {
         var json = JSON.parse($response.body);
         if (json.data && Array.isArray(json.data) && json.data.length > 1) {
             json.data[1] = {};
         }
         $done({ body: JSON.stringify(json) });
     }
-    function __wayxBinary(value) {
+    function __rtBinary(value) {
         if (ArrayBuffer.isView(value))
             return true;
         try {
@@ -20,7 +20,7 @@
             return false;
         }
     }
-    function __wayxBytes(value) {
+    function __rtBytes(value) {
         let length;
         try {
             length = Object.getOwnPropertyDescriptor(ArrayBuffer.prototype, 'byteLength').get.call(value);
@@ -34,26 +34,26 @@
             const get = name => Object.getOwnPropertyDescriptor(typed ? proto : DataView.prototype, name).get.call(value);
             return new Uint8Array(get('buffer'), get('byteOffset'), get('byteLength'));
         }
-        throw new TypeError('WayX API: binary body requires BufferSource');
+        throw new TypeError('Converter API: binary body requires BufferSource');
     }
-    function __wayxView(value) {
+    function __rtView(value) {
         if (value === undefined)
             return undefined;
         const result = Object.assign({}, value);
         if (typeof value.body !== 'string') {
-            const data = __wayxBinary(value.body) ? value.body : value.bodyBytes;
-            if (__wayxBinary(data)) {
-                const body = __wayxBytes(data);
+            const data = __rtBinary(value.body) ? value.body : value.bodyBytes;
+            if (__rtBinary(data)) {
+                const body = __rtBytes(data);
                 result.body = body;
             }
         }
         delete result.bodyBytes;
         return result;
     }
-    function __wayxMapResult(value) {
+    function __rtMapResult(value) {
         const result = value == null ? {} : Object.assign({}, value);
-        if (__wayxBinary(result.body)) {
-            const data = __wayxBytes(result.body);
+        if (__rtBinary(result.body)) {
+            const data = __rtBytes(result.body);
             result.body = data;
         }
         return result;
@@ -80,7 +80,7 @@
                 throw error;
             try {
                 if (typeof console !== 'undefined' && typeof console.log === 'function')
-                    console.log('[WayX] HTTP script failed; ' + (attempted ? 'completion already submitted' : 'passing through unchanged'), error);
+                    console.log('[CONV] HTTP script failed; ' + (attempted ? 'completion already submitted' : 'passing through unchanged'), error);
             }
             catch { }
             if (!attempted)
@@ -93,5 +93,5 @@
         catch (error) {
             return recover(error);
         }
-    })($done, __wayxGuardDone => __wayxRunSource.call(globalThis, undefined, __wayxView(typeof $response === 'undefined' ? undefined : $response), value => __wayxGuardDone(value, __wayxMapResult)));
+    })($done, __rtGuardDone => __rtRunSource.call(globalThis, undefined, __rtView(typeof $response === 'undefined' ? undefined : $response), value => __rtGuardDone(value, __rtMapResult)));
 })();

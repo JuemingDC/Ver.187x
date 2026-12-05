@@ -27,4 +27,4 @@ DOMAIN,h-adashx.ut.taobao.com,REJECT
 hostname = %APPEND% heic.alicdn.com, gw.alicdn.com
 
 [Script]
-wayx_qx_header_71d5668f6c = type=http-request,pattern=^http:\/\/amdc\.m\.taobao\.com\/amdc\/mobileDispatch,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ishowshu/taobao/request-rewrite-amdc-.m-.taobao-.com-amdc-mobileDispatch.js,requires-body=false,full-header-mode=true
+qx_header_71d5668f6c = type=http-request,pattern=^http:\/\/amdc\.m\.taobao\.com\/amdc\/mobileDispatch,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ishowshu/taobao/request-rewrite-amdc-.m-.taobao-.com-amdc-mobileDispatch.js,requires-body=false,full-header-mode=true

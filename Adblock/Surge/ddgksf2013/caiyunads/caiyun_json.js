@@ -1,11 +1,11 @@
 /* SPDX-License-Identifier: GPL-3.0-only; ScriptHub derivative. */
 (function () {
-    const __wayxHost = { request: typeof $request === 'undefined' ? undefined : $request, response: typeof $response === 'undefined' ? undefined : $response, done: $done, store: typeof $persistentStore === 'undefined' ? undefined : $persistentStore, global: globalThis, argument: typeof $argument === 'undefined' ? undefined : $argument };
-    if ((__wayxHost.response === undefined ? 'request' : 'response') !== "response")
+    const __rtHost = { request: typeof $request === 'undefined' ? undefined : $request, response: typeof $response === 'undefined' ? undefined : $response, done: $done, store: typeof $persistentStore === 'undefined' ? undefined : $persistentStore, global: globalThis, argument: typeof $argument === 'undefined' ? undefined : $argument };
+    if ((__rtHost.response === undefined ? 'request' : 'response') !== "response")
         throw new Error('Unregistered HTTP source/target declaration');
-    const __wayxConfig = { "apiPlan": { "target": { "responseStatus": "status", "responseTrailers": "trailers", "scriptStartTime": "epoch-seconds", "binaryField": "body", "store": { "style": "store", "read": "read", "write": "write", "remove": null, "undefinedDeletes": false }, "http": { "responseTrailers": "trailers", "style": "callback", "root": "$httpClient", "optionsRoot": null, "redirect": "auto-redirect", "cookie": "auto-cookie", "tls": "insecure", "policy": "policy", "timeoutMs": 1000, "directPolicy": "DIRECT", "defaults": { "redirect": true, "cookie": true, "tls": false } }, "notification": { "root": "$notification.post", "open": "url", "media": "media-url", "action": "action", "openAction": "open-url", "stringLink": false, "delay": false }, "completion": { "statusEncoding": "number", "synthetic": "response" }, "argument": "string" } } };
-    if ("surge" === 'surge' && typeof __wayxHost.argument === 'string' && __wayxHost.argument.startsWith("wayx_qx_header_v1=")) {
-        const p = JSON.parse(decodeURIComponent(__wayxHost.argument.slice(18)));
+    const __rtConfig = { "apiPlan": { "target": { "responseStatus": "status", "responseTrailers": "trailers", "scriptStartTime": "epoch-seconds", "binaryField": "body", "store": { "style": "store", "read": "read", "write": "write", "remove": null, "undefinedDeletes": false }, "http": { "responseTrailers": "trailers", "style": "callback", "root": "$httpClient", "optionsRoot": null, "redirect": "auto-redirect", "cookie": "auto-cookie", "tls": "insecure", "policy": "policy", "timeoutMs": 1000, "directPolicy": "DIRECT", "defaults": { "redirect": true, "cookie": true, "tls": false } }, "notification": { "root": "$notification.post", "open": "url", "media": "media-url", "action": "action", "openAction": "open-url", "stringLink": false, "delay": false }, "completion": { "statusEncoding": "number", "synthetic": "response" }, "argument": "string" } } };
+    if ("surge" === 'surge' && typeof __rtHost.argument === 'string' && __rtHost.argument.startsWith("qx_header_v1=")) {
+        const p = JSON.parse(decodeURIComponent(__rtHost.argument.slice(13)));
         if (!(function (p, r) {
             const re = new RegExp(p.pattern, p.flags), headers = Array.isArray(r.headers) ? r.headers : Object.keys(r.headers || {}).map(field => ({ field, value: r.headers[field] }));
             if (p.kind === 'method')
@@ -14,20 +14,20 @@
                 return headers.some(h => String(h.field).toLowerCase() === p.field.toLowerCase() && re.test(String(h.value)));
             const path = String(r.url || '').replace(/^[a-z]+:\/\/[^/]+/i, '').split('#')[0] || '/';
             return [String(r.method || ''), path, ...headers.flatMap(h => [String(h.field), String(h.value)])].some(value => re.test(value));
-        })(p, __wayxHost.request))
-            return __wayxHost.done({});
-        __wayxHost.argument = undefined;
+        })(p, __rtHost.request))
+            return __rtHost.done({});
+        __rtHost.argument = undefined;
     }
-    const __wayxRunSource = (0, function (__wayxScope) {
+    const __rtRunSource = (0, function (__rtScope) {
         return (function ($request, $response, $done) {
             const version = 'V1.0.8';
             let responseBody = {};
             $request.url.includes("/v2/user") ? ((responseBody = JSON.parse($response.body)).result.is_vip = 1, responseBody.result.svip_expired_at = 1892260800, responseBody.result.wt.vip.expired_at = 1892260800, responseBody.result.svip_take_effect = 1, responseBody.result.vip_type = "s") : $request.url.includes("user_detail") ? (responseBody = JSON.parse($response.body), ["svip", "vip"].forEach(e => { responseBody.vip_info[e] && (responseBody.vip_info[e] = { expires_time: "1892260800", is_auto_renewal: !0 }); })) : $request.url.includes("activity") ? responseBody = $request.url.includes("type_id=A03") ? { status: "ok", activities: [{ type: "tabbar", name: "aichat", feature: !1 }] } : { status: "ok", activities: [{ items: [{}] }] } : $request.url.includes("operation/homefeatures") ? responseBody = { data: [] } : $request.url.includes("operation/feeds") ? (responseBody = JSON.parse($response.body)).data = responseBody.data.filter(e => -1 != e.category_times_text.indexOf("人查看")) : $request.url.includes("operation/banners") ? responseBody = { data: [{ avatar: "https://cdn-w.caiyunapp.com/p/app/operation/prod/banner/668502d5c3a2362582a2a5da/d9f198473e7f387d13ea892719959ddb.jpg", url: "https://cdn-w.caiyunapp.com/p/app/operation/prod/article/66850143c3a2362582a2a5d9/index.html", title: "暴雨来袭，这些避险“秘籍”你学会了吗？", banner_type: "article" }] } : $request.url.includes("operation/features") ? (responseBody = JSON.parse($response.body)).data = responseBody.data.filter(e => -1 != e.url.indexOf("cy://")) : $request.url.includes("campaigns") ? responseBody = { campaigns: [{ name: "driveweather", title: "驾驶天气新功能", url: "cy://page_driving_weather", cover: "https://cdn-w.caiyunapp.com/p/banner/test/668d442c4fe75aca7251c161.png" }] } : $request.url.includes("notification/message_center") ? responseBody = { messages: [] } : $request.url.includes("config/cypage") ? responseBody = { popups: [], actions: [] } : $done({}), $done({ body: JSON.stringify(responseBody) });
-        }).call(this, Object.prototype.hasOwnProperty.call(__wayxScope, "$request") ? __wayxScope["$request"] : (typeof $request === 'undefined' ? undefined : $request), Object.prototype.hasOwnProperty.call(__wayxScope, "$response") ? __wayxScope["$response"] : (typeof $response === 'undefined' ? undefined : $response), Object.prototype.hasOwnProperty.call(__wayxScope, "$done") ? __wayxScope["$done"] : (typeof $done === 'undefined' ? undefined : $done));
+        }).call(this, Object.prototype.hasOwnProperty.call(__rtScope, "$request") ? __rtScope["$request"] : (typeof $request === 'undefined' ? undefined : $request), Object.prototype.hasOwnProperty.call(__rtScope, "$response") ? __rtScope["$response"] : (typeof $response === 'undefined' ? undefined : $response), Object.prototype.hasOwnProperty.call(__rtScope, "$done") ? __rtScope["$done"] : (typeof $done === 'undefined' ? undefined : $done));
     });
-    const __wayxApplyApis = (0, function (config, host, run) {
+    const __rtApplyApis = (0, function (config, host, run) {
         const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
-        const fail = message => { throw new TypeError('WayX API: ' + message); };
+        const fail = message => { throw new TypeError('Converter API: ' + message); };
         const target = config.apiPlan.target;
         const headers = (function (headers) {
             if (headers === undefined || headers === null)
@@ -299,7 +299,7 @@
                 throw error;
             try {
                 if (typeof console !== 'undefined' && typeof console.log === 'function')
-                    console.log('[WayX] HTTP script failed; ' + (attempted ? 'completion already submitted' : 'passing through unchanged'), error);
+                    console.log('[CONV] HTTP script failed; ' + (attempted ? 'completion already submitted' : 'passing through unchanged'), error);
             }
             catch { }
             if (!attempted)
@@ -312,8 +312,8 @@
         catch (error) {
             return recover(error);
         }
-    })(__wayxHost.done, __wayxGuardDone => {
-        __wayxHost.done = __wayxGuardDone;
-        return __wayxApplyApis(__wayxConfig, __wayxHost, __wayxRunSource);
+    })(__rtHost.done, __rtGuardDone => {
+        __rtHost.done = __rtGuardDone;
+        return __rtApplyApis(__rtConfig, __rtHost, __rtRunSource);
     });
 })();

@@ -1,8 +1,8 @@
 #!name=TubeMax去广告
 #!category=Ver.187x
 #!desc=过滤TubeMax广告
-#!arguments=wayx_proxy_policy:DIRECT
-#!arguments-desc=wayx_proxy_policy: Loon PROXY policy binding — default DIRECT; set to the desired Surge proxy policy or policy group
+#!arguments=rt_proxy_policy:DIRECT
+#!arguments-desc=rt_proxy_policy: Loon PROXY policy binding — default DIRECT; set to the desired Surge proxy policy or policy group
 
 # Open URL: https://apps.apple.com/app/id1634335563
 # Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
@@ -14,7 +14,7 @@
 # Source: https://kelee.one/Tool/Loon/Lpx/TubeMax_remove_ads.lpx
 
 [Rule]
-DOMAIN,app.tubemaxapp.com,{{{wayx_proxy_policy}}},extended-matching
+DOMAIN,app.tubemaxapp.com,{{{rt_proxy_policy}}},extended-matching
 DOMAIN-SUFFIX,adjust.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,applvn.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,app-measurement.com,REJECT,extended-matching,pre-matching
