@@ -1,11 +1,11 @@
 # Name: cn
-# Updated: 2026-12-04 12:31:59 UTC
+# Updated: 2026-12-05 10:24:40 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, DH-Teams, Loyalsoldier, MetaCubeX, QuixoticHeart, Sukka, V2Fly, gaoyifan
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaIP.list ; https://raw.githubusercontent.com/DH-Teams/DH-Geo_AS_IP_CN/main/Geo_AS_IP_CN_All_Surge.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/direct.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/cn.json ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/apple-cn.list ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china6.txt ; https://ruleset.skk.moe/List/non_ip/domestic.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 120988
+# Rules: 120984
 # Managed by: Ver.187x Rule Aggregator
 
 DOMAIN,api.blipsandchitz.me
@@ -2917,7 +2917,6 @@ DOMAIN-SUFFIX,20xue.com
 DOMAIN-SUFFIX,20xy.cc
 DOMAIN-SUFFIX,20z.com
 DOMAIN-SUFFIX,21-sun.com
-DOMAIN-SUFFIX,210189.com
 DOMAIN-SUFFIX,210997.com
 DOMAIN-SUFFIX,210z.com
 DOMAIN-SUFFIX,2113.com
@@ -3619,7 +3618,6 @@ DOMAIN-SUFFIX,31b081b851019.beer
 DOMAIN-SUFFIX,31b675a9cce68585.com
 DOMAIN-SUFFIX,31bzjx.com
 DOMAIN-SUFFIX,31cg.com
-DOMAIN-SUFFIX,31d.net
 DOMAIN-SUFFIX,31doc.com
 DOMAIN-SUFFIX,31expo.com
 DOMAIN-SUFFIX,31fabu.com
@@ -37856,7 +37854,6 @@ DOMAIN-SUFFIX,gocdn.cc
 DOMAIN-SUFFIX,gocea.net
 DOMAIN-SUFFIX,goclee.com
 DOMAIN-SUFFIX,gocn.vip
-DOMAIN-SUFFIX,gocye.com
 DOMAIN-SUFFIX,godaily.org
 DOMAIN-SUFFIX,godasai.com
 DOMAIN-SUFFIX,godbiao.com
@@ -57832,7 +57829,6 @@ DOMAIN-SUFFIX,kuangshitech.com
 DOMAIN-SUFFIX,kuangshun.com
 DOMAIN-SUFFIX,kuangyeyuan.com
 DOMAIN-SUFFIX,kuangyi.com
-DOMAIN-SUFFIX,kuangyuantrade.com
 DOMAIN-SUFFIX,kuanhuacheng.com
 DOMAIN-SUFFIX,kuanye.net
 DOMAIN-SUFFIX,kuark.com

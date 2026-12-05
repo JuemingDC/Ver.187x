@@ -1,11 +1,11 @@
 # Name: cn
-# Updated: 2026-12-04 12:31:59 UTC
+# Updated: 2026-12-05 10:24:40 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, DH-Teams, Loyalsoldier, MetaCubeX, QuixoticHeart, Sukka, V2Fly, gaoyifan
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaIP.list ; https://raw.githubusercontent.com/DH-Teams/DH-Geo_AS_IP_CN/main/Geo_AS_IP_CN_All_Surge.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/direct.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/cn.json ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/apple-cn.list ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china6.txt ; https://ruleset.skk.moe/List/non_ip/domestic.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 120988
+# Rules: 120984
 # Managed by: Ver.187x Rule Aggregator
 
 host,api.blipsandchitz.me,direct
@@ -2917,7 +2917,6 @@ host-suffix,20xue.com,direct
 host-suffix,20xy.cc,direct
 host-suffix,20z.com,direct
 host-suffix,21-sun.com,direct
-host-suffix,210189.com,direct
 host-suffix,210997.com,direct
 host-suffix,210z.com,direct
 host-suffix,2113.com,direct
@@ -3619,7 +3618,6 @@ host-suffix,31b081b851019.beer,direct
 host-suffix,31b675a9cce68585.com,direct
 host-suffix,31bzjx.com,direct
 host-suffix,31cg.com,direct
-host-suffix,31d.net,direct
 host-suffix,31doc.com,direct
 host-suffix,31expo.com,direct
 host-suffix,31fabu.com,direct
@@ -37856,7 +37854,6 @@ host-suffix,gocdn.cc,direct
 host-suffix,gocea.net,direct
 host-suffix,goclee.com,direct
 host-suffix,gocn.vip,direct
-host-suffix,gocye.com,direct
 host-suffix,godaily.org,direct
 host-suffix,godasai.com,direct
 host-suffix,godbiao.com,direct
@@ -57832,7 +57829,6 @@ host-suffix,kuangshitech.com,direct
 host-suffix,kuangshun.com,direct
 host-suffix,kuangyeyuan.com,direct
 host-suffix,kuangyi.com,direct
-host-suffix,kuangyuantrade.com,direct
 host-suffix,kuanhuacheng.com,direct
 host-suffix,kuanye.net,direct
 host-suffix,kuark.com,direct
