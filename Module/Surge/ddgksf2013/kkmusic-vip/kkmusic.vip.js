@@ -1943,6 +1943,12 @@
                 if (!own(result, 'path'))
                     result.path = rawPath(originalRequest);
             }
+            if (!own(result, 'sessionIndex') && host.request && typeof host.request.id === 'string') {
+                result.sessionIndex = host.request.id;
+            }
+            if (requestRole && false && false && !own(result, 'id') && host.request && typeof host.request.sessionIndex === 'string') {
+                result.id = host.request.sessionIndex;
+            }
             const nativeHeaders = value.headers;
             if (nativeHeaders !== undefined)
                 result.headers = headerView(nativeHeaders);
@@ -1999,6 +2005,8 @@
                 out.body = bytes(out.body);
             }
             {
+                if (config.phase === 'response' && !config.responseBody && !synthetic)
+                    delete out.body;
                 if (own(out, 'h2_trailers') && false && config.phase === 'response' && config.responseBody && !synthetic)
                     out.trailers = out.h2_trailers;
                 for (const key of ['h2_trailers', 'node', 'policy'])
@@ -2073,8 +2081,13 @@
             const mapped = {};
             for (const semantic of ['redirect', 'cookie', 'tls'])
                 mapped[target.http[semantic]] = own(options, http[semantic]) ? options[http[semantic]] : http.defaults[semantic];
-            if (own(options, http.policy))
-                mapped["policy"] = options[http.policy] === http.directPolicy ? "DIRECT" : options[http.policy];
+            if (own(options, http.policy)) {
+                const policyValue = options[http.policy];
+                if (policyValue === http.directPolicy)
+                    mapped["policy"] = "DIRECT";
+                else
+                    mapped["policy"] = policyValue;
+            }
             if (style === 'callback' && input['body-base64'] && true) {
                 if (typeof input.body !== 'string')
                     fail('body-base64 requires a String body');
@@ -2270,6 +2283,7 @@
             $notify: notify, $notification: { post: notify },
             $argument: argument, $environment: environment, $loon: undefined
         };
+        ;
         ;
         overlay.TextDecoder = host.codecs.TextDecoder;
         let standards;
