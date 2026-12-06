@@ -117,6 +117,7 @@
             }
             else if (/^https:\/\/m\.douban\.com\/(?:movie|tv)\/subject\//.test(url)) {
                 body = body
+                    .replace(/<div style="position: relative;margin: 0 -18px">[\s\S]*?<\/script>(?:\s*<div style="padding: 4px;[^>]*>[^<]*广告<\/div>)?\s*<\/div>/g, "")
                     .replace(/<script[^>]*src="\/\/at3\.doubanio\.com\/[^"]*"[^>]*><\/script>/g, "")
                     .replace(/<script type=[\\]{3}"text[\\]{3}\/javascript[\\]{3}" src=[\\]{3}"[\\]{3}\/[\\]{3}\/at3\.doubanio\.com[\\]{3}\/common[\\]{3}\/hc_zelu[\\]{3}\/static[\\]{3}\/er[\\]{3}\/resource[\\]{3}\/r\.js[\\]{3}"><[\\]{3}\/script>/g, "")
                     .replace(/<div id="dale_talion_subject_[^"]*"[^>]*><\/div>/g, "");

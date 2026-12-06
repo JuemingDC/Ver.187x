@@ -1,5 +1,5 @@
 # Name: cn
-# Updated: 2026-12-05 16:17:46 UTC
+# Updated: 2026-12-06 06:05:18 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, DH-Teams, Loyalsoldier, MetaCubeX, QuixoticHeart, Sukka, V2Fly, gaoyifan
 # Category: Ver.187x
@@ -20045,7 +20045,6 @@ host-suffix,chdmc.com,direct
 host-suffix,chdqyy.com,direct
 host-suffix,chdtp.com,direct
 host-suffix,che-shijie.com,direct
-host-suffix,che.com,direct
 host-suffix,che0.com,direct
 host-suffix,che101.com,direct
 host-suffix,che168.com,direct
@@ -93245,6 +93244,7 @@ host-suffix,wepie.com,direct
 host-suffix,wepieoa.com,direct
 host-suffix,weplayapp.com,direct
 host-suffix,weplaybubble.com,direct
+host-suffix,weplayer.cc,direct
 host-suffix,weplaymore.com,direct
 host-suffix,weplus.com,direct
 host-suffix,weproedu.com,direct
