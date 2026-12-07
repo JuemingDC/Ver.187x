@@ -30,7 +30,7 @@ jobs:
             const entries = require("node:fs").readFileSync(0,"utf8").split("\0").filter(Boolean);
             for (const entry of entries) {
               const match = /^100644 blob [a-f0-9]+\t(.+)$/s.exec(entry);
-              const allowed = /^(?:\.github\/workflows\/publish\.yml|(?:Adblock|Module)\/(?:Surge|Quantumult X)\/.+\.(?:js|json|snippet|sgmodule)|Ruleset\/.+\.(?:list|dconf)|Boxjs\/.+\.json|Adblock\/_dependencies\/.+\.js)$/;
+              const allowed = /^(?:\.github\/workflows\/publish\.yml|(?:Adblock|Module)\/(?:Surge|Quantumult X)\/.+\.(?:js|json|snippet|sgmodule)|Module\/Loon\/.+\.(?:plugin|js)|Ruleset\/.+\.(?:list|dconf)|Boxjs\/.+\.json|Adblock\/_dependencies\/.+\.js)$/;
               if (!match || !allowed.test(match[1])) throw Error("Unexpected path or mode in release");
             }
             for (const dir of ["Adblock/","Module/","Ruleset/","Boxjs/"])
@@ -84,6 +84,8 @@ jobs:
               install = link('导入', 'https://quantumult.app/x/open-app/add-resource?remote-resource=' + encode(JSON.stringify({ [key]: [descriptor] })));
             } else if (file.endsWith('.sgmodule')) {
               install = link('安装', 'https://surge.app/install-module?url=' + encode(url));
+            } else if (file.endsWith('.plugin')) {
+              install = link('导入', 'https://www.nsloon.com/openloon/import?plugin=' + encode(url));
             } else if (kind === 'Boxjs') {
               install = link('订阅', 'https://boxjs.com/#/sub/add/' + encode(url));
             }
@@ -100,10 +102,10 @@ jobs:
                 if (ext === '.json') rows.set(file, { source: '', app: stem, name: nameFor(file, stem), boxjs: file });
                 continue;
               }
-              const target = client === 'Quantumult X' ? 'qx' : client === 'Surge' ? 'surge' : null;
+              const target = client === 'Quantumult X' ? 'qx' : client === 'Surge' ? 'surge' : client === 'Loon' ? 'loon' : null;
               const supported = kind === 'Ruleset'
                 ? target === 'qx' ? ext === '.list' : ['.list', '.dconf'].includes(ext)
-                : target === 'qx' ? ext === '.snippet' : ext === '.sgmodule';
+                : target === 'qx' ? ext === '.snippet' : target === 'loon' ? kind === 'Module' && ext === '.plugin' : ext === '.sgmodule';
               if (!target || !source || !app || !supported) continue;
               const group = sourceName(source);
               const sharedKey = group + '/' + app + '/' + stem;
@@ -111,7 +113,7 @@ jobs:
               const row = rows.get(key) || { source: group, app, name: stem };
               if (row[target]) throw Error('Duplicate public index entry: ' + file);
               row[target] = file;
-              if (target === 'qx' || !row.qx) row.name = nameFor(file, stem);
+              if (target === 'qx' || (target === 'surge' && !row.qx) || (!row.qx && !row.surge)) row.name = nameFor(file, stem);
               rows.set(key, row);
             }
             return [...rows.values()].sort((a, b) => order.compare(a.app, b.app) || order.compare(a.name, b.name));
@@ -123,9 +125,9 @@ jobs:
               ...rows.map((row) => '| ' + safe(row.name) + ' | ' + resourceCell(row.boxjs, row.name, kind) + ' |'),
             ];
             return [
-              '| 资源 | Quantumult X | Surge |',
-              '| :--- | :--- | :--- |',
-              ...rows.map((row) => '| ' + safe(row.name) + ' | ' + resourceCell(row.qx, row.name, kind) + ' | ' + resourceCell(row.surge, row.name, kind) + ' |'),
+              '| 资源 | Quantumult X | Surge |' + (kind === 'Module' ? ' Loon |' : ''),
+              '| :--- | :--- | :--- |' + (kind === 'Module' ? ' :--- |' : ''),
+              ...rows.map((row) => '| ' + safe(row.name) + ' | ' + resourceCell(row.qx, row.name, kind) + ' | ' + resourceCell(row.surge, row.name, kind) + ' |' + (kind === 'Module' ? ' ' + resourceCell(row.loon, row.name, kind) + ' |' : '')),
             ];
           }
           const resources = new Map(sections.map(([kind]) => [kind, collect(kind)]));
@@ -135,7 +137,7 @@ jobs:
             '',
             '# Ver.187x',
             '',
-            'Quantumult X · Surge · BoxJs',
+            'Quantumult X · Surge · Loon · BoxJs',
             '',
             '维护：**Magdalena**',
             '',
