@@ -1,11 +1,11 @@
 # Name: cn
-# Updated: 2026-12-06 06:05:18 UTC
+# Updated: 2026-12-07 00:43:22 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, DH-Teams, Loyalsoldier, MetaCubeX, QuixoticHeart, Sukka, V2Fly, gaoyifan
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaIP.list ; https://raw.githubusercontent.com/DH-Teams/DH-Geo_AS_IP_CN/main/Geo_AS_IP_CN_All_Surge.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/direct.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/cn.json ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/apple-cn.list ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china6.txt ; https://ruleset.skk.moe/List/non_ip/domestic.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 120989
+# Rules: 120982
 # Managed by: Ver.187x Rule Aggregator
 
 host,api.blipsandchitz.me,direct
@@ -1049,7 +1049,6 @@ host-suffix,0769pf.com,direct
 host-suffix,0769sun.com,direct
 host-suffix,0769sx.com,direct
 host-suffix,0769web.net,direct
-host-suffix,076lvo.xyz,direct
 host-suffix,0771.tv,direct
 host-suffix,07712008.com,direct
 host-suffix,07715555555.com,direct
@@ -8355,7 +8354,6 @@ host-suffix,8win.net,direct
 host-suffix,8wq.com,direct
 host-suffix,8wss.com,direct
 host-suffix,8x.fit,direct
-host-suffix,8x5vviy4r2.com,direct
 host-suffix,8x6x.com,direct
 host-suffix,8xs.org,direct
 host-suffix,8xz8.com,direct
@@ -26356,7 +26354,6 @@ host-suffix,d777.com,direct
 host-suffix,d7e29629277.luxe,direct
 host-suffix,d7vg.com,direct
 host-suffix,d7w.net,direct
-host-suffix,d7ytrv7yxa.com,direct
 host-suffix,d837c367d34d7bb5.com,direct
 host-suffix,d8fb1ffab10251.beer,direct
 host-suffix,d8th.com,direct
@@ -44873,7 +44870,6 @@ host-suffix,hlhmf.com,direct
 host-suffix,hlhqdj.com,direct
 host-suffix,hlhs.cc,direct
 host-suffix,hlhyc.com,direct
-host-suffix,hlj10031ip.com,direct
 host-suffix,hljcqjy.com,direct
 host-suffix,hljdata.net,direct
 host-suffix,hljgvc.com,direct
@@ -54978,6 +54974,7 @@ host-suffix,jszs-group.com,direct
 host-suffix,jszs.com,direct
 host-suffix,jszsgroup.cc,direct
 host-suffix,jszwpx.com,direct
+host-suffix,jszxpm.com,direct
 host-suffix,jszxsw.com,direct
 host-suffix,jszygp.com,direct
 host-suffix,jszygs.com,direct
@@ -66271,6 +66268,7 @@ host-suffix,naeraxitang.com,direct
 host-suffix,nagagame.net,direct
 host-suffix,nagain.com,direct
 host-suffix,nagezan.net,direct
+host-suffix,nagi.fun,direct
 host-suffix,nahuayuan.com,direct
 host-suffix,nahuiyi.com,direct
 host-suffix,nahuo8.com,direct
@@ -68935,7 +68933,6 @@ host-suffix,nzcxh.com,direct
 host-suffix,nzggroup.com,direct
 host-suffix,nzhnb.com,direct
 host-suffix,nzkd.com,direct
-host-suffix,nzl09250oa.com,direct
 host-suffix,nzlw.com,direct
 host-suffix,nzmice.com,direct
 host-suffix,nzrlzy.com,direct
@@ -77973,6 +77970,7 @@ host-suffix,sdtkgl.com,direct
 host-suffix,sdtlpm.com,direct
 host-suffix,sdtlyyjt.com,direct
 host-suffix,sdtryyjt.com,direct
+host-suffix,sdtsdt.net,direct
 host-suffix,sdtwxx.com,direct
 host-suffix,sdtxmq.com,direct
 host-suffix,sdtylq.net,direct
@@ -81193,6 +81191,7 @@ host-suffix,sinvta.com,direct
 host-suffix,sinyuan.com,direct
 host-suffix,sinzk.com,direct
 host-suffix,siobp.com,direct
+host-suffix,sioeye.com,direct
 host-suffix,siomxity.com,direct
 host-suffix,siomxity.net,direct
 host-suffix,siozqkt.com,direct
@@ -87843,7 +87842,6 @@ host-suffix,token-sensor.com,direct
 host-suffix,tokenglish.com,direct
 host-suffix,tokenrhythm.studio,direct
 host-suffix,tokensky.net,direct
-host-suffix,tokentracker.cc,direct
 host-suffix,tokimekiclub.org,direct
 host-suffix,tol.vip,direct
 host-suffix,tol24.com,direct
@@ -93244,7 +93242,6 @@ host-suffix,wepie.com,direct
 host-suffix,wepieoa.com,direct
 host-suffix,weplayapp.com,direct
 host-suffix,weplaybubble.com,direct
-host-suffix,weplayer.cc,direct
 host-suffix,weplaymore.com,direct
 host-suffix,weplus.com,direct
 host-suffix,weproedu.com,direct
@@ -96427,6 +96424,7 @@ host-suffix,xh.com,direct
 host-suffix,xh0523.com,direct
 host-suffix,xh1958.com,direct
 host-suffix,xh39.com,direct
+host-suffix,xhair.pro,direct
 host-suffix,xhante.com,direct
 host-suffix,xhay1122.com,direct
 host-suffix,xhbaoguan.net,direct
@@ -98664,7 +98662,6 @@ host-suffix,xn--fiqx7ci2whnj.com,direct
 host-suffix,xn--fjq5py34j65v.com,direct
 host-suffix,xn--glr604k.com,direct
 host-suffix,xn--gmq22ktps713c.cc,direct
-host-suffix,xn--gmq238c5fy.com,direct
 host-suffix,xn--gmqr9gdtrhuf56g.com,direct
 host-suffix,xn--h5qy75o.vip,direct
 host-suffix,xn--hst408k.com,direct
@@ -98733,7 +98730,6 @@ host-suffix,xn--vhqu1kbz3bnbi.com,direct
 host-suffix,xn--viq463a.com,direct
 host-suffix,xn--vq3a5gj6c9i.com,direct
 host-suffix,xn--w9q313dfn4a.com,direct
-host-suffix,xn--w9q675dm1p7em.net,direct
 host-suffix,xn--w9qr0k.com,direct
 host-suffix,xn--w9qy23cc6adz7d.net,direct
 host-suffix,xn--wlq49r6tr7zal0u.com,direct
@@ -99338,7 +99334,6 @@ host-suffix,xugaoyang.com,direct
 host-suffix,xugt.com,direct
 host-suffix,xuguang.net,direct
 host-suffix,xuguangwangluo.com,direct
-host-suffix,xuhaijun.pw,direct
 host-suffix,xuhe56.com,direct
 host-suffix,xuheen.com,direct
 host-suffix,xuhongjx.com,direct
@@ -100264,7 +100259,6 @@ host-suffix,yanjiuchubanshe.com,direct
 host-suffix,yanjiwangluo.com,direct
 host-suffix,yanjob.com,direct
 host-suffix,yanjun7858.com,direct
-host-suffix,yanjunbo.com,direct
 host-suffix,yankay.com,direct
 host-suffix,yanke360.com,direct
 host-suffix,yankon.com,direct
@@ -101747,7 +101741,6 @@ host-suffix,yinuobeidiao.com,direct
 host-suffix,yinuochina.com,direct
 host-suffix,yinuoedu.net,direct
 host-suffix,yinuotech.com,direct
-host-suffix,yinvmh.com,direct
 host-suffix,yinxiang.com,direct
 host-suffix,yinxiangart.com,direct
 host-suffix,yinxianggame.com,direct
@@ -109510,6 +109503,7 @@ host-suffix,zzkehui.com,direct
 host-suffix,zzkjgy.com,direct
 host-suffix,zzkk.cc,direct
 host-suffix,zzksjx.com,direct
+host-suffix,zzlcjj.xyz,direct
 host-suffix,zzlgxy.net,direct
 host-suffix,zzlinggong.com,direct
 host-suffix,zzliot.com,direct
@@ -113605,7 +113599,6 @@ ip-cidr,164.52.80.0/24,direct
 ip-cidr,164.52.96.0/23,direct
 ip-cidr,165.101.208.0/23,direct
 ip-cidr,165.101.70.0/24,direct
-ip-cidr,165.99.4.0/24,direct
 ip-cidr,166.111.0.0/16,direct
 ip-cidr,166.118.227.88/32,direct
 ip-cidr,167.139.0.0/16,direct

@@ -1,11 +1,11 @@
 # Name: cn
-# Updated: 2026-12-06 06:05:18 UTC
+# Updated: 2026-12-07 00:43:22 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, DH-Teams, Loyalsoldier, MetaCubeX, QuixoticHeart, Sukka, V2Fly, gaoyifan
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaIP.list ; https://raw.githubusercontent.com/DH-Teams/DH-Geo_AS_IP_CN/main/Geo_AS_IP_CN_All_Surge.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/direct.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/cn.json ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/apple-cn.list ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china6.txt ; https://ruleset.skk.moe/List/non_ip/domestic.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 120989
+# Rules: 120982
 # Managed by: Ver.187x Rule Aggregator
 
 DOMAIN,api.blipsandchitz.me
@@ -1049,7 +1049,6 @@ DOMAIN-SUFFIX,0769pf.com
 DOMAIN-SUFFIX,0769sun.com
 DOMAIN-SUFFIX,0769sx.com
 DOMAIN-SUFFIX,0769web.net
-DOMAIN-SUFFIX,076lvo.xyz
 DOMAIN-SUFFIX,0771.tv
 DOMAIN-SUFFIX,07712008.com
 DOMAIN-SUFFIX,07715555555.com
@@ -8355,7 +8354,6 @@ DOMAIN-SUFFIX,8win.net
 DOMAIN-SUFFIX,8wq.com
 DOMAIN-SUFFIX,8wss.com
 DOMAIN-SUFFIX,8x.fit
-DOMAIN-SUFFIX,8x5vviy4r2.com
 DOMAIN-SUFFIX,8x6x.com
 DOMAIN-SUFFIX,8xs.org
 DOMAIN-SUFFIX,8xz8.com
@@ -26356,7 +26354,6 @@ DOMAIN-SUFFIX,d777.com
 DOMAIN-SUFFIX,d7e29629277.luxe
 DOMAIN-SUFFIX,d7vg.com
 DOMAIN-SUFFIX,d7w.net
-DOMAIN-SUFFIX,d7ytrv7yxa.com
 DOMAIN-SUFFIX,d837c367d34d7bb5.com
 DOMAIN-SUFFIX,d8fb1ffab10251.beer
 DOMAIN-SUFFIX,d8th.com
@@ -44873,7 +44870,6 @@ DOMAIN-SUFFIX,hlhmf.com
 DOMAIN-SUFFIX,hlhqdj.com
 DOMAIN-SUFFIX,hlhs.cc
 DOMAIN-SUFFIX,hlhyc.com
-DOMAIN-SUFFIX,hlj10031ip.com
 DOMAIN-SUFFIX,hljcqjy.com
 DOMAIN-SUFFIX,hljdata.net
 DOMAIN-SUFFIX,hljgvc.com
@@ -54978,6 +54974,7 @@ DOMAIN-SUFFIX,jszs-group.com
 DOMAIN-SUFFIX,jszs.com
 DOMAIN-SUFFIX,jszsgroup.cc
 DOMAIN-SUFFIX,jszwpx.com
+DOMAIN-SUFFIX,jszxpm.com
 DOMAIN-SUFFIX,jszxsw.com
 DOMAIN-SUFFIX,jszygp.com
 DOMAIN-SUFFIX,jszygs.com
@@ -66271,6 +66268,7 @@ DOMAIN-SUFFIX,naeraxitang.com
 DOMAIN-SUFFIX,nagagame.net
 DOMAIN-SUFFIX,nagain.com
 DOMAIN-SUFFIX,nagezan.net
+DOMAIN-SUFFIX,nagi.fun
 DOMAIN-SUFFIX,nahuayuan.com
 DOMAIN-SUFFIX,nahuiyi.com
 DOMAIN-SUFFIX,nahuo8.com
@@ -68935,7 +68933,6 @@ DOMAIN-SUFFIX,nzcxh.com
 DOMAIN-SUFFIX,nzggroup.com
 DOMAIN-SUFFIX,nzhnb.com
 DOMAIN-SUFFIX,nzkd.com
-DOMAIN-SUFFIX,nzl09250oa.com
 DOMAIN-SUFFIX,nzlw.com
 DOMAIN-SUFFIX,nzmice.com
 DOMAIN-SUFFIX,nzrlzy.com
@@ -77973,6 +77970,7 @@ DOMAIN-SUFFIX,sdtkgl.com
 DOMAIN-SUFFIX,sdtlpm.com
 DOMAIN-SUFFIX,sdtlyyjt.com
 DOMAIN-SUFFIX,sdtryyjt.com
+DOMAIN-SUFFIX,sdtsdt.net
 DOMAIN-SUFFIX,sdtwxx.com
 DOMAIN-SUFFIX,sdtxmq.com
 DOMAIN-SUFFIX,sdtylq.net
@@ -81193,6 +81191,7 @@ DOMAIN-SUFFIX,sinvta.com
 DOMAIN-SUFFIX,sinyuan.com
 DOMAIN-SUFFIX,sinzk.com
 DOMAIN-SUFFIX,siobp.com
+DOMAIN-SUFFIX,sioeye.com
 DOMAIN-SUFFIX,siomxity.com
 DOMAIN-SUFFIX,siomxity.net
 DOMAIN-SUFFIX,siozqkt.com
@@ -87843,7 +87842,6 @@ DOMAIN-SUFFIX,token-sensor.com
 DOMAIN-SUFFIX,tokenglish.com
 DOMAIN-SUFFIX,tokenrhythm.studio
 DOMAIN-SUFFIX,tokensky.net
-DOMAIN-SUFFIX,tokentracker.cc
 DOMAIN-SUFFIX,tokimekiclub.org
 DOMAIN-SUFFIX,tol.vip
 DOMAIN-SUFFIX,tol24.com
@@ -93244,7 +93242,6 @@ DOMAIN-SUFFIX,wepie.com
 DOMAIN-SUFFIX,wepieoa.com
 DOMAIN-SUFFIX,weplayapp.com
 DOMAIN-SUFFIX,weplaybubble.com
-DOMAIN-SUFFIX,weplayer.cc
 DOMAIN-SUFFIX,weplaymore.com
 DOMAIN-SUFFIX,weplus.com
 DOMAIN-SUFFIX,weproedu.com
@@ -96427,6 +96424,7 @@ DOMAIN-SUFFIX,xh.com
 DOMAIN-SUFFIX,xh0523.com
 DOMAIN-SUFFIX,xh1958.com
 DOMAIN-SUFFIX,xh39.com
+DOMAIN-SUFFIX,xhair.pro
 DOMAIN-SUFFIX,xhante.com
 DOMAIN-SUFFIX,xhay1122.com
 DOMAIN-SUFFIX,xhbaoguan.net
@@ -98664,7 +98662,6 @@ DOMAIN-SUFFIX,xn--fiqx7ci2whnj.com
 DOMAIN-SUFFIX,xn--fjq5py34j65v.com
 DOMAIN-SUFFIX,xn--glr604k.com
 DOMAIN-SUFFIX,xn--gmq22ktps713c.cc
-DOMAIN-SUFFIX,xn--gmq238c5fy.com
 DOMAIN-SUFFIX,xn--gmqr9gdtrhuf56g.com
 DOMAIN-SUFFIX,xn--h5qy75o.vip
 DOMAIN-SUFFIX,xn--hst408k.com
@@ -98733,7 +98730,6 @@ DOMAIN-SUFFIX,xn--vhqu1kbz3bnbi.com
 DOMAIN-SUFFIX,xn--viq463a.com
 DOMAIN-SUFFIX,xn--vq3a5gj6c9i.com
 DOMAIN-SUFFIX,xn--w9q313dfn4a.com
-DOMAIN-SUFFIX,xn--w9q675dm1p7em.net
 DOMAIN-SUFFIX,xn--w9qr0k.com
 DOMAIN-SUFFIX,xn--w9qy23cc6adz7d.net
 DOMAIN-SUFFIX,xn--wlq49r6tr7zal0u.com
@@ -99338,7 +99334,6 @@ DOMAIN-SUFFIX,xugaoyang.com
 DOMAIN-SUFFIX,xugt.com
 DOMAIN-SUFFIX,xuguang.net
 DOMAIN-SUFFIX,xuguangwangluo.com
-DOMAIN-SUFFIX,xuhaijun.pw
 DOMAIN-SUFFIX,xuhe56.com
 DOMAIN-SUFFIX,xuheen.com
 DOMAIN-SUFFIX,xuhongjx.com
@@ -100264,7 +100259,6 @@ DOMAIN-SUFFIX,yanjiuchubanshe.com
 DOMAIN-SUFFIX,yanjiwangluo.com
 DOMAIN-SUFFIX,yanjob.com
 DOMAIN-SUFFIX,yanjun7858.com
-DOMAIN-SUFFIX,yanjunbo.com
 DOMAIN-SUFFIX,yankay.com
 DOMAIN-SUFFIX,yanke360.com
 DOMAIN-SUFFIX,yankon.com
@@ -101747,7 +101741,6 @@ DOMAIN-SUFFIX,yinuobeidiao.com
 DOMAIN-SUFFIX,yinuochina.com
 DOMAIN-SUFFIX,yinuoedu.net
 DOMAIN-SUFFIX,yinuotech.com
-DOMAIN-SUFFIX,yinvmh.com
 DOMAIN-SUFFIX,yinxiang.com
 DOMAIN-SUFFIX,yinxiangart.com
 DOMAIN-SUFFIX,yinxianggame.com
@@ -109510,6 +109503,7 @@ DOMAIN-SUFFIX,zzkehui.com
 DOMAIN-SUFFIX,zzkjgy.com
 DOMAIN-SUFFIX,zzkk.cc
 DOMAIN-SUFFIX,zzksjx.com
+DOMAIN-SUFFIX,zzlcjj.xyz
 DOMAIN-SUFFIX,zzlgxy.net
 DOMAIN-SUFFIX,zzlinggong.com
 DOMAIN-SUFFIX,zzliot.com
@@ -113605,7 +113599,6 @@ IP-CIDR,164.52.80.0/24,no-resolve
 IP-CIDR,164.52.96.0/23,no-resolve
 IP-CIDR,165.101.208.0/23,no-resolve
 IP-CIDR,165.101.70.0/24,no-resolve
-IP-CIDR,165.99.4.0/24,no-resolve
 IP-CIDR,166.111.0.0/16,no-resolve
 IP-CIDR,166.118.227.88/32,no-resolve
 IP-CIDR,167.139.0.0/16,no-resolve
