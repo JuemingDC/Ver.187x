@@ -1,11 +1,11 @@
 # Name: adblock_extra
-# Updated: 2026-12-07 07:57:42 UTC
+# Updated: 2026-12-07 09:17:26 UTC
 # Converted by: chance
 # Source Authors: Sukka
 # Category: Ver.187x
 # Sources: https://ruleset.skk.moe/List/domainset/reject.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 2206
+# Rules: 2214
 # Managed by: Ver.187x Rule Aggregator
 
 host,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe,reject
@@ -1176,6 +1176,7 @@ host-suffix,beacon.geniee.jp,reject
 host-suffix,bia.brightinfo.com,reject
 host-suffix,browser.mi-img.com,reject
 host-suffix,brt.studylabs.cn,reject
+host-suffix,bshr.ezodn.com,reject
 host-suffix,by.headlinesmart.com,reject
 host-suffix,by.informingnews.com,reject
 host-suffix,c.imrk.net,reject
@@ -1273,6 +1274,7 @@ host-suffix,formulrr.co.uk,reject
 host-suffix,fpssl-monitor-sj.omniture.com,reject
 host-suffix,free.ranklet4.com,reject
 host-suffix,furiondata.myhuaweicloud.com,reject
+host-suffix,g.ezodn.com,reject
 host-suffix,g.ezoic.net,reject
 host-suffix,game.internetat.tv,reject
 host-suffix,game.iqiyi.com,reject
@@ -1313,6 +1315,7 @@ host-suffix,ibs.lgappstv.com,reject
 host-suffix,icclient.rottne.com,reject
 host-suffix,idgdmgroup.com.cn,reject
 host-suffix,igame.xiaomi.com,reject
+host-suffix,img.opentracker.net,reject
 host-suffix,imgx.jampp.com,reject
 host-suffix,imp_track.zmaticoo.com,reject
 host-suffix,imtt.qq.com,reject
@@ -1393,6 +1396,7 @@ host-suffix,metrics.vargclothes.com,reject
 host-suffix,migc.xiaomi.com,reject
 host-suffix,mis.tourisme-montreal.org,reject
 host-suffix,mj23.eulerian.com,reject
+host-suffix,mmp001.scalemonk.com,reject
 host-suffix,monitor.adcaffe.com,reject
 host-suffix,moviebox.baofeng.net,reject
 host-suffix,mqs.ioam.de,reject
@@ -1403,6 +1407,7 @@ host-suffix,mvideo.xiaomi.com,reject
 host-suffix,my-baby.co.il,reject
 host-suffix,my.chinaz.com,reject
 host-suffix,nbc-jite.nbcuni.com,reject
+host-suffix,nebula-collector.huawei.com,reject
 host-suffix,net.anwalt.de,reject
 host-suffix,net.mydays.de,reject
 host-suffix,net.quisma.com,reject
@@ -1468,6 +1473,7 @@ host-suffix,report.oewa.at,reject
 host-suffix,report.url.cn,reject
 host-suffix,rewaveshop-ss.getwavemax.com,reject
 host-suffix,rlog.popin.cc,reject
+host-suffix,rotator.tradetracker.net,reject
 host-suffix,round.t3.gg,reject
 host-suffix,rtb-eu-v4.hueadsortb.com,reject
 host-suffix,rtb-eu.hueadsortb.com,reject
@@ -1517,6 +1523,7 @@ host-suffix,statistik.as-handmade.de,reject
 host-suffix,stats.miui.com,reject
 host-suffix,stats.mokeedev.com,reject
 host-suffix,stats.phoenix-widget.com,reject
+host-suffix,stats.popupmaker.com,reject
 host-suffix,stats.spflow.com,reject
 host-suffix,stats.totalav.com,reject
 host-suffix,stats.visistat.com,reject
@@ -1558,6 +1565,7 @@ host-suffix,track.sitetag.us,reject
 host-suffix,track.swaptrap.live,reject
 host-suffix,track.tel1mekar.com,reject
 host-suffix,track.xiachufang.com,reject
+host-suffix,track2.trbo.com,reject
 host-suffix,tracker.insurads.com,reject
 host-suffix,tracker.neodatagroup.com,reject
 host-suffix,tracker.relaido.jp,reject
@@ -1603,6 +1611,7 @@ host-suffix,xkec4.tnyueq4qb6njoc28.cfd,reject
 host-suffix,yingxiao.ximalaya.com,reject
 host-suffix,ynuf.aliapp.org,reject
 host-suffix,z.opmnstr.com,reject
+host-suffix,zhwnlapi.etouch.cn,reject
 host-suffix,1-b.net,reject
 host-suffix,1000yjs.skin,reject
 host-suffix,110.nz,reject
@@ -1697,7 +1706,6 @@ host-suffix,bitterbrains.com,reject
 host-suffix,blackgalaxyflame.online,reject
 host-suffix,blitzspectra.com,reject
 host-suffix,bodiscdn.com,reject
-host-suffix,bombpass.com,reject
 host-suffix,bonnelectureatous.fr,reject
 host-suffix,bookmarkstar.pro,reject
 host-suffix,branchedflow.com,reject

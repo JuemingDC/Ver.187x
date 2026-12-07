@@ -1,11 +1,11 @@
 # Name: proxy
-# Updated: 2026-12-06 06:05:18 UTC
+# Updated: 2026-12-07 09:17:26 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, Loyalsoldier, MetaCubeX, Sukka, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Global.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/proxy.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/geolocation-!cn.json ; https://ruleset.skk.moe/List/non_ip/global.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 19700
+# Rules: 19701
 # Managed by: Ver.187x Rule Aggregator
 
 host,epc-de-agent-proxy.germanywestcentral.cloudapp.azure.com,ssid
@@ -12536,6 +12536,7 @@ host-suffix,onevps.com,ssid
 host-suffix,onexray.com,ssid
 host-suffix,onfinality.io,ssid
 host-suffix,onindiansex.com,ssid
+host-suffix,onion.city,ssid
 host-suffix,onionshare.org,ssid
 host-suffix,onlinecha.com,ssid
 host-suffix,onlinefucktube.com,ssid

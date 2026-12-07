@@ -1,11 +1,11 @@
 # Name: adblock_extra
-# Updated: 2026-12-07 07:57:42 UTC
+# Updated: 2026-12-07 09:17:26 UTC
 # Converted by: chance
 # Source Authors: Sukka
 # Category: Ver.187x
 # Sources: https://ruleset.skk.moe/List/domainset/reject.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 2206
+# Rules: 2214
 # Managed by: Ver.187x Rule Aggregator
 
 DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
@@ -1176,6 +1176,7 @@ DOMAIN-SUFFIX,beacon.geniee.jp
 DOMAIN-SUFFIX,bia.brightinfo.com
 DOMAIN-SUFFIX,browser.mi-img.com
 DOMAIN-SUFFIX,brt.studylabs.cn
+DOMAIN-SUFFIX,bshr.ezodn.com
 DOMAIN-SUFFIX,by.headlinesmart.com
 DOMAIN-SUFFIX,by.informingnews.com
 DOMAIN-SUFFIX,c.imrk.net
@@ -1273,6 +1274,7 @@ DOMAIN-SUFFIX,formulrr.co.uk
 DOMAIN-SUFFIX,fpssl-monitor-sj.omniture.com
 DOMAIN-SUFFIX,free.ranklet4.com
 DOMAIN-SUFFIX,furiondata.myhuaweicloud.com
+DOMAIN-SUFFIX,g.ezodn.com
 DOMAIN-SUFFIX,g.ezoic.net
 DOMAIN-SUFFIX,game.internetat.tv
 DOMAIN-SUFFIX,game.iqiyi.com
@@ -1313,6 +1315,7 @@ DOMAIN-SUFFIX,ibs.lgappstv.com
 DOMAIN-SUFFIX,icclient.rottne.com
 DOMAIN-SUFFIX,idgdmgroup.com.cn
 DOMAIN-SUFFIX,igame.xiaomi.com
+DOMAIN-SUFFIX,img.opentracker.net
 DOMAIN-SUFFIX,imgx.jampp.com
 DOMAIN-SUFFIX,imp_track.zmaticoo.com
 DOMAIN-SUFFIX,imtt.qq.com
@@ -1393,6 +1396,7 @@ DOMAIN-SUFFIX,metrics.vargclothes.com
 DOMAIN-SUFFIX,migc.xiaomi.com
 DOMAIN-SUFFIX,mis.tourisme-montreal.org
 DOMAIN-SUFFIX,mj23.eulerian.com
+DOMAIN-SUFFIX,mmp001.scalemonk.com
 DOMAIN-SUFFIX,monitor.adcaffe.com
 DOMAIN-SUFFIX,moviebox.baofeng.net
 DOMAIN-SUFFIX,mqs.ioam.de
@@ -1403,6 +1407,7 @@ DOMAIN-SUFFIX,mvideo.xiaomi.com
 DOMAIN-SUFFIX,my-baby.co.il
 DOMAIN-SUFFIX,my.chinaz.com
 DOMAIN-SUFFIX,nbc-jite.nbcuni.com
+DOMAIN-SUFFIX,nebula-collector.huawei.com
 DOMAIN-SUFFIX,net.anwalt.de
 DOMAIN-SUFFIX,net.mydays.de
 DOMAIN-SUFFIX,net.quisma.com
@@ -1468,6 +1473,7 @@ DOMAIN-SUFFIX,report.oewa.at
 DOMAIN-SUFFIX,report.url.cn
 DOMAIN-SUFFIX,rewaveshop-ss.getwavemax.com
 DOMAIN-SUFFIX,rlog.popin.cc
+DOMAIN-SUFFIX,rotator.tradetracker.net
 DOMAIN-SUFFIX,round.t3.gg
 DOMAIN-SUFFIX,rtb-eu-v4.hueadsortb.com
 DOMAIN-SUFFIX,rtb-eu.hueadsortb.com
@@ -1517,6 +1523,7 @@ DOMAIN-SUFFIX,statistik.as-handmade.de
 DOMAIN-SUFFIX,stats.miui.com
 DOMAIN-SUFFIX,stats.mokeedev.com
 DOMAIN-SUFFIX,stats.phoenix-widget.com
+DOMAIN-SUFFIX,stats.popupmaker.com
 DOMAIN-SUFFIX,stats.spflow.com
 DOMAIN-SUFFIX,stats.totalav.com
 DOMAIN-SUFFIX,stats.visistat.com
@@ -1558,6 +1565,7 @@ DOMAIN-SUFFIX,track.sitetag.us
 DOMAIN-SUFFIX,track.swaptrap.live
 DOMAIN-SUFFIX,track.tel1mekar.com
 DOMAIN-SUFFIX,track.xiachufang.com
+DOMAIN-SUFFIX,track2.trbo.com
 DOMAIN-SUFFIX,tracker.insurads.com
 DOMAIN-SUFFIX,tracker.neodatagroup.com
 DOMAIN-SUFFIX,tracker.relaido.jp
@@ -1603,6 +1611,7 @@ DOMAIN-SUFFIX,xkec4.tnyueq4qb6njoc28.cfd
 DOMAIN-SUFFIX,yingxiao.ximalaya.com
 DOMAIN-SUFFIX,ynuf.aliapp.org
 DOMAIN-SUFFIX,z.opmnstr.com
+DOMAIN-SUFFIX,zhwnlapi.etouch.cn
 DOMAIN-SUFFIX,1-b.net
 DOMAIN-SUFFIX,1000yjs.skin
 DOMAIN-SUFFIX,110.nz
@@ -1697,7 +1706,6 @@ DOMAIN-SUFFIX,bitterbrains.com
 DOMAIN-SUFFIX,blackgalaxyflame.online
 DOMAIN-SUFFIX,blitzspectra.com
 DOMAIN-SUFFIX,bodiscdn.com
-DOMAIN-SUFFIX,bombpass.com
 DOMAIN-SUFFIX,bonnelectureatous.fr
 DOMAIN-SUFFIX,bookmarkstar.pro
 DOMAIN-SUFFIX,branchedflow.com
