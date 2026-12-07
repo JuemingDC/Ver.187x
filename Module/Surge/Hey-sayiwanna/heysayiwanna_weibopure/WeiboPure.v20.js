@@ -1,17 +1,49 @@
-// WeiboPure.v19.js — 微博 & 微博轻享版全合一极速去广告、双端屏蔽投票水帖、60年免溢出防刷新与精简脚本 (Hey-sayiwanna)
+// WeiboPure.v20.js — 微博 & 微博轻享版全合一极速去广告、双端屏蔽投票水帖、60年免溢出防刷新与精简脚本 (Hey-sayiwanna)
+// v20（含 Loon 兼容）：同一份脚本同时兼容 Surge、Loon（WeiboPure.plugin）与 Quantumult X（WeiboPure.qx.conf）：支持 Loon 对象型 $argument 图形参数、$persistentStore 标准持久化与请求阶段本地秒回。Surge 与 QX 行为不变
 (() => {
-  if (typeof $response === "undefined" || !$response || typeof $response.body !== "string" || $response.body.length < 2) {
+  const url = (typeof $request !== "undefined" && $request && $request.url) || "";
+  const IS_LOON = typeof $loon !== "undefined";
+  const IS_QX = !IS_LOON && (typeof $task !== "undefined" || (typeof $prefs !== "undefined" && typeof $persistentStore === "undefined"));
+  const echoLocal = (b) => IS_QX
+    ? $done({ status: "HTTP/1.1 200 OK", headers: { "Content-Type": "application/json" }, body: b })
+    : $done({ response: { status: 200, headers: { "Content-Type": "application/json" }, body: b } });
+
+  // 0-QX. 请求阶段：Quantumult X 没有 Map Local，几个需要特定内容的本地应答改由脚本给出（内容与 Surge 版 Map Local 完全一致；Surge 下脚本均为 http-response，不会进入本分支）
+  if (typeof $response === "undefined") {
+    const LOCAL = [
+      [/^https?:\/\/ai\.s\.weibo\.com\/api\/chat\/pm\/preload\.json/, "{\"code\":0,\"data\":{}}"],
+      [/^https?:\/\/m?api\.weibo\.c(?:n|om)\/2\/direct_messages\/ai_may_be_ask_(?:show|generate)(?:\?|$)/, "{\"code\":0,\"data\":{}}"],
+      [/^https?:\/\/m?api\.weibo\.c(?:n|om)\/2\/statuses\/container_timeline_topic\?(?:.*&)?(?:fid|flowId|fromlog)=232590_-_left_discovery/, "{\"items\":[],\"moreInfo\":{\"noMore\":true}}"],
+      [/^https?:\/\/m?api\.weibo\.c(?:n|om)\/2\/(?:!\/)?live\/media_homelist(?:\?|$)/, "{\"code\":100000,\"data\":[],\"msg\":\"succ\"}"],
+      [/^https?:\/\/m?api\.weibo\.c(?:n|om)\/2\/(?:!\/task\/[\w\/]*|checkin\/(?:add|show|list|stream|popup|task|reward|info)|ug\/(?:checkin|task|gold|coin|incentive|welfare)\/[\w\/]*)(?:\?|$)/, "{\"status\":40000,\"show\":0,\"show_time\":0,\"msg\":\"\",\"data\":{}}"],
+      [/^https?:\/\/weibointl\.api\.weibo\.c(?:n|om)\/portal\.php\?(?:.*&)?a=get_coopen_ads(?:&|$)/, "{\"retcode\":0,\"info\":\"\",\"data\":{\"ad_list\":[],\"pic_ad\":[],\"gdt_video_ad_ios\":[],\"gdt_video_ad_android\":{},\"display_ad\":0,\"close_cyt\":1,\"ad_ios_id\":null,\"app_ad_ios_id\":null,\"reserve_ad_ios_id\":\"\",\"reserve_app_ad_ios_id\":\"\",\"ad_duration\":604800,\"ad_cd_interval\":604800}}"],
+      [/^https?:\/\/weibointl\.api\.weibo\.c(?:n|om)\/portal\.php\?(?:.*&)?a=get_searching_info(?:&|$)/, "{\"retcode\":0,\"info\":\"\",\"data\":{\"expiration_time\":\"86400\",\"cards\":[{\"tip\":\"\u641c\u7d22\u5fae\u535a\",\"word\":\"\"}]}}"],
+      [/^https?:\/\/weibointl\.api\.weibo\.c(?:n|om)\/portal\.php\?(?:.*&)?a=(?:hot_search_users|treehole)(?:&|$)/, "{\"retcode\":0,\"info\":\"\",\"data\":[],\"ext\":{}}"],
+      [/^https?:\/\/bootrealtime\.uve\.weibo\.com\/v\d+\/ad\/realtime/, "{\"code\":4016}"],
+    ];
+    for (const [re, b] of LOCAL) if (re.test(url)) return echoLocal(b);
+    return $done({});
+  }
+  if (!$response || typeof $response.body !== "string" || $response.body.length < 2) {
     return $done({});
   }
   const rawBody = $response.body;
-  const url = ($request && $request.url) || "";
 
   // 0. 前置短路：首页左上角「超话」侧拉抽屉流直接返回空列表（与 Map Local 双保险，不影响正常进入具体超话）
   if (url.includes("/2/statuses/container_timeline_topic") && url.includes("left_discovery")) {
     return $done({ body: '{"items":[],"moreInfo":{"noMore":true}}' });
   }
 
-  // 1. 参数解析（前置轻量解析，兼容中英文键名与旧版参数）
+  const store = typeof $persistentStore !== "undefined" ? {
+      read: (k) => $persistentStore.read(k),
+      write: (v, k) => $persistentStore.write(v === "" || v == null ? null : String(v), k)
+    }
+    : typeof $prefs !== "undefined" ? {
+        read: (k) => $prefs.valueForKey(k),
+        write: (v, k) => (v === "" || v == null ? $prefs.removeValueForKey(k) : $prefs.setValueForKey(String(v), k))
+      } : null;
+
+  // 1. 参数解析（前置轻量解析，兼容 Surge 字符串参数、Loon 对象参数、QX 本地存储及中英文键名）
   const args = {
     default_follow: 1, hide_home_hot: 0, lock_hot_channels: "0", block_vote: 1,
     single_col_hot: 0, clean_comment: 1, profile_grid: 8,
@@ -30,24 +62,65 @@
     "去除AI智搜": "clean_ai", clean_ai: "clean_ai",
     "轻享消息动态": "intl_msg_trends", intl_msg_trends: "intl_msg_trends"
   };
-  if (typeof $argument === "string" && $argument.length > 0) {
-    for (const pair of $argument.split("&")) {
-      const eq = pair.indexOf("=");
-      if (eq <= 0) continue;
-      let k = pair.slice(0, eq).trim();
-      let v = pair.slice(eq + 1).trim();
-      try { k = decodeURIComponent(k); } catch (_) {}
-      try { v = decodeURIComponent(v); } catch (_) {}
-      const mapped = ARG_MAP[k];
-      if (mapped && v !== "" && !v.startsWith("{{{")) {
-        const n = Number(v);
-        if (mapped === "lock_hot_channels") {
-          args.lock_hot_channels = v;
-        } else if (mapped === "clean_profile") {
-          args.clean_profile = (v === "0" || n === 0) ? 0 : 1;
-        } else {
-          args[mapped] = Number.isNaN(n) ? v : n;
+  const GRID_LABELS = {
+    "保留两排8个图标": 8,
+    "仅留首排4个图标": 4
+  };
+  const applyWbArg = (rawK, rawV) => {
+    const mapped = ARG_MAP[rawK];
+    if (!mapped || rawV === undefined || rawV === null) return;
+    if (mapped === "lock_hot_channels") {
+      if (typeof rawV === "boolean") {
+        args.lock_hot_channels = rawV ? "1" : "0";
+      } else {
+        const sv = String(rawV).trim();
+        if (sv && !sv.startsWith("{{{")) args.lock_hot_channels = sv;
+      }
+      return;
+    }
+    if (typeof rawV === "boolean") {
+      args[mapped] = rawV ? 1 : 0;
+      return;
+    }
+    const v = String(rawV).trim();
+    if (!v || v.startsWith("{{{")) return;
+    if (v === "true") { args[mapped] = 1; return; }
+    if (v === "false") { args[mapped] = 0; return; }
+    if (mapped === "profile_grid" && Object.prototype.hasOwnProperty.call(GRID_LABELS, v)) {
+      args.profile_grid = GRID_LABELS[v];
+      return;
+    }
+    const n = Number(v);
+    if (mapped === "clean_profile") {
+      args.clean_profile = (v === "0" || n === 0) ? 0 : 1;
+    } else {
+      args[mapped] = Number.isNaN(n) ? v : n;
+    }
+  };
+  if (typeof $argument === "object" && $argument !== null) {
+    for (const k of Object.keys($argument)) applyWbArg(k, $argument[k]);
+  } else {
+    let argStr = typeof $argument === "string" ? $argument : "";
+    if (!argStr && typeof $prefs !== "undefined") {
+      try { argStr = $prefs.valueForKey("WeiboPure_args") || ""; } catch (_) {}
+    }
+    const trimmed = argStr.trim();
+    if (trimmed.startsWith("{") && trimmed.endsWith("}")) {
+      try {
+        const parsedObj = JSON.parse(trimmed);
+        if (parsedObj && typeof parsedObj === "object") {
+          for (const k of Object.keys(parsedObj)) applyWbArg(k, parsedObj[k]);
         }
+      } catch (_) {}
+    } else if (trimmed.length > 0) {
+      for (const pair of trimmed.split("&")) {
+        const eq = pair.indexOf("=");
+        if (eq <= 0) continue;
+        let k = pair.slice(0, eq).trim();
+        let v = pair.slice(eq + 1).trim();
+        try { k = decodeURIComponent(k); } catch (_) {}
+        try { v = decodeURIComponent(v); } catch (_) {}
+        applyWbArg(k, v);
       }
     }
   }
@@ -1009,8 +1082,8 @@
       "33": 1, "3": 1, "9": 1, "36": 1, "35": args.intl_msg_trends ? 1 : 0, "25": 0
     };
     try {
-      if (typeof $persistentStore !== "undefined" && $persistentStore && typeof $persistentStore.read === "function") {
-        const raw = $persistentStore.read("WeiboPure_IntlSimple_v1");
+      if (store && typeof store.read === "function") {
+        const raw = store.read("WeiboPure_IntlSimple_v1");
         if (raw && raw.length > 2) {
           const parsed = JSON.parse(raw);
           if (parsed && typeof parsed === "object") {
@@ -1027,8 +1100,8 @@
 
   function writeIntlSimpleSwitches(sw) {
     try {
-      if (typeof $persistentStore !== "undefined" && $persistentStore && typeof $persistentStore.write === "function") {
-        $persistentStore.write(JSON.stringify(sw), "WeiboPure_IntlSimple_v1");
+      if (store && typeof store.write === "function") {
+        store.write(JSON.stringify(sw), "WeiboPure_IntlSimple_v1");
       }
     } catch (_) {}
   }
