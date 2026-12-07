@@ -118,7 +118,8 @@ function tbpure() {
         return next !== raw ? $done({ body: next }) : $done({});
     }
     if (url.includes("notify.msgcenterfirstpageinfo") || url.includes("notify.msgcentersecondpageinfo")) {
-        if (!hasAny(raw, ['"marketBanner"', '"热门活动"', '"accountId":349', '"subjectId":"130321"', "红包助手", '"notifyMsgs"']))
+        const keepHb = getCfg().keep_hb;
+        if (!hasAny(raw, ['"marketBanner"', '"热门活动"', '"accountId":349', '"subjectId":"130321"', '"exposureMsgAccountInfoList":[{'].concat(keepHb ? [] : ["红包助手"])))
             return $done({});
         const obj = JSON.parse(raw), d = obj && obj.data;
         if (!d || typeof d !== "object")
@@ -149,12 +150,8 @@ function tbpure() {
                     dropHb(v, depth + 1);
             }
         };
-        if (raw.includes("红包助手"))
+        if (!keepHb && raw.includes("红包助手"))
             dropHb(d, 0);
-        if (url.includes("firstpageinfo") && Array.isArray(d.notifyMsgs) && !d.notifyMsgs.length) {
-            if (del(d, ["notifyMsgs", "notifyMsgName", "viewDetailName", "notifyMsgUnreadCount"]))
-                ch = true;
-        }
         return ch ? send(obj) : $done({});
     }
     if (url.includes("pizzaservice.getresourcesdata")) {
@@ -257,18 +254,17 @@ function tbpure() {
             "suspension_template", "homepage_floating_template", "anonymous_float_template", "flexible_jgs_float", "flexible_jgs_float_popup",
             "home_float_redpacket_v1", "tab_guide_v1", "bottomTabGuideV2", "homepage_shake_action", "home_secondFloor_guide_template",
             "top_magnetic_template", "frontend_magnetic_template", "magnetic_1t2_template_cdp", "sync_magnetic_template",
-            "miniapp_xsd_super_subsidy_new", "home_sceneCard_container_v3", "home_sceneCardV3_timelinerefresh", "homepage_redpackage_use_banner_v1"
+            "miniapp_xsd_super_subsidy_new", "home_sceneCard_container_v3", "home_sceneCardV3_timelinerefresh", "homepage_redpackage_use_banner_v1",
+            "home_navigation_atmosphere"
         ]);
         if (pd.structure && filt(pd.structure, "root", (n) => !DROP.has(String((n && n.code) || ""))))
             ch = true;
         if (dm && del(dm, DROP))
             ch = true;
         if (dm && !isFeed) {
-            const atm = dm.home_navigation_atmosphere && dm.home_navigation_atmosphere.fields;
-            if (atm && del(atm, ["alsc_ad_infos", "lottieFile", "cdpFeedBackCode", "cdpFeedBackId"]))
-                ch = true;
-            if (atm && atm.isNeedCDPFeedBack) {
-                atm.isNeedCDPFeedBack = false;
+            const ptr = pd.pageInfo && pd.pageInfo.pullToRefresh;
+            if (ptr && ptr.show !== true) {
+                ptr.show = true;
                 ch = true;
             }
             const FK = "frontend_page_filter_recommend";
@@ -560,9 +556,11 @@ function tbpure() {
         ];
     }
     function getCfg() {
-        const c = { kk_mode: "default", kk_list: [] };
+        const c = { kk_mode: "default", kk_list: [], keep_hb: true };
         try {
             const sv = JSON.parse(rStore(SET_KEY) || "null");
+            if (sv && sv.keep_hb === false)
+                c.keep_hb = false;
             if (sv && (sv.kk_mode === "none" || sv.kk_mode === "custom")) {
                 c.kk_mode = sv.kk_mode;
                 c.kk_list = Array.isArray(sv.kk_list) ? sv.kk_list.map((x) => String(x || "").trim()).filter(Boolean) : [];
@@ -601,7 +599,8 @@ function tbpure() {
             const list = Array.isArray(inc.kk_list) ? Array.from(new Set(inc.kk_list.map((x) => String(x || "").trim()).filter(Boolean))) : [];
             wStore(JSON.stringify({
                 kk_mode: mode === "custom" && !list.length ? "none" : mode,
-                kk_list: mode === "custom" ? list.slice(0, 20) : []
+                kk_list: mode === "custom" ? list.slice(0, 20) : [],
+                keep_hb: inc.keep_hb !== false
             }), SET_KEY);
             return reply(200, "application/json; charset=utf-8", '{"ok":true}');
         }
@@ -642,6 +641,8 @@ function tbpure() {
             '.extra{width:100%;margin-top:10px;height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--pill);color:var(--fg);font-size:13px;outline:none}' +
             '.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:.5px solid var(--line)}' +
             '.bar button{flex:1;height:46px;border:0;border-radius:12px;font-size:16px;font-weight:600}.save{background:var(--acc);color:#fff}.reset{background:var(--card);color:var(--fg)}' +
+            '.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px}.row span{font-size:15px}.row small{display:block;font-size:12px;color:var(--sub);margin-top:3px;line-height:1.4}' +
+            '.sw{position:relative;flex:none;width:51px;height:31px;border-radius:16px;background:var(--line);transition:background .2s}.sw:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .2s}.sw.on{background:#34c759}.sw.on:after{transform:translateX(20px)}' +
             '.note{font-size:12px;color:var(--sub);margin:10px 4px;line-height:1.5}#toast{position:fixed;left:50%;top:42%;transform:translateX(-50%);background:rgba(0,0,0,.82);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;display:none;z-index:99;white-space:nowrap}' +
             '</style></head><body><div class="sec">首页顶部按钮</div>' +
             '<div class="card"><div class="seg" id="seg">' +
@@ -649,9 +650,10 @@ function tbpure() {
             '</div><div id="modeDesc"></div><div id="kkBox" style="display:none"><div id="orderTip"></div><div class="chips" id="chips"></div>' +
             '<div class="tools"><button type="button" id="preset5">只留首排常用 5 项</button><button type="button" id="clearAll">清空重选</button></div>' +
             '<input class="extra" id="extraIn" placeholder="补充其他按钮名（可选，逗号分隔）"></div></div>' +
+            '<div class="sec" style="margin-top:18px">消息页</div><div class="card"><div class="row" id="hbRow"><div><span>平台消息保留「红包助手」</span><small>关掉会去掉红包到账提醒，但 App 会在那里留一块「暂无消息」空白</small></div><div class="sw" id="hbSw"></div></div></div>' +
             '<div class="note">其余去广告与底栏精简一直开着。保存后把淘宝闪购从后台划掉重新打开生效；点「恢复默认」切回默认精简。</div>' +
             '<div class="bar"><button type="button" class="reset" id="reset">恢复默认</button><button type="button" class="save" id="save">保存</button></div><div id="toast"></div>' +
-            '<script>var D=' + D + ',S={kk_mode:D.cur.kk_mode||"default",kk_list:(D.cur.kk_list||[]).slice()};' +
+            '<script>var D=' + D + ',S={kk_mode:D.cur.kk_mode||"default",kk_list:(D.cur.kk_list||[]).slice(),keep_hb:D.cur.keep_hb!==false};' +
             'var segs=document.querySelectorAll("#seg button"),descEl=document.getElementById("modeDesc"),kkBox=document.getElementById("kkBox"),chipsEl=document.getElementById("chips"),tipEl=document.getElementById("orderTip"),extraEl=document.getElementById("extraIn");' +
             'function rSeg(){for(var i=0;i<segs.length;i++)segs[i].className=segs[i].getAttribute("data-m")===S.kk_mode?"on":"";' +
             'if(S.kk_mode==="custom"){descEl.style.display="none";kkBox.style.display="block";rChips()}else{kkBox.style.display="none";descEl.style.display="block";descEl.textContent=S.kk_mode==="none"?"整块隐藏首页顶部按钮区，搜索框下方直接显示筛选栏与店铺列表。":"保留常用频道入口，自动剔除赚吃货豆、0元领水果、抽奖、借钱等推广杂项与角标。"}}' +
@@ -663,12 +665,14 @@ function tbpure() {
             'for(var i=0;i<segs.length;i++)segs[i].onclick=function(){S.kk_mode=this.getAttribute("data-m");if(S.kk_mode==="custom"&&!S.kk_list.length)S.kk_list=["美食外卖","超市便利","看病买药","水果买菜","甜品饮品"];rSeg()};' +
             'document.getElementById("preset5").onclick=function(){S.kk_list=["美食外卖","超市便利","看病买药","水果买菜","甜品饮品"];rChips()};' +
             'document.getElementById("clearAll").onclick=function(){S.kk_list=[];rChips()};' +
+            'var hbSw=document.getElementById("hbSw");function rHb(){hbSw.className=S.keep_hb?"sw on":"sw"}document.getElementById("hbRow").onclick=function(){S.keep_hb=!S.keep_hb;rHb()};rHb();' +
             'function toast(m){var t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},1700)}' +
             'document.getElementById("save").onclick=function(){var list=S.kk_list.slice();if(S.kk_mode==="custom"&&extraEl.value.trim()){extraEl.value.split(/[,，、;\\s]+/).forEach(function(x){x=x.trim();if(x&&list.indexOf(x)<0){list.push(x);if(D.options.indexOf(x)<0)D.options.push(x)}});extraEl.value="";S.kk_list=list;rChips()}' +
-            'var p={kk_mode:S.kk_mode==="custom"&&!list.length?"none":S.kk_mode,kk_list:S.kk_mode==="custom"?list:[]};' +
-            'fetch("/tbpure/save?d="+encodeURIComponent(JSON.stringify(p))+"&t="+Date.now()).then(function(r){return r.json()}).then(function(j){toast(j.ok?"已保存，重开淘宝闪购生效":"保存失败");if(j.ok){S.kk_mode=p.kk_mode;rSeg()}}).catch(function(){toast("保存失败：Surge 未接管请求")})};' +
+            'var p={kk_mode:S.kk_mode==="custom"&&!list.length?"none":S.kk_mode,kk_list:S.kk_mode==="custom"?list:[],keep_hb:S.keep_hb};' +
+            'req("/tbpure/save?d="+encodeURIComponent(JSON.stringify(p))+"&t="+Date.now(),function(j){toast(j&&j.ok?"已保存，重开淘宝闪购生效":"保存失败：代理软件没接管这个页面");if(j&&j.ok){S.kk_mode=p.kk_mode;rSeg()}})};' +
+            'function req(u,cb){try{var x=new XMLHttpRequest();x.open("GET",u,true);x.timeout=8000;x.onload=function(){var j=null;try{j=JSON.parse(x.responseText)}catch(e){}cb(j)};x.onerror=x.ontimeout=function(){cb(null)};x.send()}catch(e){cb(null)}}' +
             'var armed=0;document.getElementById("reset").onclick=function(){var b=this;if(!armed){armed=1;b.textContent="再点一次确认";setTimeout(function(){armed=0;b.textContent="恢复默认"},2500);return}' +
-            'fetch("/tbpure/reset?t="+Date.now()).then(function(){toast("已恢复为默认精简");setTimeout(function(){location.reload()},800)})};' +
+            'req("/tbpure/reset?t="+Date.now(),function(j){toast(j&&j.ok?"已恢复默认":"恢复失败：代理软件没接管这个页面");if(j&&j.ok)setTimeout(function(){location.reload()},800)})};' +
             'rSeg();</script></body></html>';
         return reply(200, "text/html; charset=utf-8", html);
     }
