@@ -11,7 +11,7 @@ Quantumult X · Surge · BoxJs
 | :--- | :--- | ---: |
 | [Adblock](#adblock) | 去广告 | 405 |
 | [Ruleset](#ruleset) | 分流规则 | 29 |
-| [Module](#module) | 功能模块 | 61 |
+| [Module](#module) | 功能模块 | 60 |
 | [Boxjs](#boxjs) | 订阅 | 1 |
 
 选对应客户端的「导入」或「安装」。手动添加时可打开 Raw 复制地址。
@@ -623,15 +623,14 @@ Surge 规则链接可用于手动订阅，具体规则类型以文件为准。
 </details>
 
 <details>
-<summary><strong>Hey-sayiwanna</strong> · 9 项</summary>
+<summary><strong>Hey-sayiwanna</strong> · 8 项</summary>
 
 | 资源 | Quantumult X | Surge |
 | :--- | :--- | :--- |
 | 苹果直连 v8（仅 App Store / Apple Music / 图书 / 云上贵州直连 + 广告秒断） | — | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FHey-sayiwanna%2Fheysayiwanna_appledirect%2Fheysayiwanna_appledirect.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/Hey-sayiwanna/heysayiwanna_appledirect/heysayiwanna_appledirect.sgmodule) |
-| 经济学人去广告与界面精简 | — | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FHey-sayiwanna%2Fheysayiwanna_economistpure%2Fheysayiwanna_economistpure.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/Hey-sayiwanna/heysayiwanna_economistpure/heysayiwanna_economistpure.sgmodule) |
 | 京东去广告与界面极致精简 | — | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FHey-sayiwanna%2Fheysayiwanna_jdpure%2Fheysayiwanna_jdpure.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/Hey-sayiwanna/heysayiwanna_jdpure/heysayiwanna_jdpure.sgmodule) |
 | 拼多多去广告与界面极致精简 | — | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FHey-sayiwanna%2Fheysayiwanna_pddpure%2Fheysayiwanna_pddpure.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/Hey-sayiwanna/heysayiwanna_pddpure/heysayiwanna_pddpure.sgmodule) |
-| 三联中读去广告与数字刊全文解锁 | — | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FHey-sayiwanna%2Fheysayiwanna_sanlianpure%2Fheysayiwanna_sanlianpure.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/Hey-sayiwanna/heysayiwanna_sanlianpure/heysayiwanna_sanlianpure.sgmodule) |
+| SanlianPure | — | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FHey-sayiwanna%2Fheysayiwanna_sanlianpure%2Fheysayiwanna_sanlianpure.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/Hey-sayiwanna/heysayiwanna_sanlianpure/heysayiwanna_sanlianpure.sgmodule) |
 | 淘宝闪购去广告与界面精简 | — | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FHey-sayiwanna%2Fheysayiwanna_taobaoflashpure%2Fheysayiwanna_taobaoflashpure.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/Hey-sayiwanna/heysayiwanna_taobaoflashpure/heysayiwanna_taobaoflashpure.sgmodule) |
 | 腾讯视频去广告（协议净化版）v1.21 | — | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FHey-sayiwanna%2Fheysayiwanna_tencentvideoadblock%2Fheysayiwanna_tencentvideoadblock.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/Hey-sayiwanna/heysayiwanna_tencentvideoadblock/heysayiwanna_tencentvideoadblock.sgmodule) |
 | 腾讯视频 HD 去广告（iPad 极速专享版）v1.21 | — | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FHey-sayiwanna%2Fheysayiwanna_tencentvideohd-ipad%2Fheysayiwanna_tencentvideohd-ipad.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/Hey-sayiwanna/heysayiwanna_tencentvideohd-ipad/heysayiwanna_tencentvideohd-ipad.sgmodule) |

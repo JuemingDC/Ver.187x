@@ -1,4 +1,9 @@
-// TaobaoFlashPure.v7.js — 淘宝闪购 / 饿了么 (12.1+) 去广告与界面精简 v7 (Hey-sayiwanna)
+// TaobaoFlashPure.v8.js — 淘宝闪购 / 饿了么 (12.1+ / 12.11+) 去广告与界面精简 v8 (Hey-sayiwanna)
+// v8：适配 12.11 新版。首页接口改名 mtop.alsc.eleme.miniapp.homepagev1（+ .meishi 首屏信息流、miniapp.collection.homepagev1 翻页），
+//     组件改名：金刚区 miniapp_xsd_kingkong_new（角标在 kingKongTag）、搜索框热词 frontend_top_search_bar、
+//     爆品团 / 超抢手场景卡 miniapp_xsd_super_subsidy_new、筛选栏 frontend_page_filter_recommend；
+//     「我的」页组件改名 eat_personal_*：闪购会员横幅、超级吃货卡「购卡即享优惠」、商品推荐流（含口味档案卡）、活动中心等；
+//     「去广告设置」入口改放「我的 → 全部功能」第一个（新版「我的」页只露 4 个常用功能）
 // v7：「全部去除」首页顶部按钮时，v6 把按钮区换成的 63 号模板其实是「登录后查看更多商户」未登录占位卡（真机截图里那块模糊卡片），
 //     改用首页里本来就不显示内容的空磁贴模板（sync_magnetic_template 用的 32 号）；消息中心 / 平台消息去掉「红包助手」
 // 统一在「我的 → 更多功能 → 去广告设置」管理首页顶部按钮（默认精简 / 自选顺序 / 全部去除）；修复删除金刚区触发 homepagev1.static 静态容灾复活及丢失筛选栏的问题
@@ -200,7 +205,8 @@ function tbpure() {
   }
 
   if (url.includes("homepagev")) {
-    if (url.includes("collection.homepagev2") && !hasAny(raw, [
+    // v8：新版首屏信息流 (.meishi) 与翻页 (miniapp.collection.homepagev1) 只有店铺列表，没有广告就直接放行
+    if ((url.includes("collection.homepagev") || url.includes("homepagev1.meishi")) && !hasAny(raw, [
       "main_kingkong_serverless_v2", "adShopExt", '"isAd":true', '"isAd":"true"', '"reason":"广告"',
       '"bizCode":"banner"', '"cardType":"banner"', '"bizCode":"restaurant_', '"bizCode":"ele_smart_ui_ad_',
       '"bizCode":"ele_smart_ui_creative_', '"bizCode":"coupons_plus_ad', '"bizCode":"retail_creative_ad',
@@ -216,26 +222,32 @@ function tbpure() {
       "flexible_jgs_float_popup", "home_float_redpacket_v1", "tab_guide_v1", "homepage_shake_action",
       "magnetic_1t2_template_cdp", "sync_magnetic_template", "home_secondFloor_guide_template",
       "home_navigation_atmosphere", "home_sceneCard_container_v3", "home_sceneCardV3_timelinerefresh",
-      "homepage_redpackage_use_banner_v1"
+      "homepage_redpackage_use_banner_v1",
+      // v8 新版对应：底栏引导、顶部 / 首屏活动磁贴、爆品团 / 超抢手场景卡
+      "bottomTabGuideV2", "top_magnetic_template", "frontend_magnetic_template", "miniapp_xsd_super_subsidy_new"
     ]);
     if (pd.structure && filt(pd.structure, "root", (n) => !DROP.has(String((n && n.code) || "")))) ch = true;
     if (dm && del(dm, DROP)) ch = true;
 
+    const isMini = url.includes(".miniapp.");
+    const FK = isMini ? "frontend_page_filter_recommend" : "page_filter_recommend_mist";
+    const FKS = FILT_KEY + (isMini ? "_mini" : "");
     if (dm && !isCol) {
-      if (!isStatic && cfg.kk_mode === "none" && dm.page_filter_recommend_mist && dm.page_filter_recommend_mist.fields) {
-        wStore(JSON.stringify(dm.page_filter_recommend_mist), FILT_KEY);
-      } else if (isStatic && (!dm.page_filter_recommend_mist || !dm.page_filter_recommend_mist.fields)) {
+      if (!isStatic && cfg.kk_mode === "none" && dm[FK] && dm[FK].fields) {
+        wStore(JSON.stringify(dm[FK]), FKS);
+      } else if (isStatic && (!dm[FK] || !dm[FK].fields)) {
         try {
-          const fc = rStore(FILT_KEY);
+          const fc = rStore(FKS);
           if (fc) {
             const parsedFc = JSON.parse(fc);
-            if (parsedFc && parsedFc.fields) { dm.page_filter_recommend_mist = parsedFc; ch = true; }
+            if (parsedFc && parsedFc.fields) { dm[FK] = parsedFc; ch = true; }
           }
         } catch (_) {}
       }
     }
 
-    const hw = dm && dm.home_hotplace_words && dm.home_hotplace_words.fields;
+    const hwComp = dm && (dm.home_hotplace_words || dm.frontend_top_search_bar);
+    const hw = hwComp && hwComp.fields;
     if (hw) {
       for (const k of ["homeBgTextList", "homeHotTextList", "bgWordsCands", "homeCornerHotTextList"]) {
         if (Array.isArray(hw[k]) && hw[k].length) { hw[k] = []; ch = true; }
@@ -245,11 +257,22 @@ function tbpure() {
       }
     }
 
-    const mkComp = dm && dm.main_kingkong_serverless_v2;
+    // v8：新版金刚区组件是 miniapp_xsd_kingkong_new（原生组件，没有 templateId；角标「心脏健康」「百元券」在 kingKongTag）
+    const KK_CODE = dm && dm.main_kingkong_serverless_v2 ? "main_kingkong_serverless_v2" : (dm && dm.miniapp_xsd_kingkong_new ? "miniapp_xsd_kingkong_new" : "");
+    const kkNew = KK_CODE === "miniapp_xsd_kingkong_new";
+    const mkComp = KK_CODE ? dm[KK_CODE] : null;
     const mk = mkComp && mkComp.fields;
+    // 新版按「第一屏：5 个大图标 + 5 个小图标；第二屏：其余小图标」排版，改了数量要同步 splitScreenLayout
+    const fixLayout = () => {
+      if (!kkNew || !mk) return;
+      const s = Array.isArray(mk.staticKingKong) ? mk.staticKingKong.length : 0;
+      const d = Array.isArray(mk.dynamicKingKong) ? mk.dynamicKingKong.length : 0;
+      const first = { countPerRow: 5.0, dynamicKingKongRange: [0, Math.min(d, 5)], staticKingKongRange: [0, Math.min(s, 5)] };
+      mk.splitScreenLayout = d > 5 ? [first, { countPerRow: 5.0, dynamicKingKongRange: [5, Math.min(d, 15)] }] : [first];
+    };
     if (mk) {
       const stripB = (it) => {
-        let h = del(it, ["alsc_ad_infos", "cdpFeedBackCode", "cdpFeedBackId", "label", "labelObjectId", "labelImgUrl", "labelImgUrlV2", "labelStyleInfo", "iconTag", "bubble", "superscript", "cornerMark", "badge"]);
+        let h = del(it, ["alsc_ad_infos", "cdpFeedBackCode", "cdpFeedBackId", "label", "labelObjectId", "labelImgUrl", "labelImgUrlV2", "labelStyleInfo", "iconTag", "bubble", "superscript", "cornerMark", "badge", "kingKongTag"]);
         if (it.empty) { delete it.empty; h = true; }
         if (it.isNeedCDPFeedBack === true || it.isNeedCDPFeedBack === "true") { it.isNeedCDPFeedBack = false; h = true; }
         return h;
@@ -275,9 +298,10 @@ function tbpure() {
       if (dirty) wStore(JSON.stringify(Array.from(pMap.values()).slice(0, 32)), POOL_KEY);
 
       const hideKk = () => {
-        if (isStatic) {
-          if (pd.structure) filt(pd.structure, "root", (n) => String((n && n.code) || "") !== "main_kingkong_serverless_v2");
-          delete dm.main_kingkong_serverless_v2;
+        if (isStatic || kkNew) {
+          // v8：新版是原生组件，不靠模板，直接从页面结构里拿掉整块
+          if (pd.structure) filt(pd.structure, "root", (n) => String((n && n.code) || "") !== KK_CODE);
+          delete dm[KK_CODE];
         } else {
           // 空模板：首页里 sync_magnetic_template 节点用的那个（不显示任何内容），取不到就用 32 号 magnetic_combine_theme
           let blankTid = "32";
@@ -330,7 +354,8 @@ function tbpure() {
         } else {
           mk.staticKingKong = picked.slice(0, 5).map((x) => Object.assign(x, { type: "statickingkong" }));
           mk.dynamicKingKong = picked.slice(5, 20).map((x) => Object.assign(x, { type: "dynamickingkong" }));
-          mk.kingkongErrorObj = { errorCodes: [], needUseClientCache: "false" };
+          if (kkNew) { mk.fallback = false; fixLayout(); }
+          else mk.kingkongErrorObj = { errorCodes: [], needUseClientCache: "false" };
           ch = true;
         }
       } else {
@@ -342,8 +367,10 @@ function tbpure() {
           if (stripB(it)) ch = true;
           nd.push(it);
         }
+        const dropped = rawD.length !== nd.length;
         mk.staticKingKong = ns;
         mk.dynamicKingKong = nd;
+        if (dropped) fixLayout();
         if (mk.kingkongErrorObj && mk.kingkongErrorObj.needUseClientCache !== "false") {
           mk.kingkongErrorObj.needUseClientCache = "false"; ch = true;
         }
@@ -366,7 +393,7 @@ function tbpure() {
     return ch ? $done({ body: JSON.stringify(obj) }) : $done({});
   }
 
-  if (url.includes("personal.queryminecenter")) {
+  if (url.includes("personal.queryminecenter") || url.includes("personal.collectminecenterfeeds")) {
     const obj = JSON.parse(raw), pd = obj && obj.data;
     if (!pd || typeof pd !== "object") return $done({});
     const dm = pd.data && typeof pd.data === "object" ? pd.data : null;
@@ -374,23 +401,89 @@ function tbpure() {
     const MINE_DROP = new Set([
       "personal_my_wallet", "eleme_personal_my_wallet", "eleme_person_new_feedlist", "new_eleme_personal_feed_list",
       "eleme_personal_feed_header", "eleme_personal_activties_compoent", "eleme_personal_game_center_ab",
-      "eleme_personal_game_center", "personal_system_notice", "new_personal_page_background", "eleme_personal_my_shops_guide"
+      "eleme_personal_game_center", "personal_system_notice", "new_personal_page_background", "eleme_personal_my_shops_guide",
+      // v8 新版对应：商品推荐流（含口味档案卡）、运营横条、促销弹窗
+      "eat_personal_feeds", "eat_personal_operation_strip", "eat_personal_promotiona_popup"
     ]);
-    if (pd.structure && filt(pd.structure, "root", (n) => !MINE_DROP.has(String((n && n.code) || "")))) ch = true;
+    const isFeedApi = url.includes("minecenterfeeds");
+    // 翻页接口里保留空的 eat_personal_feeds 节点（只清空内容），避免整页结构为空被 App 当成出错重试
+    if (pd.structure && filt(pd.structure, "root", (n) => {
+      const c = String((n && n.code) || "");
+      return !MINE_DROP.has(c) || (isFeedApi && c === "eat_personal_feeds");
+    })) ch = true;
+    // v8：推荐流翻页接口（queryminecenterfeeds / collectminecenterfeeds）清空并告诉 App 没有更多了
+    if (isFeedApi) {
+      const fd = dm && dm.eat_personal_feeds;
+      if (fd && typeof fd === "object") {
+        if (fd.fields && Array.isArray(fd.fields.items) && fd.fields.items.length) { fd.fields.items = []; ch = true; }
+        if (fd.extendBlock && typeof fd.extendBlock === "object") {
+          if (fd.extendBlock.hasMore !== false) { fd.extendBlock.hasMore = false; ch = true; }
+          if (del(fd.extendBlock, ["tasteProfileCard"])) ch = true;
+        }
+        if (fd.customized && fd.customized.hasNext !== false) { fd.customized.hasNext = false; ch = true; }
+      }
+      if (dm) for (const k of Object.keys(dm)) if (k !== "eat_personal_feeds" && MINE_DROP.has(k)) { delete dm[k]; ch = true; }
+      return ch ? $done({ body: JSON.stringify(obj) }) : $done({});
+    }
     if (dm) {
       if (del(dm, MINE_DROP)) ch = true;
-      for (const uk of ["eleme_personal_user_information_body_vic", "new_personal_user_information_float"]) {
+      for (const uk of ["eleme_personal_user_information_body_vic", "new_personal_user_information_float", "eat_personal_userinfo_multi"]) {
         const uc = dm[uk];
         if (uc && uc.fields) {
+          // vipRankInfo 就是「闪购会员 高端权益全新上线 去看看」那条横幅
           if (del(uc.fields, ["vipRankInfo", "bodyBgIcon", "floatBgIcon", "smallBodyBgIcon"])) ch = true;
           if (uc.props && uc.props.supportSkin === "true") { uc.props.supportSkin = "false"; ch = true; }
         }
       }
-      const rc = dm.three_eleme_personal_rights_compoent && dm.three_eleme_personal_rights_compoent.fields;
-      if (rc && Array.isArray(rc.items)) {
-        for (const it of rc.items) if (it) {
-          if (del(it, ["badge", "cdpLogExtInfo", "cdpLogExtInfos"])) ch = true;
-          if (it.bizType === "vipCard" && typeof it.subTitle === "string" && it.subTitle.includes("购卡")) { it.subTitle = ""; ch = true; }
+      for (const rk of ["three_eleme_personal_rights_compoent", "eat_personal_cards_multi"]) {
+        const rc = dm[rk] && dm[rk].fields;
+        if (rc && Array.isArray(rc.items)) {
+          for (const it of rc.items) if (it) {
+            if (del(it, ["badge", "cdpLogExtInfo", "cdpLogExtInfos"])) ch = true;
+            if (it.bizType === "vipCard" && typeof it.subTitle === "string" && it.subTitle.includes("购卡")) { it.subTitle = ""; ch = true; }
+            // v8：新版超级吃货卡的「购卡即享优惠」在 subTitles 数组里
+            if (it.bizType === "vipCard" && Array.isArray(it.subTitles) && it.subTitles.some((x) => x && String(x.title || "").includes("购卡"))) {
+              it.subTitles = it.subTitles.filter((x) => !(x && String(x.title || "").includes("购卡"))); ch = true;
+            }
+          }
+        }
+      }
+      // v8：新版「更多功能」是 eat_personal_more_functions（inline 模式：只露 4 个 + 「全部功能」）
+      const nf = dm.eat_personal_more_functions && dm.eat_personal_more_functions.fields;
+      if (nf && typeof nf === "object") {
+        const DROP_N = new Set(["下单返", "天天赚现金", "天天夺宝", "天天抽奖", "免费领水果", "0元领水果", "邀友跑单", "合作开店", "先享后付", "小饿评审", "碳账户", "我的公益", "借钱", "信用卡"]);
+        const setItem = {
+          bizId: "tbpure_settings", entry: false, needLogin: "0", position: 1, title: "去广告设置",
+          image: "https://nr-op.elemecdn.com/image/mussel-1776429866260677.png",
+          jumpUrl: "eleme://web?target_name=&navType=0&animation_type=1&title=%E5%8E%BB%E5%B9%BF%E5%91%8A%E8%AE%BE%E7%BD%AE&navColor=&url=https%3A%2F%2Fshopping.ele.me%2Ftbpure%2Fsettings",
+          userTrack: { bizParamMap: { groupName: "常用功能", realtitle: "去广告设置" } }
+        };
+        if (Array.isArray(nf.items)) {
+          // 「全部功能」入口（allFunctionsEntry）原样保留，不动它的 position
+          const kept = nf.items.filter((it) => it && (it.allFunctionsEntry || !DROP_N.has(String(it.title || "").trim())));
+          for (const it of kept) del(it, ["badge"]);
+          if (kept.length !== nf.items.length) { nf.items = kept; ch = true; }
+        }
+        if (Array.isArray(nf.allFunctions)) {
+          const groups = [];
+          for (const g of nf.allFunctions) {
+            if (!g || typeof g !== "object") continue;
+            const gt = String(g.title || "").trim();
+            if (gt === "活动中心" || gt === "互动娱乐" || gt === "为你推荐") { ch = true; continue; }
+            if (Array.isArray(g.items)) {
+              const ci = g.items.filter((it) => {
+                const t = String((it && it.title) || "").trim();
+                if (!t || t === "去广告设置" || DROP_N.has(t)) return false;
+                del(it, ["badge"]);
+                return true;
+              });
+              if (!groups.length) ci.unshift(Object.assign({}, setItem));
+              if (ci.length) { g.items = ci; groups.push(g); }
+            }
+          }
+          let pos = 1;
+          for (const g of groups) for (const it of g.items || []) it.position = pos++;
+          nf.allFunctions = groups; ch = true;
         }
       }
       const mf = dm.personal_more_recommand && dm.personal_more_recommand.fields;
