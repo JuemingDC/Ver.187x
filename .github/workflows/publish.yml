@@ -1,8 +1,9 @@
 name: Publish Ver.187x resources
 
 on:
-  push:
-    branches: [incoming, main]
+  schedule:
+    # Modified: 2026-12-08 (chance). Run once daily at 11:05 Beijing time.
+    - cron: '5 3 * * *'
   workflow_dispatch:
 
 permissions:
@@ -21,10 +22,8 @@ jobs:
           ref: main
       - name: Check and publish generated files
         shell: bash
-        env:
-          INCOMING_COMMIT: ${{ github.event_name == 'push' && github.ref_name == 'incoming' && github.sha || 'refs/heads/incoming' }}
         run: |
-          git fetch --no-tags origin "$INCOMING_COMMIT"
+          git fetch --no-tags origin refs/heads/incoming
           candidate=$(git rev-parse FETCH_HEAD)
           git ls-tree -rz "$candidate" | node -e '
             const entries = require("node:fs").readFileSync(0,"utf8").split("\0").filter(Boolean);
@@ -176,6 +175,40 @@ jobs:
               lines.push(...renderTable(rows, kind), '');
             }
           }
+          function sourceLinks(file) {
+            const links = new Map();
+            for (const line of fs.readFileSync(file, 'utf8').split(/\r?\n/)) {
+              const match = /^#(?:!\s*|\s*)sources?\s*[:=]\s*(.+)$/i.exec(line);
+              if (!line.startsWith('#') && line.trim()) break;
+              if (!match) continue;
+              for (const value of match[1].split(/\s*;\s*/)) {
+                if (!/^https:\/\/[^\s<>"']+$/i.test(value) || !URL.canParse(value)) continue;
+                const url = new URL(value);
+                const [owner, project] = url.pathname.split('/').slice(1);
+                if (['github.com', 'raw.githubusercontent.com'].includes(url.hostname) && owner && project) {
+                  links.set('https://github.com/' + owner + '/' + project, owner + '/' + project);
+                } else {
+                  links.set(url.href, url.hostname + url.pathname + url.hash);
+                }
+              }
+            }
+            return [...links].sort(([, a], [, b]) => order.compare(a, b))
+              .map(([url, label]) => link(safe(label), url.replace(/[()]/g, (c) => c === '(' ? '%28' : '%29')))
+              .join(' · ') || '—';
+          }
+          lines.push(
+            '## Ruleset 来源明细', '',
+            '根据发布文件中注明的上游来源生成。具体源文件地址见各规则集的文件头。', '',
+            '| 规则集 | Quantumult X 来源 | Surge 来源 |',
+            '| :--- | :--- | :--- |',
+            ...resources.get('Ruleset').map(({ name, qx, surge }) => {
+              const qxSources = qx && sourceLinks(qx);
+              const surgeSources = surge && sourceLinks(surge);
+              const shared = qxSources && qxSources !== '—' && qxSources === surgeSources;
+              return '| ' + safe(name) + ' | ' + (qxSources || '—') + ' | ' + (shared ? '同 Quantumult X' : surgeSources || '—') + ' |';
+            }),
+            '',
+          );
           const readme = lines.join('\n');
           if (Buffer.byteLength(readme) >= 500 * 1024) console.warn('GitHub may display only the beginning of the README');
           fs.writeFileSync('README.md', readme);
