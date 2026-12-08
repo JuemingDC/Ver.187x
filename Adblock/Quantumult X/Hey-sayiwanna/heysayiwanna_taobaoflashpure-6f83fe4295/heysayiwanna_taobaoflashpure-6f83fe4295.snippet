@@ -1,11 +1,11 @@
 # Name: 淘宝闪购去广告与界面精简
 # Category: Ver.187x
-# Description: Surge 模块 TaobaoFlashPure v19 的 Quantumult X 插件版。淘宝闪购（饿了么 12.11+）去广告：开屏、弹窗、首页金刚区角标与营销卡、信息流广告店和横幅、搜索热词、「我的」页会员横幅与推荐流、消息页推广。首页顶部按钮、红包助手、悦享会员卡、我的关注 · 常点的店、搜索页推荐榜单，在「我的 → 更多功能 / 全部功能 → 去广告设置」里选。底栏中间是「AI 点外卖」的：开着本模块把淘宝闪购卸载重装一次，就会变回自带的「爆红包」。
+# Description: Surge 模块 TaobaoFlashPure v20 的 Quantumult X 插件版。淘宝闪购（饿了么 12.11+）去广告：开屏、弹窗、首页金刚区角标与营销卡、信息流广告店和横幅、搜索热词、「我的」页会员横幅与推荐流、消息页推广、订单页地图上的免单 / 开卡浮标、「本单限时福利」红包和底部商品推荐。首页顶部按钮、红包助手、悦享会员卡、我的关注 · 常点的店、搜索页推荐榜单，在「我的 → 更多功能 / 全部功能 → 去广告设置」里选。底栏中间是「AI 点外卖」的：开着本模块把淘宝闪购卸载重装一次，就会变回自带的「爆红包」。
 # Author: Hey-sayiwanna
 # Homepage: https://github.com/Hey-sayiwanna/Surge-Modules
 # Icon: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/icon.png
 # Platform: iOS,iPadOS
-# Updated: 2026-12-07
+# Updated: 2026-12-08
 # Tags: 去广告
 
 # Source: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.plugin
@@ -60,26 +60,26 @@ host-suffix, alipayobjects.com, direct
 ^https?:\/\/poplayer\.template\.alibaba\.com\/.+\.json(?:\?|$) url reject-dict
 ^https?:\/\/(?:[\w-]+\.)?app-monitor\.ele\.me\/ url reject-dict
 # 淘宝闪购去广告设置
-{# 一、「我的 → 全部功能 → 去广告设置」本地设置页 #} ^https?:\/\/shopping\.ele\.me\/tbpure\/ url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_taobaoflashpure-6f83fe4295/TaobaoFlashPure.v19.js
+{# 一、「我的 → 全部功能 → 去广告设置」本地设置页 #} ^https?:\/\/shopping\.ele\.me\/tbpure\/ url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_taobaoflashpure-6f83fe4295/TaobaoFlashPure.v20.js
 # 二、开屏、弹窗、二楼、底栏动效、广告上报：请求阶段本地 0ms 秒回（内容与 Surge 版 Map Local 一致）
 # 淘宝闪购本地秒回3
-^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.bootup\.screen\.data\.get\/ url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_taobaoflashpure-6f83fe4295/TaobaoFlashPure.v19.js
+^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.bootup\.screen\.data\.get\/ url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_taobaoflashpure-6f83fe4295/TaobaoFlashPure.v20.js
 # 淘宝闪购本地秒回4
-^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.trigger\.respond(?:\.v\d+)?\/ url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_taobaoflashpure-6f83fe4295/TaobaoFlashPure.v19.js
+^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.trigger\.respond(?:\.v\d+)?\/ url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_taobaoflashpure-6f83fe4295/TaobaoFlashPure.v20.js
 # 淘宝闪购本地秒回5
-^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.trigger\.opportunity\.query\/ url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_taobaoflashpure-6f83fe4295/TaobaoFlashPure.v19.js
+^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.trigger\.opportunity\.query\/ url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_taobaoflashpure-6f83fe4295/TaobaoFlashPure.v20.js
 # 淘宝闪购本地秒回6
-^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.card\.carddatarecallfacade\/.+?%22bizSource%22%3A%22app_popup%22 url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_taobaoflashpure-6f83fe4295/TaobaoFlashPure.v19.js
+^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.card\.carddatarecallfacade\/.+?%22bizSource%22%3A%22app_popup%22 url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_taobaoflashpure-6f83fe4295/TaobaoFlashPure.v20.js
 # 淘宝闪购本地秒回7
-^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.(?:secondfloor|cart\.feeds)\/ url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_taobaoflashpure-6f83fe4295/TaobaoFlashPure.v19.js
+^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.(?:secondfloor|cart\.feeds)\/ url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_taobaoflashpure-6f83fe4295/TaobaoFlashPure.v20.js
 # 淘宝闪购本地秒回8
-^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.bottomtab\/ url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_taobaoflashpure-6f83fe4295/TaobaoFlashPure.v19.js
+^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.bottomtab\/ url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_taobaoflashpure-6f83fe4295/TaobaoFlashPure.v20.js
 # 淘宝闪购本地秒回9
-^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.(?:o2o\.ad(?:\.(?:exposure|click)\.get)?|life\.ad\.click\.get|alsc\.kbtcdp\.ele\.(?:feedback|batchfeedback)|alsc\.notify\.marketbanneruserfeedback|alsc\.playgame\.widget\.token\.query|alsc\.eleme\.miniapp\.popup|eleme\.bulletin|taobao\.upp\.service\.gateway)\/ url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_taobaoflashpure-6f83fe4295/TaobaoFlashPure.v19.js
+^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.(?:o2o\.ad(?:\.(?:exposure|click)\.get)?|life\.ad\.click\.get|alsc\.kbtcdp\.ele\.(?:feedback|batchfeedback)|alsc\.notify\.marketbanneruserfeedback|alsc\.playgame\.widget\.token\.query|alsc\.eleme\.miniapp\.popup|eleme\.bulletin|taobao\.upp\.service\.gateway)\/ url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_taobaoflashpure-6f83fe4295/TaobaoFlashPure.v20.js
 # 淘宝闪购本地秒回10
-^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/mtop\.(?:o2o\.ad\.gateway\.get|alibaba\.advertisementservice\.getadv|etao\.noah\.query\/.*tao_splash|fliggy\.crm\.screen\.(?:allresource|predict)|alimama\.etao\.config\.query\/.+?etao_advertise|film\.mtopadvertiseapi\.queryadvertise|taobao\.(?:wireless\.home\.splash|cloudvideo\.video\.query)) url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_taobaoflashpure-6f83fe4295/TaobaoFlashPure.v19.js
+^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/mtop\.(?:o2o\.ad\.gateway\.get|alibaba\.advertisementservice\.getadv|etao\.noah\.query\/.*tao_splash|fliggy\.crm\.screen\.(?:allresource|predict)|alimama\.etao\.config\.query\/.+?etao_advertise|film\.mtopadvertiseapi\.queryadvertise|taobao\.(?:wireless\.home\.splash|cloudvideo\.video\.query)) url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_taobaoflashpure-6f83fe4295/TaobaoFlashPure.v20.js
 # 淘宝闪购核心净化
-{# 三、首页、我的、消息、配置等核心接口净化 #} ^https?:\/\/(?:alsc-config\.ele\.me\/api\/config\/app\/route|ele-jarvis\.oss-cn-shanghai\.aliyuncs\.com\/jarvis-config\/client\/eleme\/expired-exp-config\.json|(?:[\w-]+\.)?ele\.me\/gw\/mtop\.(?:alsc\.(?:eleme\.miniapp\.(?:collection\.)?homepagev\d+(?:\.static|\.meishi)?|personal\.(?:queryminecenter(?:feeds)?|collectminecenterfeeds)|homepage\.kingkong\.querykingkongs|waimai\.(?:victoria|jarvis)\.abtest\.app\.query|upp\.tbet\.send|notify\.(?:querymisthomecenterbyuserid|msgcenter(?:first|second)pageinfo))|hasee\.pizzaservice\.getresourcesdata|ele\.rights\.(?:page|component)\.recall|relationrecommend\.elemetinyapprecommend\.recommend))(?:\/|\?|$) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_taobaoflashpure-6f83fe4295/TaobaoFlashPure.v19.js
+{# 三、首页、我的、消息、配置等核心接口净化 #} ^https?:\/\/(?:alsc-config\.ele\.me\/api\/config\/app\/route|ele-jarvis\.oss-cn-shanghai\.aliyuncs\.com\/jarvis-config\/client\/eleme\/expired-exp-config\.json|(?:[\w-]+\.)?ele\.me\/gw\/mtop\.(?:alsc\.(?:eleme\.miniapp\.(?:collection\.)?homepagev\d+(?:\.static|\.meishi)?|eleme\.order\.detail\.(?:build|adjust|secondpage\.adjust|tb\.window)|personal\.(?:queryminecenter(?:feeds)?|collectminecenterfeeds)|homepage\.kingkong\.querykingkongs|waimai\.(?:victoria|jarvis)\.abtest\.app\.query|upp\.tbet\.send|notify\.(?:querymisthomecenterbyuserid|msgcenter(?:first|second)pageinfo))|hasee\.pizzaservice\.getresourcesdata|ele\.rights\.(?:page|component)\.recall|relationrecommend\.elemetinyapprecommend\.recommend))(?:\/|\?|$) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_taobaoflashpure-6f83fe4295/TaobaoFlashPure.v20.js
 
 # [mitm]
 hostname = waimai-guide.ele.me, mtop.ele.me, shopping.ele.me, alsc-buy2.ele.me, trade.ele.me, rsc-api.ele.me, alsc-config.ele.me, ele-jarvis.oss-cn-shanghai.aliyuncs.com, cube.elemecdn.com, fuss10.elemecdn.com, nr-op.elemecdn.com, elemecdn.com, acs.m.taobao.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, app-monitor.ele.me, *.app-monitor.ele.me

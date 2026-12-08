@@ -189,7 +189,7 @@
             } return out; }
             return { TextEncoder, TextDecoder, atob, btoa };
         })((undefined), { TextDecoder: typeof TextDecoder === 'undefined' ? undefined : TextDecoder }), response: typeof $response === 'undefined' ? undefined : $response, done: $done, task: typeof $task === 'undefined' ? undefined : $task, prefs: typeof $prefs === 'undefined' ? undefined : $prefs, environment: typeof $environment === 'undefined' ? undefined : $environment, global: globalThis };
-    const __rtContexts = { "request": { "qx": { "apiPlan": { "source": { "responseStatus": "status", "responseTrailers": "h2_trailers", "scriptStartTime": "date", "binaryField": "body", "store": { "style": "store", "read": "read", "write": "write", "remove": null, "undefinedDeletes": true }, "http": { "responseTrailers": "h2_trailers", "style": "callback", "root": "$httpClient", "optionsRoot": null, "redirect": "auto-redirect", "cookie": "auto-cookie", "tls": "insecure", "policy": "node", "timeoutMs": 1, "directPolicy": "DIRECT", "defaults": { "redirect": true, "cookie": true, "tls": true } }, "notification": { "root": "$notification.post", "open": "openUrl", "media": "mediaUrl", "action": null, "openAction": null, "stringLink": true, "delay": true }, "completion": { "statusEncoding": "number", "synthetic": "response" }, "argument": "typed" }, "target": { "responseStatus": "statusCode", "responseTrailers": null, "scriptStartTime": "absent", "binaryField": "bodyBytes", "store": { "style": "prefs", "read": "valueForKey", "write": "setValueForKey", "remove": "removeValueForKey", "undefinedDeletes": false }, "http": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "notification": { "root": "$notify", "open": "open-url", "media": "media-url", "action": null, "openAction": null, "stringLink": false, "delay": false }, "completion": { "statusEncoding": "line", "synthetic": "flat" }, "argument": "absent" }, "qxHttp": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "methods": ["get", "post", "put", "delete", "head", "options", "patch"] }, "phase": "request", "responseBody": false, "name": "TaobaoFlashPure.v19.js" } }, "response": { "qx": { "apiPlan": { "source": { "responseStatus": "status", "responseTrailers": "h2_trailers", "scriptStartTime": "date", "binaryField": "body", "store": { "style": "store", "read": "read", "write": "write", "remove": null, "undefinedDeletes": true }, "http": { "responseTrailers": "h2_trailers", "style": "callback", "root": "$httpClient", "optionsRoot": null, "redirect": "auto-redirect", "cookie": "auto-cookie", "tls": "insecure", "policy": "node", "timeoutMs": 1, "directPolicy": "DIRECT", "defaults": { "redirect": true, "cookie": true, "tls": true } }, "notification": { "root": "$notification.post", "open": "openUrl", "media": "mediaUrl", "action": null, "openAction": null, "stringLink": true, "delay": true }, "completion": { "statusEncoding": "number", "synthetic": "response" }, "argument": "typed" }, "target": { "responseStatus": "statusCode", "responseTrailers": null, "scriptStartTime": "absent", "binaryField": "bodyBytes", "store": { "style": "prefs", "read": "valueForKey", "write": "setValueForKey", "remove": "removeValueForKey", "undefinedDeletes": false }, "http": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "notification": { "root": "$notify", "open": "open-url", "media": "media-url", "action": null, "openAction": null, "stringLink": false, "delay": false }, "completion": { "statusEncoding": "line", "synthetic": "flat" }, "argument": "absent" }, "qxHttp": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "methods": ["get", "post", "put", "delete", "head", "options", "patch"] }, "phase": "response", "responseBody": true, "name": "淘宝闪购核心净化" } } }, __rtConfig = __rtContexts[__rtHost.response === undefined ? 'request' : 'response']?.[__rtTarget];
+    const __rtContexts = { "request": { "qx": { "apiPlan": { "source": { "responseStatus": "status", "responseTrailers": "h2_trailers", "scriptStartTime": "date", "binaryField": "body", "store": { "style": "store", "read": "read", "write": "write", "remove": null, "undefinedDeletes": true }, "http": { "responseTrailers": "h2_trailers", "style": "callback", "root": "$httpClient", "optionsRoot": null, "redirect": "auto-redirect", "cookie": "auto-cookie", "tls": "insecure", "policy": "node", "timeoutMs": 1, "directPolicy": "DIRECT", "defaults": { "redirect": true, "cookie": true, "tls": true } }, "notification": { "root": "$notification.post", "open": "openUrl", "media": "mediaUrl", "action": null, "openAction": null, "stringLink": true, "delay": true }, "completion": { "statusEncoding": "number", "synthetic": "response" }, "argument": "typed" }, "target": { "responseStatus": "statusCode", "responseTrailers": null, "scriptStartTime": "absent", "binaryField": "bodyBytes", "store": { "style": "prefs", "read": "valueForKey", "write": "setValueForKey", "remove": "removeValueForKey", "undefinedDeletes": false }, "http": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "notification": { "root": "$notify", "open": "open-url", "media": "media-url", "action": null, "openAction": null, "stringLink": false, "delay": false }, "completion": { "statusEncoding": "line", "synthetic": "flat" }, "argument": "absent" }, "qxHttp": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "methods": ["get", "post", "put", "delete", "head", "options", "patch"] }, "phase": "request", "responseBody": false, "name": "TaobaoFlashPure.v20.js" } }, "response": { "qx": { "apiPlan": { "source": { "responseStatus": "status", "responseTrailers": "h2_trailers", "scriptStartTime": "date", "binaryField": "body", "store": { "style": "store", "read": "read", "write": "write", "remove": null, "undefinedDeletes": true }, "http": { "responseTrailers": "h2_trailers", "style": "callback", "root": "$httpClient", "optionsRoot": null, "redirect": "auto-redirect", "cookie": "auto-cookie", "tls": "insecure", "policy": "node", "timeoutMs": 1, "directPolicy": "DIRECT", "defaults": { "redirect": true, "cookie": true, "tls": true } }, "notification": { "root": "$notification.post", "open": "openUrl", "media": "mediaUrl", "action": null, "openAction": null, "stringLink": true, "delay": true }, "completion": { "statusEncoding": "number", "synthetic": "response" }, "argument": "typed" }, "target": { "responseStatus": "statusCode", "responseTrailers": null, "scriptStartTime": "absent", "binaryField": "bodyBytes", "store": { "style": "prefs", "read": "valueForKey", "write": "setValueForKey", "remove": "removeValueForKey", "undefinedDeletes": false }, "http": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "notification": { "root": "$notify", "open": "open-url", "media": "media-url", "action": null, "openAction": null, "stringLink": false, "delay": false }, "completion": { "statusEncoding": "line", "synthetic": "flat" }, "argument": "absent" }, "qxHttp": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "methods": ["get", "post", "put", "delete", "head", "options", "patch"] }, "phase": "response", "responseBody": true, "name": "淘宝闪购核心净化" } } }, __rtConfig = __rtContexts[__rtHost.response === undefined ? 'request' : 'response']?.[__rtTarget];
     if (!__rtConfig)
         throw new Error('Unregistered HTTP source/target declaration');
     const __rtRunSource = (0, function (__rtScope) {
@@ -273,6 +273,93 @@
                     return true;
                 };
                 const hasAny = (s, arr) => arr.some((x) => s.includes(x));
+                const span = (s, from, to, key) => {
+                    const kq = '"' + key + '"';
+                    let i = s.indexOf(kq, from);
+                    while (i >= 0 && i < to) {
+                        let j = i + kq.length;
+                        while (s[j] === " ")
+                            j++;
+                        if (s[j] === ":") {
+                            j++;
+                            while (s[j] === " ")
+                                j++;
+                            if (s[j] === "{" || s[j] === "[") {
+                                let depth = 0, inStr = false;
+                                for (let q = j; q < to; q++) {
+                                    const c = s[q];
+                                    if (inStr) {
+                                        if (c === "\\")
+                                            q++;
+                                        else if (c === '"')
+                                            inStr = false;
+                                        continue;
+                                    }
+                                    if (c === '"')
+                                        inStr = true;
+                                    else if (c === "{" || c === "[")
+                                        depth++;
+                                    else if (c === "}" || c === "]") {
+                                        if (--depth === 0)
+                                            return { k: i, start: j, end: q + 1 };
+                                    }
+                                }
+                                return null;
+                            }
+                        }
+                        i = s.indexOf(kq, i + kq.length);
+                    }
+                    return null;
+                };
+                const elems = (s, start, end) => {
+                    const out = [];
+                    let depth = 0, inStr = false, b = -1;
+                    for (let q = start + 1; q < end - 1; q++) {
+                        const c = s[q];
+                        if (inStr) {
+                            if (c === "\\")
+                                q++;
+                            else if (c === '"')
+                                inStr = false;
+                            continue;
+                        }
+                        if (c === " " || c === "\n" || c === "\r" || c === "\t")
+                            continue;
+                        if (b < 0)
+                            b = q;
+                        if (c === '"')
+                            inStr = true;
+                        else if (c === "{" || c === "[")
+                            depth++;
+                        else if (c === "}" || c === "]")
+                            depth--;
+                        else if (c === "," && depth === 0) {
+                            out.push([b, q]);
+                            b = -1;
+                        }
+                    }
+                    if (b >= 0) {
+                        let e = end - 1;
+                        while (e > b && /\s/.test(s[e - 1]))
+                            e--;
+                        out.push([b, e]);
+                    }
+                    return out;
+                };
+                const dropMember = (s, sp) => {
+                    let a = sp.k, b = sp.end;
+                    let r = b;
+                    while (s[r] === " ")
+                        r++;
+                    if (s[r] === ",")
+                        return s.slice(0, a) + s.slice(r + 1);
+                    let l = a - 1;
+                    while (l >= 0 && s[l] === " ")
+                        l--;
+                    if (s[l] === ",")
+                        return s.slice(0, l) + s.slice(b);
+                    return s.slice(0, a) + s.slice(b);
+                };
                 const send = (obj, dropHeaders) => {
                     const body = JSON.stringify(obj);
                     if (!dropHeaders)
@@ -314,6 +401,56 @@
                     if (filt(obj.data, "allNamespaces", (it) => !DROP_NS.has(String((it && it.namespace) || ""))))
                         ch = true;
                     return ch ? send(obj, /^(?:content-length|etag)$/i) : $done({});
+                }
+                if (url.includes("mtop.alsc.eleme.order.detail.")) {
+                    const AD_MARK = "ALSC_ELEMAP_GAMEWINDOW";
+                    let out = raw;
+                    if (url.includes("order.detail.tb.window")) {
+                        const sp = span(out, 0, out.length, "orderDetailTbWindow");
+                        if (sp && out[sp.start] === "[" && sp.end - sp.start > 2)
+                            out = out.slice(0, sp.start) + "[]" + out.slice(sp.end);
+                    }
+                    else {
+                        if (!hasAny(raw, [AD_MARK, '"order_detail_feeds"']))
+                            return $done({});
+                        let svc = span(out, 0, out.length, "order_detail_services");
+                        if (svc && out.slice(svc.start, svc.end).includes(AD_MARK)) {
+                            const tr = span(out, svc.start, svc.end, "triggerService");
+                            if (tr && out[tr.start] === "[") {
+                                const els = elems(out, tr.start, tr.end);
+                                const keep = els.filter((e) => !out.slice(e[0], e[1]).includes(AD_MARK));
+                                if (keep.length !== els.length)
+                                    out = out.slice(0, tr.start) + "[" + keep.map((e) => out.slice(e[0], e[1])).join(",") + "]" + out.slice(tr.end);
+                            }
+                            svc = span(out, 0, out.length, "order_detail_services");
+                            const ap = svc && span(out, svc.start, svc.end, "afterPurchaseService");
+                            if (ap && out.slice(ap.start, ap.end).includes(AD_MARK))
+                                out = dropMember(out, ap);
+                        }
+                        const fd = span(out, 0, out.length, "order_detail_feeds");
+                        if (fd) {
+                            const it = span(out, fd.start, fd.end, "items");
+                            if (it && out[it.start] === "[" && it.end - it.start > 2) {
+                                out = out.slice(0, it.start) + "[]" + out.slice(it.end);
+                                const fd2 = span(out, 0, out.length, "order_detail_feeds");
+                                const eb = fd2 && span(out, fd2.start, fd2.end, "extendBlock");
+                                if (eb) {
+                                    const seg = out.slice(eb.start, eb.end), seg2 = seg.replace(/"hasMore":\s*true/, '"hasMore":false');
+                                    if (seg2 !== seg)
+                                        out = out.slice(0, eb.start) + seg2 + out.slice(eb.end);
+                                }
+                            }
+                        }
+                    }
+                    if (out === raw)
+                        return $done({});
+                    try {
+                        JSON.parse(out);
+                    }
+                    catch (_) {
+                        return $done({});
+                    }
+                    return $done({ body: out });
                 }
                 if (url.includes("notify.querymisthomecenterbyuserid")) {
                     const next = raw.replace(/"activityMsgUnReadCount"\s*:\s*"[1-9]\d*"/g, '"activityMsgUnReadCount":"0"');

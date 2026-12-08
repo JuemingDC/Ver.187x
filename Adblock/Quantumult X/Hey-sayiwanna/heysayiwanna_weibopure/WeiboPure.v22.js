@@ -201,6 +201,7 @@
         url.includes("Weibo_intl") ||
         url.includes("weibointl.") ||
         /WeiboOverseas|Weibo_intl|Weibo(?:%20|\s)intl|com\.weibo\.international/i.test(String(reqUA));
+    const mainDefaultFollow = !isIntl && Boolean(args.default_follow);
     if (isIntl && ((url.includes("/2/statuses/container_detail") && !url.includes("container_detail_")) ||
         url.includes("/2/statuses/extend") ||
         url.includes("/2/statuses/show") ||
@@ -362,8 +363,7 @@
             return finish();
         }
         if (url.includes("/2/account/login")) {
-            const intlHideHot = isIntl && readIntlSimpleSwitches()["1"] === 0;
-            if (args.default_follow || intlHideHot) {
+            if (mainDefaultFollow) {
                 if (typeof obj.tabbar === "string" && obj.tabbar.length > 2) {
                     try {
                         const tb = JSON.parse(obj.tabbar);
@@ -422,7 +422,7 @@
             if (typeof obj.abserver_version === "string" && obj.abserver_version && !obj.abserver_version.endsWith("_wp7")) {
                 obj.abserver_version = obj.abserver_version.replace(/_wp\d+$/, "") + "_wp7";
             }
-            if (args.default_follow)
+            if (mainDefaultFollow)
                 obj.feedlist_change_group = [];
             if (args.clean_ai)
                 obj.ai_preload_config = {};
@@ -509,12 +509,8 @@
         }
         if (url.includes("/2/groups/allgroups")) {
             const lockedHotTitles = parseLockedHotChannels(args.lock_hot_channels);
-            if (isIntl && !args.default_follow && lockedHotTitles.length === 0 && !url.includes("/allgroups/v")) {
-                return $done({});
-            }
             if (url.includes("/allgroups/v")) {
-                const intlHideHot = isIntl && readIntlSimpleSwitches()["1"] === 0;
-                if (args.default_follow || intlHideHot) {
+                if (mainDefaultFollow) {
                     obj.defaultPageId = "homeFeed";
                     obj.feed_default = 0;
                 }
@@ -523,7 +519,7 @@
                         if (!item || item.pageDataType === "homeExtend")
                             return false;
                         const isHomeHot = item.pageDataType === "homeHot" || item.pageId === "homeHot";
-                        if ((!isIntl && args.hide_home_hot && isHomeHot) || (intlHideHot && isHomeHot)) {
+                        if (!isIntl && args.hide_home_hot && isHomeHot) {
                             return false;
                         }
                         if (isHomeHot) {
@@ -535,7 +531,7 @@
                                 item.myCategory.pageDatas = lockHotChannelArray(item.myCategory.pageDatas, optDatas, lockedHotTitles, isIntl, true);
                             }
                         }
-                        if (args.default_follow && Array.isArray(item.categories)) {
+                        if (mainDefaultFollow && Array.isArray(item.categories)) {
                             for (const cate of item.categories) {
                                 if (cate && cate.title === "默认分组" && Array.isArray(cate.pageDatas)) {
                                     cate.pageDatas = cate.pageDatas.filter((g) => ALLOW_FOLLOW_GROUPS.has(g && g.title));
@@ -547,16 +543,22 @@
                 }
             }
             else {
-                if (args.default_follow)
+                let v1Changed = false;
+                if (mainDefaultFollow && obj.feed_default !== 0) {
                     obj.feed_default = 0;
+                    v1Changed = true;
+                }
                 if (Array.isArray(obj.groups)) {
                     let myHotGrp = null;
                     let optHotGrp = null;
                     for (const grp of obj.groups) {
                         if (!grp)
                             continue;
-                        if (args.default_follow && grp.title === "默认分组" && Array.isArray(grp.group)) {
+                        if (mainDefaultFollow && grp.title === "默认分组" && Array.isArray(grp.group)) {
+                            const origLen = grp.group.length;
                             grp.group = grp.group.filter((g) => ALLOW_FOLLOW_GROUPS.has(g && g.title));
+                            if (grp.group.length !== origLen)
+                                v1Changed = true;
                         }
                         else if (grp.title === "我的频道" && Array.isArray(grp.group)) {
                             myHotGrp = grp;
@@ -566,9 +568,16 @@
                         }
                     }
                     if (myHotGrp) {
-                        myHotGrp.group = lockHotChannelArray(myHotGrp.group, optHotGrp ? optHotGrp.group : [], lockedHotTitles, isIntl, false);
+                        const origHotLen = myHotGrp.group.length;
+                        const nextHot = lockHotChannelArray(myHotGrp.group, optHotGrp ? optHotGrp.group : [], lockedHotTitles, isIntl, false);
+                        if (lockedHotTitles.length > 0 || nextHot.length !== origHotLen) {
+                            myHotGrp.group = nextHot;
+                            v1Changed = true;
+                        }
                     }
                 }
+                if (isIntl && !v1Changed)
+                    return $done({});
             }
             return finish();
         }
@@ -1564,7 +1573,7 @@
         return out.length > 0 ? out : myList.filter((ch) => !isForcedEventChannel(ch));
     }
     function patchTabbarDefaultFollow(target) {
-        if (args.default_follow && target && target.tabbar)
+        if (mainDefaultFollow && target && target.tabbar)
             patchTabbarObject(target.tabbar);
     }
     function patchTabbarObject(tb) {
