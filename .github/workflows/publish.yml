@@ -1,6 +1,9 @@
 name: Publish Ver.187x resources
 
 on:
+  push:
+    branches: [incoming]
+    paths: ['.github/workflows/publish.yml']
   schedule:
     # Modified: 2026-12-08 (chance). Run once daily at 11:05 Beijing time.
     - cron: '5 3 * * *'
