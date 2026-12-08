@@ -1,11 +1,11 @@
 # Name: cn
-# Updated: 2026-12-07 09:17:26 UTC
+# Updated: 2026-12-08 02:54:26 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, DH-Teams, Loyalsoldier, MetaCubeX, QuixoticHeart, Sukka, V2Fly, gaoyifan
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaIP.list ; https://raw.githubusercontent.com/DH-Teams/DH-Geo_AS_IP_CN/main/Geo_AS_IP_CN_All_Surge.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/direct.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/cn.json ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/apple-cn.list ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china6.txt ; https://ruleset.skk.moe/List/non_ip/domestic.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 120981
+# Rules: 120991
 # Managed by: Ver.187x Rule Aggregator
 
 DOMAIN,api.blipsandchitz.me
@@ -2916,6 +2916,7 @@ DOMAIN-SUFFIX,20xue.com
 DOMAIN-SUFFIX,20xy.cc
 DOMAIN-SUFFIX,20z.com
 DOMAIN-SUFFIX,21-sun.com
+DOMAIN-SUFFIX,210189.com
 DOMAIN-SUFFIX,210997.com
 DOMAIN-SUFFIX,210z.com
 DOMAIN-SUFFIX,2113.com
@@ -3617,6 +3618,7 @@ DOMAIN-SUFFIX,31b081b851019.beer
 DOMAIN-SUFFIX,31b675a9cce68585.com
 DOMAIN-SUFFIX,31bzjx.com
 DOMAIN-SUFFIX,31cg.com
+DOMAIN-SUFFIX,31d.net
 DOMAIN-SUFFIX,31doc.com
 DOMAIN-SUFFIX,31expo.com
 DOMAIN-SUFFIX,31fabu.com
@@ -4217,6 +4219,7 @@ DOMAIN-SUFFIX,377466.com
 DOMAIN-SUFFIX,379.com
 DOMAIN-SUFFIX,37937.com
 DOMAIN-SUFFIX,3794b0fa67e5f83b.com
+DOMAIN-SUFFIX,3798.com
 DOMAIN-SUFFIX,379art.com
 DOMAIN-SUFFIX,379bst.com
 DOMAIN-SUFFIX,37a15fd3b16897ba.com
@@ -9559,6 +9562,7 @@ DOMAIN-SUFFIX,abnen.com
 DOMAIN-SUFFIX,abnotebook.com
 DOMAIN-SUFFIX,aboboo.com
 DOMAIN-SUFFIX,aboilgame.com
+DOMAIN-SUFFIX,abond.net
 DOMAIN-SUFFIX,abordy.com
 DOMAIN-SUFFIX,aboutcg.com
 DOMAIN-SUFFIX,aboutcg.net
@@ -9761,6 +9765,7 @@ DOMAIN-SUFFIX,adbgz.com
 DOMAIN-SUFFIX,adbiding.com
 DOMAIN-SUFFIX,adbrkwai.com
 DOMAIN-SUFFIX,adbvllc.cfd
+DOMAIN-SUFFIX,adbxb.com
 DOMAIN-SUFFIX,adcdn.com
 DOMAIN-SUFFIX,adcomeon.com
 DOMAIN-SUFFIX,adcotechina.com
@@ -32179,6 +32184,7 @@ DOMAIN-SUFFIX,eurasia.edu
 DOMAIN-SUFFIX,euratao.com
 DOMAIN-SUFFIX,eureka.name
 DOMAIN-SUFFIX,eurkon.com
+DOMAIN-SUFFIX,euroasia-p.com
 DOMAIN-SUFFIX,eurochinesedaily.com
 DOMAIN-SUFFIX,eurofinscn.com
 DOMAIN-SUFFIX,europapa.com
@@ -34824,6 +34830,7 @@ DOMAIN-SUFFIX,fucantec.com
 DOMAIN-SUFFIX,fuchaipower.com
 DOMAIN-SUFFIX,fuchenkj.com
 DOMAIN-SUFFIX,fuchuangyu.com
+DOMAIN-SUFFIX,fucnm.com
 DOMAIN-SUFFIX,fucol.club
 DOMAIN-SUFFIX,fuczx.com
 DOMAIN-SUFFIX,fuda.com
@@ -37850,6 +37857,7 @@ DOMAIN-SUFFIX,gocdn.cc
 DOMAIN-SUFFIX,gocea.net
 DOMAIN-SUFFIX,goclee.com
 DOMAIN-SUFFIX,gocn.vip
+DOMAIN-SUFFIX,gocye.com
 DOMAIN-SUFFIX,godaily.org
 DOMAIN-SUFFIX,godasai.com
 DOMAIN-SUFFIX,godbiao.com
@@ -42915,6 +42923,7 @@ DOMAIN-SUFFIX,hbbxpx.com
 DOMAIN-SUFFIX,hbbyb.com
 DOMAIN-SUFFIX,hbbzyys.org
 DOMAIN-SUFFIX,hbca110.com
+DOMAIN-SUFFIX,hbcbly.com
 DOMAIN-SUFFIX,hbccp.org
 DOMAIN-SUFFIX,hbccpit.org
 DOMAIN-SUFFIX,hbcdc.com
@@ -57824,6 +57833,7 @@ DOMAIN-SUFFIX,kuangshitech.com
 DOMAIN-SUFFIX,kuangshun.com
 DOMAIN-SUFFIX,kuangyeyuan.com
 DOMAIN-SUFFIX,kuangyi.com
+DOMAIN-SUFFIX,kuangyuantrade.com
 DOMAIN-SUFFIX,kuanhuacheng.com
 DOMAIN-SUFFIX,kuanye.net
 DOMAIN-SUFFIX,kuark.com

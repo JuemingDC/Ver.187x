@@ -1,11 +1,11 @@
 # Name: adblock_extra
-# Updated: 2026-12-07 09:17:26 UTC
+# Updated: 2026-12-08 02:54:26 UTC
 # Converted by: chance
 # Source Authors: Sukka
 # Category: Ver.187x
 # Sources: https://ruleset.skk.moe/List/domainset/reject.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 2214
+# Rules: 2223
 # Managed by: Ver.187x Rule Aggregator
 
 host,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe,reject
@@ -1176,7 +1176,6 @@ host-suffix,beacon.geniee.jp,reject
 host-suffix,bia.brightinfo.com,reject
 host-suffix,browser.mi-img.com,reject
 host-suffix,brt.studylabs.cn,reject
-host-suffix,bshr.ezodn.com,reject
 host-suffix,by.headlinesmart.com,reject
 host-suffix,by.informingnews.com,reject
 host-suffix,c.imrk.net,reject
@@ -1195,12 +1194,17 @@ host-suffix,cdn.samsungcloudsolution.net,reject
 host-suffix,cdn.smartnews-ads.com,reject
 host-suffix,cdp.postman.com,reject
 host-suffix,ckm.iqiyi.com,reject
+host-suffix,click-eu-v4.explclk.com,reject
+host-suffix,click-eu-v4.explorclk.com,reject
 host-suffix,click-eu-v4.junclikrmedi.com,reject
 host-suffix,click-v4.cldirplarimo.com,reject
+host-suffix,click-v4.explclk.com,reject
+host-suffix,click-v4.explorclk.com,reject
 host-suffix,click-v4.junclikrmedi.com,reject
 host-suffix,click.alimama.com,reject
 host-suffix,click.cldirplarimo.com,reject
 host-suffix,click.dji.com,reject
+host-suffix,click.explclk.com,reject
 host-suffix,click.junclikrmedi.com,reject
 host-suffix,clients.dualentry.com,reject
 host-suffix,cloud.arqiva.tv,reject
@@ -1264,6 +1268,8 @@ host-suffix,eu.my1961.com,reject
 host-suffix,event.havasedge.com,reject
 host-suffix,events.statsigapi.net,reject
 host-suffix,events.vercount.one,reject
+host-suffix,excavajo68.gimmeporn.xyz,reject
+host-suffix,excavajo69.gimmeporn.xyz,reject
 host-suffix,f-g-l-j.22yy6.com,reject
 host-suffix,f10.baidu.com,reject
 host-suffix,f6c8374b9b.4c81b78eca.com,reject
@@ -1274,7 +1280,6 @@ host-suffix,formulrr.co.uk,reject
 host-suffix,fpssl-monitor-sj.omniture.com,reject
 host-suffix,free.ranklet4.com,reject
 host-suffix,furiondata.myhuaweicloud.com,reject
-host-suffix,g.ezodn.com,reject
 host-suffix,g.ezoic.net,reject
 host-suffix,game.internetat.tv,reject
 host-suffix,game.iqiyi.com,reject
@@ -1351,6 +1356,8 @@ host-suffix,jjpp.lmtjapi.com,reject
 host-suffix,js96110.com.cn,reject
 host-suffix,kingdata.ksyun.com,reject
 host-suffix,klf623hqfwn1.pne8jpfkywx1hewo6.cfd,reject
+host-suffix,kpwt3q1z.2bj4iy5kc83bk13x33w8ez.cfd,reject
+host-suffix,kykvi14n49.k8x3xjunl4ku9jh78z7tb6.cfd,reject
 host-suffix,l0-secure.videohub.tv,reject
 host-suffix,landing.ni.com,reject
 host-suffix,laramaciel.com.br,reject
@@ -1407,7 +1414,6 @@ host-suffix,mvideo.xiaomi.com,reject
 host-suffix,my-baby.co.il,reject
 host-suffix,my.chinaz.com,reject
 host-suffix,nbc-jite.nbcuni.com,reject
-host-suffix,nebula-collector.huawei.com,reject
 host-suffix,net.anwalt.de,reject
 host-suffix,net.mydays.de,reject
 host-suffix,net.quisma.com,reject
@@ -1473,7 +1479,6 @@ host-suffix,report.oewa.at,reject
 host-suffix,report.url.cn,reject
 host-suffix,rewaveshop-ss.getwavemax.com,reject
 host-suffix,rlog.popin.cc,reject
-host-suffix,rotator.tradetracker.net,reject
 host-suffix,round.t3.gg,reject
 host-suffix,rtb-eu-v4.hueadsortb.com,reject
 host-suffix,rtb-eu.hueadsortb.com,reject
@@ -1565,7 +1570,6 @@ host-suffix,track.sitetag.us,reject
 host-suffix,track.swaptrap.live,reject
 host-suffix,track.tel1mekar.com,reject
 host-suffix,track.xiachufang.com,reject
-host-suffix,track2.trbo.com,reject
 host-suffix,tracker.insurads.com,reject
 host-suffix,tracker.neodatagroup.com,reject
 host-suffix,tracker.relaido.jp,reject
@@ -1607,11 +1611,10 @@ host-suffix,xbk.189.cn,reject
 host-suffix,xhvideo.saawsedge.com,reject
 host-suffix,xiazai.xiaomi.com,reject
 host-suffix,xitong.xiaomi.com,reject
-host-suffix,xkec4.tnyueq4qb6njoc28.cfd,reject
+host-suffix,xmm.wxc.cc,reject
 host-suffix,yingxiao.ximalaya.com,reject
 host-suffix,ynuf.aliapp.org,reject
 host-suffix,z.opmnstr.com,reject
-host-suffix,zhwnlapi.etouch.cn,reject
 host-suffix,1-b.net,reject
 host-suffix,1000yjs.skin,reject
 host-suffix,110.nz,reject
@@ -1620,6 +1623,7 @@ host-suffix,16-b.it,reject
 host-suffix,1897pentagram.com,reject
 host-suffix,1mreview.com,reject
 host-suffix,1nmob.com,reject
+host-suffix,2144.com,reject
 host-suffix,22112211.xyz,reject
 host-suffix,24houcryptowatcher.com,reject
 host-suffix,32-b.it,reject
@@ -1658,6 +1662,7 @@ host-suffix,adsaay.com,reject
 host-suffix,adsensor.cn,reject
 host-suffix,adservtday.com,reject
 host-suffix,adtaipo.com,reject
+host-suffix,adtianmai.com,reject
 host-suffix,adtrkvc.com,reject
 host-suffix,advertoix.com,reject
 host-suffix,adwep.com,reject
@@ -1763,6 +1768,7 @@ host-suffix,crabdance.com,reject
 host-suffix,crafting.xyz,reject
 host-suffix,creditpromo.com,reject
 host-suffix,creziamedia.com,reject
+host-suffix,crsese.sbs,reject
 host-suffix,cryp-o.online,reject
 host-suffix,crypto-o.click,reject
 host-suffix,darkvisitors.com,reject
@@ -1855,6 +1861,7 @@ host-suffix,holacdn.com,reject
 host-suffix,holadns.com,reject
 host-suffix,holashop.org,reject
 host-suffix,hoster-test.ru,reject
+host-suffix,hproicalc.com,reject
 host-suffix,hsvtdj.top,reject
 host-suffix,hubside.fr,reject
 host-suffix,huronews.com,reject
@@ -2118,6 +2125,7 @@ host-suffix,strongmetrics.io,reject
 host-suffix,strp.chat,reject
 host-suffix,substack.com,reject
 host-suffix,supercell.net,reject
+host-suffix,survana.store,reject
 host-suffix,svd-cdn.com,reject
 host-suffix,tadseeker.com,reject
 host-suffix,tag-master.fr,reject
@@ -2181,6 +2189,7 @@ host-suffix,vpndns.net,reject
 host-suffix,wave-72ca.info,reject
 host-suffix,webadorsite.com,reject
 host-suffix,webcindario.com,reject
+host-suffix,webengage.ae,reject
 host-suffix,webfindi.com,reject
 host-suffix,webhop.net,reject
 host-suffix,webspecmail.com,reject
