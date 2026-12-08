@@ -1,0 +1,30 @@
+# Name: 腾讯视频去广告（iPhone 版）
+# Category: Ver.187x
+# Description: Surge 模块 TencentVideoAdBlock v1.21 的 Quantumult X 插件版（手机端腾讯视频专用，iPad 腾讯视频 HD 请装 iPad 版）：顶部频道栏不再被强推新剧 / 活动标签，去除开屏广告、前贴 / 中插 / 暂停广告、首页焦点与信息流广告、详情页横幅与双列推荐流广告、个人中心广告与底部「更多功能」。底栏全部保留。首次启用请先卸载重装一次腾讯视频以清除本地缓存广告。
+# Author: Hey-sayiwanna
+# Homepage: https://github.com/Hey-sayiwanna/Surge-Modules
+# Platform: iOS
+# Updated: 2026-12-07
+# Tags: 去广告
+
+# Source: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideoAdBlock.plugin
+
+# [filter_local]
+# 阻断需解密接口的 QUIC，防止 HTTP/3 绕过 MitM
+
+# 私有旁路调度域名（和 Surge 版相同）
+host, iacc.stgw.qq.com, reject
+host, tacc.video.qq.com, reject
+host, v6-accvideo.wns.qq.com, reject
+host, accvideo.wns.qq.com, reject
+host, disp-qryapi.3g.qq.com, reject
+
+# [rewrite_local]
+# 腾讯视频请求去广告
+^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$ url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_tencentvideoadblock/Txvideoad.surge.v1.21.js
+# 腾讯视频二进制去广告
+^https?:\/\/(?:i\.video\.qq\.com\/|iacc\.qq\.com\/|config\.ab\.qq\.com\/tab\/GetTabRemoteConfig)(?:\?.*)?$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_tencentvideoadblock/Txvideoad.surge.v1.21.js
+
+# [mitm]
+hostname = i.video.qq.com, iacc.qq.com, config.ab.qq.com
+

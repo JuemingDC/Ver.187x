@@ -1,0 +1,89 @@
+# Name: 拼多多去广告与界面极致精简
+# Category: Ver.187x
+# Description: Surge 模块 PDDPure v9 的 Quantumult X 插件版：补拦 titan.pinduoduo.com 的腾讯云长连接服务器，以及电信、联通网络下的拼多多长连接网关（只拦不带域名的私有连接，正常 HTTPS 不受影响）；v8 补拦两段漏网的 Titan 私有长连接网段（114.110.98.0/23、49.235.102.0/24），修复用一会儿后首页又全是广告的问题；修复未解密 TLS 子域名（meta.pinduoduo.com 动态组件网关与跳转入口）被误拦及 Wi-Fi 下组件 CDN 加载受阻问题，继续封死老用户缓存裸 IP Titan 私有通道、QUIC 与 HTTPDNS，补齐拼多多 8.34.0 横滑金刚区（slide_icon_set）与商品页弹窗净化，底栏精简为「首页 · 聊天 · 个人中心」。
+# Author: Hey-sayiwanna
+# Homepage: https://github.com/Hey-sayiwanna/Surge-Modules
+# Platform: iOS,iPadOS
+# Updated: 2026-12-08
+# Tags: 去广告
+
+# Source: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDDPure.plugin
+
+# [filter_local]
+# 阻断 QUIC 与 Titan 私有长连接 / WebSocket 隧道，强制核心接口回退标准 HTTPS
+host, titan.pinduoduo.com, reject
+host, titan-mt.pinduoduo.com, reject
+host, titan.yangkeduo.com, reject
+host, titan-a.pinduoduo.com, reject
+host, titan-b.pinduoduo.com, reject
+host, titan-c.pinduoduo.com, reject
+host, titan-d.pinduoduo.com, reject
+host, titan-im.pinduoduo.com, reject
+host, titan-v2.pinduoduo.com, reject
+host, titan-ws.pinduoduo.com, reject
+host, titan-im.yangkeduo.com, reject
+host, titan-mt.yangkeduo.com, reject
+host, longlink.pinduoduo.com, reject
+host, longlink.yangkeduo.com, reject
+host, quic.pinduoduo.com, reject
+host, api-ipv6.pinduoduo.com, reject
+host, api-ipv6.yangkeduo.com, reject
+host, xg.pinduoduo.com, reject
+host, xg.yangkeduo.com, reject
+
+# 拼多多私有 HTTPDNS 与裸 IP 加密调度通道（http://IP/d5，titan-gslb）拦截
+ip-cidr, 114.110.96.0/23, reject
+ip-cidr, 101.35.204.35/32, reject
+ip-cidr, 101.35.212.35/32, reject
+ip-cidr, 81.69.130.131/32, reject
+ip-cidr, 81.69.130.121/32, reject
+ip-cidr, 121.5.84.85/32, reject
+
+# 阻断老用户缓存的裸 IP Titan 私有协议（裸 TCP 连网关网段 80/443 端口，无 SNI 域名，非 HTTP/HTTPS），携带 .com/.net/.cn SNI 的正常 TLS 连接一律豁免放行
+# v9：titan.pinduoduo.com 解析出的腾讯云长连接服务器（拼多多先用加密 HTTPDNS 查到 IP 再直连，域名规则拦不到；逐个 IP，不拦整段）
+# v9：电信网络下的拼多多接入网关（与 api / meta / m.pinduoduo 同一批机器）
+# v9：联通网络下的拼多多接入网关
+
+# 埋点与 APM 性能日志拦截（放行 cdl-1 / cdl-p2 页面组件包 CDN）
+host, th.pinduoduo.com, reject
+host, th-a.pinduoduo.com, reject
+host, th-b.pinduoduo.com, reject
+host, th.yangkeduo.com, reject
+host, ta.pinduoduo.com, reject
+host, ta-a.pinduoduo.com, reject
+host, ta.yangkeduo.com, reject
+host, abtk.pinduoduo.com, reject
+host, apm.pinduoduo.com, reject
+host, apm-a.pinduoduo.com, reject
+
+# 核心接口与静态资源直连
+host-suffix, pinduoduo.com, direct
+host-suffix, pinduoduo.net, direct
+host-suffix, yangkeduo.com, direct
+host-suffix, pddpic.com, direct
+host-suffix, pddugc.com, direct
+
+# [rewrite_local]
+^http:\/\/(?:[0-9]+\.){3}[0-9]+(?::[0-9]+)?\/ngrtt\/ url reject
+^http:\/\/\[[0-9a-fA-F:]+\](?::[0-9]+)?\/ngrtt\/ url reject
+^http:\/\/(?:[0-9]+\.){3}[0-9]+(?::[0-9]+)?\/d[0-9]+(?:\?|$) url reject
+^http:\/\/\[[0-9a-fA-F:]+\](?::[0-9]+)?\/d[0-9]+(?:\?|$) url reject
+# 明文 HTTPDNS、/d5 与 /ngrtt/ 在 Rewrite 层直接断开连接（防 404 状态码引发高频重试）
+^http:\/\/(?:[0-9]+\.){3}[0-9]+(?::[0-9]+)?\/d[0-9]+(?:\?|$) url reject
+^http:\/\/\[[0-9a-fA-F:]+\](?::[0-9]+)?\/d[0-9]+(?:\?|$) url reject
+^http:\/\/(?:114\.110\.9[67]\.[0-9]+|101\.35\.204\.35|101\.35\.212\.35|81\.69\.130\.131|81\.69\.130\.121|121\.5\.84\.85)(?::[0-9]+)?\/ url reject
+^http:\/\/(?:(?:[0-9]+\.){3}[0-9]+|\[[0-9a-fA-F:]+\]|xg\.(?:pinduoduo|yangkeduo)\.com)(?::[0-9]+)?\/ngrtt\/ url reject
+
+# 开屏广告、网页浮层弹窗、搜索热词推广、聊天页与个人中心/订单/收藏底部推荐瀑布流、商品页弹窗横幅 0ms 本地回空 JSON
+^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/api\/cappuccino\/splash(?:\?|$) url reject-dict
+^https?:\/\/m\.pinduoduo\.net\/(?:vlayer_tab_popup\.html|mhu_lucky_prefetch\.json) url reject-dict
+^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:search_hotquery|api\/(?:zaire_biz\/chat\/resource\/get_list_data|caterham\/v\d+\/query\/(?:new_chat_group|personal|my_order_group|order_express_group|order_detail_group|likes)(?:_elder)?|aristotle\/(?:unrated_order_for_unreceived_tab|query_order_list_tabs_element)|engels\/(?:reviews\/require\/append|wait\/receive\/review)|brand-olay\/goods_detail\/bybt_guide|oak\/integration\/render\/banner_popup|goods_detail_lego_pages\/get_config\/banner_popup|buffon\/nasus\/recommend|alexa\/goods\/back_up|phantom\/gbdbpdv\/extra|manufacturer\/cross\/shortcut\/list|tyrion\/arec_list|dunkirk\/liveactivity\/push\/create\/url\/report))(?:\?|$) url reject-dict
+# 拼多多弹窗与红点本地秒空
+{# 一、全屏弹窗层、首页底部悬浮领券条与多多视频红点轮询：请求阶段本地 0ms 秒回（内容与 Surge 版 Map Local 完全一致） #} ^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/api\/(?:growth\/nagato\/app\/index\/gather(?:\?|$)|light\/live_tab\/query\/live_red_dot(?:\?|$)|(?:aquarius|flow)\/hungary\/(?:window\/)?global\/) url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_pddpure/PDDPure.v4.js
+
+# 拼多多核心页面净化
+{# 二、接管拼多多标准版与长辈版首页、底栏/顶栏、个人中心、商品详情与订单页净化 #} ^https?:\/\/(?:(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:api\/(?:alexa\/(?:homepage\/hub(?:\/[a-z0-9_]+)?|cells\/hub\/v\d+)|philo\/personal\/hub(?:\/[a-z0-9_]+)?|oak\/integration\/render|aristotle\/order_list_v\d+|express\/post\/waybill\/red_packet\/goods_list)|order\/[^?]*|search))(?:\?|$) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_pddpure/PDDPure.v4.js#_rt_argument=%7B%22value%22%3A%7B%22keep_chat%22%3Atrue%2C%22keep_cat_tab%22%3Afalse%2C%22clean_top_opts%22%3A%22%E4%BF%9D%E7%95%99%E6%96%87%E5%AD%97%E5%88%86%E7%B1%BB%E5%8E%BB%E5%9B%BE%E6%A0%87%22%2C%22hide_icon_set%22%3Atrue%2C%22hide_banners%22%3Atrue%2C%22keep_subsidy%22%3Afalse%2C%22clean_personal%22%3Atrue%2C%22clean_feed_ad%22%3Atrue%2C%22hide_ai%22%3Afalse%7D%7D
+
+# [mitm]
+hostname = api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, m.pinduoduo.net
+
