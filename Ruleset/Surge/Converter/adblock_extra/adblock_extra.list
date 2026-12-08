@@ -1,11 +1,11 @@
 # Name: adblock_extra
-# Updated: 2026-12-07 09:17:26 UTC
+# Updated: 2026-12-08 02:54:26 UTC
 # Converted by: chance
 # Source Authors: Sukka
 # Category: Ver.187x
 # Sources: https://ruleset.skk.moe/List/domainset/reject.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 2214
+# Rules: 2223
 # Managed by: Ver.187x Rule Aggregator
 
 DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
@@ -1176,7 +1176,6 @@ DOMAIN-SUFFIX,beacon.geniee.jp
 DOMAIN-SUFFIX,bia.brightinfo.com
 DOMAIN-SUFFIX,browser.mi-img.com
 DOMAIN-SUFFIX,brt.studylabs.cn
-DOMAIN-SUFFIX,bshr.ezodn.com
 DOMAIN-SUFFIX,by.headlinesmart.com
 DOMAIN-SUFFIX,by.informingnews.com
 DOMAIN-SUFFIX,c.imrk.net
@@ -1195,12 +1194,17 @@ DOMAIN-SUFFIX,cdn.samsungcloudsolution.net
 DOMAIN-SUFFIX,cdn.smartnews-ads.com
 DOMAIN-SUFFIX,cdp.postman.com
 DOMAIN-SUFFIX,ckm.iqiyi.com
+DOMAIN-SUFFIX,click-eu-v4.explclk.com
+DOMAIN-SUFFIX,click-eu-v4.explorclk.com
 DOMAIN-SUFFIX,click-eu-v4.junclikrmedi.com
 DOMAIN-SUFFIX,click-v4.cldirplarimo.com
+DOMAIN-SUFFIX,click-v4.explclk.com
+DOMAIN-SUFFIX,click-v4.explorclk.com
 DOMAIN-SUFFIX,click-v4.junclikrmedi.com
 DOMAIN-SUFFIX,click.alimama.com
 DOMAIN-SUFFIX,click.cldirplarimo.com
 DOMAIN-SUFFIX,click.dji.com
+DOMAIN-SUFFIX,click.explclk.com
 DOMAIN-SUFFIX,click.junclikrmedi.com
 DOMAIN-SUFFIX,clients.dualentry.com
 DOMAIN-SUFFIX,cloud.arqiva.tv
@@ -1264,6 +1268,8 @@ DOMAIN-SUFFIX,eu.my1961.com
 DOMAIN-SUFFIX,event.havasedge.com
 DOMAIN-SUFFIX,events.statsigapi.net
 DOMAIN-SUFFIX,events.vercount.one
+DOMAIN-SUFFIX,excavajo68.gimmeporn.xyz
+DOMAIN-SUFFIX,excavajo69.gimmeporn.xyz
 DOMAIN-SUFFIX,f-g-l-j.22yy6.com
 DOMAIN-SUFFIX,f10.baidu.com
 DOMAIN-SUFFIX,f6c8374b9b.4c81b78eca.com
@@ -1274,7 +1280,6 @@ DOMAIN-SUFFIX,formulrr.co.uk
 DOMAIN-SUFFIX,fpssl-monitor-sj.omniture.com
 DOMAIN-SUFFIX,free.ranklet4.com
 DOMAIN-SUFFIX,furiondata.myhuaweicloud.com
-DOMAIN-SUFFIX,g.ezodn.com
 DOMAIN-SUFFIX,g.ezoic.net
 DOMAIN-SUFFIX,game.internetat.tv
 DOMAIN-SUFFIX,game.iqiyi.com
@@ -1351,6 +1356,8 @@ DOMAIN-SUFFIX,jjpp.lmtjapi.com
 DOMAIN-SUFFIX,js96110.com.cn
 DOMAIN-SUFFIX,kingdata.ksyun.com
 DOMAIN-SUFFIX,klf623hqfwn1.pne8jpfkywx1hewo6.cfd
+DOMAIN-SUFFIX,kpwt3q1z.2bj4iy5kc83bk13x33w8ez.cfd
+DOMAIN-SUFFIX,kykvi14n49.k8x3xjunl4ku9jh78z7tb6.cfd
 DOMAIN-SUFFIX,l0-secure.videohub.tv
 DOMAIN-SUFFIX,landing.ni.com
 DOMAIN-SUFFIX,laramaciel.com.br
@@ -1407,7 +1414,6 @@ DOMAIN-SUFFIX,mvideo.xiaomi.com
 DOMAIN-SUFFIX,my-baby.co.il
 DOMAIN-SUFFIX,my.chinaz.com
 DOMAIN-SUFFIX,nbc-jite.nbcuni.com
-DOMAIN-SUFFIX,nebula-collector.huawei.com
 DOMAIN-SUFFIX,net.anwalt.de
 DOMAIN-SUFFIX,net.mydays.de
 DOMAIN-SUFFIX,net.quisma.com
@@ -1473,7 +1479,6 @@ DOMAIN-SUFFIX,report.oewa.at
 DOMAIN-SUFFIX,report.url.cn
 DOMAIN-SUFFIX,rewaveshop-ss.getwavemax.com
 DOMAIN-SUFFIX,rlog.popin.cc
-DOMAIN-SUFFIX,rotator.tradetracker.net
 DOMAIN-SUFFIX,round.t3.gg
 DOMAIN-SUFFIX,rtb-eu-v4.hueadsortb.com
 DOMAIN-SUFFIX,rtb-eu.hueadsortb.com
@@ -1565,7 +1570,6 @@ DOMAIN-SUFFIX,track.sitetag.us
 DOMAIN-SUFFIX,track.swaptrap.live
 DOMAIN-SUFFIX,track.tel1mekar.com
 DOMAIN-SUFFIX,track.xiachufang.com
-DOMAIN-SUFFIX,track2.trbo.com
 DOMAIN-SUFFIX,tracker.insurads.com
 DOMAIN-SUFFIX,tracker.neodatagroup.com
 DOMAIN-SUFFIX,tracker.relaido.jp
@@ -1607,11 +1611,10 @@ DOMAIN-SUFFIX,xbk.189.cn
 DOMAIN-SUFFIX,xhvideo.saawsedge.com
 DOMAIN-SUFFIX,xiazai.xiaomi.com
 DOMAIN-SUFFIX,xitong.xiaomi.com
-DOMAIN-SUFFIX,xkec4.tnyueq4qb6njoc28.cfd
+DOMAIN-SUFFIX,xmm.wxc.cc
 DOMAIN-SUFFIX,yingxiao.ximalaya.com
 DOMAIN-SUFFIX,ynuf.aliapp.org
 DOMAIN-SUFFIX,z.opmnstr.com
-DOMAIN-SUFFIX,zhwnlapi.etouch.cn
 DOMAIN-SUFFIX,1-b.net
 DOMAIN-SUFFIX,1000yjs.skin
 DOMAIN-SUFFIX,110.nz
@@ -1620,6 +1623,7 @@ DOMAIN-SUFFIX,16-b.it
 DOMAIN-SUFFIX,1897pentagram.com
 DOMAIN-SUFFIX,1mreview.com
 DOMAIN-SUFFIX,1nmob.com
+DOMAIN-SUFFIX,2144.com
 DOMAIN-SUFFIX,22112211.xyz
 DOMAIN-SUFFIX,24houcryptowatcher.com
 DOMAIN-SUFFIX,32-b.it
@@ -1658,6 +1662,7 @@ DOMAIN-SUFFIX,adsaay.com
 DOMAIN-SUFFIX,adsensor.cn
 DOMAIN-SUFFIX,adservtday.com
 DOMAIN-SUFFIX,adtaipo.com
+DOMAIN-SUFFIX,adtianmai.com
 DOMAIN-SUFFIX,adtrkvc.com
 DOMAIN-SUFFIX,advertoix.com
 DOMAIN-SUFFIX,adwep.com
@@ -1763,6 +1768,7 @@ DOMAIN-SUFFIX,crabdance.com
 DOMAIN-SUFFIX,crafting.xyz
 DOMAIN-SUFFIX,creditpromo.com
 DOMAIN-SUFFIX,creziamedia.com
+DOMAIN-SUFFIX,crsese.sbs
 DOMAIN-SUFFIX,cryp-o.online
 DOMAIN-SUFFIX,crypto-o.click
 DOMAIN-SUFFIX,darkvisitors.com
@@ -1855,6 +1861,7 @@ DOMAIN-SUFFIX,holacdn.com
 DOMAIN-SUFFIX,holadns.com
 DOMAIN-SUFFIX,holashop.org
 DOMAIN-SUFFIX,hoster-test.ru
+DOMAIN-SUFFIX,hproicalc.com
 DOMAIN-SUFFIX,hsvtdj.top
 DOMAIN-SUFFIX,hubside.fr
 DOMAIN-SUFFIX,huronews.com
@@ -2118,6 +2125,7 @@ DOMAIN-SUFFIX,strongmetrics.io
 DOMAIN-SUFFIX,strp.chat
 DOMAIN-SUFFIX,substack.com
 DOMAIN-SUFFIX,supercell.net
+DOMAIN-SUFFIX,survana.store
 DOMAIN-SUFFIX,svd-cdn.com
 DOMAIN-SUFFIX,tadseeker.com
 DOMAIN-SUFFIX,tag-master.fr
@@ -2181,6 +2189,7 @@ DOMAIN-SUFFIX,vpndns.net
 DOMAIN-SUFFIX,wave-72ca.info
 DOMAIN-SUFFIX,webadorsite.com
 DOMAIN-SUFFIX,webcindario.com
+DOMAIN-SUFFIX,webengage.ae
 DOMAIN-SUFFIX,webfindi.com
 DOMAIN-SUFFIX,webhop.net
 DOMAIN-SUFFIX,webspecmail.com

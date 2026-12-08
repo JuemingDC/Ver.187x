@@ -201,7 +201,8 @@
                     const LOCAL = [
                         [/\/api\/growth\/nagato\/app\/index\/gather(?:\?|$)/, '{"newer_index_banner":{"valid_data":false},"push_banner":{"valid_data":false}}'],
                         [/\/api\/light\/live_tab\/query\/live_red_dot(?:\?|$)/, '{"success":true,"error_code":1000000,"result":{"red_dot_result_list":[]}}'],
-                        [/\/api\/(?:aquarius|flow)\/hungary\/(?:window\/)?global\//, '{"result":{"list":[]},"list":[]}']
+                        [/\/api\/(?:aquarius|flow)\/hungary\/(?:window\/)?global\//, '{"result":{"list":[]},"list":[]}'],
+                        [/\/api\/(?:oak\/integration\/render\/banner_popup|goods_detail_lego_pages\/get_config\/banner_popup)(?:\?|$)/, '{}']
                     ];
                     for (const [re, b] of LOCAL) {
                         if (re.test(url)) {
@@ -417,19 +418,21 @@
                                 }
                             }
                             if (args.hide_icon_set) {
-                                if ("icon_set" in res) {
-                                    delete res.icon_set;
-                                    modified = true;
-                                }
-                                if ("icon_fold_zone" in res) {
-                                    delete res.icon_fold_zone;
-                                    modified = true;
+                                for (const ik of ["icon_set", "slide_icon_set", "icon_fold_zone"]) {
+                                    if (ik in res) {
+                                        delete res[ik];
+                                        modified = true;
+                                    }
                                 }
                             }
                             if (args.hide_banners) {
                                 res.carousel_banner_visible = false;
                                 if (res.template_ext && typeof res.template_ext === "object" && res.template_ext.is_show_mc) {
                                     res.template_ext.is_show_mc = false;
+                                    modified = true;
+                                }
+                                if (res.timeline_visible) {
+                                    res.timeline_visible = false;
                                     modified = true;
                                 }
                                 for (const directKey of [
@@ -440,6 +443,9 @@
                                     "new_user_zone",
                                     "new_user_zone_dy",
                                     "new_user_zone_v2",
+                                    "old_user_zone",
+                                    "old_user_zone_dy",
+                                    "old_user_zone_v2",
                                     "ad_module",
                                     "timeline"
                                 ]) {
@@ -471,6 +477,9 @@
                                         "new_user_zone",
                                         "new_user_zone_dy",
                                         "new_user_zone_v2",
+                                        "old_user_zone",
+                                        "old_user_zone_dy",
+                                        "old_user_zone_v2",
                                         "ad_module",
                                         "jiyun_entrance",
                                         "community_goods",
@@ -480,8 +489,11 @@
                                         "fresh_info",
                                         "maicai_entrance"
                                     ]);
-                                    if (args.hide_icon_set)
+                                    if (args.hide_icon_set) {
                                         dropModules.add("icon_set");
+                                        dropModules.add("slide_icon_set");
+                                        dropModules.add("icon_fold_zone");
+                                    }
                                     if (!args.keep_subsidy) {
                                         dropModules.add("billion_subsidy_entrance");
                                         dropModules.add("billion_subsidy_entrance_dy");
@@ -632,7 +644,7 @@
                             modified = true;
                         }
                     }
-                    else if (url.includes("/search")) {
+                    else if (/\/search(?:\?|$)/.test(url)) {
                         if ("expansion" in obj) {
                             delete obj.expansion;
                             modified = true;

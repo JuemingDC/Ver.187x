@@ -1,23 +1,65 @@
-# Name: 腾讯视频 HD 去广告（iPad · Quantumult X 版）
+# Name: 腾讯视频 HD 去广告（iPad 版）
 # Category: Ver.187x
+# Description: Surge 模块 TencentVideoHD-iPad v1.21 的 Quantumult X 插件版（专为 iPad 腾讯视频 HD 定制，请勿与手机版混装）：顶部频道栏不再被强推新剧/活动标签，精准净化暂停广告、开屏等待与页面/二创广告，内置 API 与流媒体直连快速通道。首次启用请先卸载重装一次腾讯视频 HD 以清除本地缓存广告。
 # Author: Hey-sayiwanna
+# Homepage: https://github.com/Hey-sayiwanna/Surge-Modules
+# Platform: iPadOS
+# Updated: 2026-12-07
+# Tags: 去广告
 
-# Source: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideoHD-iPad.qx.conf
-# Upstream name=腾讯视频 HD 去广告（iPad · Quantumult X 版）
-# Upstream desc=Surge 模块 TencentVideoHD-iPad v1.21 的 Quantumult X 版（专为 iPad 腾讯视频 HD 定制，请勿与手机版混装），去广告内容和 Surge 版一样，只需添加这一个重写：顶部频道栏不再被强推新剧 / 活动标签，净化暂停广告、开屏等待与页面 / 二创广告，隐藏个人中心「更多功能」，避开 fairplay.l.qq.com 保证会员正片播放。QX 拦不了私有长连接和 QUIC，首次启用请先卸载重装一次腾讯视频 HD 以清除本地缓存广告。
-# Upstream author=Hey-sayiwanna
-# Upstream homepage=https://github.com/Hey-sayiwanna/Surge-Modules
-# Upstream date=2026-12-07
+# Source: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideoHD-iPad.plugin
+
+# [filter_local]
+# 阻断需解密接口的 QUIC（防止 HTTP/3 绕过 MitM，同时显式豁免 fairplay.l.qq.com 会员视频 DRM 授权）
+
+# 腾讯私有 HTTPDNS（119.29.29.98）与私有旁路调度 / 超时黑洞域名拦截
+ip-cidr, 119.29.29.98/32, reject
+host, iacc.stgw.qq.com, reject
+host, tacc.video.qq.com, reject
+host, v6-accvideo.wns.qq.com, reject
+host, accvideo.wns.qq.com, reject
+host, disp-qryapi.3g.qq.com, reject
+host, omgid.qq.com, reject
+host, apd-pcdnvodstat.teg.tencent-cloud.net, reject
+host, iacc.rec.qq.com, reject
+host, trace.inlong.qq.com, reject
+
+# 腾讯视频核心接口、鉴权起播与流媒体 CDN 直连快速通道
+host, i.video.qq.com, direct
+host, iacc.qq.com, direct
+host, bypass.video.qq.com, direct
+host, svv.video.qq.com, direct
+host, vv.video.qq.com, direct
+host, vv6.video.qq.com, direct
+host, h5vv.video.qq.com, direct
+host, defaultts.tc.qq.com, direct
+host, ltscsy.qq.com, direct
+host, rdelivery.qq.com, direct
+host, config.ab.qq.com, direct
+host, vip.video.qq.com, direct
+host, film.video.qq.com, direct
+host, v.qq.com, direct
+host, dm.video.qq.com, direct
+host, tab.video.qq.com, direct
+host, tv6.video.qq.com, direct
+host, tv6.ott.video.qq.com, direct
+host, vv6.play.ott.video.qq.com, direct
+host, playproxy.video.qq.com, direct
+host, persist-conn.video.qq.com, direct
+host, cache.wuji.qq.com, direct
+host, api.wuji.qq.com, direct
+host, vmall.gtimg.com, direct
+host, vpic.cms.qq.com, direct
+host, beacon.cdn.qq.com, direct
+host, galileotelemetry.tencent.com, direct
+
+# [rewrite_local]
+# 明文 HTTPDNS 直接断开连接；暂停/贴片广告 HTTP 兜底域名本地 0ms 返回空 JSON（严格豁免 fairplay.l.qq.com）
+^http:\/\/119\.29\.29\.98(?::[0-9]+)?\/ url reject
+^https?:\/\/(?!fairplay\.)[^\/]+\.l\.qq\.com\/ url reject-dict
+# 腾讯视频HD二进制去广告
+^https?:\/\/(?:i\.video\.qq\.com\/|iacc\.qq\.com\/|bypass\.video\.qq\.com\/[^?]*)(?:\?.*)?$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/Hey-sayiwanna/heysayiwanna_tencentvideohd-ipad/Txvideoad.ipad.v1.21.js#_rt_argument=%7B%22value%22%3A%7B%22drop_more%22%3Atrue%7D%7D
 
 # [mitm]
 hostname = i.video.qq.com, iacc.qq.com, bypass.video.qq.com, *.l.qq.com, -fairplay.l.qq.com
 
-# 一、腾讯明文 HTTPDNS 直接拒绝，App 马上改走系统 DNS
-# [rewrite_local]
-^http:\/\/119\.29\.29\.98(?::[0-9]+)?\/ url reject
-
-# 二、暂停 / 贴片广告兜底域名本地回空 JSON（排除 fairplay.l.qq.com 会员视频授权）
-^https?:\/\/(?!fairplay\.)[^\/]+\.l\.qq\.com\/ url reject-dict
-
-# 三、iPad HD 二进制协议去广告（和 Surge 版共用同一个脚本）
-^https?:\/\/(?:i\.video\.qq\.com\/|iacc\.qq\.com\/|bypass\.video\.qq\.com\/[^?]*)(?:\?.*)?$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/Hey-sayiwanna/heysayiwanna_tencentvideohd-ipad/Txvideoad.ipad.v1.21.js
