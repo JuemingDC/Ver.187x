@@ -128,6 +128,25 @@ jobs:
             ];
           }
           const resources = new Map(sections.map(([kind]) => [kind, collect(kind)]));
+          // Modified: 2026-12-08 (chance). Group both README tables by routing policy.
+          function ruleLayer({ app, qx, surge }) {
+            if (app === 'filterfix' || (!qx && /_(?:cn|direct)$/.test(app))) return 'Direct';
+            if (!qx) return 'Proxy';
+            const policies = new Set(fs.readFileSync(qx, 'utf8').split(/\r?\n/).flatMap((line) => {
+              if (/^\s*(?:#|;|\/\/)/.test(line)) return [];
+              const policy = line.split(',')[2]?.trim().toLowerCase();
+              return policy ? [policy] : [];
+            }));
+            if (policies.size === 1 && policies.has('direct')) return 'Direct';
+            if (policies.size && [...policies].every((policy) => /^reject(?:-|$)/.test(policy))) return 'Reject';
+            return 'Proxy';
+          }
+          const layers = new Map(['Reject', 'Proxy', 'Direct'].map((layer) => [layer, []]));
+          for (const row of resources.get('Ruleset')) layers.get(ruleLayer(row)).push(row);
+          function renderRuleLayers(render) {
+            return [...layers].flatMap(([layer, rows]) =>
+              rows.length ? ['### ' + layer, '', ...render(rows), ''] : []);
+          }
           const lines = [
             '> [!IMPORTANT]',
             '> 仅自用内容，来源自网络，感谢原作者的付出。禁止传播。',
@@ -170,8 +189,10 @@ jobs:
                 } else lines.push(...renderTable(items, kind), '');
                 lines.push('</details>', '');
               }
+            } else if (kind === 'Ruleset') {
+              lines.push('同时包含代理和直连策略的 Quantumult X 合集列在 Proxy。Surge 规则链接可用于手动订阅。', '',
+                ...renderRuleLayers((entries) => renderTable(entries, kind)));
             } else {
-              if (kind === 'Ruleset') lines.push('Surge 规则链接可用于手动订阅，具体规则类型以文件为准。', '');
               lines.push(...renderTable(rows, kind), '');
             }
           }
@@ -199,15 +220,16 @@ jobs:
           lines.push(
             '## Ruleset 来源明细', '',
             '根据发布文件中注明的上游来源生成。具体源文件地址见各规则集的文件头。', '',
-            '| 规则集 | Quantumult X 来源 | Surge 来源 |',
-            '| :--- | :--- | :--- |',
-            ...resources.get('Ruleset').map(({ name, qx, surge }) => {
-              const qxSources = qx && sourceLinks(qx);
-              const surgeSources = surge && sourceLinks(surge);
-              const shared = qxSources && qxSources !== '—' && qxSources === surgeSources;
-              return '| ' + safe(name) + ' | ' + (qxSources || '—') + ' | ' + (shared ? '同 Quantumult X' : surgeSources || '—') + ' |';
-            }),
-            '',
+            ...renderRuleLayers((rows) => [
+              '| 规则集 | Quantumult X 来源 | Surge 来源 |',
+              '| :--- | :--- | :--- |',
+              ...rows.map(({ name, qx, surge }) => {
+                const qxSources = qx && sourceLinks(qx);
+                const surgeSources = surge && sourceLinks(surge);
+                const shared = qxSources && qxSources !== '—' && qxSources === surgeSources;
+                return '| ' + safe(name) + ' | ' + (qxSources || '—') + ' | ' + (shared ? '同 Quantumult X' : surgeSources || '—') + ' |';
+              }),
+            ]),
           );
           const readme = lines.join('\n');
           if (Buffer.byteLength(readme) >= 500 * 1024) console.warn('GitHub may display only the beginning of the README');
