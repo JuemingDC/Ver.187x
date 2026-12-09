@@ -1,9 +1,8 @@
 name: Publish Ver.187x resources
 
 on:
-  schedule:
-    # Modified: 2026-12-08 (chance). Run once daily at 11:05 Beijing time.
-    - cron: '5 3 * * *'
+  push:
+    branches: [incoming]
   workflow_dispatch:
 
 permissions:
@@ -22,9 +21,16 @@ jobs:
           ref: main
       - name: Check and publish generated files
         shell: bash
+        env:
+          CANDIDATE: ${{ github.event_name == 'push' && github.sha || 'refs/heads/incoming' }}
         run: |
+          # Modified: 2026-12-10 (chance). Publish the exact candidate staged by WayX.
           git fetch --no-tags origin refs/heads/incoming
           candidate=$(git rev-parse FETCH_HEAD)
+          if [[ "$CANDIDATE" != refs/heads/incoming && "$CANDIDATE" != "$candidate" ]]; then
+            echo "::error::The staged candidate has been superseded"
+            exit 1
+          fi
           git ls-tree -rz "$candidate" | node -e '
             const entries = require("node:fs").readFileSync(0,"utf8").split("\0").filter(Boolean);
             for (const entry of entries) {
