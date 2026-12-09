@@ -33,7 +33,7 @@ http-response-jq ^http:\/\/[^?]+\/resolve\?host=(?:ap[ip]\.bilibili\.com|grpc\.b
 http-response-jq ^https:\/\/api\.live\.bilibili\.com\/xlive\/open-interface\/v2\/tracker\/conf\? '.data.domains = ["wss://tracker.chat.bilibili.com"]'
 http-response-jq ^https:\/\/api\.bilibili\.com\/x\/pd-proxy\/tracker\? '.data[][]? = "stun.chat.bilibili.com:3478"'
 http-response-jq ^https:\/\/api\.bilibili\.com\/pgc\/view\/v2\/app\/season\? 'del(.data.payment)'
-http-response-jq ^https:\/\/api\.bilibili\.com\/pgc\/page\/channel\? '.data.modules |= map(select(.type != "TIP") | if .type == "BANNER" then .module_data.items |= map(select(.url | startswith("https://www.bilibili.com/blackboard/era/") | not)) else . end)'
+http-response-jq ^https:\/\/api\.bilibili\.com\/(?:pgc\/page\/channel|ogv\/page\/v2\/(?:bangumi|cinema))\? '.data.modules |= map(select(.type | IN("TIP", "TIP_V2") | not) | if .type == "BANNER" then .module_data.items |= map(select(.url | startswith("https://www.bilibili.com/blackboard/era/") | not)) else . end)'
 
 [Script]
 {{{optimizeRequest}}} = type=http-request,pattern=^https:\/\/(?:grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.(?:app\.viewunite\.v1\.View\/View|main\.community\.reply\.v1\.Reply\/MainList)$,argument="{"purifyComment":{{{purifyComment}}},"optimizeCdn":"{{{optimizeCdn}}}","cdnHost":"{{{cdnHost}}}","logLevel":"{{{logLevel}}}"}",requires-body=true,binary-body-mode=true,max-size=-1,engine=webview,timeout=10,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/kokoryh/bilibili/bilibili.protobuf.request.js

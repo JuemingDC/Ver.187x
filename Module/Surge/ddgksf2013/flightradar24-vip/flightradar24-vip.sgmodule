@@ -1,5 +1,6 @@
 #!name=Flightradar24
 #!category=Ver.187x
+# Icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Flightradar24.png
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
 
