@@ -38,12 +38,11 @@
             write: (v, k) => (v === "" || v == null ? $prefs.removeValueForKey(k) : $prefs.setValueForKey(String(v), k))
         } : null;
     const args = {
-        default_follow: 1, hide_home_hot: 0, lock_hot_channels: "0", block_vote: 1,
+        hide_home_hot: 0, lock_hot_channels: "0", block_vote: 1,
         single_col_hot: 0, clean_comment: 1, profile_grid: 8,
         clean_profile: 1, clean_message: 1, clean_ai: 1, intl_msg_trends: 1
     };
     const ARG_MAP = {
-        "默认进关注": "default_follow", default_follow: "default_follow",
         "隐藏顶栏推荐": "hide_home_hot", hide_home_hot: "hide_home_hot",
         "锁定推荐频道": "lock_hot_channels", lock_hot_channels: "lock_hot_channels",
         "屏蔽投票微博": "block_vote", block_vote: "block_vote",
@@ -147,7 +146,8 @@
         const baseRe = /("(?:p_checkin_\w+|p_video_(?:checkin|box|reward|redpacket|task)_\w+|p_ug_box_\w+|p_sg_(?:new_home_\w+|newhome_\w+|page_new_home_\w+|home_\w+|top_super_group_\w+|v_supergroup_\w+|left_discover\w*|topleft_guide_\w+|side_pub_module_\w+|ugc_dot_view_\w+|ugc_animate_dot_\w+|entrance_lottie_\w+|pop_guide_\w+|checkin_\w+|one_checkin_\w+|lucky_bag_\w+|fans_packet_\w+|fans_envelope_\w+|comment_luck_bag_\w+)|p_supergroup_newbar_\w+|p_ug_navlottery_\w+|p_ad_\w+|wb_ad_\w+|p_search_card217_\w*|p_card_217_\w*|p_search_hot_widget_alert_\w*|p_hot_search_title_audio_bubble|p_video_hot_search_card_\w+|p_video_comment_hot_search_\w+|p_wbl_half_comment_float_\w+|p_wbl_sg_comment_redpacket_\w+|p_feed_(?:content_supertopic_enable|super_topic_forward_title_enable|vip_like_anim_enable)|p_msg_(?:noticeflow_supertopic_enable|super_topic_tags_enable)|p_hot_channel_bubble_enable_d94|p_hot_channel_\w+|p_feed_hot_channel_\w+|p_discover_tab_lottie_a_enable|p_task_(?:rp|time_box)_\w+|p_ug_(?:rp|signin)_\w+|p_search_gold_broadcast\w*|p_sg_(?:page_like_guide_\w+|pagestreamlikeguide_\w+)|p_feed_(?:push_taskrewards_like_enable|attitude_bar_show_reward_enable|content_show_reward_guide_enable)|[^"]*(?:[rR]ed[pP]ack(?:et)?|red_packet)(?![^"]*(?:disable|fix))[^"]*)"\s*:\s*)(true|"true"|"True")/g;
         let patched = rawBody
             .replace(baseRe, (_, pfx, val) => pfx + (val.charAt(0) === '"' ? '"false"' : "false"))
-            .replace(/("p_sg_pagev2_c82_enable"\s*:\s*)"1"/g, '$1"0"');
+            .replace(/("p_sg_pagev2_c82_enable"\s*:\s*)"1"/g, '$1"0"')
+            .replace(/("p_push_layer_reward_enable"\s*:\s*)"[^"]+"/g, '$1""');
         if (args.block_vote && !args.clean_ai) {
             patched = patched.replace(/("p_feed_ruibin_enable_ai_vote"\s*:\s*)(true|"true"|"True")/g, (_, pfx, val) => pfx + (val.charAt(0) === '"' ? '"false"' : "false"));
         }
@@ -156,7 +156,7 @@
             patched = patched.replace(aiRe, (_, pfx, val) => pfx + (val.charAt(0) === '"' ? '"false"' : "false"));
         }
         if (url.includes("/2/client/get_grayfeature")) {
-            patched = patched.replace(/("ab_version"\s*:\s*)(\d+)/, (_, pfx, num) => pfx + String(Number(num) + 7));
+            patched = patched.replace(/("ab_version"\s*:\s*)(\d+)/, (_, pfx, num) => pfx + String(Number(num) + 8));
         }
         return $done(patched === rawBody ? {} : { body: patched });
     }
@@ -201,7 +201,6 @@
         url.includes("Weibo_intl") ||
         url.includes("weibointl.") ||
         /WeiboOverseas|Weibo_intl|Weibo(?:%20|\s)intl|com\.weibo\.international/i.test(String(reqUA));
-    const mainDefaultFollow = !isIntl && Boolean(args.default_follow);
     if (isIntl && ((url.includes("/2/statuses/container_detail") && !url.includes("container_detail_")) ||
         url.includes("/2/statuses/extend") ||
         url.includes("/2/statuses/show") ||
@@ -223,7 +222,6 @@
     }
     if (!obj || typeof obj !== "object")
         return $done({});
-    const ALLOW_FOLLOW_GROUPS = new Set(["全部关注", "最新微博", "特别关注", "好友圈", "互相关注", "原创", "视频"]);
     const COMMENT_AD_TYPES = new Set(["广告", "廣告", "相关内容", "推荐", "热推", "推薦", "荐读", "相关评论"]);
     const DISCOVER_DROP_CARDS = new Set([22, 118, 206, 217, 247, 249, 261, 291]);
     const TOP4_GRID_IDS = new Set(["100505_-_album", "100505_-_like", "100505_-_watchhistory", "100505_-_draft"]);
@@ -363,19 +361,6 @@
             return finish();
         }
         if (url.includes("/2/account/login")) {
-            if (mainDefaultFollow) {
-                if (typeof obj.tabbar === "string" && obj.tabbar.length > 2) {
-                    try {
-                        const tb = JSON.parse(obj.tabbar);
-                        patchTabbarObject(tb);
-                        obj.tabbar = JSON.stringify(tb);
-                    }
-                    catch (_) { }
-                }
-                else if (obj.tabbar) {
-                    patchTabbarObject(obj.tabbar);
-                }
-            }
             if (isIntl && obj.user && typeof obj.user === "object") {
                 Object.assign(obj.user, { mbtype: 12, mbrank: 7, member_type: 1, svip: 1, vvip: 1 });
                 del(obj.user, ["icons", "avatargj_id", "avatar_extend_info", "cardid"]);
@@ -384,8 +369,7 @@
             return finish();
         }
         if (url.includes("/2/client/interrupt")) {
-            patchTabbarDefaultFollow(obj);
-            return finish();
+            return $done({});
         }
         if (url.includes("/2/push/active")) {
             del(obj, [
@@ -418,12 +402,10 @@
             del(obj, ["checkin_popup", "video_redpacket", "task_popup"]);
             del(obj, ["hot_channel", "operate_channel", "force_channel"]);
             if (typeof obj.abtest_version_number === "number")
-                obj.abtest_version_number += 7;
-            if (typeof obj.abserver_version === "string" && obj.abserver_version && !obj.abserver_version.endsWith("_wp7")) {
-                obj.abserver_version = obj.abserver_version.replace(/_wp\d+$/, "") + "_wp7";
+                obj.abtest_version_number += 8;
+            if (typeof obj.abserver_version === "string" && obj.abserver_version && !obj.abserver_version.endsWith("_wp8")) {
+                obj.abserver_version = obj.abserver_version.replace(/_wp\d+$/, "") + "_wp8";
             }
-            if (mainDefaultFollow)
-                obj.feedlist_change_group = [];
             if (args.clean_ai)
                 obj.ai_preload_config = {};
             if (args.clean_message)
@@ -442,7 +424,6 @@
             }
             if (obj.video_config)
                 obj.video_config.red_packet = { enable: "0" };
-            patchTabbarDefaultFollow(obj);
             return finish();
         }
         if (url.includes("/2/remind/unread_count")) {
@@ -510,10 +491,6 @@
         if (url.includes("/2/groups/allgroups")) {
             const lockedHotTitles = parseLockedHotChannels(args.lock_hot_channels);
             if (url.includes("/allgroups/v")) {
-                if (mainDefaultFollow) {
-                    obj.defaultPageId = "homeFeed";
-                    obj.feed_default = 0;
-                }
                 if (Array.isArray(obj.pageDatas)) {
                     obj.pageDatas = obj.pageDatas.filter((item) => {
                         if (!item || item.pageDataType === "homeExtend")
@@ -531,36 +508,19 @@
                                 item.myCategory.pageDatas = lockHotChannelArray(item.myCategory.pageDatas, optDatas, lockedHotTitles, isIntl, true);
                             }
                         }
-                        if (mainDefaultFollow && Array.isArray(item.categories)) {
-                            for (const cate of item.categories) {
-                                if (cate && cate.title === "默认分组" && Array.isArray(cate.pageDatas)) {
-                                    cate.pageDatas = cate.pageDatas.filter((g) => ALLOW_FOLLOW_GROUPS.has(g && g.title));
-                                }
-                            }
-                        }
                         return true;
                     });
                 }
             }
             else {
                 let v1Changed = false;
-                if (mainDefaultFollow && obj.feed_default !== 0) {
-                    obj.feed_default = 0;
-                    v1Changed = true;
-                }
                 if (Array.isArray(obj.groups)) {
                     let myHotGrp = null;
                     let optHotGrp = null;
                     for (const grp of obj.groups) {
                         if (!grp)
                             continue;
-                        if (mainDefaultFollow && grp.title === "默认分组" && Array.isArray(grp.group)) {
-                            const origLen = grp.group.length;
-                            grp.group = grp.group.filter((g) => ALLOW_FOLLOW_GROUPS.has(g && g.title));
-                            if (grp.group.length !== origLen)
-                                v1Changed = true;
-                        }
-                        else if (grp.title === "我的频道" && Array.isArray(grp.group)) {
+                        if (grp.title === "我的频道" && Array.isArray(grp.group)) {
                             myHotGrp = grp;
                         }
                         else if ((grp.title === "频道推荐" || grp.title === "全部频道") && Array.isArray(grp.group)) {
@@ -1571,24 +1531,6 @@
             }
         }
         return out.length > 0 ? out : myList.filter((ch) => !isForcedEventChannel(ch));
-    }
-    function patchTabbarDefaultFollow(target) {
-        if (mainDefaultFollow && target && target.tabbar)
-            patchTabbarObject(target.tabbar);
-    }
-    function patchTabbarObject(tb) {
-        if (!tb || !Array.isArray(tb.uids))
-            return;
-        for (const u of tb.uids) {
-            if (u && u.feed) {
-                u.feed.homeDefaultPageId = "homeFeed";
-                u.feed.feedlistChangeGroup = [];
-            }
-            if (u && u.ug) {
-                u.ug.tab_selected_index = "";
-                u.ug.tab_selected_index_times = 0;
-            }
-        }
     }
     function cleanToolbarMenus(tb) {
         if (!tb || typeof tb !== "object")

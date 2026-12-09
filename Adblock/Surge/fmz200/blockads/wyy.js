@@ -776,7 +776,7 @@
         const nativeStore = host.store;
         const storageKey = key => {
             if (key === undefined) {
-                const name = "wyres.js";
+                const name = "wyy.js";
                 if (!name)
                     return fail('source storage default key needs source script name');
                 return name;
