@@ -1,4 +1,6 @@
-// PDDPure.v8.js — 拼多多去广告与底栏/首页(含长辈版)/个人中心极致精简脚本 (Hey-sayiwanna)
+// PDDPure.v11.js — 拼多多去广告与底栏/首页(含长辈版)/个人中心极致精简脚本 (Hey-sayiwanna)
+// v11：去广告设置加「顶部横栏」开关（搜索框下面「限时秒杀 · 9块9特卖…」那一排图标，即 icon_set / slide_icon_set / icon_fold_zone，默认不显示）；
+//      「百亿补贴」横栏开关照旧。v9、v10 的「多多买菜」开关没用（买菜只是这排图标里的一个），已撤掉
 // v8：去掉百亿补贴页的三个开关（页面保持原样），惊喜券悬浮挂件和弹窗照旧去掉
 // v7：百亿补贴页三个开关（顶部活动大图、活动卡片横条、商品营销角标，默认都不显示），惊喜券悬浮挂件与页面弹窗直接去掉；
 //     首页顶部分类栏、商品页「问一问」搬进 App 内「去广告设置」，其余开关固定为原默认值，不再读模块 / 插件参数（Loon 各版本参数写法不一，容易拨了没反应）
@@ -20,11 +22,12 @@
   const wStore = (v, k) => { try { return IS_QX ? $prefs.setValueForKey(v, k) : $persistentStore.write(v, k); } catch (_) { return false; } };
   const getCfg = () => { try { const o = JSON.parse(rStore(SET_KEY) || "{}"); return o && typeof o === "object" ? o : {}; } catch (_) { return {}; } };
   // 所有开关的默认值（show_* 为 true = 显示）
-  const DEFAULTS = { show_subsidy: false, top_opts: 2, show_ai: true };
+  const DEFAULTS = { show_icons: false, show_subsidy: false, top_opts: 2, show_ai: true };
   const normCfg = (o) => {
     o = o && typeof o === "object" ? o : {};
     const t = Number(o.top_opts);
     return {
+      show_icons: o.show_icons === true,
       show_subsidy: o.show_subsidy === true,
       top_opts: t === 0 || t === 1 || t === 2 ? t : DEFAULTS.top_opts,
       show_ai: o.show_ai !== false
@@ -61,7 +64,7 @@
     keep_chat: 1,
     keep_cat_tab: 0,
     clean_top_opts: cfg.top_opts,
-    hide_icon_set: 1,
+    hide_icon_set: cfg.show_icons ? 0 : 1,
     hide_banners: 1,
     keep_subsidy: cfg.show_subsidy ? 1 : 0,
     clean_personal: 1,
@@ -462,7 +465,8 @@
       '.bar button{flex:1;height:46px;border:0;border-radius:12px;font-size:16px;font-weight:600}.save{background:var(--acc);color:#fff}.reset{background:var(--card);color:var(--fg)}' +
       '</style></head><body>' +
       '<div class="sec">首页</div><div class="card">' +
-      sw("show_subsidy", "顶部「百亿补贴」横栏", "打开：首页顶部显示百亿补贴横栏；关闭（默认）：不显示，首屏直接出商品") +
+      sw("show_icons", "顶部横栏", "搜索框下面「限时秒杀 · 9块9特卖 …」那一排图标。打开：显示；关闭（默认）：不显示") +
+      sw("show_subsidy", "「百亿补贴」专区", "横栏下面「百亿补贴 · 官方补贴 100%正品」那一块商品。打开：显示；关闭（默认）：不显示") +
       '<div class="blk"><span>顶部分类栏</span><small>「推荐 · 食品 · 水果 · 女装」那一排</small><div class="seg" id="topSeg"><button type="button" data-v="2">去掉图标（默认）</button><button type="button" data-v="1">只留推荐</button><button type="button" data-v="0">原样</button></div></div>' +
       '</div>' +
       '<div class="sec">商品页</div><div class="card">' +

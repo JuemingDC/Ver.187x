@@ -1,514 +1,292 @@
-/* SPDX-License-Identifier: GPL-3.0-only; ScriptHub derivative. */
-(function () {
-    const __rtHost = { request: typeof $request === 'undefined' ? undefined : $request, response: typeof $response === 'undefined' ? undefined : $response, done: $done, store: typeof $persistentStore === 'undefined' ? undefined : $persistentStore, global: globalThis, argument: typeof $argument === 'undefined' ? undefined : $argument };
-    if ((__rtHost.response === undefined ? 'request' : 'response') !== "response")
-        throw new Error('Unregistered HTTP source/target declaration');
-    const __rtConfig = { "apiPlan": { "target": { "responseStatus": "status", "responseTrailers": "trailers", "scriptStartTime": "epoch-seconds", "binaryField": "body", "store": { "style": "store", "read": "read", "write": "write", "remove": null, "undefinedDeletes": false }, "http": { "responseTrailers": "trailers", "style": "callback", "root": "$httpClient", "optionsRoot": null, "redirect": "auto-redirect", "cookie": "auto-cookie", "tls": "insecure", "policy": "policy", "timeoutMs": 1000, "directPolicy": "DIRECT", "defaults": { "redirect": true, "cookie": true, "tls": false } }, "notification": { "root": "$notification.post", "open": "url", "media": "media-url", "action": "action", "openAction": "open-url", "stringLink": false, "delay": false }, "completion": { "statusEncoding": "number", "synthetic": "response" }, "argument": "string" } } };
-    if ("surge" === 'surge' && typeof __rtHost.argument === 'string' && __rtHost.argument.startsWith("qx_header_v1=")) {
-        const p = JSON.parse(decodeURIComponent(__rtHost.argument.slice(13)));
-        if (!(function (p, r) {
-            const re = new RegExp(p.pattern, p.flags), headers = Array.isArray(r.headers) ? r.headers : Object.keys(r.headers || {}).map(field => ({ field, value: r.headers[field] }));
-            if (p.kind === 'method')
-                return re.test(String(r.method || ''));
-            if (p.kind === 'field')
-                return headers.some(h => String(h.field).toLowerCase() === p.field.toLowerCase() && re.test(String(h.value)));
-            const path = String(r.url || '').replace(/^[a-z]+:\/\/[^/]+/i, '').split('#')[0] || '/';
-            return [String(r.method || ''), path, ...headers.flatMap(h => [String(h.field), String(h.value)])].some(value => re.test(value));
-        })(p, __rtHost.request))
-            return __rtHost.done({});
-        __rtHost.argument = undefined;
+// 2024-04-18 17:45
+
+const url = $request.url;
+if (!$response.body) $done({});
+let obj = JSON.parse($response.body);
+
+if (url.includes("functionId=deliverLayer") || url.includes("functionId=orderTrackBusiness")) {
+  // 物流页面
+  if (obj?.bannerInfo) {
+    // 收货时寄快递享八折 享受条件苛刻 故移除
+    delete obj.bannerInfo;
+  }
+  if (obj?.floors?.length > 0) {
+    // 运费八折
+    obj.floors = obj.floors.filter((i) => !["banner", "jdDeliveryBanner"]?.includes(i?.mId));
+  }
+} else if (url.includes("functionId=getTabHomeInfo")) {
+  // 新品页面
+  if (obj?.result?.iconInfo) {
+    // 新品页 悬浮动图
+    delete obj.result.iconInfo;
+  }
+  if (obj?.result?.roofTop) {
+    // 新品页 下拉二楼
+    delete obj.result.roofTop;
+  }
+} else if (url.includes("functionId=myOrderInfo")) {
+  // 订单页面
+  if (obj?.floors?.length > 0) {
+    let newFloors = [];
+    for (let floor of obj.floors) {
+      if (["bannerFloor", "bpDynamicFloor", "plusFloor"]?.includes(floor?.mId)) {
+        // bannerFloor满意度评分 bpDynamicFloor专属权益 plusFloor开通会员
+        continue;
+      } else {
+        if (floor?.mId === "virtualServiceCenter") {
+          // 服务中心
+          if (floor?.data?.virtualServiceCenters?.length > 0) {
+            let newItems = [];
+            for (let item of floor.data.virtualServiceCenters) {
+              if (item?.serviceList?.length > 0) {
+                let newCards = [];
+                for (let card of item.serviceList) {
+                  if (card?.serviceTitle === "精选特惠") {
+                    continue;
+                  }
+                  newCards.push(card);
+                }
+                item.serviceList = newCards;
+              }
+              newItems.push(item);
+            }
+            floor.data.virtualServiceCenters = newItems;
+          }
+        }
+        if (floor?.mId === "customerServiceFloor") {
+          // 客户服务
+          if (floor?.data?.moreText) {
+            // 点此获得更多服务
+            delete floor.data.moreIcon;
+            delete floor.data.moreIcon_dark;
+            floor.data.moreText = " ";
+          }
+        }
+        newFloors.push(floor);
+      }
     }
-    const __rtRunSource = (0, function (__rtScope) {
-        return (function ($request, $response, $done) {
-            const url = $request.url;
-            if (!$response.body)
-                $done({});
-            let obj = JSON.parse($response.body);
-            if (url.includes("functionId=deliverLayer") || url.includes("functionId=orderTrackBusiness")) {
-                if (obj?.bannerInfo) {
-                    delete obj.bannerInfo;
-                }
-                if (obj?.floors?.length > 0) {
-                    obj.floors = obj.floors.filter((i) => !["banner", "jdDeliveryBanner"]?.includes(i?.mId));
-                }
+    obj.floors = newFloors;
+  }
+} else if (url.includes("functionId=personinfoBusiness")) {
+  // 个人页面
+  if (obj?.floors?.length > 0) {
+    let newFloors = [];
+    for (let floor of obj.floors) {
+      const items = [
+        "bigSaleFloor", // 双十一
+        "buyOften", // 常买常逛
+        // "iconToolFloor", // 底部工具栏
+        // "keyToolsFloor", // 浏览记录
+        "newAttentionCard", // 关注的频道
+        "newBigSaleFloor", // 双十一
+        "newStyleAttentionCard", // 新版关注的频道
+        // "newWalletIdFloor", // 我的钱包
+        "newsFloor", // 京东快讯
+        "noticeFloor", // 顶部横幅
+        // "orderIdFloor", // 我的订单
+        "recommendfloor" // 我的推荐
+      ];
+      if (items?.includes(floor?.mId)) {
+        continue;
+      } else {
+        if (floor?.mId === "basefloorinfo") {
+          // 弹窗
+          if (floor?.data?.commonPopup) {
+            delete floor.data.commonPopup;
+          }
+          // 弹窗
+          if (floor?.data?.commonPopup_dynamic) {
+            delete floor.data.commonPopup_dynamic;
+          }
+          // 底部会员续费横幅
+          if (floor?.data?.commonTips?.length > 0) {
+            floor.data.commonTips = [];
+          }
+          // 弹窗
+          if (floor?.data?.commonWindows?.length > 0) {
+            floor.data.commonWindows = [];
+          }
+          // 右下角动图
+          if (floor?.data?.floatLayer) {
+            delete floor.data.floatLayer;
+          }
+        } else if (floor?.mId === "iconToolFloor") {
+          /*
+          // 底部工具栏
+          if (floor?.data?.nodes?.length > 0) {
+            const sortLists = [
+              "applezhushou", // apple助手 1-1-1
+              "lingjindouxin", // 签到领豆 1-1-2
+              "dongdongnongchangxin", // 京东农场 1-1-3
+              "chongwangwang", // 宠汪汪 1-1-4
+              "kehufuwu", // 客户服务 1-2-1
+              "xianzhiguanjia", // 闲置换钱 1-2-2
+              "wenyisheng", // 问医生 1-2-3
+              "jijianfuwu", // 寄件服务 1-2-5
+              "zhuanzuanhongbao", // 天天赚红包 2-2-1
+              "huanletaojin" // 欢乐淘金 2-2-2
+            ];
+            let node = floor.data.nodes;
+            if (node?.[0]?.length > 0) {
+              // 第一组十个
+              node[0] = node[0]
+                .filter((i) => sortLists?.includes(i?.functionId))
+                .sort((a, b) => sortLists.indexOf(a?.functionId) - sortLists.indexOf(b?.functionId));
             }
-            else if (url.includes("functionId=getTabHomeInfo")) {
-                if (obj?.result?.iconInfo) {
-                    delete obj.result.iconInfo;
-                }
-                if (obj?.result?.roofTop) {
-                    delete obj.result.roofTop;
-                }
+            if (node?.[1]?.length > 0) {
+              // 第二组四个
+              node[1] = node[1]
+                .filter((i) => sortLists?.includes(i?.functionId))
+                .sort((a, b) => sortLists.indexOf(a?.functionId) - sortLists.indexOf(b?.functionId));
             }
-            else if (url.includes("functionId=myOrderInfo")) {
-                if (obj?.floors?.length > 0) {
-                    let newFloors = [];
-                    for (let floor of obj.floors) {
-                        if (["bannerFloor", "bpDynamicFloor", "plusFloor"]?.includes(floor?.mId)) {
-                            continue;
-                        }
-                        else {
-                            if (floor?.mId === "virtualServiceCenter") {
-                                if (floor?.data?.virtualServiceCenters?.length > 0) {
-                                    let newItems = [];
-                                    for (let item of floor.data.virtualServiceCenters) {
-                                        if (item?.serviceList?.length > 0) {
-                                            let newCards = [];
-                                            for (let card of item.serviceList) {
-                                                if (card?.serviceTitle === "精选特惠") {
-                                                    continue;
-                                                }
-                                                newCards.push(card);
-                                            }
-                                            item.serviceList = newCards;
-                                        }
-                                        newItems.push(item);
-                                    }
-                                    floor.data.virtualServiceCenters = newItems;
-                                }
-                            }
-                            if (floor?.mId === "customerServiceFloor") {
-                                if (floor?.data?.moreText) {
-                                    delete floor.data.moreIcon;
-                                    delete floor.data.moreIcon_dark;
-                                    floor.data.moreText = " ";
-                                }
-                            }
-                            newFloors.push(floor);
-                        }
-                    }
-                    obj.floors = newFloors;
-                }
-            }
-            else if (url.includes("functionId=personinfoBusiness")) {
-                if (obj?.floors?.length > 0) {
-                    let newFloors = [];
-                    for (let floor of obj.floors) {
-                        const items = [
-                            "bigSaleFloor",
-                            "buyOften",
-                            "newAttentionCard",
-                            "newBigSaleFloor",
-                            "newStyleAttentionCard",
-                            "newsFloor",
-                            "noticeFloor",
-                            "recommendfloor"
-                        ];
-                        if (items?.includes(floor?.mId)) {
-                            continue;
-                        }
-                        else {
-                            if (floor?.mId === "basefloorinfo") {
-                                if (floor?.data?.commonPopup) {
-                                    delete floor.data.commonPopup;
-                                }
-                                if (floor?.data?.commonPopup_dynamic) {
-                                    delete floor.data.commonPopup_dynamic;
-                                }
-                                if (floor?.data?.commonTips?.length > 0) {
-                                    floor.data.commonTips = [];
-                                }
-                                if (floor?.data?.commonWindows?.length > 0) {
-                                    floor.data.commonWindows = [];
-                                }
-                                if (floor?.data?.floatLayer) {
-                                    delete floor.data.floatLayer;
-                                }
-                            }
-                            else if (floor?.mId === "iconToolFloor") {
-                            }
-                            else if (floor?.mId === "orderIdFloor") {
-                                if (floor?.data?.commentRemindInfo?.infos?.length > 0) {
-                                    floor.data.commentRemindInfo.infos = [];
-                                }
-                            }
-                            else if (floor?.mId === "userinfo") {
-                                if (floor?.data?.newPlusBlackCard) {
-                                    delete floor.data.newPlusBlackCard;
-                                }
-                            }
-                            newFloors.push(floor);
-                        }
-                    }
-                    obj.floors = newFloors;
-                }
-                if (obj?.others?.floors?.length > 0) {
-                    let newFloors = [];
-                    for (let floor of obj.others.floors) {
-                        const items = [
-                            "bigSaleFloor",
-                            "buyOften",
-                            "newAttentionCard",
-                            "newBigSaleFloor",
-                            "newStyleAttentionCard",
-                            "newsFloor",
-                            "noticeFloor",
-                            "recommendfloor"
-                        ];
-                        if (items?.includes(floor?.mId)) {
-                            continue;
-                        }
-                        else {
-                            if (floor?.mId === "basefloorinfo") {
-                                if (floor?.data?.commonPopup) {
-                                    delete floor.data.commonPopup;
-                                }
-                                if (floor?.data?.commonPopup_dynamic) {
-                                    delete floor.data.commonPopup_dynamic;
-                                }
-                                if (floor?.data?.commonTips?.length > 0) {
-                                    floor.data.commonTips = [];
-                                }
-                                if (floor?.data?.commonWindows?.length > 0) {
-                                    floor.data.commonWindows = [];
-                                }
-                                if (floor?.data?.floatLayer) {
-                                    delete floor.data.floatLayer;
-                                }
-                            }
-                            else if (floor?.mId === "iconToolFloor") {
-                            }
-                            else if (floor?.mId === "orderIdFloor") {
-                                if (floor?.data?.commentRemindInfo?.infos?.length > 0) {
-                                    floor.data.commentRemindInfo.infos = [];
-                                }
-                            }
-                            else if (floor?.mId === "userinfo") {
-                                if (floor?.data?.newPlusBlackCard) {
-                                    delete floor.data.newPlusBlackCard;
-                                }
-                            }
-                            newFloors.push(floor);
-                        }
-                    }
-                    obj.others.floors = newFloors;
-                }
-            }
-            else if (url.includes("functionId=start")) {
-                if (obj?.images?.length > 0) {
-                    obj.images = [];
-                }
-                if (obj?.showTimesDaily) {
-                    obj.showTimesDaily = 0;
-                }
-            }
-            else if (url.includes("functionId=welcomeHome")) {
-                if (obj?.floorList?.length > 0) {
-                    const delItems = [
-                        "bottomXview",
-                        "float",
-                        "photoCeiling",
-                        "ruleFloat",
-                        "searchIcon",
-                        "topRotate",
-                        "tabBarAtmosphere"
-                    ];
-                    obj.floorList = obj.floorList.filter((i) => !delItems?.includes(i?.type));
-                }
-                if (obj?.webViewFloorList?.length > 0) {
-                    obj.webViewFloorList = [];
-                }
-            }
-            $done({ body: JSON.stringify(obj) });
-        }).call(this, Object.prototype.hasOwnProperty.call(__rtScope, "$request") ? __rtScope["$request"] : (typeof $request === 'undefined' ? undefined : $request), Object.prototype.hasOwnProperty.call(__rtScope, "$response") ? __rtScope["$response"] : (typeof $response === 'undefined' ? undefined : $response), Object.prototype.hasOwnProperty.call(__rtScope, "$done") ? __rtScope["$done"] : (typeof $done === 'undefined' ? undefined : $done));
-    });
-    const __rtApplyApis = (0, function (config, host, run) {
-        const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
-        const fail = message => { throw new TypeError('Converter API: ' + message); };
-        const target = config.apiPlan.target;
-        const headers = (function (headers) {
-            if (headers === undefined || headers === null)
-                return headers;
-            if (typeof headers !== 'object' || Array.isArray(headers))
-                throw new TypeError('Header dictionary required');
-            const lowerCaseHeaders = Object.fromEntries(Object.entries(headers).map(([k, v]) => [k.toLowerCase(), v]));
-            const key = prop => typeof prop === 'string' ? prop.toLowerCase() : prop;
-            return new Proxy(lowerCaseHeaders, {
-                get: (target, prop, receiver) => {
-                    if (prop === 'hasOwnProperty')
-                        return name => Object.prototype.hasOwnProperty.call(target, key(name));
-                    if (prop === 'propertyIsEnumerable')
-                        return name => Object.prototype.propertyIsEnumerable.call(target, key(name));
-                    if (typeof prop === 'string' && !Object.prototype.hasOwnProperty.call(target, key(prop)) && ['toString', 'toLocaleString', 'valueOf', 'constructor'].includes(prop))
-                        return Reflect.get(target, prop, receiver);
-                    return Reflect.get(target, key(prop), receiver);
-                },
-                set: (target, prop, value) => Reflect.defineProperty(target, key(prop), { value, writable: true, enumerable: true, configurable: true }),
-                deleteProperty: (target, prop) => Reflect.deleteProperty(target, key(prop)),
-                has: (target, prop) => Reflect.has(target, key(prop)),
-                defineProperty: (target, prop, descriptor) => {
-                    if (key(prop) !== prop && !descriptor.configurable)
-                        throw new TypeError('Case-insensitive Header descriptors must be configurable');
-                    return Reflect.defineProperty(target, key(prop), descriptor);
-                },
-                getOwnPropertyDescriptor: (target, prop) => { const d = Reflect.getOwnPropertyDescriptor(target, key(prop)); return d && key(prop) !== prop ? Object.assign({}, d, { configurable: true }) : d; },
-            });
-        });
-        const abLength = Object.getOwnPropertyDescriptor(ArrayBuffer.prototype, 'byteLength').get;
-        const typed = Object.getPrototypeOf(Uint8Array.prototype);
-        const get = name => Object.getOwnPropertyDescriptor(typed, name).get;
-        const tag = Object.getOwnPropertyDescriptor(typed, Symbol.toStringTag).get;
-        const bytes = value => {
-            let length;
-            try {
-                length = abLength.call(value);
-            }
-            catch { }
-            if (length !== undefined)
-                return new Uint8Array(value, 0, length);
-            if (ArrayBuffer.isView(value)) {
-                const isTyped = tag.call(value) !== undefined, getter = name => isTyped ? get(name).call(value) : Object.getOwnPropertyDescriptor(DataView.prototype, name).get.call(value);
-                return new Uint8Array(getter('buffer'), getter('byteOffset'), getter('byteLength'));
-            }
-            return fail('binary body requires BufferSource');
-        };
-        const binary = value => {
-            if (ArrayBuffer.isView(value))
-                return true;
-            try {
-                abLength.call(value);
-                return true;
-            }
-            catch {
-                return false;
-            }
-        };
-        const buffer = value => { const b = bytes(value); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); };
-        const binaryBody = value => { const field = "body", alternate = field === 'body' ? 'bodyBytes' : 'body'; return binary(value[field]) ? value[field] : binary(value[alternate]) ? value[alternate] : undefined; };
-        const status = value => {
-            if (typeof value === 'number' && Number.isInteger(value) && value >= 100 && value <= 599)
-                return value;
-            const m = typeof value === 'string' && /^HTTP\/[\d.]+\s+(\d{3})(?:\s.*)?$/.exec(value);
-            if (m)
-                return status(Number(m[1]));
-            return fail('invalid HTTP status');
-        };
-        function trailers(value) {
-            if (Array.isArray(value))
-                return value.map(row => {
-                    if (!row || typeof row !== 'object')
-                        return fail('trailer array requires field/value strings');
-                    const field = row.field, entry = row.value;
-                    if (typeof field !== 'string' || typeof entry !== 'string')
-                        return fail('trailer array requires field/value strings');
-                    return { field, value: entry };
-                });
-            if (!value || typeof value !== 'object')
-                return fail('trailers require a dictionary or field/value array');
-            return Object.assign({}, headers(value));
+          }
+          */
+        } else if (floor?.mId === "orderIdFloor") {
+          if (floor?.data?.commentRemindInfo?.infos?.length > 0) {
+            // 发布评价的提醒
+            floor.data.commentRemindInfo.infos = [];
+          }
+        } else if (floor?.mId === "userinfo") {
+          // 个人页 顶部背景图
+          // if (floor?.data?.bgImgInfo?.bgImg) {
+          //   delete floor.data.bgImgInfo.bgImg;
+          // }
+          // 开通plus会员卡片
+          if (floor?.data?.newPlusBlackCard) {
+            delete floor.data.newPlusBlackCard;
+          }
         }
-        const headerView = value => headers(Array.isArray(value) ? Object.fromEntries(trailers(value).map(row => [row.field, row.value])) : value);
-        function trailerView(result, sourceField, targetField, available) {
-            if (targetField && sourceField !== targetField) {
-                const present = own(result, targetField), value = result[targetField];
-                delete result[targetField];
-                if (available && sourceField && present && value !== undefined) {
-                    const fields = trailers(value);
-                    result[sourceField] = headers(Array.isArray(fields) ? Object.fromEntries(fields.map(row => [row.field, row.value])) : fields);
-                }
+        newFloors.push(floor);
+      }
+    }
+    obj.floors = newFloors;
+  }
+  if (obj?.others?.floors?.length > 0) {
+    // 个人页面 2024-04-18 12.6.2新版本更改路径
+    let newFloors = [];
+    for (let floor of obj.others.floors) {
+      const items = [
+        "bigSaleFloor", // 双十一
+        "buyOften", // 常买常逛
+        // "iconToolFloor", // 底部工具栏
+        // "keyToolsFloor", // 浏览记录
+        "newAttentionCard", // 关注的频道
+        "newBigSaleFloor", // 双十一
+        "newStyleAttentionCard", // 新版关注的频道
+        // "newWalletIdFloor", // 我的钱包
+        "newsFloor", // 京东快讯
+        "noticeFloor", // 顶部横幅
+        // "orderIdFloor", // 我的订单
+        "recommendfloor" // 我的推荐
+        // "userinfo", // 用户信息
+      ];
+      if (items?.includes(floor?.mId)) {
+        continue;
+      } else {
+        if (floor?.mId === "basefloorinfo") {
+          // 弹窗
+          if (floor?.data?.commonPopup) {
+            delete floor.data.commonPopup;
+          }
+          // 弹窗
+          if (floor?.data?.commonPopup_dynamic) {
+            delete floor.data.commonPopup_dynamic;
+          }
+          // 底部会员续费横幅
+          if (floor?.data?.commonTips?.length > 0) {
+            floor.data.commonTips = [];
+          }
+          // 弹窗
+          if (floor?.data?.commonWindows?.length > 0) {
+            floor.data.commonWindows = [];
+          }
+          // 右下角动图
+          if (floor?.data?.floatLayer) {
+            delete floor.data.floatLayer;
+          }
+        } else if (floor?.mId === "iconToolFloor") {
+          /*
+          // 底部工具栏
+          if (floor?.data?.nodes?.length > 0) {
+            const sortLists = [
+              "applezhushou", // apple助手 1-1-1
+              "lingjindouxin", // 签到领豆 1-1-2
+              "dongdongnongchangxin", // 京东农场 1-1-3
+              "chongwangwang", // 宠汪汪 1-1-4
+              "kehufuwu", // 客户服务 1-2-1
+              "xianzhiguanjia", // 闲置换钱 1-2-2
+              "wenyisheng", // 问医生 1-2-3
+              "jijianfuwu", // 寄件服务 1-2-5
+              "zhuanzuanhongbao", // 天天赚红包 2-2-1
+              "huanletaojin" // 欢乐淘金 2-2-2
+            ];
+            let node = floor.data.nodes;
+            if (node?.[0]?.length > 0) {
+              // 第一组十个
+              node[0] = node[0]
+                .filter((i) => sortLists?.includes(i?.functionId))
+                .sort((a, b) => sortLists.indexOf(a?.functionId) - sortLists.indexOf(b?.functionId));
             }
-            return result;
+            if (node?.[1]?.length > 0) {
+              // 第二组四个
+              node[1] = node[1]
+                .filter((i) => sortLists?.includes(i?.functionId))
+                .sort((a, b) => sortLists.indexOf(a?.functionId) - sortLists.indexOf(b?.functionId));
+            }
+          }
+          */
+        } else if (floor?.mId === "orderIdFloor") {
+          if (floor?.data?.commentRemindInfo?.infos?.length > 0) {
+            // 发布评价的提醒
+            floor.data.commentRemindInfo.infos = [];
+          }
+        } else if (floor?.mId === "userinfo") {
+          // 个人页 顶部背景图
+          // if (floor?.data?.bgImgInfo?.bgImg) {
+          //   delete floor.data.bgImgInfo.bgImg;
+          // }
+          // 开通plus会员卡片
+          if (floor?.data?.newPlusBlackCard) {
+            delete floor.data.newPlusBlackCard;
+          }
         }
-        const requestParts = value => typeof value === 'string' ? /^(https?):\/\/([^/?#]+)([^#]*)/i.exec(value) : null;
-        const originalRequest = requestParts(host.request && host.request.url);
-        const rawPath = parts => parts[3] ? (parts[3][0] === '?' ? '/' : '') + parts[3] : '/';
-        function view(value, requestRole = false) {
-            if (value === undefined)
-                return undefined;
-            const result = Object.assign({}, value);
-            if (requestRole && true && originalRequest) {
-                if (!own(result, 'scheme'))
-                    result.scheme = originalRequest[1].toLowerCase();
-                if (!own(result, 'path'))
-                    result.path = rawPath(originalRequest);
-            }
-            if (!own(result, 'sessionIndex') && host.request && typeof host.request.id === 'string') {
-                result.sessionIndex = host.request.id;
-            }
-            if (requestRole && false && false && !own(result, 'id') && host.request && typeof host.request.sessionIndex === 'string') {
-                result.id = host.request.sessionIndex;
-            }
-            const nativeHeaders = value.headers;
-            if (nativeHeaders !== undefined)
-                result.headers = headerView(nativeHeaders);
-            if (!requestRole)
-                trailerView(result, null, "trailers", true);
-            if (own(value, "status")) {
-                result["statusCode"] = status(value["status"]);
-                delete result["status"];
-            }
-            const data = binaryBody(value);
-            {
-                if (data !== undefined) {
-                    result.bodyBytes = buffer(data);
-                    if (typeof result.body !== 'string')
-                        delete result.body;
-                }
-            }
-            return result;
-        }
-        const request = view(host.request, true);
-        const response = view(host.response);
-        let completed = false;
-        const finish = value => { completed = true; return host.done(value); };
-        function message(value, synthetic) {
-            if (!value || typeof value !== 'object' || Array.isArray(value))
-                return fail('completion requires an object');
-            const out = Object.assign({}, value);
-            if (!synthetic && false && true && own(out, 'path')) {
-                if (typeof out.path !== 'string' || !out.path.startsWith('/') || /[\r\n]/.test(out.path))
-                    fail('QX request path must be an absolute request path');
-                {
-                    if (!originalRequest)
-                        fail('QX request path requires the original HTTP URL');
-                    if (!own(out, 'url') || out.url === (host.request && host.request.url))
-                        out.url = originalRequest[1] + '://' + originalRequest[2] + out.path;
-                    delete out.path;
-                }
-            }
-            if (own(out, 'statusCode') && !own(out, 'status'))
-                out.status = out.statusCode;
-            delete out.statusCode;
-            if (own(out, 'status'))
-                out.status = status(out.status);
-            if (own(out, 'headers')) {
-                if (!out.headers || typeof out.headers !== 'object' || Array.isArray(out.headers))
-                    fail('completion headers require a dictionary');
-                out.headers = Object.assign({}, headers(out.headers));
-            }
-            if (own(out, 'bodyBytes')) {
-                out.body = bytes(out.bodyBytes);
-                delete out.bodyBytes;
-            }
-            if (binary(out.body)) {
-                out.body = bytes(out.body);
-            }
-            {
-                ;
-                if (own(out, 'h2_trailers') && false && true && true && !synthetic)
-                    out.trailers = out.h2_trailers;
-                for (const key of ['h2_trailers', 'node', 'policy'])
-                    delete out[key];
-                if (own(out, 'trailers')) {
-                    if (!synthetic && out.trailers !== undefined)
-                        out.trailers = trailers(out.trailers);
-                    else
-                        delete out.trailers;
-                }
-            }
-            for (const key of Object.keys(out))
-                if (!['url', 'headers', 'body', 'bodyBytes', 'status', 'abort', ...([]), ...([]), ...(['trailers'])].includes(key)) {
-                    fail('unmapped completion field: ' + key);
-                }
-            ;
-            ;
-            return out;
-        }
-        function done(value) {
-            if (completed)
-                return;
-            if (['task', 'network', 'generic'].includes("response"))
-                return finish(value ?? {});
-            if (value === undefined || value === null)
-                return finish({});
-            if (value === response || value === request) {
-                const out = {};
-                for (const k of ['url', 'headers', 'body', 'bodyBytes', 'h2_trailers', ...([]), ...([]), "statusCode"])
-                    if (own(value, k))
-                        out[k] = value[k];
-                value = out;
-            }
-            if (typeof value === 'string')
-                value = { body: value };
-            let synthetic = false, payload = value;
-            if (value && typeof value === 'object' && own(value, 'response')) {
-                synthetic = true;
-                payload = value.response;
-            }
-            else
-                ;
-            const out = message(payload, synthetic);
-            if (synthetic) {
-                ;
-                return finish({ response: out });
-            }
-            return finish(out);
-        }
-        const nativeStore = host.store;
-        const storageKey = key => {
-            if (key === undefined) {
-                const name = "jingdong.js";
-                if (!name)
-                    return fail('source storage default key needs source script name');
-                return name;
-            }
-            if (typeof key !== 'string')
-                return fail('storage key must be String');
-            return key;
-        };
-        const store = { read: key => nativeStore["read"](storageKey(key)), write: (value, key) => {
-                key = storageKey(key);
-                if (value === null || (value === undefined && false))
-                    return nativeStore["write"](null, key);
-                if (typeof value !== 'string')
-                    return fail('storage value must be String or deletion marker');
-                return nativeStore["write"](value, key);
-            } };
-        const prefKey = key => typeof key === 'string' ? key : fail('QX storage requires an explicit String key');
-        const prefs = { valueForKey: key => store.read(prefKey(key)), setValueForKey: (value, key) => {
-                key = prefKey(key);
-                if (typeof value !== 'string')
-                    return fail('QX storage value must be String');
-                return store.write(value, key);
-            }, removeValueForKey: key => nativeStore["write"](null, prefKey(key)) };
-        prefs.removeAllValues = () => undefined;
-        ;
-        ;
-        ;
-        const overlay = {
-            $request: request, $response: response, $done: done
-        };
-        ;
-        ;
-        return run.call(host.global, overlay);
-    });
-    return (function (nativeDone, run) {
-        let attempted = false, nativeFailed = false, nativeError;
-        const done = (value, map) => {
-            if (attempted)
-                return;
-            if (map)
-                value = map(value);
-            attempted = true;
-            try {
-                return nativeDone(value);
-            }
-            catch (error) {
-                nativeFailed = true;
-                nativeError = error;
-                throw error;
-            }
-        };
-        const recover = error => {
-            if (nativeFailed && error === nativeError)
-                throw error;
-            try {
-                if (typeof console !== 'undefined' && typeof console.log === 'function')
-                    console.log('[CONV] HTTP script failed; ' + (attempted ? 'completion already submitted' : 'passing through unchanged'), error);
-            }
-            catch { }
-            if (!attempted)
-                return done({});
-        };
-        try {
-            const result = run(done);
-            return result && typeof result.then === 'function' ? Promise.resolve(result).catch(recover) : result;
-        }
-        catch (error) {
-            return recover(error);
-        }
-    })(__rtHost.done, __rtGuardDone => {
-        __rtHost.done = __rtGuardDone;
-        return __rtApplyApis(__rtConfig, __rtHost, __rtRunSource);
-    });
-})();
+        newFloors.push(floor);
+      }
+    }
+    obj.others.floors = newFloors;
+  }
+} else if (url.includes("functionId=start")) {
+  // 开屏广告
+  if (obj?.images?.length > 0) {
+    obj.images = [];
+  }
+  if (obj?.showTimesDaily) {
+    obj.showTimesDaily = 0;
+  }
+} else if (url.includes("functionId=welcomeHome")) {
+  // 首页配置
+  if (obj?.floorList?.length > 0) {
+    const delItems = [
+      "bottomXview", // 底部悬浮通栏推广
+      "float", // 悬浮推广小圆图
+      "photoCeiling", // 顶部通栏动图推广
+      // "recommend", // 为你推荐
+      "ruleFloat", // 资质与规则
+      "searchIcon", // 右上角消费券
+      "topRotate", // 左上角logo
+      "tabBarAtmosphere" // 底部悬浮通栏推广
+    ];
+    // 首页 图层列表
+    obj.floorList = obj.floorList.filter((i) => !delItems?.includes(i?.type));
+  }
+  // 首页 顶部背景图
+  // if (obj?.topBgImgBig) {
+  //   delete obj.topBgImgBig;
+  // }
+  // 首页 下拉二楼
+  if (obj?.webViewFloorList?.length > 0) {
+    obj.webViewFloorList = [];
+  }
+}
+
+$done({ body: JSON.stringify(obj) });

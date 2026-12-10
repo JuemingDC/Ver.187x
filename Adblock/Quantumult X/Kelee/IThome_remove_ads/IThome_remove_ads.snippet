@@ -15,7 +15,8 @@
 # [rewrite_local]
 (?i)^https?:\/\/dat\.ruanmei\.com\/ithome\/money\/acd\.json$ url reject
 # IT之家去广告
-(?i)^https:\/\/napi\.ithome\.com\/api\/(news\/indexv2\/iphone\/\d+|topmenu\/getfeeds\?) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/IThome_remove_ads/IThome_remove_ads.js#_rt_argument=%7B%22value%22%3A%7B%22removeAllBanners%22%3Afalse%2C%22removePinnedArticles%22%3Afalse%7D%7D
+# Quantumult X saved arguments: wayx.arguments.a31b4fde903aaa11 (JSON object); saved values override defaults; remove this key to reset.
+(?i)^https:\/\/napi\.ithome\.com\/api\/(news\/indexv2\/iphone\/\d+|topmenu\/getfeeds\?) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/IThome_remove_ads/IThome_remove_ads.js#_rt_argument=%7B%22value%22%3A%7B%22removeAllBanners%22%3Afalse%2C%22removePinnedArticles%22%3Afalse%7D%2C%22storeKey%22%3A%22wayx.arguments.a31b4fde903aaa11%22%7D
 
 # [mitm]
 hostname = napi.ithome.com, api.zuihuimai.com, dat.ruanmei.com

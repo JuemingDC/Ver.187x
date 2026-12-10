@@ -1,460 +1,158 @@
-/* SPDX-License-Identifier: GPL-3.0-only; ScriptHub derivative. */
-(function () {
-    const __rtHost = { request: typeof $request === 'undefined' ? undefined : $request, response: typeof $response === 'undefined' ? undefined : $response, done: $done, store: typeof $persistentStore === 'undefined' ? undefined : $persistentStore, global: globalThis, argument: typeof $argument === 'undefined' ? undefined : $argument };
-    if ((__rtHost.response === undefined ? 'request' : 'response') !== "response")
-        throw new Error('Unregistered HTTP source/target declaration');
-    const __rtConfig = { "apiPlan": { "target": { "responseStatus": "status", "responseTrailers": "trailers", "scriptStartTime": "epoch-seconds", "binaryField": "body", "store": { "style": "store", "read": "read", "write": "write", "remove": null, "undefinedDeletes": false }, "http": { "responseTrailers": "trailers", "style": "callback", "root": "$httpClient", "optionsRoot": null, "redirect": "auto-redirect", "cookie": "auto-cookie", "tls": "insecure", "policy": "policy", "timeoutMs": 1000, "directPolicy": "DIRECT", "defaults": { "redirect": true, "cookie": true, "tls": false } }, "notification": { "root": "$notification.post", "open": "url", "media": "media-url", "action": "action", "openAction": "open-url", "stringLink": false, "delay": false }, "completion": { "statusEncoding": "number", "synthetic": "response" }, "argument": "string" } } };
-    if ("surge" === 'surge' && typeof __rtHost.argument === 'string' && __rtHost.argument.startsWith("qx_header_v1=")) {
-        const p = JSON.parse(decodeURIComponent(__rtHost.argument.slice(13)));
-        if (!(function (p, r) {
-            const re = new RegExp(p.pattern, p.flags), headers = Array.isArray(r.headers) ? r.headers : Object.keys(r.headers || {}).map(field => ({ field, value: r.headers[field] }));
-            if (p.kind === 'method')
-                return re.test(String(r.method || ''));
-            if (p.kind === 'field')
-                return headers.some(h => String(h.field).toLowerCase() === p.field.toLowerCase() && re.test(String(h.value)));
-            const path = String(r.url || '').replace(/^[a-z]+:\/\/[^/]+/i, '').split('#')[0] || '/';
-            return [String(r.method || ''), path, ...headers.flatMap(h => [String(h.field), String(h.value)])].some(value => re.test(value));
-        })(p, __rtHost.request))
-            return __rtHost.done({});
-        __rtHost.argument = undefined;
+// 2024-09-27 11:50
+
+const url = $request.url;
+if (!$response.body) $done({});
+let obj = JSON.parse($response.body);
+
+if (url.includes("/mtop.cainiao.guoguo.nbnetflow.ads.mshow")) {
+  // 首页
+  if (obj?.data) {
+    const items = [
+      "10", // 物流详情页 底部横图
+      "498", // 物流详情页 左上角
+      "328", // 3位数为家乡版本
+      "366",
+      "369",
+      "615",
+      "616",
+      "727",
+      "793", // 支付宝 小程序 搜索框
+      "954", // 支付宝 小程序 置顶图标
+      "1275", // 果酱即将到期
+      "1308", // 支付宝 小程序 横图
+      "1316", // 头部 banner
+      "1332", // 我的页面 横图
+      "1340", // 查快递 小妙招
+      "1391", // 支付宝 小程序 寄包裹
+      "1410", // 导入拼多多、抖音快递
+      "1428", // 幸运号
+      "1524", // 抽现金
+      "1525", // 幸运包裹
+      "1638", // 为你精选了一些商品
+      "1910" // 618促销红包
+    ];
+    for (let i of items) {
+      if (obj.data?.[i]) {
+        delete obj.data[i];
+      }
     }
-    const __rtRunSource = (0, function (__rtScope) {
-        return (function ($request, $response, $done) {
-            const url = $request.url;
-            if (!$response.body)
-                $done({});
-            let obj = JSON.parse($response.body);
-            if (url.includes("/mtop.cainiao.guoguo.nbnetflow.ads.mshow")) {
-                if (obj?.data) {
-                    const items = [
-                        "10",
-                        "498",
-                        "328",
-                        "366",
-                        "369",
-                        "615",
-                        "616",
-                        "727",
-                        "793",
-                        "954",
-                        "1275",
-                        "1308",
-                        "1316",
-                        "1332",
-                        "1340",
-                        "1391",
-                        "1410",
-                        "1428",
-                        "1524",
-                        "1525",
-                        "1638",
-                        "1910"
-                    ];
-                    for (let i of items) {
-                        if (obj.data?.[i]) {
-                            delete obj.data[i];
-                        }
-                    }
-                }
-            }
-            else if (url.includes("/mtop.cainiao.guoguo.nbnetflow.ads.show")) {
-                if (obj?.data?.result?.length > 0) {
-                    obj.data.result = obj.data.result.filter((i) => !(i?.materialContentMapper?.adItemDetail ||
-                        (i?.materialContentMapper?.bgImg && i?.materialContentMapper?.advRecGmtModifiedTime) ||
-                        ["common_header_banner", "entertainment", "interests", "kuaishou_banner"]?.includes(i?.materialContentMapper?.group_id) ||
-                        ["29338", "29339", "32103", "33927", "36649"]?.includes(i?.id)));
-                    for (let i of obj.data.result) {
-                        if (i?.materialContentMapper?.show_tips_content) {
-                            i.materialContentMapper.show_tips_content = "";
-                        }
-                    }
-                }
-            }
-            else if (url.includes("/mtop.cainiao.nbpresentation.pickup.empty.page.get")) {
-                if (obj?.data?.result) {
-                    let ggContent = obj.data.result.content;
-                    if (ggContent?.middle?.length > 0) {
-                        ggContent.middle = ggContent.middle.filter((i) => ![
-                            "guoguo_pickup_empty_page_relation_add",
-                            "guoguo_pickup_helper_feedback",
-                            "guoguo_pickup_helper_tip_view"
-                        ]?.includes(i?.template?.name));
-                    }
-                }
-            }
-            else if (url.includes("/mtop.cainiao.nbpresentation.protocol.homepage.get")) {
-                if (obj?.data?.result?.dataList?.length > 0) {
-                    let newLists = [];
-                    for (let item of obj.data.result.dataList) {
-                        if (item?.type?.includes("kingkong")) {
-                            if (item?.bizData?.items?.length > 0) {
-                                for (let i of item.bizData.items) {
-                                    i.rightIcon = null;
-                                    i.bubbleText = null;
-                                }
-                            }
-                        }
-                        else if (item?.type?.includes("icons_scroll")) {
-                            if (item?.bizData?.items?.length > 0) {
-                                let newBizs = [];
-                                for (let i of item.bizData.items) {
-                                    const lists = [
-                                        "618cjhb",
-                                        "bgxq",
-                                        "cncy",
-                                        "cngy",
-                                        "cngreen",
-                                        "cnhs",
-                                        "dtxb",
-                                        "gjjf",
-                                        "jkymd",
-                                        "ljjq",
-                                        "ttlhb",
-                                        "xybg"
-                                    ];
-                                    if (lists?.includes(i?.key)) {
-                                        continue;
-                                    }
-                                    newBizs.push(i);
-                                }
-                                item.bizData.items = newBizs;
-                                for (let i of item.bizData.items) {
-                                    i.rightIcon = null;
-                                    i.bubbleText = null;
-                                }
-                            }
-                        }
-                        else if (item?.type?.includes("banner_area")) {
-                            continue;
-                        }
-                        else if (item?.type?.includes("promotion")) {
-                            continue;
-                        }
-                        newLists.push(item);
-                    }
-                    obj.data.result.dataList = newLists;
-                }
-            }
-            else if (url.includes("/mtop.nbfriend.message.conversation.list")) {
-                if (obj?.data?.data?.length > 0) {
-                    obj.data.data = obj.data.data.filter((i) => i?.conversationId?.includes("logistic_message"));
-                }
-            }
-            else if (url.includes("/mtop.cainiao.app.mine.main")) {
-                if (obj?.data) {
-                    const items = [
-                        "activity",
-                        "asset",
-                        "banner",
-                        "content"
-                    ];
-                    for (let i of items) {
-                        if (obj.data?.[i]) {
-                            delete obj.data[i];
-                        }
-                    }
-                }
-            }
-            $done({ body: JSON.stringify(obj) });
-        }).call(this, Object.prototype.hasOwnProperty.call(__rtScope, "$request") ? __rtScope["$request"] : (typeof $request === 'undefined' ? undefined : $request), Object.prototype.hasOwnProperty.call(__rtScope, "$response") ? __rtScope["$response"] : (typeof $response === 'undefined' ? undefined : $response), Object.prototype.hasOwnProperty.call(__rtScope, "$done") ? __rtScope["$done"] : (typeof $done === 'undefined' ? undefined : $done));
-    });
-    const __rtApplyApis = (0, function (config, host, run) {
-        const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
-        const fail = message => { throw new TypeError('Converter API: ' + message); };
-        const target = config.apiPlan.target;
-        const headers = (function (headers) {
-            if (headers === undefined || headers === null)
-                return headers;
-            if (typeof headers !== 'object' || Array.isArray(headers))
-                throw new TypeError('Header dictionary required');
-            const lowerCaseHeaders = Object.fromEntries(Object.entries(headers).map(([k, v]) => [k.toLowerCase(), v]));
-            const key = prop => typeof prop === 'string' ? prop.toLowerCase() : prop;
-            return new Proxy(lowerCaseHeaders, {
-                get: (target, prop, receiver) => {
-                    if (prop === 'hasOwnProperty')
-                        return name => Object.prototype.hasOwnProperty.call(target, key(name));
-                    if (prop === 'propertyIsEnumerable')
-                        return name => Object.prototype.propertyIsEnumerable.call(target, key(name));
-                    if (typeof prop === 'string' && !Object.prototype.hasOwnProperty.call(target, key(prop)) && ['toString', 'toLocaleString', 'valueOf', 'constructor'].includes(prop))
-                        return Reflect.get(target, prop, receiver);
-                    return Reflect.get(target, key(prop), receiver);
-                },
-                set: (target, prop, value) => Reflect.defineProperty(target, key(prop), { value, writable: true, enumerable: true, configurable: true }),
-                deleteProperty: (target, prop) => Reflect.deleteProperty(target, key(prop)),
-                has: (target, prop) => Reflect.has(target, key(prop)),
-                defineProperty: (target, prop, descriptor) => {
-                    if (key(prop) !== prop && !descriptor.configurable)
-                        throw new TypeError('Case-insensitive Header descriptors must be configurable');
-                    return Reflect.defineProperty(target, key(prop), descriptor);
-                },
-                getOwnPropertyDescriptor: (target, prop) => { const d = Reflect.getOwnPropertyDescriptor(target, key(prop)); return d && key(prop) !== prop ? Object.assign({}, d, { configurable: true }) : d; },
-            });
-        });
-        const abLength = Object.getOwnPropertyDescriptor(ArrayBuffer.prototype, 'byteLength').get;
-        const typed = Object.getPrototypeOf(Uint8Array.prototype);
-        const get = name => Object.getOwnPropertyDescriptor(typed, name).get;
-        const tag = Object.getOwnPropertyDescriptor(typed, Symbol.toStringTag).get;
-        const bytes = value => {
-            let length;
-            try {
-                length = abLength.call(value);
-            }
-            catch { }
-            if (length !== undefined)
-                return new Uint8Array(value, 0, length);
-            if (ArrayBuffer.isView(value)) {
-                const isTyped = tag.call(value) !== undefined, getter = name => isTyped ? get(name).call(value) : Object.getOwnPropertyDescriptor(DataView.prototype, name).get.call(value);
-                return new Uint8Array(getter('buffer'), getter('byteOffset'), getter('byteLength'));
-            }
-            return fail('binary body requires BufferSource');
-        };
-        const binary = value => {
-            if (ArrayBuffer.isView(value))
-                return true;
-            try {
-                abLength.call(value);
-                return true;
-            }
-            catch {
-                return false;
-            }
-        };
-        const buffer = value => { const b = bytes(value); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); };
-        const binaryBody = value => { const field = "body", alternate = field === 'body' ? 'bodyBytes' : 'body'; return binary(value[field]) ? value[field] : binary(value[alternate]) ? value[alternate] : undefined; };
-        const status = value => {
-            if (typeof value === 'number' && Number.isInteger(value) && value >= 100 && value <= 599)
-                return value;
-            const m = typeof value === 'string' && /^HTTP\/[\d.]+\s+(\d{3})(?:\s.*)?$/.exec(value);
-            if (m)
-                return status(Number(m[1]));
-            return fail('invalid HTTP status');
-        };
-        function trailers(value) {
-            if (Array.isArray(value))
-                return value.map(row => {
-                    if (!row || typeof row !== 'object')
-                        return fail('trailer array requires field/value strings');
-                    const field = row.field, entry = row.value;
-                    if (typeof field !== 'string' || typeof entry !== 'string')
-                        return fail('trailer array requires field/value strings');
-                    return { field, value: entry };
-                });
-            if (!value || typeof value !== 'object')
-                return fail('trailers require a dictionary or field/value array');
-            return Object.assign({}, headers(value));
+  }
+} else if (url.includes("/mtop.cainiao.guoguo.nbnetflow.ads.show")) {
+  // 我的页面
+  if (obj?.data?.result?.length > 0) {
+    // 29338 寄件会员
+    // 29339 裹酱积分
+    // 33927 绿色能量
+    // 36649 回收旧物
+    obj.data.result = obj.data.result.filter(
+      (i) =>
+        !(
+          i?.materialContentMapper?.adItemDetail ||
+          (i?.materialContentMapper?.bgImg && i?.materialContentMapper?.advRecGmtModifiedTime) ||
+          ["common_header_banner", "entertainment", "interests", "kuaishou_banner"]?.includes(
+            i?.materialContentMapper?.group_id
+          ) ||
+          ["29338", "29339", "32103", "33927", "36649"]?.includes(i?.id)
+        )
+    );
+    for (let i of obj.data.result) {
+      if (i?.materialContentMapper?.show_tips_content) {
+        // 清空红点标记
+        i.materialContentMapper.show_tips_content = "";
+      }
+    }
+  }
+} else if (url.includes("/mtop.cainiao.nbpresentation.pickup.empty.page.get")) {
+  // 取件页面
+  if (obj?.data?.result) {
+    let ggContent = obj.data.result.content;
+    if (ggContent?.middle?.length > 0) {
+      ggContent.middle = ggContent.middle.filter(
+        (i) =>
+          ![
+            "guoguo_pickup_empty_page_relation_add", // 添加亲友
+            "guoguo_pickup_helper_feedback", // 反馈组件
+            "guoguo_pickup_helper_tip_view" // 取件小助手
+          ]?.includes(i?.template?.name)
+      );
+    }
+  }
+} else if (url.includes("/mtop.cainiao.nbpresentation.protocol.homepage.get")) {
+  // 首页
+  if (obj?.data?.result?.dataList?.length > 0) {
+    let newLists = [];
+    for (let item of obj.data.result.dataList) {
+      if (item?.type?.includes("kingkong")) {
+        if (item?.bizData?.items?.length > 0) {
+          for (let i of item.bizData.items) {
+            i.rightIcon = null;
+            i.bubbleText = null;
+          }
         }
-        const headerView = value => headers(Array.isArray(value) ? Object.fromEntries(trailers(value).map(row => [row.field, row.value])) : value);
-        function trailerView(result, sourceField, targetField, available) {
-            if (targetField && sourceField !== targetField) {
-                const present = own(result, targetField), value = result[targetField];
-                delete result[targetField];
-                if (available && sourceField && present && value !== undefined) {
-                    const fields = trailers(value);
-                    result[sourceField] = headers(Array.isArray(fields) ? Object.fromEntries(fields.map(row => [row.field, row.value])) : fields);
-                }
+      } else if (item?.type?.includes("icons_scroll")) {
+        // 顶部图标
+        if (item?.bizData?.items?.length > 0) {
+          let newBizs = [];
+          for (let i of item.bizData.items) {
+            const lists = [
+              "618cjhb", // 超级红包
+              "bgxq", // 包裹星球
+              "cncy", // 填字赚现金
+              "cngy", // 免费领水果
+              "cngreen", // 绿色家园
+              "cnhs", // 菜鸟回收
+              "dtxb", // 地图寻宝
+              "gjjf", // 裹酱积分
+              "jkymd", // 集卡赢免单
+              "ljjq", // 领寄件券
+              "ttlhb", // 天天领红包
+              "xybg" // 幸运包裹
+            ];
+            if (lists?.includes(i?.key)) {
+              continue;
             }
-            return result;
+            newBizs.push(i);
+          }
+          item.bizData.items = newBizs;
+          for (let i of item.bizData.items) {
+            i.rightIcon = null;
+            i.bubbleText = null;
+          }
         }
-        const requestParts = value => typeof value === 'string' ? /^(https?):\/\/([^/?#]+)([^#]*)/i.exec(value) : null;
-        const originalRequest = requestParts(host.request && host.request.url);
-        const rawPath = parts => parts[3] ? (parts[3][0] === '?' ? '/' : '') + parts[3] : '/';
-        function view(value, requestRole = false) {
-            if (value === undefined)
-                return undefined;
-            const result = Object.assign({}, value);
-            if (requestRole && true && originalRequest) {
-                if (!own(result, 'scheme'))
-                    result.scheme = originalRequest[1].toLowerCase();
-                if (!own(result, 'path'))
-                    result.path = rawPath(originalRequest);
-            }
-            if (!own(result, 'sessionIndex') && host.request && typeof host.request.id === 'string') {
-                result.sessionIndex = host.request.id;
-            }
-            if (requestRole && false && false && !own(result, 'id') && host.request && typeof host.request.sessionIndex === 'string') {
-                result.id = host.request.sessionIndex;
-            }
-            const nativeHeaders = value.headers;
-            if (nativeHeaders !== undefined)
-                result.headers = headerView(nativeHeaders);
-            if (!requestRole)
-                trailerView(result, null, "trailers", true);
-            if (own(value, "status")) {
-                result["statusCode"] = status(value["status"]);
-                delete result["status"];
-            }
-            const data = binaryBody(value);
-            {
-                if (data !== undefined) {
-                    result.bodyBytes = buffer(data);
-                    if (typeof result.body !== 'string')
-                        delete result.body;
-                }
-            }
-            return result;
-        }
-        const request = view(host.request, true);
-        const response = view(host.response);
-        let completed = false;
-        const finish = value => { completed = true; return host.done(value); };
-        function message(value, synthetic) {
-            if (!value || typeof value !== 'object' || Array.isArray(value))
-                return fail('completion requires an object');
-            const out = Object.assign({}, value);
-            if (!synthetic && false && true && own(out, 'path')) {
-                if (typeof out.path !== 'string' || !out.path.startsWith('/') || /[\r\n]/.test(out.path))
-                    fail('QX request path must be an absolute request path');
-                {
-                    if (!originalRequest)
-                        fail('QX request path requires the original HTTP URL');
-                    if (!own(out, 'url') || out.url === (host.request && host.request.url))
-                        out.url = originalRequest[1] + '://' + originalRequest[2] + out.path;
-                    delete out.path;
-                }
-            }
-            if (own(out, 'statusCode') && !own(out, 'status'))
-                out.status = out.statusCode;
-            delete out.statusCode;
-            if (own(out, 'status'))
-                out.status = status(out.status);
-            if (own(out, 'headers')) {
-                if (!out.headers || typeof out.headers !== 'object' || Array.isArray(out.headers))
-                    fail('completion headers require a dictionary');
-                out.headers = Object.assign({}, headers(out.headers));
-            }
-            if (own(out, 'bodyBytes')) {
-                out.body = bytes(out.bodyBytes);
-                delete out.bodyBytes;
-            }
-            if (binary(out.body)) {
-                out.body = bytes(out.body);
-            }
-            {
-                ;
-                if (own(out, 'h2_trailers') && false && true && true && !synthetic)
-                    out.trailers = out.h2_trailers;
-                for (const key of ['h2_trailers', 'node', 'policy'])
-                    delete out[key];
-                if (own(out, 'trailers')) {
-                    if (!synthetic && out.trailers !== undefined)
-                        out.trailers = trailers(out.trailers);
-                    else
-                        delete out.trailers;
-                }
-            }
-            for (const key of Object.keys(out))
-                if (!['url', 'headers', 'body', 'bodyBytes', 'status', 'abort', ...([]), ...([]), ...(['trailers'])].includes(key)) {
-                    fail('unmapped completion field: ' + key);
-                }
-            ;
-            ;
-            return out;
-        }
-        function done(value) {
-            if (completed)
-                return;
-            if (['task', 'network', 'generic'].includes("response"))
-                return finish(value ?? {});
-            if (value === undefined || value === null)
-                return finish({});
-            if (value === response || value === request) {
-                const out = {};
-                for (const k of ['url', 'headers', 'body', 'bodyBytes', 'h2_trailers', ...([]), ...([]), "statusCode"])
-                    if (own(value, k))
-                        out[k] = value[k];
-                value = out;
-            }
-            if (typeof value === 'string')
-                value = { body: value };
-            let synthetic = false, payload = value;
-            if (value && typeof value === 'object' && own(value, 'response')) {
-                synthetic = true;
-                payload = value.response;
-            }
-            else
-                ;
-            const out = message(payload, synthetic);
-            if (synthetic) {
-                ;
-                return finish({ response: out });
-            }
-            return finish(out);
-        }
-        const nativeStore = host.store;
-        const storageKey = key => {
-            if (key === undefined) {
-                const name = "cainiao.js";
-                if (!name)
-                    return fail('source storage default key needs source script name');
-                return name;
-            }
-            if (typeof key !== 'string')
-                return fail('storage key must be String');
-            return key;
-        };
-        const store = { read: key => nativeStore["read"](storageKey(key)), write: (value, key) => {
-                key = storageKey(key);
-                if (value === null || (value === undefined && false))
-                    return nativeStore["write"](null, key);
-                if (typeof value !== 'string')
-                    return fail('storage value must be String or deletion marker');
-                return nativeStore["write"](value, key);
-            } };
-        const prefKey = key => typeof key === 'string' ? key : fail('QX storage requires an explicit String key');
-        const prefs = { valueForKey: key => store.read(prefKey(key)), setValueForKey: (value, key) => {
-                key = prefKey(key);
-                if (typeof value !== 'string')
-                    return fail('QX storage value must be String');
-                return store.write(value, key);
-            }, removeValueForKey: key => nativeStore["write"](null, prefKey(key)) };
-        prefs.removeAllValues = () => undefined;
-        ;
-        ;
-        ;
-        const overlay = {
-            $request: request, $response: response, $done: done
-        };
-        ;
-        ;
-        return run.call(host.global, overlay);
-    });
-    return (function (nativeDone, run) {
-        let attempted = false, nativeFailed = false, nativeError;
-        const done = (value, map) => {
-            if (attempted)
-                return;
-            if (map)
-                value = map(value);
-            attempted = true;
-            try {
-                return nativeDone(value);
-            }
-            catch (error) {
-                nativeFailed = true;
-                nativeError = error;
-                throw error;
-            }
-        };
-        const recover = error => {
-            if (nativeFailed && error === nativeError)
-                throw error;
-            try {
-                if (typeof console !== 'undefined' && typeof console.log === 'function')
-                    console.log('[CONV] HTTP script failed; ' + (attempted ? 'completion already submitted' : 'passing through unchanged'), error);
-            }
-            catch { }
-            if (!attempted)
-                return done({});
-        };
-        try {
-            const result = run(done);
-            return result && typeof result.then === 'function' ? Promise.resolve(result).catch(recover) : result;
-        }
-        catch (error) {
-            return recover(error);
-        }
-    })(__rtHost.done, __rtGuardDone => {
-        __rtHost.done = __rtGuardDone;
-        return __rtApplyApis(__rtConfig, __rtHost, __rtRunSource);
-    });
-})();
+      } else if (item?.type?.includes("banner_area")) {
+        // 新人福利 幸运抽奖
+        continue;
+      } else if (item?.type?.includes("promotion")) {
+        // 促销活动
+        continue;
+      }
+      newLists.push(item);
+    }
+    obj.data.result.dataList = newLists;
+  }
+} else if (url.includes("/mtop.nbfriend.message.conversation.list")) {
+  // 消息中心
+  if (obj?.data?.data?.length > 0) {
+    obj.data.data = obj.data.data.filter((i) => i?.conversationId?.includes("logistic_message"));
+  }
+} else if (url.includes("/mtop.cainiao.app.mine.main")) {
+  // 我的页面
+  if (obj?.data) {
+    const items = [
+      "activity", // 热门活动
+      "asset", // 我的权益
+      "banner", // 底部滚动横图
+      "content"
+      // "header", // 头部信息
+      // "order" // 我的订单
+      // "packageArea", // 包裹导入
+    ];
+    for (let i of items) {
+      if (obj.data?.[i]) {
+        delete obj.data[i];
+      }
+    }
+  }
+}
+
+$done({ body: JSON.stringify(obj) });

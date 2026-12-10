@@ -1,36 +1,38 @@
-/* SPDX-License-Identifier: GPL-3.0-only */
-(function () {
-    if ((typeof $response === 'undefined') !== false)
-        throw new Error('Unregistered HTTP source/target declaration');
-    function __rtRunSource($request, $response, $done) {
-        const url = $request.url;
-        if (!$response.body)
-            $done({});
-        let body = $response.body;
-        if (url.includes("/api/alexa/homepage/hub")) {
-            let obj = JSON.parse(body);
-            if (obj?.result) {
-                if (obj?.result?.bottom_tabs?.length > 0) {
-                    obj.result.bottom_tabs = obj.result.bottom_tabs.filter((i) => /(?:chat_list|index|personal)/.test(i?.link));
-                }
-                if (obj?.result?.buffer_bottom_tabs?.length > 0) {
-                    obj.result.buffer_bottom_tabs = obj.result.buffer_bottom_tabs.filter((i) => /(?:chat_list|index|personal)/.test(i?.link));
-                }
-                if (obj?.result?.dy_module?.irregular_banner_dy) {
-                    delete obj.result.dy_module.irregular_banner_dy;
-                }
-                if (obj?.result?.search_bar_hot_query) {
-                    delete obj.result.search_bar_hot_query;
-                }
-                if (obj?.result?.top_skin) {
-                    delete obj.result.top_skin;
-                }
-            }
-            body = JSON.stringify(obj);
-        }
-        else if (url.includes("/comment_result")) {
-            if (/^\s*<!DOCTYPE html>/i.test(body) !== false) {
-                const hideCSS = `
+// 2026-09-26 12:55
+
+const url = $request.url;
+if (!$response.body) $done({});
+let body = $response.body;
+
+if (url.includes("/api/alexa/homepage/hub")) {
+  let obj = JSON.parse(body);
+  // 底部标签栏
+  if (obj?.result) {
+    if (obj?.result?.bottom_tabs?.length > 0) {
+      // 标签栏1
+      obj.result.bottom_tabs = obj.result.bottom_tabs.filter((i) => /(?:chat_list|index|personal)/.test(i?.link));
+    }
+    if (obj?.result?.buffer_bottom_tabs?.length > 0) {
+      // 标签栏2
+      obj.result.buffer_bottom_tabs = obj.result.buffer_bottom_tabs.filter((i) => /(?:chat_list|index|personal)/.test(i?.link));
+    }
+    if (obj?.result?.dy_module?.irregular_banner_dy) {
+      delete obj.result.dy_module.irregular_banner_dy; // 首页 顶部banner
+    }
+    // delete obj.result.icon_set; // 顶部图标 多多买菜 现金大转盘
+    if (obj?.result?.search_bar_hot_query) {
+      delete obj.result.search_bar_hot_query; // 搜索框填充词
+    }
+    if (obj?.result?.top_skin) {
+      delete obj.result.top_skin; // 首页 顶部背景图
+    }
+  }
+  body = JSON.stringify(obj);
+} else if (url.includes("/comment_result")) {
+  // 评价页面
+  if (/^\s*<!DOCTYPE html>/i.test(body) !== false) {
+    // 构造我们要注入的 CSS 样式
+    const hideCSS = `
       <style>
         /* 隐藏推荐商品容器 */
         #recommend-wrapper,
@@ -42,15 +44,19 @@
       </style>
     </head>
     `;
-                body = body.replace("</head>", hideCSS);
-                if (body.includes('"has_more":true')) {
-                    body = body.replace('"has_more":true', '"has_more":false');
-                }
-            }
-        }
-        else if (url.includes("/mdkd/package")) {
-            if (/^\s*<!DOCTYPE html>/i.test(body) !== false) {
-                const hideCSS = `
+
+    // 将样式代码注入到 HTML 的 </head> 标签之前
+    body = body.replace("</head>", hideCSS);
+    // 数据层面声明"没有更多了"，阻止翻页时继续请求推荐接口
+    if (body.includes('"has_more":true')) {
+      body = body.replace('"has_more":true', '"has_more":false');
+    }
+  }
+} else if (url.includes("/mdkd/package")) {
+  // 取件页面
+  if (/^\s*<!DOCTYPE html>/i.test(body) !== false) {
+    // 构造我们要注入的 CSS 样式
+    const hideCSS = `
       <style>
         /* 1. 隐藏底部大面积的商品推荐瀑布流 */
         #goods-list-big-container,
@@ -74,97 +80,12 @@
       </style>
     </head>
     `;
-                body = body.replace("</head>", hideCSS);
-            }
-        }
-        else {
-            $done({});
-        }
-        $done({ body });
-    }
-    function __rtBinary(value) {
-        if (ArrayBuffer.isView(value))
-            return true;
-        try {
-            Object.getOwnPropertyDescriptor(ArrayBuffer.prototype, 'byteLength').get.call(value);
-            return true;
-        }
-        catch {
-            return false;
-        }
-    }
-    function __rtBytes(value) {
-        let length;
-        try {
-            length = Object.getOwnPropertyDescriptor(ArrayBuffer.prototype, 'byteLength').get.call(value);
-        }
-        catch { }
-        if (length !== undefined)
-            return new Uint8Array(value, 0, length);
-        if (ArrayBuffer.isView(value)) {
-            const proto = Object.getPrototypeOf(Uint8Array.prototype);
-            const typed = Object.getOwnPropertyDescriptor(proto, Symbol.toStringTag).get.call(value) !== undefined;
-            const get = name => Object.getOwnPropertyDescriptor(typed ? proto : DataView.prototype, name).get.call(value);
-            return new Uint8Array(get('buffer'), get('byteOffset'), get('byteLength'));
-        }
-        throw new TypeError('Converter API: binary body requires BufferSource');
-    }
-    function __rtView(value) {
-        if (value === undefined)
-            return undefined;
-        const result = Object.assign({}, value);
-        if (typeof value.body !== 'string') {
-            const data = __rtBinary(value.body) ? value.body : value.bodyBytes;
-            if (__rtBinary(data)) {
-                const body = __rtBytes(data);
-                result.body = body;
-            }
-        }
-        delete result.bodyBytes;
-        return result;
-    }
-    function __rtMapResult(value) {
-        const result = value == null ? {} : Object.assign({}, value);
-        if (__rtBinary(result.body)) {
-            const data = __rtBytes(result.body);
-            result.body = data;
-        }
-        return result;
-    }
-    return (function (nativeDone, run) {
-        let attempted = false, nativeFailed = false, nativeError;
-        const done = (value, map) => {
-            if (attempted)
-                return;
-            if (map)
-                value = map(value);
-            attempted = true;
-            try {
-                return nativeDone(value);
-            }
-            catch (error) {
-                nativeFailed = true;
-                nativeError = error;
-                throw error;
-            }
-        };
-        const recover = error => {
-            if (nativeFailed && error === nativeError)
-                throw error;
-            try {
-                if (typeof console !== 'undefined' && typeof console.log === 'function')
-                    console.log('[CONV] HTTP script failed; ' + (attempted ? 'completion already submitted' : 'passing through unchanged'), error);
-            }
-            catch { }
-            if (!attempted)
-                return done({});
-        };
-        try {
-            const result = run(done);
-            return result && typeof result.then === 'function' ? Promise.resolve(result).catch(recover) : result;
-        }
-        catch (error) {
-            return recover(error);
-        }
-    })($done, __rtGuardDone => __rtRunSource.call(globalThis, __rtView(typeof $request === 'undefined' ? undefined : $request), __rtView(typeof $response === 'undefined' ? undefined : $response), value => __rtGuardDone(value, __rtMapResult)));
-})();
+
+    // 将样式代码注入到 HTML 的 </head> 标签之前
+    body = body.replace("</head>", hideCSS);
+  }
+} else {
+  $done({});
+}
+
+$done({ body });

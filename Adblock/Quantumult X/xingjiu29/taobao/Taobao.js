@@ -188,13 +188,47 @@
                 out += alphabet[(word >>> 18) & 63] + alphabet[(word >>> 12) & 63] + (i + 1 < s.length ? alphabet[(word >>> 6) & 63] : '=') + (i + 2 < s.length ? alphabet[word & 63] : '=');
             } return out; }
             return { TextEncoder, TextDecoder, atob, btoa };
-        })((undefined), { TextDecoder: typeof TextDecoder === 'undefined' ? undefined : TextDecoder }), response: typeof $response === 'undefined' ? undefined : $response, done: $done, environment: typeof $environment === 'undefined' ? undefined : $environment, global: globalThis };
+        })((undefined), { TextDecoder: typeof TextDecoder === 'undefined' ? undefined : TextDecoder }), response: typeof $response === 'undefined' ? undefined : $response, done: $done, environment: typeof $environment === 'undefined' ? undefined : $environment, prefs: typeof $prefs === 'undefined' ? undefined : $prefs, global: globalThis };
     const __rtContexts = { "request": { "qx": { "apiPlan": { "target": { "responseStatus": "statusCode", "responseTrailers": null, "scriptStartTime": "absent", "binaryField": "bodyBytes", "store": { "style": "prefs", "read": "valueForKey", "write": "setValueForKey", "remove": "removeValueForKey", "undefinedDeletes": false }, "http": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "notification": { "root": "$notify", "open": "open-url", "media": "media-url", "action": null, "openAction": null, "stringLink": false, "delay": false }, "completion": { "statusEncoding": "line", "synthetic": "flat" }, "argument": "absent" } }, "phase": "request" } }, "response": { "qx": { "apiPlan": { "target": { "responseStatus": "statusCode", "responseTrailers": null, "scriptStartTime": "absent", "binaryField": "bodyBytes", "store": { "style": "prefs", "read": "valueForKey", "write": "setValueForKey", "remove": "removeValueForKey", "undefinedDeletes": false }, "http": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "notification": { "root": "$notify", "open": "open-url", "media": "media-url", "action": null, "openAction": null, "stringLink": false, "delay": false }, "completion": { "statusEncoding": "line", "synthetic": "flat" }, "argument": "absent" } }, "phase": "response" } } }, __rtConfig = __rtContexts[__rtHost.response === undefined ? 'request' : 'response']?.[__rtTarget];
     if (!__rtConfig)
         throw new Error('Unregistered HTTP source/target declaration');
     const __rtRunSource = (0, function (__rtScope) {
         return (function ($response, $request, $done, $argument) {
             (function () {
+                function stripFeedAds(root) {
+                    let removed = 0;
+                    (function walk(o, depth) {
+                        if (!o || typeof o !== "object" || depth > 9)
+                            return;
+                        if (Array.isArray(o)) {
+                            for (let i = o.length - 1; i >= 0; i--) {
+                                const el = o[i];
+                                if (el && typeof el === "object") {
+                                    let txt = "";
+                                    try {
+                                        txt = JSON.stringify(el);
+                                    }
+                                    catch (e) {
+                                        txt = "";
+                                    }
+                                    if (txt && txt.length < 30000) {
+                                        const flat = txt.replace(/\\+/g, "");
+                                        if (/\"isAd\"\s*:\s*true/.test(flat)) {
+                                            o.splice(i, 1);
+                                            removed++;
+                                            continue;
+                                        }
+                                    }
+                                }
+                                walk(el, depth + 1);
+                            }
+                            return;
+                        }
+                        for (const k in o)
+                            walk(o[k], depth + 1);
+                    })(root, 0);
+                    return removed;
+                }
                 const isRequestPhase = typeof $response === "undefined" || !$response;
                 const url = ($request && $request.url) ? $request.url : "";
                 const lowerUrl = url.toLowerCase();
@@ -580,6 +614,7 @@
                     return changed;
                 }
                 function purifyHomeJson(root) {
+                    stripFeedAds(root);
                     let changed = false;
                     const hasNewDetail = rawBody.includes("newdetail.taobao.com");
                     if (root && root.data && root.data.containers && typeof root.data.containers === "object") {
@@ -1725,6 +1760,33 @@
             if (!envelope || typeof envelope !== 'object' || !own(envelope, 'value'))
                 fail('invalid Quantumult X argument payload');
             argument = envelope.value;
+            if (typeof envelope.storeKey === 'string' && envelope.storeKey.startsWith('wayx.arguments.') && host.prefs) {
+                try {
+                    const saved = host.prefs.valueForKey(envelope.storeKey);
+                    if (saved !== undefined && saved !== null) {
+                        const value = JSON.parse(saved);
+                        if (typeof argument === 'string') {
+                            if (typeof value !== 'string')
+                                throw Error('expected a JSON string');
+                            argument = value;
+                        }
+                        else {
+                            if (!value || typeof value !== 'object' || Array.isArray(value))
+                                throw Error('expected a JSON object');
+                            const merged = Object.assign({}, argument);
+                            for (const key of Object.keys(value)) {
+                                if (!own(merged, key) || typeof merged[key] !== typeof value[key])
+                                    throw Error('unknown argument or incompatible type: ' + key);
+                                merged[key] = value[key];
+                            }
+                            argument = merged;
+                        }
+                    }
+                }
+                catch (error) {
+                    console.log('WayX ignored invalid saved arguments for ' + envelope.storeKey + ': ' + error.message);
+                }
+            }
         }
         ;
         const overlay = {

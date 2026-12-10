@@ -17,14 +17,16 @@
 # youtube 短链移除追踪参数
 (?i)(^https:\/\/youtu\.be\/[\w-]+)(?:\?si=\w+) url 302 $1
 # youtube_request_init
+# Quantumult X saved arguments: wayx.arguments.2ebaef1d7c40f2b0 (JSON object); saved values override defaults; remove this key to reset.
 # Disabled: upstream resource unavailable
-# (?i)^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.* url script-request-body https://rucu6.pages.dev/Scripts/youtube/request.js#_rt_argument=%7B%22value%22%3A%7B%22captionLang%22%3A%22zh-Hans%22%7D%7D
+# (?i)^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.* url script-request-body https://rucu6.pages.dev/Scripts/youtube/request.js#_rt_argument=%7B%22value%22%3A%7B%22captionLang%22%3A%22zh-Hans%22%7D%2C%22storeKey%22%3A%22wayx.arguments.2ebaef1d7c40f2b0%22%7D
 # youtube_request_log_event
 # Disabled: upstream resource unavailable
 # (?i)^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event url script-request-body https://rucu6.pages.dev/Scripts/youtube/request.js
 # youtube_response
+# Quantumult X saved arguments: wayx.arguments.c1401646f8c14f46 (JSON object); saved values override defaults; remove this key to reset.
 # Disabled: upstream resource unavailable
-# (?i)^https:\/\/youtubei\.googleapis\.com\/(?:youtubei\/v1\/(?:browse|config|log_event|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch))(\?(.*))?$ url script-response-body https://rucu6.pages.dev/Scripts/youtube/response.js#_rt_argument=%7B%22value%22%3A%7B%22blockImmersive%22%3Afalse%2C%22blockShorts%22%3Afalse%2C%22blockUpload%22%3Afalse%2C%22debug%22%3Afalse%2C%22captionLang%22%3A%22zh-Hans%22%7D%7D
+# (?i)^https:\/\/youtubei\.googleapis\.com\/(?:youtubei\/v1\/(?:browse|config|log_event|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch))(\?(.*))?$ url script-response-body https://rucu6.pages.dev/Scripts/youtube/response.js#_rt_argument=%7B%22value%22%3A%7B%22blockImmersive%22%3Afalse%2C%22blockShorts%22%3Afalse%2C%22blockUpload%22%3Afalse%2C%22debug%22%3Afalse%2C%22captionLang%22%3A%22zh-Hans%22%7D%2C%22storeKey%22%3A%22wayx.arguments.c1401646f8c14f46%22%7D
 
 # [mitm]
 hostname = rr*.googlevideo.com, youtu.be, youtubei.googleapis.com

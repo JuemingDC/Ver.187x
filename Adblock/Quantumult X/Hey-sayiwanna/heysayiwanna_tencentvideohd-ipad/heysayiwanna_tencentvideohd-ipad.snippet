@@ -58,7 +58,8 @@ host, galileotelemetry.tencent.com, direct
 ^http:\/\/119\.29\.29\.98(?::[0-9]+)?\/ url reject
 ^https?:\/\/(?!fairplay\.)[^\/]+\.l\.qq\.com\/ url reject-dict
 # 腾讯视频HD二进制去广告
-^https?:\/\/(?:i\.video\.qq\.com\/|iacc\.qq\.com\/|bypass\.video\.qq\.com\/[^?]*)(?:\?.*)?$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_tencentvideohd-ipad/Txvideoad.ipad.v1.21.js#_rt_argument=%7B%22value%22%3A%7B%22drop_more%22%3Atrue%7D%7D
+# Quantumult X saved arguments: wayx.arguments.a346bf19eaaa8f79 (JSON object); saved values override defaults; remove this key to reset.
+^https?:\/\/(?:i\.video\.qq\.com\/|iacc\.qq\.com\/|bypass\.video\.qq\.com\/[^?]*)(?:\?.*)?$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_tencentvideohd-ipad/Txvideoad.ipad.v1.21.js#_rt_argument=%7B%22value%22%3A%7B%22drop_more%22%3Atrue%7D%2C%22storeKey%22%3A%22wayx.arguments.a346bf19eaaa8f79%22%7D
 
 # [mitm]
 hostname = i.video.qq.com, iacc.qq.com, bypass.video.qq.com, *.l.qq.com, -fairplay.l.qq.com

@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-only; ScriptHub derivative. */
 (function () {
-    const __rtHost = { request: typeof $request === 'undefined' ? undefined : $request, response: typeof $response === 'undefined' ? undefined : $response, done: $done, environment: typeof $environment === 'undefined' ? undefined : $environment, global: globalThis };
+    const __rtHost = { request: typeof $request === 'undefined' ? undefined : $request, response: typeof $response === 'undefined' ? undefined : $response, done: $done, environment: typeof $environment === 'undefined' ? undefined : $environment, prefs: typeof $prefs === 'undefined' ? undefined : $prefs, global: globalThis };
     if ((__rtHost.response === undefined ? 'request' : 'response') !== "response")
         throw new Error('Unregistered HTTP source/target declaration');
     const __rtConfig = { "apiPlan": { "target": { "responseStatus": "statusCode", "responseTrailers": null, "scriptStartTime": "absent", "binaryField": "bodyBytes", "store": { "style": "prefs", "read": "valueForKey", "write": "setValueForKey", "remove": "removeValueForKey", "undefinedDeletes": false }, "http": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "notification": { "root": "$notify", "open": "open-url", "media": "media-url", "action": null, "openAction": null, "stringLink": false, "delay": false }, "completion": { "statusEncoding": "line", "synthetic": "flat" }, "argument": "absent" } }, "argumentSchema": { "kind": "object", "enumValues": {}, "fields": { "tab": "boolean", "useractivity": "boolean" } } };
@@ -589,6 +589,33 @@
             if (!envelope || typeof envelope !== 'object' || !own(envelope, 'value'))
                 fail('invalid Quantumult X argument payload');
             argument = envelope.value;
+            if (typeof envelope.storeKey === 'string' && envelope.storeKey.startsWith('wayx.arguments.') && host.prefs) {
+                try {
+                    const saved = host.prefs.valueForKey(envelope.storeKey);
+                    if (saved !== undefined && saved !== null) {
+                        const value = JSON.parse(saved);
+                        if (typeof argument === 'string') {
+                            if (typeof value !== 'string')
+                                throw Error('expected a JSON string');
+                            argument = value;
+                        }
+                        else {
+                            if (!value || typeof value !== 'object' || Array.isArray(value))
+                                throw Error('expected a JSON object');
+                            const merged = Object.assign({}, argument);
+                            for (const key of Object.keys(value)) {
+                                if (!own(merged, key) || typeof merged[key] !== typeof value[key])
+                                    throw Error('unknown argument or incompatible type: ' + key);
+                                merged[key] = value[key];
+                            }
+                            argument = merged;
+                        }
+                    }
+                }
+                catch (error) {
+                    console.log('WayX ignored invalid saved arguments for ' + envelope.storeKey + ': ' + error.message);
+                }
+            }
         }
         if (config.argumentSchema && true && typeof argument === 'string')
             argument = JSON.parse(argument);

@@ -1,115 +1,33 @@
-/* SPDX-License-Identifier: GPL-3.0-only */
-(function () {
-    if ((typeof $response === 'undefined') !== false)
-        throw new Error('Unregistered HTTP source/target declaration');
-    function __rtRunSource($request, $response, $done) {
-        const url = $request.url;
-        let obj = JSON.parse($response.body);
-        if (url.includes("/lover/productList")) {
-            delete obj.data.topBannerImg;
-            delete obj.data.topBannerIndex;
-            delete obj.data.topBannerLink;
-        }
-        if (url.includes("/friends/closeFriend/home")) {
-            delete obj.data.banner;
-        }
-        if (url.includes("/party/config")) {
-            delete obj.data.newUserTaskConfig;
-            delete obj.data.partyActivityList;
-            delete obj.data.partyBannerIndex;
-            delete obj.data.partyListBanner;
-            delete obj.data.partyTopBanner;
-        }
-        if (url.includes("/post/fetchSearchRecommend")) {
-            if (obj.data && obj.data.list) {
-                obj.data.list = [];
-            }
-        }
-        $done({ body: JSON.stringify(obj) });
+// 2024-07-26 19:09:38
+const url = $request.url;
+let obj = JSON.parse($response.body);
+
+// 删除匹配卡横幅
+if (url.includes("/lover/productList")) {
+    delete obj.data.topBannerImg;
+    delete obj.data.topBannerIndex;
+    delete obj.data.topBannerLink;
+}
+
+// 删除密友横幅
+if (url.includes("/friends/closeFriend/home")) {
+    delete obj.data.banner;
+}
+
+// 删除娱乐页面横幅和悬浮窗配置
+if (url.includes("/party/config")) {
+    delete obj.data.newUserTaskConfig; // 新用户任务配置
+    delete obj.data.partyActivityList; // 娱乐页面浮窗
+    delete obj.data.partyBannerIndex; // 娱乐页面横幅
+    delete obj.data.partyListBanner; // 娱乐页面横幅
+    delete obj.data.partyTopBanner; // 娱乐页面横幅
+}
+
+// 删除广场搜索填充词
+if (url.includes("/post/fetchSearchRecommend")) {
+    if (obj.data && obj.data.list) {
+        obj.data.list = [];
     }
-    function __rtBinary(value) {
-        if (ArrayBuffer.isView(value))
-            return true;
-        try {
-            Object.getOwnPropertyDescriptor(ArrayBuffer.prototype, 'byteLength').get.call(value);
-            return true;
-        }
-        catch {
-            return false;
-        }
-    }
-    function __rtBytes(value) {
-        let length;
-        try {
-            length = Object.getOwnPropertyDescriptor(ArrayBuffer.prototype, 'byteLength').get.call(value);
-        }
-        catch { }
-        if (length !== undefined)
-            return new Uint8Array(value, 0, length);
-        if (ArrayBuffer.isView(value)) {
-            const proto = Object.getPrototypeOf(Uint8Array.prototype);
-            const typed = Object.getOwnPropertyDescriptor(proto, Symbol.toStringTag).get.call(value) !== undefined;
-            const get = name => Object.getOwnPropertyDescriptor(typed ? proto : DataView.prototype, name).get.call(value);
-            return new Uint8Array(get('buffer'), get('byteOffset'), get('byteLength'));
-        }
-        throw new TypeError('Converter API: binary body requires BufferSource');
-    }
-    function __rtView(value) {
-        if (value === undefined)
-            return undefined;
-        const result = Object.assign({}, value);
-        if (typeof value.body !== 'string') {
-            const data = __rtBinary(value.body) ? value.body : value.bodyBytes;
-            if (__rtBinary(data)) {
-                const body = __rtBytes(data);
-                result.body = body;
-            }
-        }
-        delete result.bodyBytes;
-        return result;
-    }
-    function __rtMapResult(value) {
-        const result = value == null ? {} : Object.assign({}, value);
-        if (__rtBinary(result.body)) {
-            const data = __rtBytes(result.body);
-            result.body = data;
-        }
-        return result;
-    }
-    return (function (nativeDone, run) {
-        let attempted = false, nativeFailed = false, nativeError;
-        const done = (value, map) => {
-            if (attempted)
-                return;
-            if (map)
-                value = map(value);
-            attempted = true;
-            try {
-                return nativeDone(value);
-            }
-            catch (error) {
-                nativeFailed = true;
-                nativeError = error;
-                throw error;
-            }
-        };
-        const recover = error => {
-            if (nativeFailed && error === nativeError)
-                throw error;
-            try {
-                if (typeof console !== 'undefined' && typeof console.log === 'function')
-                    console.log('[CONV] HTTP script failed; ' + (attempted ? 'completion already submitted' : 'passing through unchanged'), error);
-            }
-            catch { }
-            if (!attempted)
-                return done({});
-        };
-        try {
-            const result = run(done);
-            return result && typeof result.then === 'function' ? Promise.resolve(result).catch(recover) : result;
-        }
-        catch (error) {
-            return recover(error);
-        }
-    })($done, __rtGuardDone => __rtRunSource.call(globalThis, __rtView(typeof $request === 'undefined' ? undefined : $request), __rtView(typeof $response === 'undefined' ? undefined : $response), value => __rtGuardDone(value, __rtMapResult)));
-})();
+}
+
+$done({ body: JSON.stringify(obj) });
