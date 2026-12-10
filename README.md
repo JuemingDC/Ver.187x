@@ -9,7 +9,7 @@ Quantumult X · Surge · BoxJs
 
 | 资源 | 用途 | 条目 |
 | :--- | :--- | ---: |
-| [Adblock](#adblock) | 去广告 | 414 |
+| [Adblock](#adblock) | 去广告 | 415 |
 | [Ruleset](#ruleset) | 分流规则 | 30 |
 | [Module](#module) | 功能模块 | 50 |
 | [Boxjs](#boxjs) | 订阅 | 1 |
@@ -517,6 +517,15 @@ Quantumult X · Surge · BoxJs
 | 资源 | Quantumult X | Surge |
 | :--- | :--- | :--- |
 | Pixiv · 全局增强翻译 | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FQuantumult%2520X%2FTomCatXue%2FPixivEnhanced%2FPixivEnhanced.snippet%2C%20tag%3DPixiv%20%C2%B7%20%E5%85%A8%E5%B1%80%E5%A2%9E%E5%BC%BA%E7%BF%BB%E8%AF%91%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/TomCatXue/PixivEnhanced/PixivEnhanced.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FSurge%2FTomCatXue%2FPixivEnhanced%2FPixivEnhanced.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/TomCatXue/PixivEnhanced/PixivEnhanced.sgmodule) |
+
+</details>
+
+<details>
+<summary><strong>xingjiu29</strong> · 1 项</summary>
+
+| 资源 | Quantumult X | Surge |
+| :--- | :--- | :--- |
+| 淘宝去广告 | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FQuantumult%2520X%2Fxingjiu29%2Ftaobao%2Ftaobao.snippet%2C%20tag%3D%E6%B7%98%E5%AE%9D%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/taobao/taobao.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FSurge%2Fxingjiu29%2Ftaobao%2Ftaobao.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/taobao/taobao.sgmodule) |
 
 </details>
 
