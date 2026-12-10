@@ -1,0 +1,58 @@
+name: Clear existing Actions artifacts
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/clear-existing-artifacts.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - name: Delete existing artifact packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLEANUP_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json, os, time, urllib.request, urllib.error
+          repository = os.environ["GITHUB_REPOSITORY"]
+          tokens = list(dict.fromkeys(filter(None, [os.environ.get("CLEANUP_TOKEN"), os.environ["GH_TOKEN"]])))
+          def request(path, method="GET"):
+              for token in tokens:
+                  for attempt in range(4):
+                      req = urllib.request.Request("https://api.github.com/repos/" + repository + path, method=method,
+                          headers={"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json"})
+                      try:
+                          with urllib.request.urlopen(req, timeout=60) as response:
+                              body = response.read()
+                              return json.loads(body) if body else None
+                      except urllib.error.HTTPError as error:
+                          if error.code == 404 and method == "DELETE":
+                              return None
+                          if error.code in (401, 403):
+                              break
+                          if error.code not in (429, 500, 502, 503, 504) or attempt == 3:
+                              raise
+                          time.sleep(min(30, 2 ** (attempt + 1)))
+              raise RuntimeError("Artifact cleanup authorization or rate limit prevented " + method + " " + path)
+          artifacts = []
+          page = 1
+          while True:
+              batch = request("/actions/artifacts?per_page=100&page=" + str(page))["artifacts"]
+              artifacts.extend(batch)
+              if len(batch) < 100:
+                  break
+              page += 1
+          total = sum(artifact["size_in_bytes"] for artifact in artifacts)
+          print("Deleting", len(artifacts), "existing artifacts,", total, "bytes", flush=True)
+          for index, artifact in enumerate(artifacts, 1):
+              request("/actions/artifacts/" + str(artifact["id"]), "DELETE")
+              if index % 50 == 0:
+                  print("Deleted", index, "of", len(artifacts), flush=True)
+          print("Deleted", len(artifacts), "artifacts totaling", total, "bytes", flush=True)
+          
+          PY
