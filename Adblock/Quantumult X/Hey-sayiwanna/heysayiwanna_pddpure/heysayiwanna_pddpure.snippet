@@ -1,6 +1,6 @@
 # Name: 拼多多去广告与界面极致精简
 # Category: Ver.187x
-# Description: 拼多多去广告与界面精简（Surge 模块 PDDPure v15 的 Quantumult X 版）。v15：去广告设置加了顶部横栏开关（个人中心 → 服务区最后一个「去广告设置」）。
+# Description: 拼多多去广告与界面精简（Surge 模块 PDDPure v16 的 Quantumult X 版）。v16：去广告设置说明改写，补两个长连接 IP（个人中心 → 服务区最后一个「去广告设置」）。
 # Author: Hey-sayiwanna
 # Homepage: https://github.com/Hey-sayiwanna/Surge-Modules
 # Platform: iOS,iPadOS
@@ -41,6 +41,7 @@ ip-cidr, 121.5.84.85/32, reject
 
 # 阻断老用户缓存的裸 IP Titan 私有协议（裸 TCP 连网关网段 80/443 端口，无 SNI 域名，非 HTTP/HTTPS），携带 .com/.net/.cn SNI 的正常 TLS 连接一律豁免放行
 # v9：titan.pinduoduo.com 解析出的腾讯云长连接服务器（拼多多先用加密 HTTPDNS 查到 IP 再直连，域名规则拦不到；逐个 IP，不拦整段）
+# v16：移动宽带（Wi-Fi）下刷新首页又出广告时连的长连接服务器（用户反馈，加上后不再失效；逐个 IP）
 # v9：电信网络下的拼多多接入网关（与 api / meta / m.pinduoduo 同一批机器）
 # v9：联通网络下的拼多多接入网关
 
@@ -79,13 +80,13 @@ host-suffix, pddugc.com, direct
 ^https?:\/\/m\.pinduoduo\.net\/(?:vlayer_tab_popup\.html|mhu_lucky_prefetch\.json) url reject-dict
 ^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:search_hotquery|api\/(?:zaire_biz\/chat\/resource\/get_list_data|caterham\/v\d+\/query\/(?:new_chat_group|personal|my_order_group|order_express_group|order_detail_group|likes)(?:_elder)?|aristotle\/(?:unrated_order_for_unreceived_tab|query_order_list_tabs_element)|engels\/(?:reviews\/require\/append|wait\/receive\/review)|brand-olay\/goods_detail\/bybt_guide|oak\/integration\/render\/banner_popup|goods_detail_lego_pages\/get_config\/banner_popup|buffon\/nasus\/recommend|alexa\/goods\/back_up|phantom\/gbdbpdv\/extra|manufacturer\/cross\/shortcut\/list|tyrion\/arec_list|dunkirk\/liveactivity\/push\/create\/url\/report))(?:\?|$) url reject-dict
 # 拼多多弹窗与红点本地秒空
-{# 一、全屏弹窗层、首页底部悬浮领券条与多多视频红点轮询：请求阶段本地 0ms 秒回（内容与 Surge 版 Map Local 完全一致） #} ^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/api\/(?:growth\/nagato\/app\/index\/gather(?:\?|$)|light\/live_tab\/query\/live_red_dot(?:\?|$)|(?:aquarius|flow)\/hungary\/(?:window\/)?global\/) url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_pddpure/PDDPure.v11.js
+{# 一、全屏弹窗层、首页底部悬浮领券条与多多视频红点轮询：请求阶段本地 0ms 秒回（内容与 Surge 版 Map Local 完全一致） #} ^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/api\/(?:growth\/nagato\/app\/index\/gather(?:\?|$)|light\/live_tab\/query\/live_red_dot(?:\?|$)|(?:aquarius|flow)\/hungary\/(?:window\/)?global\/) url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_pddpure/PDDPure.v13.js
 
 # 拼多多去广告设置
-{# App 内「去广告设置」页面（个人中心 → 去广告设置），本地生成，不经过拼多多服务器 #} ^https?:\/\/(?:m\.pinduoduo\.net|mobile\.yangkeduo\.com)\/pddpure\/ url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_pddpure/PDDPure.v11.js
+{# App 内「去广告设置」页面（个人中心 → 去广告设置），本地生成，不经过拼多多服务器 #} ^https?:\/\/(?:m\.pinduoduo\.net|mobile\.yangkeduo\.com)\/pddpure\/ url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_pddpure/PDDPure.v13.js
 
 # 拼多多核心页面净化
-{# 二、接管拼多多标准版与长辈版首页、底栏/顶栏、个人中心、商品详情与订单页净化 #} ^https?:\/\/(?:(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:api\/(?:alexa\/(?:homepage\/hub(?:\/[a-z0-9_]+)?|cells\/hub\/v\d+)|philo\/personal\/hub(?:\/[a-z0-9_]+)?|oak\/integration\/render|aristotle\/order_list_v\d+|express\/post\/waybill\/red_packet\/goods_list|brand-hermes-special-api\/widget\/getall)|order\/[^?]*|search))(?:\?|$) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_pddpure/PDDPure.v11.js
+{# 二、接管拼多多标准版与长辈版首页、底栏/顶栏、个人中心、商品详情与订单页净化 #} ^https?:\/\/(?:(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:api\/(?:alexa\/(?:homepage\/hub(?:\/[a-z0-9_]+)?|cells\/hub\/v\d+)|philo\/personal\/hub(?:\/[a-z0-9_]+)?|oak\/integration\/render|aristotle\/order_list_v\d+|express\/post\/waybill\/red_packet\/goods_list|brand-hermes-special-api\/widget\/getall)|order\/[^?]*|search))(?:\?|$) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_pddpure/PDDPure.v13.js
 
 # [mitm]
 hostname = api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, m.pinduoduo.net

@@ -1,4 +1,6 @@
-// PDDPure.v11.js — 拼多多去广告与底栏/首页(含长辈版)/个人中心极致精简脚本 (Hey-sayiwanna)
+// PDDPure.v13.js — 拼多多去广告与底栏/首页(含长辈版)/个人中心极致精简脚本 (Hey-sayiwanna)
+// v13：去广告设置去掉「给 AI 的话」和复制按钮，其余同 v12
+// v12：去广告设置底部说明改写：不再收 IP 名单，教大家借助 AI 排查、Fork 后自己增减 IP，附一句可直接复制给 AI 的话，只留仓库地址
 // v11：去广告设置加「顶部横栏」开关（搜索框下面「限时秒杀 · 9块9特卖…」那一排图标，即 icon_set / slide_icon_set / icon_fold_zone，默认不显示）；
 //      「百亿补贴」横栏开关照旧。v9、v10 的「多多买菜」开关没用（买菜只是这排图标里的一个），已撤掉
 // v8：去掉百亿补贴页的三个开关（页面保持原样），惊喜券悬浮挂件和弹窗照旧去掉
@@ -449,7 +451,6 @@
     }
     const D = JSON.stringify(cfg);
     const DF = JSON.stringify(DEFAULTS);
-    const issues = REPO_URL + "/issues";
     const sw = (key, title, desc) => '<div class="row" data-k="' + key + '"><div><span>' + title + '</span><small>' + desc + '</small></div><div class="sw"></div></div>';
     const html = '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>去广告设置</title><style>' +
       ':root{--bg:#f2f2f7;--card:#fff;--fg:#1c1c1e;--sub:#8e8e93;--line:#e5e5ea;--seg:#e3e3e8;--segon:#fff;--acc:#e02e24}' +
@@ -472,7 +473,7 @@
       '<div class="sec">商品页</div><div class="card">' +
       sw("show_ai", "右下角「问一问」按钮", "打开（默认）：显示 AI 助手按钮；关闭：不显示") +
       '</div>' +
-      '<div class="sec">广告又出现了？</div><div class="card"><div class="tip">拼多多的广告有一部分走自己的加密长连接，本模块目前是<b>按 IP 拦截</b>的。如果又出现广告，请配合 AI 查一下没被拦住的加密连接（IP 或域名），写明用的是 Wi-Fi 还是流量、哪家运营商，上报到仓库的 Issues 栏：<br><a href="' + issues + '">' + issues + '</a><br>仓库地址：<a href="' + REPO_URL + '">' + REPO_URL + '</a><br><button type="button" id="copy">复制 Issues 地址</button></div></div>' +
+      '<div class="sec">广告又出现了？</div><div class="card"><div class="tip">目前已知，盲目扩大封锁 IP 可能会导致某些软件的域名出错，因此<b>不再支持添加 IP 名单</b>。若发现拼多多有广告，可以借助 AI 排查没被拦截的加密域名，把仓库 Fork 到自己名下，自己增减 IP。<br><br>仓库地址：<a href="' + REPO_URL + '">' + REPO_URL + '</a></div></div>' +
       '<div class="note">保存后把拼多多从后台划掉重新打开生效。Surge、Loon 都只认这一页的开关，模块 / 插件里不用再设参数。</div>' +
       '<div class="bar"><button type="button" class="reset" id="reset">恢复默认</button><button type="button" class="save" id="save">保存</button></div><div id="toast"></div>' +
       '<script>var S=' + D + ',DF=' + DF + ';' +
@@ -485,8 +486,6 @@
       'document.getElementById("save").onclick=function(){req("/pddpure/save?d="+encodeURIComponent(JSON.stringify(S))+"&t="+Date.now(),function(j){toast(j&&j.ok?"已保存，重开拼多多生效":"保存失败：代理软件没接管这个页面")})};' +
       'var armed=0;document.getElementById("reset").onclick=function(){var b=this;if(!armed){armed=1;b.textContent="再点一次确认";setTimeout(function(){armed=0;b.textContent="恢复默认"},2500);return}' +
       'req("/pddpure/reset?t="+Date.now(),function(j){toast(j&&j.ok?"已恢复默认":"恢复失败：代理软件没接管这个页面");if(j&&j.ok){S=JSON.parse(JSON.stringify(DF));r()}})};' +
-      'document.getElementById("copy").onclick=function(){var u="' + issues + '";function ok(){toast("已复制")}function fb(){var ta=document.createElement("textarea");ta.value=u;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok()}catch(e){toast("复制失败，长按上面的地址复制")}document.body.removeChild(ta)}' +
-      'if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,fb)}else fb()};' +
       '</script></body></html>';
     return reply(200, "text/html; charset=utf-8", html);
   }
