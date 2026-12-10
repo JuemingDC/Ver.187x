@@ -1,10 +1,10 @@
 # Name: 腾讯视频去广告（iPhone 版）
 # Category: Ver.187x
-# Description: Surge 模块 TencentVideoAdBlock v1.22 的 Quantumult X 插件版。v1.22：底栏默认只留首页、会员中心、个人中心，想留哪几个在插件参数「底栏」里选（手机端腾讯视频专用，iPad 腾讯视频 HD 请装 iPad 版）：顶部频道栏不再被强推新剧 / 活动标签，去除开屏广告、前贴 / 中插 / 暂停广告、首页焦点与信息流广告、详情页横幅与双列推荐流广告、个人中心广告与底部「更多功能」。首次启用请先卸载重装一次腾讯视频以清除本地缓存广告。
+# Description: Surge 模块 TencentVideoAdBlock v1.21 的 Quantumult X 插件版（手机端腾讯视频专用，iPad 腾讯视频 HD 请装 iPad 版）：顶部频道栏不再被强推新剧 / 活动标签，去除开屏广告、前贴 / 中插 / 暂停广告、首页焦点与信息流广告、详情页横幅与双列推荐流广告、个人中心广告与底部「更多功能」。底栏全部保留。首次启用请先卸载重装一次腾讯视频以清除本地缓存广告。
 # Author: Hey-sayiwanna
 # Homepage: https://github.com/Hey-sayiwanna/Surge-Modules
 # Platform: iOS
-# Updated: 2026-12-10
+# Updated: 2026-12-07
 # Tags: 去广告
 
 # Source: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideoAdBlock.plugin
@@ -21,15 +21,10 @@ host, disp-qryapi.3g.qq.com, reject
 
 # [rewrite_local]
 # 腾讯视频请求去广告
-# Quantumult X saved arguments: wayx.arguments.d2f72c2a3aa27e5a (JSON object); saved values override defaults; remove this key to reset.
-^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$ url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_tencentvideoadblock/Txvideoad.surge.v1.22.js#_rt_argument=%7B%22value%22%3A%7B%22tabs%22%3A%22%E9%A6%96%E9%A1%B5%2B%E4%BC%9A%E5%91%98%E4%B8%AD%E5%BF%83%2B%E4%B8%AA%E4%BA%BA%E4%B8%AD%E5%BF%83%22%7D%2C%22storeKey%22%3A%22wayx.arguments.d2f72c2a3aa27e5a%22%7D
+^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$ url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_tencentvideoadblock/Txvideoad.surge.v1.21.js
 # 腾讯视频二进制去广告
-# Quantumult X saved arguments: wayx.arguments.d2f72c2a3aa27e5a (JSON object); saved values override defaults; remove this key to reset.
-^https?:\/\/(?:i\.video\.qq\.com\/|iacc\.qq\.com\/|config\.ab\.qq\.com\/tab\/GetTabRemoteConfig)(?:\?.*)?$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_tencentvideoadblock/Txvideoad.surge.v1.22.js#_rt_argument=%7B%22value%22%3A%7B%22tabs%22%3A%22%E9%A6%96%E9%A1%B5%2B%E4%BC%9A%E5%91%98%E4%B8%AD%E5%BF%83%2B%E4%B8%AA%E4%BA%BA%E4%B8%AD%E5%BF%83%22%7D%2C%22storeKey%22%3A%22wayx.arguments.d2f72c2a3aa27e5a%22%7D
-# 腾讯视频底栏灰度开关
-# Quantumult X saved arguments: wayx.arguments.d2f72c2a3aa27e5a (JSON object); saved values override defaults; remove this key to reset.
-^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_tencentvideoadblock/Txvideoad.surge.v1.22.js#_rt_argument=%7B%22value%22%3A%7B%22tabs%22%3A%22%E9%A6%96%E9%A1%B5%2B%E4%BC%9A%E5%91%98%E4%B8%AD%E5%BF%83%2B%E4%B8%AA%E4%BA%BA%E4%B8%AD%E5%BF%83%22%7D%2C%22storeKey%22%3A%22wayx.arguments.d2f72c2a3aa27e5a%22%7D
+^https?:\/\/(?:i\.video\.qq\.com\/|iacc\.qq\.com\/|config\.ab\.qq\.com\/tab\/GetTabRemoteConfig)(?:\?.*)?$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_tencentvideoadblock/Txvideoad.surge.v1.21.js
 
 # [mitm]
-hostname = i.video.qq.com, iacc.qq.com, config.ab.qq.com, rdelivery.qq.com
+hostname = i.video.qq.com, iacc.qq.com, config.ab.qq.com
 
