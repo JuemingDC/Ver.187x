@@ -1029,6 +1029,33 @@
             if (!envelope || typeof envelope !== 'object' || !own(envelope, 'value'))
                 fail('invalid Quantumult X argument payload');
             argument = envelope.value;
+            if (typeof envelope.storeKey === 'string' && envelope.storeKey.startsWith('wayx.arguments.') && host.prefs) {
+                try {
+                    const saved = host.prefs.valueForKey(envelope.storeKey);
+                    if (saved !== undefined && saved !== null) {
+                        const value = JSON.parse(saved);
+                        if (typeof argument === 'string') {
+                            if (typeof value !== 'string')
+                                throw Error('expected a JSON string');
+                            argument = value;
+                        }
+                        else {
+                            if (!value || typeof value !== 'object' || Array.isArray(value))
+                                throw Error('expected a JSON object');
+                            const merged = Object.assign({}, argument);
+                            for (const key of Object.keys(value)) {
+                                if (!own(merged, key) || typeof merged[key] !== typeof value[key])
+                                    throw Error('unknown argument or incompatible type: ' + key);
+                                merged[key] = value[key];
+                            }
+                            argument = merged;
+                        }
+                    }
+                }
+                catch (error) {
+                    console.log('WayX ignored invalid saved arguments for ' + envelope.storeKey + ': ' + error.message);
+                }
+            }
         }
         ;
         const script = Object.assign({}, host.script, { name: "52ywy_web_ads" });

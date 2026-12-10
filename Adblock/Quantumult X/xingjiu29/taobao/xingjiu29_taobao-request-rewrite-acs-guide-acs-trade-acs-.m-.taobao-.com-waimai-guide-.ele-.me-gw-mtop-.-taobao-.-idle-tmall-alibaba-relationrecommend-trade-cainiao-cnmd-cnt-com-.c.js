@@ -359,11 +359,11 @@ function __rtHeaderReplace(n, p, r, f = "") { const w = String(n).toLowerCase();
         __rtHeaders[k] = __rtRegexReplace(__rtHeaders[k], p, f, r); }
 function __rtKey(n) { return Object.keys(__rtHeaders).find(k => k.toLowerCase() === String(n).toLowerCase()); }
 if ((() => {
-    const result = evaluateCondition({ "type": "comparison", "operator": "~=", "left": { "type": "variable", "name": "url" }, "right": { "type": "regex", "pattern": "^https?:\\/\\/(?:(?:acs|guide-acs|trade-acs)\\.m\\.taobao\\.com|waimai-guide\\.ele\\.me)\\/gw\\/", "flags": "", "raw": "/^https?:\\\\/\\\\/(?:(?:acs|guide-acs|trade-acs)\\.m\\.taobao\\.com|waimai-guide\\.ele\\.me)\\\\/gw\\\\//" }, "capture": null }, { url: $request.url, request: $request, response: typeof $response !== "undefined" ? $response : {}, arguments: {} });
+    const result = evaluateCondition({ "type": "comparison", "operator": "~=", "left": { "type": "variable", "name": "url" }, "right": { "type": "regex", "pattern": "^https?:\\/\\/(?:(?:acs|guide-acs|trade-acs)\\.m\\.taobao\\.com|waimai-guide\\.ele\\.me)\\/gw\\/mtop\\.(?:taobao\\.(?!idle)|(?:tmall|alibaba|relationrecommend|trade|cainiao|cnmd|cnt|com\\.cainiao|alsc|guge)\\.)", "flags": "", "raw": "/^https?:\\\\/\\\\/(?:(?:acs|guide-acs|trade-acs)\\.m\\.taobao\\.com|waimai-guide\\.ele\\.me)\\\\/gw\\\\/mtop\\.(?:taobao\\.(?!idle)|(?:tmall|alibaba|relationrecommend|trade|cainiao|cnmd|cnt|com\\.cainiao|alsc|guge)\\.)/" }, "capture": null }, { url: $request.url, request: $request, response: typeof $response !== "undefined" ? $response : {}, arguments: {} });
     Object.assign(__rtCaptures, result.captures);
     return result.matched;
 })()) {
-    __rtDel("available-dictionary");
+    __rtDel("x-zstd");
     $done({ headers: __rtHeaders });
 }
 else {
