@@ -1,11 +1,11 @@
 # Name: adblock
-# Updated: 2026-12-09 18:19:13 UTC
+# Updated: 2026-12-10 02:27:13 UTC
 # Converted by: chance
 # Source Authors: 217heidai, Centralmatrix3, HaGeZi, TG-Twilight, limbopro, privacy-protection-tools
 # Category: Ver.187x
 # Sources: https://raw.githubusercontent.com/217heidai/adblockfilters/main/rules/adblockloon.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Advertising.list ; https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET-Only.Ads.list ; https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/light-onlydomains.txt ; https://raw.githubusercontent.com/limbopro/Adblock4limbo/main/Adblock4limbo_surge.list ; https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/master/anti-ad-surge.txt
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 317160
+# Rules: 317171
 # Managed by: Ver.187x Rule Aggregator
 
 host,adx.op.cp18.ott.cibntv.net,reject
@@ -46178,6 +46178,7 @@ host-suffix,a.vogtgmbh.com,reject
 host-suffix,a.vonage.com,reject
 host-suffix,a.votpusk.ru,reject
 host-suffix,a.vturb.net,reject
+host-suffix,a.vtvdigital.vn,reject
 host-suffix,a.wanrenshe.com,reject
 host-suffix,a.wanzhuang.com,reject
 host-suffix,a.wb.ru,reject
@@ -70519,6 +70520,7 @@ host-suffix,cltr.willhaben.at,reject
 host-suffix,club-img.douyucdn.cn,reject
 host-suffix,club.skilletsrestaurants.com,reject
 host-suffix,cluckergifts.ecwid.com,reject
+host-suffix,clumsy.xhamster.com,reject
 host-suffix,cluster.adultworld.com,reject
 host-suffix,cluster.xhspot.com,reject
 host-suffix,clvelzhz.eandm.bg,reject
@@ -116091,6 +116093,7 @@ host-suffix,media-e.vpptechnologies.com,reject
 host-suffix,media-ext.wanarun.net,reject
 host-suffix,media-f.vpptechnologies.com,reject
 host-suffix,media-stat.mail.ru,reject
+host-suffix,media.3dd93590b7c6e5edeb29da863c9ba3536dec.site,reject
 host-suffix,media.accdn.dev,reject
 host-suffix,media.ad-lps.net,reject
 host-suffix,media.adget.cn,reject
@@ -165108,6 +165111,7 @@ host-suffix,sswmetrics.sabre.com,reject
 host-suffix,sswmetrics.sabresonicweb.com,reject
 host-suffix,sswmetrics.vietnamairlines.com,reject
 host-suffix,sszpuw.tbs.fr,reject
+host-suffix,st-a.vtvdigital.vn,reject
 host-suffix,st-a8.tscubic.com,reject
 host-suffix,st-azkaban.saikoo.ai,reject
 host-suffix,st-eu.dynamicyield.com,reject
@@ -195261,6 +195265,7 @@ host-suffix,2c4nzn0rn8.com,reject
 host-suffix,2c4rrl8pe.de,reject
 host-suffix,2celsius.net,reject
 host-suffix,2ch-d.fun,reject
+host-suffix,2chwnproo94hqbwzyk.cfd,reject
 host-suffix,2cjlj3c15.de,reject
 host-suffix,2cn9g1efo.com,reject
 host-suffix,2cnjuh34jbman.com,reject
@@ -206812,7 +206817,6 @@ host-suffix,attemptspeakerbrim.com,reject
 host-suffix,attemptsstately.com,reject
 host-suffix,attempttensionfrom.com,reject
 host-suffix,attempttipsrye.com,reject
-host-suffix,attendanceoffvow.com,reject
 host-suffix,attendant36.top,reject
 host-suffix,attendantentertainmentmotorway.com,reject
 host-suffix,attendantsgleefulblot.com,reject
@@ -215509,6 +215513,7 @@ host-suffix,carverarist.qpon,reject
 host-suffix,carvolheed.cfd,reject
 host-suffix,carvonecerebra.cfd,reject
 host-suffix,carvyre.com,reject
+host-suffix,carwheelcn.com,reject
 host-suffix,cas.ai,reject
 host-suffix,cas1nozer.fr,reject
 host-suffix,casa-garcia.net,reject
@@ -241842,6 +241847,7 @@ host-suffix,h57vpulpu.com,reject
 host-suffix,h5cloudgame.com,reject
 host-suffix,h5jww.com,reject
 host-suffix,h5lwvwj.top,reject
+host-suffix,h5mq78cmrklcrw8otwzhcj8l9if5tw154nxc.cfd,reject
 host-suffix,h5o61akbx.com,reject
 host-suffix,h5playzone.com,reject
 host-suffix,h5r2dzdwqk.com,reject
@@ -243205,6 +243211,7 @@ host-suffix,hermes-casino.fr,reject
 host-suffix,hermes-project.net,reject
 host-suffix,hermesmax.com,reject
 host-suffix,hermichermicemotion.com,reject
+host-suffix,hermo-zeb.com,reject
 host-suffix,hermosayasociados.com,reject
 host-suffix,hermosillosonora.com,reject
 host-suffix,hernoclothing.com,reject
@@ -243353,6 +243360,7 @@ host-suffix,hfljdidxbksmo.site,reject
 host-suffix,hflpchbqhobkg.website,reject
 host-suffix,hflwgg.xyz,reject
 host-suffix,hflxmfjkugjeh.site,reject
+host-suffix,hfmvibqkmb5lp1.cfd,reject
 host-suffix,hfnfoupaytndf.space,reject
 host-suffix,hfnuqljjnt.com,reject
 host-suffix,hfnxsdjtwyopi.site,reject
@@ -270544,6 +270552,7 @@ host-suffix,olderidentify.com,reject
 host-suffix,olderouncedownstairs.com,reject
 host-suffix,oldersinner.com,reject
 host-suffix,oldestnife.cyou,reject
+host-suffix,oldfashioned-friend.pro,reject
 host-suffix,oldfashionedoffer.com,reject
 host-suffix,oldgladly.com,reject
 host-suffix,oldnessdernly.qpon,reject
@@ -278137,6 +278146,7 @@ host-suffix,proudlyfunkywanderer.com,reject
 host-suffix,proudlytap.com,reject
 host-suffix,proudmango.com,reject
 host-suffix,proudradish.com,reject
+host-suffix,proudspoon.com,reject
 host-suffix,prouse-whatsapp.com,reject
 host-suffix,provalenanalytics.com,reject
 host-suffix,provaultis.com,reject
@@ -293697,6 +293707,7 @@ host-suffix,suetlprawnnyp.space,reject
 host-suffix,suetyslimed.com,reject
 host-suffix,suevicnettie.com,reject
 host-suffix,suezandaqui.rest,reject
+host-suffix,sufae.com,reject
 host-suffix,suffariethenic.com,reject
 host-suffix,suffectbanjos.com,reject
 host-suffix,sufferwalkersilliness.com,reject
@@ -302048,6 +302059,7 @@ host-suffix,unbodyodso.com,reject
 host-suffix,unboltsecole.com,reject
 host-suffix,unbrick.id,reject
 host-suffix,unbrownunflat.com,reject
+host-suffix,unbruteniblike.cyou,reject
 host-suffix,unbulkydewer.qpon,reject
 host-suffix,unbungpalter.click,reject
 host-suffix,unbushvarefrizzy.cfd,reject
@@ -306526,7 +306538,6 @@ host-suffix,vttoxpfayjfzr.online,reject
 host-suffix,vtuvnslsejbg.com,reject
 host-suffix,vtuzzlfmnpxdq.website,reject
 host-suffix,vtv24.pro,reject
-host-suffix,vtvdigital.vn,reject
 host-suffix,vtvnnl.xyz,reject
 host-suffix,vtwqzbrohcgdt.online,reject
 host-suffix,vtwvtmsvpav.com,reject
