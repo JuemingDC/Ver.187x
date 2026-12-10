@@ -195,45 +195,6 @@
     const __rtRunSource = (0, function (__rtScope) {
         return (function ($response, $request, $done, $argument) {
             (function () {
-                function stripFeedAds(root) {
-                    let removed = 0;
-                    const AD_TAG = /bizName:quanzhantui_ad|"isShowAdTag"\s*:\s*"true"|"isAd"\s*:\s*true/;
-                    function isAdItem(el) {
-                        try {
-                            const ext = el.ext || {};
-                            const rcp = String(ext.realtimeClickParam || "");
-                            if (rcp.indexOf("bizName:quanzhantui_ad") >= 0)
-                                return true;
-                            let txt = JSON.stringify(el);
-                            if (txt.length > 60000)
-                                return false;
-                            txt = txt.replace(/\\+/g, "");
-                            return AD_TAG.test(txt);
-                        }
-                        catch (e) {
-                            return false;
-                        }
-                    }
-                    (function walk(o, depth) {
-                        if (!o || typeof o !== "object" || depth > 9)
-                            return;
-                        if (Array.isArray(o)) {
-                            for (let i = o.length - 1; i >= 0; i--) {
-                                const el = o[i];
-                                if (el && typeof el === "object" && isAdItem(el)) {
-                                    o.splice(i, 1);
-                                    removed++;
-                                    continue;
-                                }
-                                walk(el, depth + 1);
-                            }
-                            return;
-                        }
-                        for (const kk in o)
-                            walk(o[kk], depth + 1);
-                    })(root, 0);
-                    return removed;
-                }
                 const isRequestPhase = typeof $response === "undefined" || !$response;
                 const url = ($request && $request.url) ? $request.url : "";
                 const lowerUrl = url.toLowerCase();
@@ -309,6 +270,8 @@
                     "tab_hide_muying",
                     "tab_hide_qiche",
                     "tab_hide_yuanchandi",
+                    "tab_hide_shepin",
+                    "tab_hide_chaowan",
                     "mine_hide_coupon_card",
                 ];
                 function parseArgs() {
@@ -462,6 +425,10 @@
                     if (CFG.tab_hide_qiche && (tid === "pindao_car" || txt === "汽车"))
                         return true;
                     if (CFG.tab_hide_yuanchandi && (tid === "pindao_yuanchandi" || txt === "原产地"))
+                        return true;
+                    if (CFG.tab_hide_shepin && (tid === "pindao_luxury" || txt === "奢品"))
+                        return true;
+                    if (CFG.tab_hide_chaowan && (tid === "pindao_chaowan" || txt === "潮玩"))
                         return true;
                     return false;
                 }
@@ -619,7 +586,6 @@
                     return changed;
                 }
                 function purifyHomeJson(root) {
-                    stripFeedAds(root);
                     let changed = false;
                     const hasNewDetail = rawBody.includes("newdetail.taobao.com");
                     if (root && root.data && root.data.containers && typeof root.data.containers === "object") {

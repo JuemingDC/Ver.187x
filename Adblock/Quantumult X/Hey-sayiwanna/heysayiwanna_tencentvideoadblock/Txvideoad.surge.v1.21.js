@@ -1,55 +1,26 @@
 /*
- * Txvideoad.surge.v1.22.js（v1.22：底栏可选保留哪几个入口，默认「首页+会员中心+个人中心」；参数在 Surge 模块 / Loon 插件里改。
- *   Surge 参数 底栏、Loon 参数 tabs：用 + 连接要保留的入口（首页、短剧、会员中心、好物、个人中心），填「全部」保持原样；
- *   首页和个人中心总会保留，底栏最少 3 个（不够时补会员中心）。v1.21 起删除顶部频道栏里被强推的新剧 / 活动专题标签。）
+ * Txvideoad.surge.v1.21.js（v1.21：删除顶部频道栏里被强推的新剧 / 活动专题标签；其余逻辑与 Txvideoad.surge.js 相同）
  * Upstream logic: TG@ZenMoFiShi (TxvideoAD.snippet / Txvideoad.js, 2026-11-03)
- * Surge adaptation: Surge / Loon ($request.body / $response.body Uint8Array) and Quantumult X (bodyBytes ArrayBuffer).
+ * Surge adaptation: Dual support for Surge ($request.body / $response.body Uint8Array)
+ * and Quantumult X (bodyBytes ArrayBuffer), plus Surge module arguments.
  */
 (() => {
-  // 参数：Surge 是 "底栏=…&更多功能=隐藏" 字符串；Loon 是对象 {tabs: "…"}
   function parseArgs(raw) {
-    const out = {};
-    if (raw && typeof raw === "object") {
-      for (const k of Object.keys(raw)) if (raw[k] != null) out[k] = String(raw[k]);
-    } else if (typeof raw === "string") {
-      for (const part of raw.split("&")) {
-        const eq = part.indexOf("=");
-        if (eq <= 0) continue;
-        try { out[decodeURIComponent(part.slice(0, eq).trim())] = decodeURIComponent(part.slice(eq + 1).trim()); }
-        catch (_) { out[part.slice(0, eq).trim()] = part.slice(eq + 1).trim(); }
-      }
+    const out = { cut_tabs: "0", drop_more: "1" };
+    if (typeof raw !== "string" || !raw) return out;
+    for (const part of raw.split("&")) {
+      const eq = part.indexOf("=");
+      if (eq > 0) out[decodeURIComponent(part.slice(0, eq).trim())] = decodeURIComponent(part.slice(eq + 1).trim());
     }
     return out;
   }
   const ARGS = parseArgs(typeof $argument !== "undefined" ? $argument : "");
-  // 个人中心底部「更多功能」：Surge 参数「更多功能」（隐藏 / 保留），旧参数 drop_more（1 / 0）也认；默认隐藏
-  const MORE = String(ARGS["更多功能"] != null ? ARGS["更多功能"] : ARGS.drop_more != null ? ARGS.drop_more : "");
-  const ENABLE_DROP_MORE = !/^(?:0|false|保留|显示)$/.test(MORE.trim());
+  const ENABLE_CUT_TABS = ARGS.cut_tabs === "1" || ARGS.cut_tabs === "true";
+  const ENABLE_DROP_MORE = ARGS.drop_more !== "0" && ARGS.drop_more !== "false";
 
-  // 底栏：腾讯视频底栏固定顺序 首页(0) 短剧(1) 会员中心(2，接口里叫「会员专区」) 好物(3) 个人中心(4)
-  const TABS = [
-    { key: "main_entrance", names: ["首页"] },
-    { key: "smallvideo_entrance", names: ["短剧"] },
-    { key: "vip_entrance", names: ["会员中心", "会员专区", "会员"] },
-    { key: "goods_entrance", names: ["好物"] },
-    { key: "personal_entrance", names: ["个人中心", "我的"] }
-  ];
-  const KEEP = (() => {
-    let v = ARGS["底栏"] != null ? ARGS["底栏"] : ARGS.tabs;
-    if (v == null || /^\s*$/.test(v) || /[{}]/.test(v)) v = "首页+会员中心+个人中心";  // 没填或占位符没替换：用默认
-    if (/全部/.test(v)) return null;
-    const keep = new Set([0, 4]);  // 首页、个人中心总保留
-    for (const w of v.split(/[+＋,，、\s]+/)) {
-      const i = TABS.findIndex(t => t.names.indexOf(w) >= 0);
-      if (i >= 0) keep.add(i);
-    }
-    if (keep.size < 3) keep.add(2);  // 腾讯视频底栏最少 3 个：只填了首页 + 个人中心时补上会员中心
-    return keep.size === TABS.length ? null : keep;
-  })();
-  const ENABLE_CUT_TABS = KEEP !== null;
-  const TAB_DROP_KEYS = ENABLE_CUT_TABS ? TABS.filter((t, i) => !KEEP.has(i)).map(t => t.key) : [];
-  const TAB_DROP_TITLES = ENABLE_CUT_TABS ? [].concat(...TABS.filter((t, i) => !KEEP.has(i)).map(t => t.names)) : [];
-  const TAB_CUT_WHITELIST = ENABLE_CUT_TABS ? Array.from(KEEP).sort((a, b) => a - b).join(";") : "";
+  const TAB_DROP_KEYS = ENABLE_CUT_TABS ? ["smallvideo_entrance", "goods_entrance"] : [];
+  const TAB_DROP_TITLES = ENABLE_CUT_TABS ? ["短剧", "好物"] : [];
+  const TAB_CUT_WHITELIST = "0;2;4";
   const AD_ANY = ["AdResponseInfo", "InnerAdPromotionEventList", "InnerAdCommonPromotionEventActivityList", "LoadingConfig", "PreloadResourceInfo", "AdFeedInfo"];
   const DROP_MODULES = ENABLE_DROP_MORE ? ["user_center_more_function"] : [];
   const AD_MODULE_IDS = ["outerPaster"];
