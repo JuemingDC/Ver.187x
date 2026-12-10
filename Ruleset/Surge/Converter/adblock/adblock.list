@@ -1,11 +1,11 @@
 # Name: adblock
-# Updated: 2026-12-09 18:19:13 UTC
+# Updated: 2026-12-10 02:27:13 UTC
 # Converted by: chance
 # Source Authors: 217heidai, Centralmatrix3, HaGeZi, TG-Twilight, limbopro, privacy-protection-tools
 # Category: Ver.187x
 # Sources: https://raw.githubusercontent.com/217heidai/adblockfilters/main/rules/adblockloon.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Advertising.list ; https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET-Only.Ads.list ; https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/light-onlydomains.txt ; https://raw.githubusercontent.com/limbopro/Adblock4limbo/main/Adblock4limbo_surge.list ; https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/master/anti-ad-surge.txt
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 317160
+# Rules: 317171
 # Managed by: Ver.187x Rule Aggregator
 
 DOMAIN,adx.op.cp18.ott.cibntv.net
@@ -46178,6 +46178,7 @@ DOMAIN-SUFFIX,a.vogtgmbh.com
 DOMAIN-SUFFIX,a.vonage.com
 DOMAIN-SUFFIX,a.votpusk.ru
 DOMAIN-SUFFIX,a.vturb.net
+DOMAIN-SUFFIX,a.vtvdigital.vn
 DOMAIN-SUFFIX,a.wanrenshe.com
 DOMAIN-SUFFIX,a.wanzhuang.com
 DOMAIN-SUFFIX,a.wb.ru
@@ -70519,6 +70520,7 @@ DOMAIN-SUFFIX,cltr.willhaben.at
 DOMAIN-SUFFIX,club-img.douyucdn.cn
 DOMAIN-SUFFIX,club.skilletsrestaurants.com
 DOMAIN-SUFFIX,cluckergifts.ecwid.com
+DOMAIN-SUFFIX,clumsy.xhamster.com
 DOMAIN-SUFFIX,cluster.adultworld.com
 DOMAIN-SUFFIX,cluster.xhspot.com
 DOMAIN-SUFFIX,clvelzhz.eandm.bg
@@ -116091,6 +116093,7 @@ DOMAIN-SUFFIX,media-e.vpptechnologies.com
 DOMAIN-SUFFIX,media-ext.wanarun.net
 DOMAIN-SUFFIX,media-f.vpptechnologies.com
 DOMAIN-SUFFIX,media-stat.mail.ru
+DOMAIN-SUFFIX,media.3dd93590b7c6e5edeb29da863c9ba3536dec.site
 DOMAIN-SUFFIX,media.accdn.dev
 DOMAIN-SUFFIX,media.ad-lps.net
 DOMAIN-SUFFIX,media.adget.cn
@@ -165108,6 +165111,7 @@ DOMAIN-SUFFIX,sswmetrics.sabre.com
 DOMAIN-SUFFIX,sswmetrics.sabresonicweb.com
 DOMAIN-SUFFIX,sswmetrics.vietnamairlines.com
 DOMAIN-SUFFIX,sszpuw.tbs.fr
+DOMAIN-SUFFIX,st-a.vtvdigital.vn
 DOMAIN-SUFFIX,st-a8.tscubic.com
 DOMAIN-SUFFIX,st-azkaban.saikoo.ai
 DOMAIN-SUFFIX,st-eu.dynamicyield.com
@@ -195261,6 +195265,7 @@ DOMAIN-SUFFIX,2c4nzn0rn8.com
 DOMAIN-SUFFIX,2c4rrl8pe.de
 DOMAIN-SUFFIX,2celsius.net
 DOMAIN-SUFFIX,2ch-d.fun
+DOMAIN-SUFFIX,2chwnproo94hqbwzyk.cfd
 DOMAIN-SUFFIX,2cjlj3c15.de
 DOMAIN-SUFFIX,2cn9g1efo.com
 DOMAIN-SUFFIX,2cnjuh34jbman.com
@@ -206812,7 +206817,6 @@ DOMAIN-SUFFIX,attemptspeakerbrim.com
 DOMAIN-SUFFIX,attemptsstately.com
 DOMAIN-SUFFIX,attempttensionfrom.com
 DOMAIN-SUFFIX,attempttipsrye.com
-DOMAIN-SUFFIX,attendanceoffvow.com
 DOMAIN-SUFFIX,attendant36.top
 DOMAIN-SUFFIX,attendantentertainmentmotorway.com
 DOMAIN-SUFFIX,attendantsgleefulblot.com
@@ -215509,6 +215513,7 @@ DOMAIN-SUFFIX,carverarist.qpon
 DOMAIN-SUFFIX,carvolheed.cfd
 DOMAIN-SUFFIX,carvonecerebra.cfd
 DOMAIN-SUFFIX,carvyre.com
+DOMAIN-SUFFIX,carwheelcn.com
 DOMAIN-SUFFIX,cas.ai
 DOMAIN-SUFFIX,cas1nozer.fr
 DOMAIN-SUFFIX,casa-garcia.net
@@ -241842,6 +241847,7 @@ DOMAIN-SUFFIX,h57vpulpu.com
 DOMAIN-SUFFIX,h5cloudgame.com
 DOMAIN-SUFFIX,h5jww.com
 DOMAIN-SUFFIX,h5lwvwj.top
+DOMAIN-SUFFIX,h5mq78cmrklcrw8otwzhcj8l9if5tw154nxc.cfd
 DOMAIN-SUFFIX,h5o61akbx.com
 DOMAIN-SUFFIX,h5playzone.com
 DOMAIN-SUFFIX,h5r2dzdwqk.com
@@ -243205,6 +243211,7 @@ DOMAIN-SUFFIX,hermes-casino.fr
 DOMAIN-SUFFIX,hermes-project.net
 DOMAIN-SUFFIX,hermesmax.com
 DOMAIN-SUFFIX,hermichermicemotion.com
+DOMAIN-SUFFIX,hermo-zeb.com
 DOMAIN-SUFFIX,hermosayasociados.com
 DOMAIN-SUFFIX,hermosillosonora.com
 DOMAIN-SUFFIX,hernoclothing.com
@@ -243353,6 +243360,7 @@ DOMAIN-SUFFIX,hfljdidxbksmo.site
 DOMAIN-SUFFIX,hflpchbqhobkg.website
 DOMAIN-SUFFIX,hflwgg.xyz
 DOMAIN-SUFFIX,hflxmfjkugjeh.site
+DOMAIN-SUFFIX,hfmvibqkmb5lp1.cfd
 DOMAIN-SUFFIX,hfnfoupaytndf.space
 DOMAIN-SUFFIX,hfnuqljjnt.com
 DOMAIN-SUFFIX,hfnxsdjtwyopi.site
@@ -270544,6 +270552,7 @@ DOMAIN-SUFFIX,olderidentify.com
 DOMAIN-SUFFIX,olderouncedownstairs.com
 DOMAIN-SUFFIX,oldersinner.com
 DOMAIN-SUFFIX,oldestnife.cyou
+DOMAIN-SUFFIX,oldfashioned-friend.pro
 DOMAIN-SUFFIX,oldfashionedoffer.com
 DOMAIN-SUFFIX,oldgladly.com
 DOMAIN-SUFFIX,oldnessdernly.qpon
@@ -278137,6 +278146,7 @@ DOMAIN-SUFFIX,proudlyfunkywanderer.com
 DOMAIN-SUFFIX,proudlytap.com
 DOMAIN-SUFFIX,proudmango.com
 DOMAIN-SUFFIX,proudradish.com
+DOMAIN-SUFFIX,proudspoon.com
 DOMAIN-SUFFIX,prouse-whatsapp.com
 DOMAIN-SUFFIX,provalenanalytics.com
 DOMAIN-SUFFIX,provaultis.com
@@ -293697,6 +293707,7 @@ DOMAIN-SUFFIX,suetlprawnnyp.space
 DOMAIN-SUFFIX,suetyslimed.com
 DOMAIN-SUFFIX,suevicnettie.com
 DOMAIN-SUFFIX,suezandaqui.rest
+DOMAIN-SUFFIX,sufae.com
 DOMAIN-SUFFIX,suffariethenic.com
 DOMAIN-SUFFIX,suffectbanjos.com
 DOMAIN-SUFFIX,sufferwalkersilliness.com
@@ -302048,6 +302059,7 @@ DOMAIN-SUFFIX,unbodyodso.com
 DOMAIN-SUFFIX,unboltsecole.com
 DOMAIN-SUFFIX,unbrick.id
 DOMAIN-SUFFIX,unbrownunflat.com
+DOMAIN-SUFFIX,unbruteniblike.cyou
 DOMAIN-SUFFIX,unbulkydewer.qpon
 DOMAIN-SUFFIX,unbungpalter.click
 DOMAIN-SUFFIX,unbushvarefrizzy.cfd
@@ -306526,7 +306538,6 @@ DOMAIN-SUFFIX,vttoxpfayjfzr.online
 DOMAIN-SUFFIX,vtuvnslsejbg.com
 DOMAIN-SUFFIX,vtuzzlfmnpxdq.website
 DOMAIN-SUFFIX,vtv24.pro
-DOMAIN-SUFFIX,vtvdigital.vn
 DOMAIN-SUFFIX,vtvnnl.xyz
 DOMAIN-SUFFIX,vtwqzbrohcgdt.online
 DOMAIN-SUFFIX,vtwvtmsvpav.com

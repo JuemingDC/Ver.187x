@@ -1,11 +1,11 @@
 # Name: ai
-# Updated: 2026-12-09 18:19:13 UTC
+# Updated: 2026-12-10 02:27:13 UTC
 # Converted by: chance
 # Source Authors: ACL4SSR, Centralmatrix3, MetaCubeX, QuixoticHeart, Sukka, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Claude.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Gemini.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/GlobalMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/OpenAI.list ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-companies.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-dev.json ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/apple-proxy.list ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/microsoft.list ; https://ruleset.skk.moe/List/ip/ai.conf ; https://ruleset.skk.moe/List/ip/stream.conf ; https://ruleset.skk.moe/List/non_ip/ai.conf ; https://ruleset.skk.moe/List/non_ip/stream.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 1085
+# Rules: 1107
 # Managed by: Ver.187x Rule Aggregator
 
 host,anthropic.com.cdn.cloudflare.net,ssid
@@ -293,7 +293,9 @@ ip-cidr,134.138.48.201/32,ssid
 ip-cidr,134.138.48.219/32,ssid
 ip-cidr,134.138.48.220/32,ssid
 ip-cidr,134.138.48.99/32,ssid
+ip-cidr,134.138.49.153/32,ssid
 ip-cidr,134.138.49.186/32,ssid
+ip-cidr,134.138.49.195/32,ssid
 ip-cidr,134.138.49.230/32,ssid
 ip-cidr,134.138.49.233/32,ssid
 ip-cidr,134.138.50.120/31,ssid
@@ -444,6 +446,7 @@ ip-cidr,20.106.75.64/32,ssid
 ip-cidr,20.106.91.70/32,ssid
 ip-cidr,20.106.95.162/32,ssid
 ip-cidr,20.107.200.148/32,ssid
+ip-cidr,20.108.12.222/32,ssid
 ip-cidr,20.11.154.42/32,ssid
 ip-cidr,20.11.208.248/32,ssid
 ip-cidr,20.110.168.101/32,ssid
@@ -456,6 +459,7 @@ ip-cidr,20.113.199.85/32,ssid
 ip-cidr,20.113.202.54/32,ssid
 ip-cidr,20.113.204.227/32,ssid
 ip-cidr,20.113.205.18/32,ssid
+ip-cidr,20.113.206.83/32,ssid
 ip-cidr,20.113.206.86/32,ssid
 ip-cidr,20.113.207.178/32,ssid
 ip-cidr,20.113.209.102/32,ssid
@@ -602,6 +606,7 @@ ip-cidr,20.214.150.207/32,ssid
 ip-cidr,20.214.186.125/32,ssid
 ip-cidr,20.214.204.77/32,ssid
 ip-cidr,20.214.225.136/32,ssid
+ip-cidr,20.214.59.74/32,ssid
 ip-cidr,20.215.184.221/32,ssid
 ip-cidr,20.215.189.48/32,ssid
 ip-cidr,20.215.211.9/32,ssid
@@ -692,6 +697,7 @@ ip-cidr,20.236.64.56/32,ssid
 ip-cidr,20.237.159.17/32,ssid
 ip-cidr,20.237.181.163/32,ssid
 ip-cidr,20.237.207.200/32,ssid
+ip-cidr,20.237.223.82/32,ssid
 ip-cidr,20.240.192.70/32,ssid
 ip-cidr,20.240.247.233/32,ssid
 ip-cidr,20.242.106.26/32,ssid
@@ -744,6 +750,7 @@ ip-cidr,20.59.119.195/32,ssid
 ip-cidr,20.61.69.127/32,ssid
 ip-cidr,20.63.211.30/32,ssid
 ip-cidr,20.63.218.125/32,ssid
+ip-cidr,20.63.57.32/32,ssid
 ip-cidr,20.65.237.43/32,ssid
 ip-cidr,20.66.44.126/32,ssid
 ip-cidr,20.67.98.144/32,ssid
@@ -768,6 +775,7 @@ ip-cidr,20.86.156.204/32,ssid
 ip-cidr,20.89.101.223/32,ssid
 ip-cidr,20.89.130.145/32,ssid
 ip-cidr,20.89.216.20/32,ssid
+ip-cidr,20.89.229.203/32,ssid
 ip-cidr,20.89.236.125/32,ssid
 ip-cidr,20.89.241.218/32,ssid
 ip-cidr,20.89.40.149/32,ssid
@@ -872,11 +880,14 @@ ip-cidr,51.105.39.183/32,ssid
 ip-cidr,51.107.168.125/32,ssid
 ip-cidr,51.107.175.203/32,ssid
 ip-cidr,51.107.225.131/32,ssid
+ip-cidr,51.107.225.155/32,ssid
+ip-cidr,51.107.227.17/32,ssid
 ip-cidr,51.107.238.19/32,ssid
 ip-cidr,51.107.238.43/32,ssid
 ip-cidr,51.11.190.65/32,ssid
 ip-cidr,51.116.210.160/32,ssid
 ip-cidr,51.116.220.101/32,ssid
+ip-cidr,51.116.24.47/32,ssid
 ip-cidr,51.116.3.148/32,ssid
 ip-cidr,51.116.3.174/32,ssid
 ip-cidr,51.116.3.178/32,ssid
@@ -886,6 +897,7 @@ ip-cidr,51.116.82.1/32,ssid
 ip-cidr,51.116.84.241/32,ssid
 ip-cidr,51.116.89.102/32,ssid
 ip-cidr,51.116.89.99/32,ssid
+ip-cidr,51.124.193.231/32,ssid
 ip-cidr,51.4.112.173/32,ssid
 ip-cidr,51.57.168.20/32,ssid
 ip-cidr,51.57.68.153/32,ssid
@@ -901,12 +913,14 @@ ip-cidr,52.143.181.161/32,ssid
 ip-cidr,52.148.5.163/32,ssid
 ip-cidr,52.150.160.195/32,ssid
 ip-cidr,52.150.164.49/32,ssid
+ip-cidr,52.150.192.178/32,ssid
 ip-cidr,52.154.179.138/32,ssid
 ip-cidr,52.157.177.65/32,ssid
 ip-cidr,52.157.77.98/32,ssid
 ip-cidr,52.159.141.180/32,ssid
 ip-cidr,52.161.44.89/32,ssid
 ip-cidr,52.173.106.93/32,ssid
+ip-cidr,52.173.14.148/32,ssid
 ip-cidr,52.173.68.32/32,ssid
 ip-cidr,52.176.127.161/32,ssid
 ip-cidr,52.180.153.90/32,ssid
@@ -929,6 +943,7 @@ ip-cidr,52.234.45.139/32,ssid
 ip-cidr,52.236.51.132/32,ssid
 ip-cidr,52.237.113.253/32,ssid
 ip-cidr,52.238.209.196/32,ssid
+ip-cidr,52.241.5.84/32,ssid
 ip-cidr,52.241.6.99/32,ssid
 ip-cidr,52.243.62.231/32,ssid
 ip-cidr,52.243.63.233/32,ssid
@@ -938,6 +953,7 @@ ip-cidr,52.253.104.78/32,ssid
 ip-cidr,52.253.109.199/32,ssid
 ip-cidr,52.253.109.90/32,ssid
 ip-cidr,52.253.94.230/32,ssid
+ip-cidr,52.255.236.197/32,ssid
 ip-cidr,57.154.22.182/32,ssid
 ip-cidr,57.154.34.112/32,ssid
 ip-cidr,57.154.34.216/32,ssid
@@ -952,7 +968,9 @@ ip-cidr,57.154.67.255/32,ssid
 ip-cidr,57.156.64.73/32,ssid
 ip-cidr,64.236.175.115/32,ssid
 ip-cidr,68.155.152.41/32,ssid
+ip-cidr,68.211.146.249/32,ssid
 ip-cidr,68.221.131.157/32,ssid
+ip-cidr,68.221.142.180/32,ssid
 ip-cidr,68.221.176.216/32,ssid
 ip-cidr,68.221.193.248/32,ssid
 ip-cidr,68.221.200.92/32,ssid
@@ -976,6 +994,7 @@ ip-cidr,72.146.45.116/32,ssid
 ip-cidr,72.146.46.71/32,ssid
 ip-cidr,74.152.48.241/32,ssid
 ip-cidr,74.152.49.125/32,ssid
+ip-cidr,74.152.49.195/32,ssid
 ip-cidr,74.152.64.2/31,ssid
 ip-cidr,74.152.64.218/32,ssid
 ip-cidr,74.152.64.238/32,ssid
@@ -998,6 +1017,7 @@ ip-cidr,74.225.202.57/32,ssid
 ip-cidr,74.225.219.218/32,ssid
 ip-cidr,74.234.73.171/32,ssid
 ip-cidr,74.234.97.129/32,ssid
+ip-cidr,74.235.172.182/32,ssid
 ip-cidr,74.248.120.121/32,ssid
 ip-cidr,74.248.132.250/32,ssid
 ip-cidr,74.248.133.172/32,ssid
@@ -1054,6 +1074,7 @@ ip-cidr,85.211.245.172/32,ssid
 ip-cidr,85.211.245.237/32,ssid
 ip-cidr,85.211.247.42/32,ssid
 ip-cidr,85.211.247.9/32,ssid
+ip-cidr,85.211.248.220/32,ssid
 ip-cidr,9.160.160.178/32,ssid
 ip-cidr,9.160.160.218/32,ssid
 ip-cidr,9.160.161.150/32,ssid
@@ -1085,6 +1106,7 @@ ip-cidr,9.205.250.31/32,ssid
 ip-cidr,9.205.251.250/32,ssid
 ip-cidr,9.205.251.252/32,ssid
 ip-cidr,9.205.27.108/32,ssid
+ip-cidr,9.205.27.214/32,ssid
 ip-cidr,9.205.31.157/32,ssid
 ip-cidr,9.205.31.3/32,ssid
 ip-cidr,9.205.88.233/32,ssid
