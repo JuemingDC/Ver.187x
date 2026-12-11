@@ -1,11 +1,11 @@
 # Name: cn
-# Updated: 2026-12-10 07:38:41 UTC
+# Updated: 2026-12-11 13:54:51 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, DH-Teams, Loyalsoldier, MetaCubeX, QuixoticHeart, Sukka, V2Fly, gaoyifan
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaIP.list ; https://raw.githubusercontent.com/DH-Teams/DH-Geo_AS_IP_CN/main/Geo_AS_IP_CN_All_Surge.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/direct.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/cn.json ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/apple-cn.list ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china6.txt ; https://ruleset.skk.moe/List/non_ip/domestic.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 121226
+# Rules: 121217
 # Managed by: Ver.187x Rule Aggregator
 
 DOMAIN,api.blipsandchitz.me
@@ -28490,6 +28490,7 @@ DOMAIN-SUFFIX,discuz.vip
 DOMAIN-SUFFIX,discuzfans.net
 DOMAIN-SUFFIX,discuzlab.com
 DOMAIN-SUFFIX,disenjn.com
+DOMAIN-SUFFIX,dishang.com
 DOMAIN-SUFFIX,dishen.com
 DOMAIN-SUFFIX,dishuge.com
 DOMAIN-SUFFIX,dishuizhijia.com
@@ -34862,7 +34863,6 @@ DOMAIN-SUFFIX,ftourcn.com
 DOMAIN-SUFFIX,ftp.pet
 DOMAIN-SUFFIX,ftsafe.com
 DOMAIN-SUFFIX,ftsfund.com
-DOMAIN-SUFFIX,ftsup.com
 DOMAIN-SUFFIX,ftswcc.com
 DOMAIN-SUFFIX,fttrs.com
 DOMAIN-SUFFIX,ftuan.com
@@ -39490,7 +39490,6 @@ DOMAIN-SUFFIX,gxasjn.com
 DOMAIN-SUFFIX,gxawjmy.com
 DOMAIN-SUFFIX,gxaxjy.com
 DOMAIN-SUFFIX,gxaxpc.com
-DOMAIN-SUFFIX,gxb.icu
 DOMAIN-SUFFIX,gxb.io
 DOMAIN-SUFFIX,gxbaichen.com
 DOMAIN-SUFFIX,gxbaidu.net
@@ -58434,6 +58433,7 @@ DOMAIN-SUFFIX,laizhoujob.com
 DOMAIN-SUFFIX,laizi.net
 DOMAIN-SUFFIX,lajoson.com
 DOMAIN-SUFFIX,lakala.com
+DOMAIN-SUFFIX,lakecn.com
 DOMAIN-SUFFIX,lalaba.com
 DOMAIN-SUFFIX,lalavision.com
 DOMAIN-SUFFIX,lalawaimai.com
@@ -76335,7 +76335,6 @@ DOMAIN-SUFFIX,rskjx.com
 DOMAIN-SUFFIX,rsl.cc
 DOMAIN-SUFFIX,rslg-china.com
 DOMAIN-SUFFIX,rsmods.cc
-DOMAIN-SUFFIX,rsmods.me
 DOMAIN-SUFFIX,rsmods.net
 DOMAIN-SUFFIX,rsnschina.com
 DOMAIN-SUFFIX,rsplcdcs.com
@@ -79750,7 +79749,6 @@ DOMAIN-SUFFIX,shhyanqing.com
 DOMAIN-SUFFIX,shhyhy.com
 DOMAIN-SUFFIX,shhzcj.com
 DOMAIN-SUFFIX,shi-ming.com
-DOMAIN-SUFFIX,shiabank.com
 DOMAIN-SUFFIX,shianzhixuan.com
 DOMAIN-SUFFIX,shibaili.com
 DOMAIN-SUFFIX,shibangchina.com
@@ -90391,7 +90389,6 @@ DOMAIN-SUFFIX,upnono.com
 DOMAIN-SUFFIX,upowerchain.com
 DOMAIN-SUFFIX,uppershop.hk
 DOMAIN-SUFFIX,upppt.com
-DOMAIN-SUFFIX,upqzfile.com
 DOMAIN-SUFFIX,upqzfilebk.com
 DOMAIN-SUFFIX,uprimer.net
 DOMAIN-SUFFIX,ups001.com
@@ -98689,7 +98686,6 @@ DOMAIN-SUFFIX,xmfev.com
 DOMAIN-SUFFIX,xmfish.com
 DOMAIN-SUFFIX,xmfls.net
 DOMAIN-SUFFIX,xmfunny.com
-DOMAIN-SUFFIX,xmfxgjzx.com
 DOMAIN-SUFFIX,xmgd.com
 DOMAIN-SUFFIX,xmgdjt.net
 DOMAIN-SUFFIX,xmgouemc.com
@@ -102750,7 +102746,6 @@ DOMAIN-SUFFIX,ynzrf.com
 DOMAIN-SUFFIX,ynzs.com
 DOMAIN-SUFFIX,ynztkj.com
 DOMAIN-SUFFIX,ynztrq.com
-DOMAIN-SUFFIX,ynztzh.com
 DOMAIN-SUFFIX,ynzy-tobacco.com
 DOMAIN-SUFFIX,yo4399.com
 DOMAIN-SUFFIX,yoagoa.com
@@ -113490,10 +113485,6 @@ IP-CIDR,14.192.76.0/22,no-resolve
 IP-CIDR,14.196.0.0/15,no-resolve
 IP-CIDR,14.204.0.0/15,no-resolve
 IP-CIDR,14.208.0.0/12,no-resolve
-IP-CIDR,14.226.104.0/21,no-resolve
-IP-CIDR,14.226.168.0/21,no-resolve
-IP-CIDR,14.227.192.0/20,no-resolve
-IP-CIDR,14.227.96.0/20,no-resolve
 IP-CIDR,14.255.16.0/24,no-resolve
 IP-CIDR,14.255.238.0/24,no-resolve
 IP-CIDR,14.255.254.0/24,no-resolve
