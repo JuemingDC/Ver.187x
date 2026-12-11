@@ -1,11 +1,11 @@
 # Name: cn
-# Updated: 2026-12-10 07:38:41 UTC
+# Updated: 2026-12-11 13:54:51 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, DH-Teams, Loyalsoldier, MetaCubeX, QuixoticHeart, Sukka, V2Fly, gaoyifan
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaIP.list ; https://raw.githubusercontent.com/DH-Teams/DH-Geo_AS_IP_CN/main/Geo_AS_IP_CN_All_Surge.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/direct.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/cn.json ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/apple-cn.list ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china6.txt ; https://ruleset.skk.moe/List/non_ip/domestic.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 121226
+# Rules: 121217
 # Managed by: Ver.187x Rule Aggregator
 
 host,api.blipsandchitz.me,direct
@@ -28490,6 +28490,7 @@ host-suffix,discuz.vip,direct
 host-suffix,discuzfans.net,direct
 host-suffix,discuzlab.com,direct
 host-suffix,disenjn.com,direct
+host-suffix,dishang.com,direct
 host-suffix,dishen.com,direct
 host-suffix,dishuge.com,direct
 host-suffix,dishuizhijia.com,direct
@@ -34862,7 +34863,6 @@ host-suffix,ftourcn.com,direct
 host-suffix,ftp.pet,direct
 host-suffix,ftsafe.com,direct
 host-suffix,ftsfund.com,direct
-host-suffix,ftsup.com,direct
 host-suffix,ftswcc.com,direct
 host-suffix,fttrs.com,direct
 host-suffix,ftuan.com,direct
@@ -39490,7 +39490,6 @@ host-suffix,gxasjn.com,direct
 host-suffix,gxawjmy.com,direct
 host-suffix,gxaxjy.com,direct
 host-suffix,gxaxpc.com,direct
-host-suffix,gxb.icu,direct
 host-suffix,gxb.io,direct
 host-suffix,gxbaichen.com,direct
 host-suffix,gxbaidu.net,direct
@@ -58434,6 +58433,7 @@ host-suffix,laizhoujob.com,direct
 host-suffix,laizi.net,direct
 host-suffix,lajoson.com,direct
 host-suffix,lakala.com,direct
+host-suffix,lakecn.com,direct
 host-suffix,lalaba.com,direct
 host-suffix,lalavision.com,direct
 host-suffix,lalawaimai.com,direct
@@ -76335,7 +76335,6 @@ host-suffix,rskjx.com,direct
 host-suffix,rsl.cc,direct
 host-suffix,rslg-china.com,direct
 host-suffix,rsmods.cc,direct
-host-suffix,rsmods.me,direct
 host-suffix,rsmods.net,direct
 host-suffix,rsnschina.com,direct
 host-suffix,rsplcdcs.com,direct
@@ -79750,7 +79749,6 @@ host-suffix,shhyanqing.com,direct
 host-suffix,shhyhy.com,direct
 host-suffix,shhzcj.com,direct
 host-suffix,shi-ming.com,direct
-host-suffix,shiabank.com,direct
 host-suffix,shianzhixuan.com,direct
 host-suffix,shibaili.com,direct
 host-suffix,shibangchina.com,direct
@@ -90391,7 +90389,6 @@ host-suffix,upnono.com,direct
 host-suffix,upowerchain.com,direct
 host-suffix,uppershop.hk,direct
 host-suffix,upppt.com,direct
-host-suffix,upqzfile.com,direct
 host-suffix,upqzfilebk.com,direct
 host-suffix,uprimer.net,direct
 host-suffix,ups001.com,direct
@@ -98689,7 +98686,6 @@ host-suffix,xmfev.com,direct
 host-suffix,xmfish.com,direct
 host-suffix,xmfls.net,direct
 host-suffix,xmfunny.com,direct
-host-suffix,xmfxgjzx.com,direct
 host-suffix,xmgd.com,direct
 host-suffix,xmgdjt.net,direct
 host-suffix,xmgouemc.com,direct
@@ -102750,7 +102746,6 @@ host-suffix,ynzrf.com,direct
 host-suffix,ynzs.com,direct
 host-suffix,ynztkj.com,direct
 host-suffix,ynztrq.com,direct
-host-suffix,ynztzh.com,direct
 host-suffix,ynzy-tobacco.com,direct
 host-suffix,yo4399.com,direct
 host-suffix,yoagoa.com,direct
@@ -113490,10 +113485,6 @@ ip-cidr,14.192.76.0/22,direct
 ip-cidr,14.196.0.0/15,direct
 ip-cidr,14.204.0.0/15,direct
 ip-cidr,14.208.0.0/12,direct
-ip-cidr,14.226.104.0/21,direct
-ip-cidr,14.226.168.0/21,direct
-ip-cidr,14.227.192.0/20,direct
-ip-cidr,14.227.96.0/20,direct
 ip-cidr,14.255.16.0/24,direct
 ip-cidr,14.255.238.0/24,direct
 ip-cidr,14.255.254.0/24,direct
