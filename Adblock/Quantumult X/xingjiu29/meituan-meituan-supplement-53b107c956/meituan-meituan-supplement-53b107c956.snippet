@@ -1,0 +1,25 @@
+# Name: 美团去广告Supplement
+# Category: Ver.187x
+# Description: 移除美团首页「猜你喜欢」瀑布流
+# Author: 杏九
+# Tags: 去广告
+# Icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/62/80/20/62802016-bc1a-c053-2032-b16805d631d6/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-85-220.png/512x512bb.jpg
+
+# Conversion time: 2026-12-12 21:54:01 +08:00
+# Source: https://raw.githubusercontent.com/xingjiu29/Meituan/main/Meituan%20Supplement.plugin
+
+# [filter_local]
+
+# [rewrite_local]
+^https?:\/\/feedguess\.meituan\.com\/ url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/meituan-meituan-supplement-53b107c956/xingjiu29_meituan-meituan-supplement-53b107c956-request-rewrite-feedguess-.meituan-.com.js
+^https?:\/\/feedguess\.meituan\.com\/ url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/meituan-meituan-supplement-53b107c956/request-rewrite-feedguess-.meituan-.com.js
+^https?:\/\/apimobile\.meituan\.com\/ url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/meituan-meituan-supplement-53b107c956/xingjiu29_meituan-meituan-supplement-53b107c956-request-rewrite-apimobile-.meituan-.com.js
+^https?:\/\/apimobile\.meituan\.com\/ url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/meituan-meituan-supplement-53b107c956/request-rewrite-apimobile-.meituan-.com.js
+# 美团首页瀑布流
+^https?:\/\/feedguess\.meituan\.com\/group\/v2\/recommend\/homepage\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/meituan-meituan-supplement-53b107c956/Meituan_Supplement.js
+# 美团首页卡片精简
+^https?:\/\/apimobile\.meituan\.com\/aggroup\/homepage\/(?:display|moduleRefreshV3)(?:\/|\?|$) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/meituan-meituan-supplement-53b107c956/Meituan_Supplement.js
+
+# [mitm]
+hostname = feedguess.meituan.com, apimobile.meituan.com
+
