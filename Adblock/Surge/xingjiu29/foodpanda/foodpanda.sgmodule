@@ -1,0 +1,22 @@
+#!name=foodpanda去广告
+#!category=Ver.187x
+#!desc=移除「美食」页横幅/再次訂購/觀看精選/快閃優惠/人氣品牌/人氣餐廳/最低運費/一人餐/不如試新嘢、「生活百貨」页日常必需品/精選內容 以及搜索页人氣品牌与熱門搜尋
+
+# Author: 杏九
+# Icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8d/55/cc/8d55cc68-daf8-569c-0684-05158e5fb87a/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/512x512bb.jpg
+# Tags: 去广告
+
+# Conversion time: 2026-12-12 19:11:41 +08:00
+# Source: https://raw.githubusercontent.com/xingjiu29/foodpanda/main/foodpanda.plugin
+
+[Rule]
+DOMAIN-SUFFIX,dh-adtech.net,REJECT,extended-matching,pre-matching
+DOMAIN,at-display-as.deliveryhero.io,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,display-cdn.dh-adtech.net,REJECT,extended-matching,pre-matching
+
+[Script]
+xingjiu29_foodpanda_01 = type=http-response,pattern=^https:\/\/[a-z]+\.fd-api\.com\/graphql,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/foodpanda/foodpanda.js,requires-body=true,timeout=30
+
+[MITM]
+hostname = %APPEND% hk.fd-api.com, sg.fd-api.com, static.fd-api.com, global.fd-api.com, localization.fd-api.com, *.fd-api.com
+

@@ -1,4 +1,8 @@
-// JDPure.v18.js — 京东 16.2+ / 京东外卖 界面精简与去广告脚本 (Hey-sayiwanna)
+// JDPure.v20.js — 京东 16.2+ / 京东外卖 界面精简与去广告脚本 (Hey-sayiwanna)
+// v20：订单列表每单下面的「恭喜您获得 x 元京东购物券 · 去领券」「PLUS 京东家政保洁服务免费兑换 · 解锁权益」横条去掉（queryListAsyncInfo 的 guide）；
+//      撤掉 v19 的「去掉首页东东」开关：实测删掉底栏配置里的东东没用，它由京东自己的「我的 → 设置 → 通用 → APP底部AI入口」开关控制，设置页里写了说明
+// v19：订单页顶部「送您 500 元个人补贴金」横幅本地回空（obtainBffGrowingInfo）；首页商品流接口改名 uniformRecommend9c，跟上，「惊喜优惠券」等卡片照旧去掉；
+//      提速省内存：basicConfig（约 750 KB）不再整包解析再生成，只把要改的十来个小段取出来改完原样拼回；其他页的商品流（订单页、商品页下面的推荐）不解析直接放行
 // v18（钱包开关修复）：补齐京东 16.2 新架构三合一钱包楼层（threeInOneFloor_v26 / jdmine_threeInOneFloor_v26）识别与本地楼层缓存关闭；
 //      设置页保存与恢复默认改为 URL 参数 + 请求体双通道（兼容 QX bodyBytes 与 echo-response）并校验读写回显，彻底解决钱包开了关不掉的问题
 // v18（含 Loon 兼容）：新增 Loon 插件（JDPure.plugin）与 Quantumult X 原生兼容：支持 Loon 的对象型 $argument 开关绑定、$loon 平台识别与 $persistentStore.write(null, key) 标准重置删除；Surge 与 Quantumult X 行为不变
@@ -96,7 +100,8 @@ function jdpure() {
       [/^getBubbleInfo$/, '{"code":"0","result":[]}'],
       [/^searchBoxWord$/, '{"code":"0","data":[],"list":[]}'],
       [/^search_recommendRanking$/, '{"code":"0","result":[]}'],
-      [/^cfc_traces$/, '{"result":"请求成功","resultCode":"1"}']
+      [/^cfc_traces$/, '{"result":"请求成功","resultCode":"1"}'],
+      [/^obtainBffGrowingInfo$/, '{"code":0,"data":{"floorList":[]},"success":true,"message":"success"}']
     ];
     for (const [re, b] of LOCAL) if (re.test(lfid)) return echo(200, { "Content-Type": "application/json" }, b);
     return $done({});
@@ -114,6 +119,17 @@ function jdpure() {
   if (fid === "wareBusiness") {
     const cut = cutKey(body, "BottomTipBar");
     return $done(cut === body ? {} : { body: cut });
+  }
+  // v19：basicConfig 约 750 KB，整包解析再生成又慢又占内存（三个大接口同时到时 Surge 容易爆内存），只改要改的那几小段
+  if (fid === "basicConfig") {
+    const out = patchBasicConfig(body);
+    return $done(out === body ? {} : { body: out });
+  }
+  // v19：商品流接口只动首页 / 特价页 / 购物车 / 消息页抽屉，其余（订单页、商品页下面的推荐，常常 200 KB）看一眼就放行，不解析
+  if (/^uniformRecommend/.test(fid) && !/[?&]appid=MessageCenter(?:&|$)/i.test(url)) {
+    const wanted = /^uniformRecommend(?:6|93|9[a-z]?)$/.test(fid) ||
+      (fid === "uniformRecommend" && (body.indexOf("recommend_message_tab") >= 0 || (body.indexOf('"userFlagInfo"') >= 0 && body.indexOf('"isRetry"') >= 0)));
+    if (!wanted) return $done({});
   }
   const H = handlers();
   const handler = (Object.prototype.hasOwnProperty.call(H, fid) && H[fid]) || (/^uniformRecommend/.test(fid) ? recommend : /^hours_feeds_\d+$/.test(fid) ? hoursFeeds : /^queryMessages/.test(fid) ? queryMessages : /^(?:payFinish|getPayFinish)\w*$/.test(fid) ? payFinish : /^(?:dp|dianping)/.test(fid) ? dianping : null);
@@ -224,8 +240,73 @@ function jdpure() {
       qryAppBabelFloors: babelFloors, queryUpgradeMultiTab: babelTabs, welcomeHome,
       payFinish: payFinish, getPayFinish: payFinish, myOrderInfo, deliverLayer, orderTrackBusiness: deliverLayer,
       personinfoBusiness: personinfo, myjdSetBusiness: myjdSet, jdDiscoveryFloorWithList: discovery, videoHb_newCustomerHbLayer: newCustomerHb,
-      hotSearchTerms, queryWechatDomainActivity_jsf: shareBubble, hours_home: hoursHome, hours_feeds_page: hoursFeedsPage, wmHome, getTabHomeInfo: tabHomeInfo, queryFloorDataForColor: floorDataForColor
+      hotSearchTerms, queryWechatDomainActivity_jsf: shareBubble, queryListAsyncInfo: orderListGuide, hours_home: hoursHome, hours_feeds_page: hoursFeedsPage, wmHome, getTabHomeInfo: tabHomeInfo, queryFloorDataForColor: floorDataForColor
     };
+  }
+
+  // v19：从原文里取出 data 下某个模块的那一小段 JSON，改完原样拼回（只用原生的查找，不逐字扫整包）
+  function sectionRange(text, at) {
+    const start = text.indexOf("{", at);
+    if (start < 0) return null;
+    let i = start + 1, depth = 1, inStr = false;
+    for (; i < text.length && depth; i++) {
+      const ch = text.charCodeAt(i);
+      if (inStr) { if (ch === 92) i++; else if (ch === 34) inStr = false; }
+      else if (ch === 34) inStr = true;
+      else if (ch === 123) depth++;
+      else if (ch === 125) depth--;
+    }
+    return depth ? null : [start, i];
+  }
+  function patchBasicConfig(text) {
+    const KEYS = ["JDHttpToolKit", "JDFoundationConfig", "JDReact", "JDCart", "JDSearch", "JDUniformRecommend", "JDMyJd", "JDPersonalTN", "JDMessage", "JDXView", "JDCronet"];
+    // 回包结构是 {"code","msg","version","data":{…},"traceId","configs","metadata":{…}}，metadata 里有同名的模块（存的是实验编号），
+    // 所以只在 data 这一段里找：data 的结尾就是紧跟着的顶层键（traceId / configs / metadata 里最先出现的那个）
+    const ds = text.indexOf('"data":{');
+    if (ds < 0) return wholeBasicConfig(text);
+    let de = -1;
+    for (const tail of ['},"traceId":', '},"configs":{', '},"metadata":{']) {
+      const p = text.indexOf(tail, ds);
+      if (p > ds && (de < 0 || p < de)) de = p + 1;
+    }
+    if (de < 0) return wholeBasicConfig(text);
+    const found = [];
+    for (const k of KEYS) {
+      // 服务器回的是紧凑 JSON，用原生 indexOf 找（比正则、逐字扫都快得多）
+      const needle = '"' + k + '":{';
+      const at = text.indexOf(needle, ds);
+      if (at < 0 || at >= de) continue;
+      // data 里同名对象出现不止一次，分不清哪个是顶层的：退回老办法整包处理，保证结果和以前一样
+      const again = text.indexOf(needle, at + needle.length);
+      if (again >= 0 && again < de) return wholeBasicConfig(text);
+      const r = sectionRange(text, at + needle.length - 1);
+      if (!r || r[1] > de) return wholeBasicConfig(text);
+      let sub;
+      try { sub = JSON.parse(text.slice(r[0], r[1])); } catch (_) { return wholeBasicConfig(text); }
+      found.push({ k, r, sub, before: JSON.stringify(sub) });
+    }
+    if (!found.length) return text;
+    for (let a = 1; a < found.length; a++) for (let b = 0; b < a; b++) {
+      if (found[a].r[0] < found[b].r[1] && found[b].r[0] < found[a].r[1]) return wholeBasicConfig(text); // 段落套在一起，不冒险
+    }
+    const d = {};
+    for (const f of found) d[f.k] = f.sub;
+    basicConfig({ data: d });
+    // 只拼回真改了的段；从后往前拼，前面的位置不受影响
+    found.sort((x, y) => y.r[0] - x.r[0]);
+    let out = text, changed = false;
+    for (const f of found) {
+      const now = JSON.stringify(d[f.k]);
+      if (now === f.before) continue;
+      out = out.slice(0, f.r[0]) + now + out.slice(f.r[1]);
+      changed = true;
+    }
+    return changed ? out : text;
+  }
+  function wholeBasicConfig(text) {
+    let obj;
+    try { obj = JSON.parse(text); } catch (_) { return text; }
+    return obj && typeof obj === "object" && basicConfig(obj) ? JSON.stringify(obj) : text;
   }
 
   function basicConfig(obj) {
@@ -293,7 +374,7 @@ function jdpure() {
       if ("dmTitle" in obj) obj.dmTitle = "";
       return true;
     }
-    const home = fid === "uniformRecommend9", tejia = fid === "uniformRecommend93";
+    const home = /^uniformRecommend9[a-z]?$/.test(fid), tejia = fid === "uniformRecommend93"; // v19：首页接口改名 uniformRecommend9c
     if (!home && !tejia) return false;
     let ch = false;
     // v11：特价页商品流上面那排分类（推荐 / 特价权益 / 数码 / 休闲食品…31 个）整排去掉，只看「推荐」
@@ -558,6 +639,14 @@ function jdpure() {
     return true;
   }
 
+  // v20：订单列表每单下面的引导横条（领购物券、PLUS 权益兑换），按订单号挂在 data.guide 里，整张清空；订单本身和按钮不在这个接口里
+  function orderListGuide(obj) {
+    const d = obj.data;
+    if (!d || typeof d !== "object" || !d.guide || typeof d.guide !== "object" || !Object.keys(d.guide).length) return false;
+    d.guide = {};
+    return true;
+  }
+
   // 秒送页（hours_home）
   function hoursHome(obj) {
     const r = obj.result;
@@ -723,7 +812,7 @@ function jdpure() {
       '.bar button{flex:1;height:46px;border:0;border-radius:12px;font-size:16px;font-weight:600;white-space:nowrap}.save{background:var(--acc);color:#fff}.reset{background:var(--card);color:var(--fg)}' +
       '.note{font-size:12px;color:var(--sub);margin:8px 4px}#toast{position:fixed;left:50%;top:40%;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;display:none}' +
       '</style></head><body><div class="note" id="src"></div><div class="card" id="app"></div>' +
-      '<div class="note">其余去广告功能一直开着。保存后把京东划掉重新打开生效；这里的设置优先于 Surge / Loon 里的参数，点「恢复默认」回到模块或插件参数（Quantumult X 没有模块参数，回到默认）。</div>' +
+      '<div class="note">首页底栏左边的 AI 助手「东东」：在京东「我的 → 设置 → 通用」里关掉「APP底部AI入口」就没了（模块改不了它）。<br>其余去广告功能一直开着。保存后把京东划掉重新打开生效；这里的设置优先于 Surge / Loon 里的参数，点「恢复默认」回到模块或插件参数（Quantumult X 没有模块参数，回到默认）。</div>' +
       '<div class="bar"><button class="reset" id="reset">恢复默认</button><button class="save" id="save">保存</button></div><div id="toast"></div>' +
       '<script>var D=' + data + ';var V={};var CBS={};D.items.forEach(function(it){V[it.k]=D.cur[it.k]?1:0});' +
       'var src=document.getElementById("src");src.textContent=D.saved?"当前用的是这里保存过的设置":(D.qx?"当前用的是默认设置":(D.loon?"当前用的是 Loon 插件参数":"当前用的是 Surge 模块参数"));' +

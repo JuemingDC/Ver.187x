@@ -3473,7 +3473,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             }
             {
                 ;
-                if (own(out, 'h2_trailers') && false && false && false && !synthetic)
+                if (own(out, 'h2_trailers') && false && false && true && !synthetic)
                     out.trailers = out.h2_trailers;
                 for (const key of ['h2_trailers', 'node', 'policy'])
                     delete out[key];

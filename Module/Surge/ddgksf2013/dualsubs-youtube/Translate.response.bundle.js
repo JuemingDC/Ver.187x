@@ -2252,7 +2252,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     const __rtRunSource = (0, function (__rtScope) {
         with (__rtScope) {
             return (function () {
-                console.log("Date: 2026/11/3 15:41:11"), console.log("Version: 1.8.3"), console.log("Translate.response.bundle.js"), console.log("🍿️ DualSubs: 🔣 Universal");
+                console.log("Date: 2026/12/12 17:27:09"), console.log("Version: 1.8.4"), console.log("Translate.response.bundle.js"), console.log("🍿️ DualSubs: 🔣 Universal");
                 const e = (() => { const e = e => e in globalThis; switch (!0) {
                     case e("$task"): return "Quantumult X";
                     case e("$loon"): return "Loon";

@@ -1,0 +1,27 @@
+# Name: 海底捞去广告
+# Category: Ver.187x
+# Description: 移除开屏广告与首页顶部轮播/广告位
+# Author: 杏九
+# Tags: 去广告
+# Icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a9/13/e0/a913e089-473d-275f-7b8c-fb7a886485a3/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg
+
+# Conversion time: 2026-12-12 19:11:43 +08:00
+# Source: https://raw.githubusercontent.com/xingjiu29/Haidilao/main/Haidilao.plugin
+
+# [filter_local]
+
+# [rewrite_local]
+# 海底捞开屏
+^https:\/\/superapp\.kiwa-tech\.com\/app\/screenAds\/v2\/queryValidAds url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/haidilao/Haidilao.js
+# 海底捞广告位
+^https:\/\/superapp\.kiwa-tech\.com\/app\/ads\/selectList url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/haidilao/Haidilao.js
+# 海底捞活动弹窗
+^https:\/\/superapp-public\.kiwa-tech\.com\/activity\/wxapp\/card\/activity\/dialog\/benefit\/v3show url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/haidilao/Haidilao.js
+# 海底捞速成挑战
+^https:\/\/superapp\.kiwa-tech\.com\/activity\/wxapp\/member\/task\/first\/list url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/haidilao/Haidilao.js
+# 海底捞参与活动
+^https:\/\/superapp-public\.kiwa-tech\.com\/activity\/wxapp\/offline\/activity\/list url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/haidilao/Haidilao.js
+
+# [mitm]
+hostname = superapp.kiwa-tech.com, superapp-public.kiwa-tech.com
+
