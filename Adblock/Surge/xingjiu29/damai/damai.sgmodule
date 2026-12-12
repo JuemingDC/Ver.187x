@@ -1,0 +1,34 @@
+#!name=大麦去广告
+#!category=Ver.187x
+#!desc=移除开屏广告、弹窗广告、更新提示、精简首页、精简影院·场馆页、精简我的页、精简搜索页，支持自定义首页
+#!arguments=hide_home_hotitem:true,hide_home_hotshow:true,hide_home_movie_coming:true
+#!arguments-desc=hide_home_hotitem: 首页隐藏「必看演出」 — true/false — 关闭后恢复首页必看演出模块\nhide_home_hotshow: 首页隐藏「热映电影」 — true/false — 关闭后恢复首页热映电影模块\nhide_home_movie_coming: 首页隐藏「待映电影」 — true/false — 关闭后恢复首页待映电影模块
+
+# Author: 杏九
+# Tags: 去广告
+# Icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e8/1e/f7/e81ef7e2-43ad-7771-933d-46b6c4e50d32/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/512x512bb.jpg
+
+# Conversion time: 2026-12-12 19:11:40 +08:00
+# Source: https://raw.githubusercontent.com/xingjiu29/Damai/main/Damai.plugin
+
+[Rule]
+AND,((DOMAIN,acs.m.taobao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,acs.m.taobao.com,extended-matching),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,guide-acs.m.taobao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,guide-acs.m.taobao.com,extended-matching),(PROTOCOL,QUIC)),REJECT
+
+[Header Rewrite]
+http-request ^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/ header-replace Accept-Encoding gzip
+http-request ^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/ header-del available-dictionary
+http-request ^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/ header-del Available-Dictionary
+http-request ^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/ header-del x-zstd
+http-request ^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/ header-del X-Zstd
+
+[Script]
+大麦去广告 = type=http-response,pattern=^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/mtop\.damai\.,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/damai/Damai.js,requires-body=true,timeout=10,argument="{\"hide_home_hotitem\":{{{hide_home_hotitem}}},\"hide_home_hotshow\":{{{hide_home_hotshow}}},\"hide_home_movie_coming\":{{{hide_home_movie_coming}}}}"
+大麦更新提示 = type=http-response,pattern=^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/mtop\.alibaba\.emas\.publish\.update\.get\/,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/damai/Damai.js,requires-body=true,timeout=10,argument="{\"hide_home_hotitem\":{{{hide_home_hotitem}}},\"hide_home_hotshow\":{{{hide_home_hotshow}}},\"hide_home_movie_coming\":{{{hide_home_movie_coming}}}}"
+大麦电影广告 = type=http-response,pattern=^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/mtop\.film\.,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/damai/Damai.js,requires-body=true,timeout=10,argument="{\"hide_home_hotitem\":{{{hide_home_hotitem}}},\"hide_home_hotshow\":{{{hide_home_hotshow}}},\"hide_home_movie_coming\":{{{hide_home_movie_coming}}}}"
+
+[MITM]
+hostname = %APPEND% acs.m.taobao.com, guide-acs.m.taobao.com, *.gds.alibabadns.com
+

@@ -10,11 +10,11 @@
 # Upstream homepage = https://DualSubs.github.io/guide/youtube
 # Upstream icon = https://github.com/DualSubs/YouTube/raw/main/src/assets/icon_rounded.png
 # Upstream category = 🍿️ DualSubs
-# Upstream date = 2026-10-16 01:54:49
-# Upstream version = 1.6.0
+# Upstream date = 2026-12-12 09:30:01
+# Upstream version = 1.6.1
 
 #[rewrite_local]
-^https:\/\/dualsubs\.github\.io\/api\/(?:get|set|delete)(?:\?.*)?$ url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ddgksf2013/dualsubs-youtube/api.js
+^https:\/\/dualsubs\.github\.io\/api\/(?:get|set|delete)(?:\?.*)?$ url script-analyze-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ddgksf2013/dualsubs-youtube/api.js
 ^https?:\/\/([\w-]+)\.googlevideo\.com\/initplayback(\?.*oad=.+)$ url reject-dict
 
 #[Script]

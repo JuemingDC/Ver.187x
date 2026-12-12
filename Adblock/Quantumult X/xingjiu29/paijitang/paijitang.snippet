@@ -1,0 +1,24 @@
+# Name: 拍机堂去广告
+# Category: Ver.187x
+# Description: 移除开屏/弹窗/浮窗/横幅广告
+# Author: 杏九
+# Tags: 去广告
+# Icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/72/39/3d/72393d27-57da-5f9e-81c3-a52b48348502/OPTAppStore-0-0-1x_U007ephone-0-1-0-85-220.png/512x512bb.jpg
+
+# Conversion time: 2026-12-12 19:11:44 +08:00
+# Source: https://raw.githubusercontent.com/xingjiu29/Paijitang/main/Paijitang.plugin
+
+# [filter_local]
+host-suffix, bi-log.aihuishou.com, reject
+
+# [rewrite_local]
+(?i)^https:\/\/(?:sjapi-app|sjapi-h5)\.aihuishou\.com\/opt-content\/ad-content\/new url reject-dict
+(?i)^https:\/\/(?:sjapi-app|sjapi-h5)\.aihuishou\.com\/opt-content\/notice\/content url reject-dict
+(?i)^https:\/\/sjapi-app\.aihuishou\.com\/sj-api\/task-activity\/detail url reject-dict
+(?i)^https:\/\/sjapi-app\.aihuishou\.com\/sj-api\/task-activity\/home url jsonjq-response-body 'del(.data.seller, .data.buyer)'
+(?i)^https:\/\/sjapi-app\.aihuishou\.com\/sj-api\/task-activity\/reward-show-detail url reject-dict
+(?i)^https:\/\/sjapi-app\.aihuishou\.com\/opt-content\/case\/by-appid url reject-dict
+
+# [mitm]
+hostname = sjapi-app.aihuishou.com, sjapi-h5.aihuishou.com
+

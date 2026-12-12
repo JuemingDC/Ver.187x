@@ -1,0 +1,47 @@
+# Name: 飞猪去广告
+# Category: Ver.187x
+# Description: 移除开屏广告、「首页」猜你喜欢、推广位、「我的」页营销位、底部瀑布流、「搜索」页搜索发现与榜单、商品详情页底部为你推荐、精简酒店/机票/火车票/租车/汽车票页
+# Author: 杏九
+# Tags: 去广告
+# Icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/58/6a/b3/586ab382-a1d2-3a9f-5dfb-611199e05415/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg
+
+# Conversion time: 2026-12-12 19:11:41 +08:00
+# Source: https://raw.githubusercontent.com/xingjiu29/Fliggy/main/Fliggy.plugin
+
+# [filter_local]
+host-suffix, h-adashx.ut.fliggy.com, reject
+host-suffix, wgo.mmstat.com, reject
+host-suffix, log.mmstat.com, reject
+host-suffix, s-gm.mmstat.com, reject
+
+# [rewrite_local]
+mtop\.fliggy\.crm\.pageresources url reject-dict
+mtop\.fliggy\.crm\.popresource url reject-dict
+mtop\.fliggy\.crm\.screen\.predict url reject-dict
+mtop\.trip\.my\.recommendcard url reject-dict
+mtop\.fliggy\.tripzoo\.newcrowd\.couponlist url reject-dict
+mtop\.trip\.marketing\.section url reject-dict
+mtop\.trip\.hotel\.bnbguessyoulikev2 url reject-dict
+mtop\.trip\.hotel\.guess\.recommend url reject-dict
+mtop\.trip\.hotel\.homerecommend url reject-dict
+mtop\.trip\.hotel\.hotelhome url reject-dict
+mtop\.trip\.train\.coupon url reject-dict
+mtop\.trip\.train\.queryrecommendroute url reject-dict
+mtop\.fliggy\.recommend\.common\.guess\.tab\.feeds url reject-dict
+mtop\.trip\.tfsug\.home\.topbanner url reject-dict
+mtop\.trip\.traffic\.prefetchresource url reject-dict
+mtop\.trip\.train\.homepage url reject-dict
+mtop\.trip\.tfsug\.sug\.list url reject-dict
+mtop\.trip\.cheap\.flight\.suggest url reject-dict
+mtop\.trip\.train\.searchranklist url reject-dict
+mtop\.trip\.bus\.bushomepage url reject-dict
+mtop\.trip\.tfsug\.home url reject-dict
+mtop\.trip\.traffic\.homepage\.gateway url reject-dict
+mtop\.trip\.ftaxi\.promotion\.cards\.suggest url reject-dict
+mtop\.trip\.hotel\.recommend url reject-dict
+# 飞猪去广告
+^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.(?:fliggy\.crm\.screen\.availablesplashstrategies|trip\.badge\.query|trip\.search\.hotword\.rax|fliggy\.traveldetail\.ultron\.detail\.thirdscreen\.get|fliggy\.ssif\.pattern\.home|fliggy\.guide\.pattern\.route)/[0-9.]+ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/fliggy/Fliggy.js
+
+# [mitm]
+hostname = acs.m.taobao.com
+

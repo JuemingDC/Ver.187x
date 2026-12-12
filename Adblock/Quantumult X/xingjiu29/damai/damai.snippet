@@ -1,0 +1,28 @@
+# Name: 大麦去广告
+# Category: Ver.187x
+# Description: 移除开屏广告、弹窗广告、更新提示、精简首页、精简影院·场馆页、精简我的页、精简搜索页，支持自定义首页
+# Author: 杏九
+# Tags: 去广告
+# Icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e8/1e/f7/e81ef7e2-43ad-7771-933d-46b6c4e50d32/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/512x512bb.jpg
+
+# Conversion time: 2026-12-12 19:11:40 +08:00
+# Source: https://raw.githubusercontent.com/xingjiu29/Damai/main/Damai.plugin
+
+# [filter_local]
+
+# [rewrite_local]
+^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/ url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/damai/xingjiu29_damai-request-rewrite-acs-guide-acs-.m-.taobao-.com-gw.js
+^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/ url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/damai/request-rewrite-acs-guide-acs-.m-.taobao-.com-gw.js
+# 大麦去广告
+# Quantumult X saved arguments: wayx.arguments.8f4c17a95eef3ef7 (JSON object); saved values override defaults; remove this key to reset.
+^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/mtop\.damai\. url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/damai/Damai.js#_rt_argument=%7B%22value%22%3A%7B%22hide_home_hotitem%22%3Atrue%2C%22hide_home_hotshow%22%3Atrue%2C%22hide_home_movie_coming%22%3Atrue%7D%2C%22storeKey%22%3A%22wayx.arguments.8f4c17a95eef3ef7%22%7D
+# 大麦更新提示
+# Quantumult X saved arguments: wayx.arguments.8f4c17a95eef3ef7 (JSON object); saved values override defaults; remove this key to reset.
+^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/mtop\.alibaba\.emas\.publish\.update\.get\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/damai/Damai.js#_rt_argument=%7B%22value%22%3A%7B%22hide_home_hotitem%22%3Atrue%2C%22hide_home_hotshow%22%3Atrue%2C%22hide_home_movie_coming%22%3Atrue%7D%2C%22storeKey%22%3A%22wayx.arguments.8f4c17a95eef3ef7%22%7D
+# 大麦电影广告
+# Quantumult X saved arguments: wayx.arguments.8f4c17a95eef3ef7 (JSON object); saved values override defaults; remove this key to reset.
+^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/mtop\.film\. url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/damai/Damai.js#_rt_argument=%7B%22value%22%3A%7B%22hide_home_hotitem%22%3Atrue%2C%22hide_home_hotshow%22%3Atrue%2C%22hide_home_movie_coming%22%3Atrue%7D%2C%22storeKey%22%3A%22wayx.arguments.8f4c17a95eef3ef7%22%7D
+
+# [mitm]
+hostname = acs.m.taobao.com, guide-acs.m.taobao.com, *.gds.alibabadns.com
+
