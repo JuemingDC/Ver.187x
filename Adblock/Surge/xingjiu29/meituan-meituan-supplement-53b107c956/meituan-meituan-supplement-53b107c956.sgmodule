@@ -1,0 +1,36 @@
+#!name=美团去广告Supplement
+#!category=Ver.187x
+#!desc=移除美团首页「猜你喜欢」瀑布流
+
+# Author: 杏九
+# Tags: 去广告
+# Icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/62/80/20/62802016-bc1a-c053-2032-b16805d631d6/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-85-220.png/512x512bb.jpg
+
+# Conversion time: 2026-12-12 21:54:01 +08:00
+# Source: https://raw.githubusercontent.com/xingjiu29/Meituan/main/Meituan%20Supplement.plugin
+
+[Rule]
+AND,((DOMAIN,feedguess.meituan.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,feedguess.meituan.com,extended-matching),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,apimobile.meituan.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,apimobile.meituan.com,extended-matching),(PROTOCOL,QUIC)),REJECT
+
+[Header Rewrite]
+http-request ^https?:\/\/feedguess\.meituan\.com\/ header-replace Accept-Encoding gzip
+http-request ^https?:\/\/feedguess\.meituan\.com\/ header-del available-dictionary
+http-request ^https?:\/\/feedguess\.meituan\.com\/ header-del Available-Dictionary
+http-request ^https?:\/\/feedguess\.meituan\.com\/ header-del x-zstd
+http-request ^https?:\/\/feedguess\.meituan\.com\/ header-del X-Zstd
+http-request ^https?:\/\/apimobile\.meituan\.com\/ header-replace Accept-Encoding gzip
+http-request ^https?:\/\/apimobile\.meituan\.com\/ header-del available-dictionary
+http-request ^https?:\/\/apimobile\.meituan\.com\/ header-del Available-Dictionary
+http-request ^https?:\/\/apimobile\.meituan\.com\/ header-del x-zstd
+http-request ^https?:\/\/apimobile\.meituan\.com\/ header-del X-Zstd
+
+[Script]
+美团首页瀑布流 = type=http-response,pattern=^https?:\/\/feedguess\.meituan\.com\/group\/v2\/recommend\/homepage\/,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/meituan-meituan-supplement-53b107c956/Meituan_Supplement.js,requires-body=true,timeout=10
+美团首页卡片精简 = type=http-response,pattern=^https?:\/\/apimobile\.meituan\.com\/aggroup\/homepage\/(?:display|moduleRefreshV3)(?:\/|\?|$),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/meituan-meituan-supplement-53b107c956/Meituan_Supplement.js,requires-body=true,timeout=10
+
+[MITM]
+hostname = %APPEND% feedguess.meituan.com, apimobile.meituan.com
+
