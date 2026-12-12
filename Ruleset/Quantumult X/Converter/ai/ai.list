@@ -1,11 +1,11 @@
 # Name: ai
-# Updated: 2026-12-10 02:27:13 UTC
+# Updated: 2026-12-12 05:04:51 UTC
 # Converted by: chance
 # Source Authors: ACL4SSR, Centralmatrix3, MetaCubeX, QuixoticHeart, Sukka, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Claude.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Gemini.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/GlobalMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/OpenAI.list ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-companies.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-dev.json ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/apple-proxy.list ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/microsoft.list ; https://ruleset.skk.moe/List/ip/ai.conf ; https://ruleset.skk.moe/List/ip/stream.conf ; https://ruleset.skk.moe/List/non_ip/ai.conf ; https://ruleset.skk.moe/List/non_ip/stream.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 1107
+# Rules: 1102
 # Managed by: Ver.187x Rule Aggregator
 
 host,anthropic.com.cdn.cloudflare.net,ssid
@@ -14,7 +14,12 @@ host,http-intake.logs.us5.datadoghq.com,ssid
 host,o1158394.ingest.us.sentry.io,ssid
 host,o207216.ingest.us.sentry.io,ssid
 host,o33249.ingest.us.sentry.io,ssid
+host,aicode.clients.google.com,ssid
+host,aicode.clients6.google.com,ssid
+host,alkalicore-pa.clients.google.com,ssid
 host,alkalicore-pa.clients6.google.com,ssid
+host,alkalimakersuite-pa.clients.google.com,ssid
+host,antigravity.static.usercontent.goog,ssid
 host,apple-relay.mask.apple-dns.net,ssid
 host,appsgenaiserver-pa.clients.google.com,ssid
 host,appsgenaiserver-pa.clients6.google.com,ssid
@@ -27,6 +32,7 @@ host,o33249.ingest.sentry.io,ssid
 host,o4504926511693824.ingest.sentry.io,ssid
 host,ppl-ai-file-upload.s3.amazonaws.com,ssid
 host,production-copilot-host-westus.webpubsub.azure.com,ssid
+host,webchannel-alkalimakersuite-pa.clients.google.com,ssid
 host,ai.google.dev,ssid
 host,anthropic-com.ghost.io,ssid
 host,antigravity-pa.googleapis.com,ssid
@@ -58,6 +64,7 @@ host-suffix,aida.googleapis.com,ssid
 host-suffix,aidemos.meta.com,ssid
 host-suffix,aisandbox-pa.googleapis.com,ssid
 host-suffix,aistudio.google.com,ssid
+host-suffix,antigravity.google.com,ssid
 host-suffix,apis.google.com,ssid
 host-suffix,bard.google.com,ssid
 host-suffix,challenges.cloudflare.com,ssid
@@ -432,9 +439,7 @@ ip-cidr,191.232.51.120/32,ssid
 ip-cidr,191.233.251.27/32,ssid
 ip-cidr,191.235.237.21/32,ssid
 ip-cidr,191.235.98.189/32,ssid
-ip-cidr,191.237.250.152/32,ssid
 ip-cidr,191.239.243.128/32,ssid
-ip-cidr,191.239.244.121/32,ssid
 ip-cidr,20.100.176.238/32,ssid
 ip-cidr,20.101.89.121/32,ssid
 ip-cidr,20.102.200.13/32,ssid
@@ -536,14 +541,12 @@ ip-cidr,20.195.188.94/32,ssid
 ip-cidr,20.196.192.29/32,ssid
 ip-cidr,20.196.195.248/32,ssid
 ip-cidr,20.196.210.182/32,ssid
-ip-cidr,20.197.176.39/32,ssid
 ip-cidr,20.197.177.17/32,ssid
 ip-cidr,20.197.179.218/32,ssid
 ip-cidr,20.197.180.156/32,ssid
 ip-cidr,20.197.192.104/32,ssid
 ip-cidr,20.197.198.64/32,ssid
 ip-cidr,20.197.236.1/32,ssid
-ip-cidr,20.197.236.148/32,ssid
 ip-cidr,20.197.26.229/32,ssid
 ip-cidr,20.197.27.170/32,ssid
 ip-cidr,20.197.31.14/32,ssid
@@ -573,7 +576,6 @@ ip-cidr,20.206.109.122/32,ssid
 ip-cidr,20.206.69.234/32,ssid
 ip-cidr,20.206.77.238/32,ssid
 ip-cidr,20.206.90.17/32,ssid
-ip-cidr,20.206.90.96/32,ssid
 ip-cidr,20.207.196.19/32,ssid
 ip-cidr,20.207.197.123/32,ssid
 ip-cidr,20.207.201.240/32,ssid
@@ -650,8 +652,6 @@ ip-cidr,20.225.156.200/32,ssid
 ip-cidr,20.225.60.114/32,ssid
 ip-cidr,20.225.60.147/32,ssid
 ip-cidr,20.225.80.254/32,ssid
-ip-cidr,20.226.102.146/32,ssid
-ip-cidr,20.226.104.46/32,ssid
 ip-cidr,20.226.11.145/32,ssid
 ip-cidr,20.226.124.254/32,ssid
 ip-cidr,20.226.126.241/32,ssid
@@ -662,18 +662,14 @@ ip-cidr,20.226.2.110/32,ssid
 ip-cidr,20.226.20.169/32,ssid
 ip-cidr,20.226.20.90/32,ssid
 ip-cidr,20.226.21.227/32,ssid
-ip-cidr,20.226.25.167/32,ssid
 ip-cidr,20.226.3.47/32,ssid
 ip-cidr,20.226.32.129/32,ssid
 ip-cidr,20.226.36.119/32,ssid
 ip-cidr,20.226.36.140/32,ssid
 ip-cidr,20.226.38.105/32,ssid
-ip-cidr,20.226.40.52/32,ssid
-ip-cidr,20.226.41.247/32,ssid
 ip-cidr,20.226.42.137/32,ssid
 ip-cidr,20.226.43.135/32,ssid
 ip-cidr,20.226.46.7/32,ssid
-ip-cidr,20.226.51.38/32,ssid
 ip-cidr,20.226.52.74/32,ssid
 ip-cidr,20.226.58.166/32,ssid
 ip-cidr,20.226.74.46/32,ssid
@@ -832,7 +828,6 @@ ip-cidr,4.197.155.147/32,ssid
 ip-cidr,4.197.172.116/32,ssid
 ip-cidr,4.197.185.255/32,ssid
 ip-cidr,4.198.120.198/32,ssid
-ip-cidr,4.201.104.14/32,ssid
 ip-cidr,4.201.106.68/32,ssid
 ip-cidr,4.201.106.74/32,ssid
 ip-cidr,4.201.155.22/32,ssid

@@ -1,11 +1,11 @@
 # Name: cn
-# Updated: 2026-12-11 13:54:51 UTC
+# Updated: 2026-12-12 05:04:51 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, DH-Teams, Loyalsoldier, MetaCubeX, QuixoticHeart, Sukka, V2Fly, gaoyifan
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaIP.list ; https://raw.githubusercontent.com/DH-Teams/DH-Geo_AS_IP_CN/main/Geo_AS_IP_CN_All_Surge.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/direct.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/cn.json ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/apple-cn.list ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china6.txt ; https://ruleset.skk.moe/List/non_ip/domestic.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 121217
+# Rules: 121221
 # Managed by: Ver.187x Rule Aggregator
 
 host,api.blipsandchitz.me,direct
@@ -16189,6 +16189,7 @@ host-suffix,bjxyjy.com,direct
 host-suffix,bjxzlou.com,direct
 host-suffix,bjyah.com,direct
 host-suffix,bjyald.com,direct
+host-suffix,bjybzjx.com,direct
 host-suffix,bjyc.online,direct
 host-suffix,bjycwa.com,direct
 host-suffix,bjycxh.com,direct
@@ -16451,6 +16452,7 @@ host-suffix,bluetime.com,direct
 host-suffix,bluetowngroup.com,direct
 host-suffix,bluetrum.com,direct
 host-suffix,bluewhaleremote.com,direct
+host-suffix,blueyeeeee.xyz,direct
 host-suffix,bluezz.net,direct
 host-suffix,blurdev.com,direct
 host-suffix,blw.moe,direct
@@ -85173,6 +85175,7 @@ host-suffix,sztaijier.com,direct
 host-suffix,sztalent.org,direct
 host-suffix,sztanzo.com,direct
 host-suffix,sztara.com,direct
+host-suffix,sztbkj.com,direct
 host-suffix,sztc.com,direct
 host-suffix,sztcg.com,direct
 host-suffix,sztd123.com,direct
@@ -93446,7 +93449,6 @@ host-suffix,wepie.com,direct
 host-suffix,wepieoa.com,direct
 host-suffix,weplayapp.com,direct
 host-suffix,weplaybubble.com,direct
-host-suffix,weplayer.cc,direct
 host-suffix,weplaymore.com,direct
 host-suffix,weplus.com,direct
 host-suffix,weproedu.com,direct
@@ -113817,6 +113819,7 @@ ip-cidr,163.227.40.0/23,direct
 ip-cidr,163.228.0.0/16,direct
 ip-cidr,163.244.246.0/24,direct
 ip-cidr,163.47.4.0/22,direct
+ip-cidr,163.52.246.0/23,direct
 ip-cidr,163.52.28.0/23,direct
 ip-cidr,163.53.0.0/20,direct
 ip-cidr,163.53.128.0/21,direct
@@ -121182,6 +121185,7 @@ ip6-cidr,2a12:49c4:f400::/39,direct
 ip6-cidr,2a12:49c4:f600::/40,direct
 ip6-cidr,2a12:6f40:800::/37,direct
 ip6-cidr,2a12:cb41:1200::/44,direct
+ip6-cidr,2a12:cb41:1300::/44,direct
 ip6-cidr,2a12:cb41:13f0::/44,direct
 ip6-cidr,2a12:dd47:db2c::/48,direct
 ip6-cidr,2a13:1800::/29,direct

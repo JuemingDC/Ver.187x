@@ -1,11 +1,11 @@
 # Name: media
-# Updated: 2026-12-04 09:55:01 UTC
+# Updated: 2026-12-12 05:04:51 UTC
 # Converted by: chance
 # Source Authors: ACL4SSR, Centralmatrix3, DustinWin, MetaCubeX, Sukka, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/GlobalMedia.list ; https://raw.githubusercontent.com/DustinWin/ruleset_geodata/sing-box-ruleset/media.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-companies.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-dev.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-entertainment.json ; https://ruleset.skk.moe/List/ip/stream.conf ; https://ruleset.skk.moe/List/non_ip/stream.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 6066
+# Rules: 6070
 # Managed by: Ver.187x Rule Aggregator
 
 DOMAIN,cdn.globalsigncdn.com.cdn.cloudflare.net
@@ -2530,6 +2530,7 @@ DOMAIN-SUFFIX,freenode.net
 DOMAIN-SUFFIX,freeterabox.com
 DOMAIN-SUFFIX,frontrow.com
 DOMAIN-SUFFIX,frostbite.com
+DOMAIN-SUFFIX,fsdn.com
 DOMAIN-SUFFIX,ftcdn.net
 DOMAIN-SUFFIX,fulloutsourcing.jp
 DOMAIN-SUFFIX,funimation.com
@@ -4789,6 +4790,7 @@ DOMAIN-SUFFIX,serverfault.com
 DOMAIN-SUFFIX,services-exchange.com
 DOMAIN-SUFFIX,serviceshp.com
 DOMAIN-SUFFIX,setka.ru
+DOMAIN-SUFFIX,sf.net
 DOMAIN-SUFFIX,sfdcstatic.com
 DOMAIN-SUFFIX,sferum-dev.ru
 DOMAIN-SUFFIX,sferum.ru
@@ -4984,6 +4986,8 @@ DOMAIN-SUFFIX,sonypicturestelevisiongames.com
 DOMAIN-SUFFIX,soundcloud.cloud
 DOMAIN-SUFFIX,soundcloud.com
 DOMAIN-SUFFIX,sourcecraft.dev
+DOMAIN-SUFFIX,sourceforge.com
+DOMAIN-SUFFIX,sourceforge.net
 DOMAIN-SUFFIX,sourcegraph.com
 DOMAIN-SUFFIX,sourcehut.org
 DOMAIN-SUFFIX,sovec.net

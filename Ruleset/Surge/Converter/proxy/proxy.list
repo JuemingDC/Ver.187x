@@ -1,11 +1,11 @@
 # Name: proxy
-# Updated: 2026-12-11 13:54:51 UTC
+# Updated: 2026-12-12 05:04:51 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, Loyalsoldier, MetaCubeX, Sukka, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Global.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/proxy.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/geolocation-!cn.json ; https://ruleset.skk.moe/List/non_ip/global.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 19718
+# Rules: 19714
 # Managed by: Ver.187x Rule Aggregator
 
 DOMAIN,epc-de-agent-proxy.germanywestcentral.cloudapp.azure.com
@@ -7346,7 +7346,6 @@ DOMAIN-SUFFIX,froth.zone
 DOMAIN-SUFFIX,frprn.com
 DOMAIN-SUFFIX,fruitycams.com
 DOMAIN-SUFFIX,fscked.org
-DOMAIN-SUFFIX,fsdn.com
 DOMAIN-SUFFIX,fse.tv
 DOMAIN-SUFFIX,fsmone.com
 DOMAIN-SUFFIX,fssta.com
@@ -14622,7 +14621,6 @@ DOMAIN-SUFFIX,sexyteenssite.com
 DOMAIN-SUFFIX,sexytuber.com
 DOMAIN-SUFFIX,sexywetpussy.com
 DOMAIN-SUFFIX,sexzy4.com
-DOMAIN-SUFFIX,sf.net
 DOMAIN-SUFFIX,sfileydy.com
 DOMAIN-SUFFIX,sfmcompile.club
 DOMAIN-SUFFIX,sfshibao.com
@@ -15213,8 +15211,6 @@ DOMAIN-SUFFIX,soumo.info
 DOMAIN-SUFFIX,soundofhope.org
 DOMAIN-SUFFIX,soup.io
 DOMAIN-SUFFIX,soupofmedia.com
-DOMAIN-SUFFIX,sourceforge.com
-DOMAIN-SUFFIX,sourceforge.net
 DOMAIN-SUFFIX,sourcewadio.com
 DOMAIN-SUFFIX,sourcingforebay.net
 DOMAIN-SUFFIX,sourcingforebay.tv

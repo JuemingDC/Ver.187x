@@ -7,7 +7,7 @@
 
 # Author: RuCu6[https://github.com/RuCu6]
 # Icon: https://rucu6.pages.dev/Icons/app/webpage.png
-# Updated: 2026-11-28 23:13
+# Updated: 2026-12-11 11:19
 
 # Source: https://rucu6.pages.dev/Plugins/webpage.lpx
 
@@ -93,7 +93,7 @@ ehentai_web_ads = type=http-response,pattern=(?i)^https:\/\/e-hentai\.org\/g\/,s
 hanime_web_ads = type=http-response,pattern=(?i)^https:\/\/hanime1\.me\/(?!(favicon|css|js|cdn-cgi|load)),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/RuCu6/Webpage/hanime.js,requires-body=true
 
 # JavDB //javdb.com
-javdb_web_ads = type=http-response,pattern=(?i)^https:\/\/javdb\.com\/(?!over18\?),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/RuCu6/Webpage/myblockads.js,requires-body=true
+javdb_web_ads = type=http-response,pattern=(?i)^https:\/\/javdb\.com\/(?!over18\?),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/RuCu6/Webpage/response-rewrite-javdb-.com-over18.js,requires-body=true
 
 # MissAV //missav.ai, missav.fans, missav.ws
 missav_web_ads = type=http-response,pattern=(?i)^https:\/\/missav\.(?:ai|fans|ws)\/(?!favicon)(?!(build|fonts|img|js|api|cdn-cgi)\/).,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/RuCu6/Webpage/missav.js,requires-body=true

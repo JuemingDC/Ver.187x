@@ -1,4 +1,5 @@
-// WeiboPure.v23.js — 微博 & 微博轻享版全合一极速去广告、双端屏蔽投票水帖、60年免溢出防刷新与精简脚本 (Hey-sayiwanna)
+// WeiboPure.v24.js — 微博 & 微博轻享版全合一极速去广告、双端屏蔽投票水帖、60年免溢出防刷新与精简脚本 (Hey-sayiwanna)
+// v24：1) 补关点赞奖励弹窗（服务器把奖励开关改成实验分组名如 "g1"，凡推送/点赞/任务奖励类开关一律清空并升至 _wp9 / +9）；2) 修复双端「个性图标」几天后掉回默认图标：补齐 account/login 与冷启动 users/show（仅限本人账号，查看他人主页 0ms 直通）、client/skin 的会员有效态与 mb_expire_time，并将轻享版 open_app 的 4102415999 改为 32 位安全时间戳 2082729599（防 int32 溢出为负数判过期）。
 // v23：点赞、评论后弹出的「完成点赞任务 获得 x 元 · 领取奖励」奖励弹窗不是普通接口下发，是 App 收到推送后自己弹的：在灰度开关里关掉 p_push_layer_reward_enable（推送奖励弹层），并把灰度版本标记 7 改成 8，让 App 下次启动重新拉一次开关；去掉「默认进关注」参数和功能，首页默认进哪页、关注分组都按官方来。
 // v22：修复轻享版 7.2.9 在「极简模式」关闭「首页推荐」后因 allgroups/v2 删掉 homeHot 导致首页空白不加载关注流的问题（保留完整 [homeFeed, homeHot] 交由 open_app 的 vip_lite_index_recommand=0 原生隐藏推荐）；「默认进关注」参数严格限定仅对微博主版生效，不再影响轻享版及轻享版关注默认分组。
 // v21：消息页「动态」里删掉「微博任务」发的「你完成了一项任务，快去领取奖励」这类领红包通知；任务中心（m.weibo.cn 签到页）去掉活动大弹窗、回归红包等弹窗，任务、积分和提现照常。
@@ -45,6 +46,20 @@
         read: (k) => $prefs.valueForKey(k),
         write: (v, k) => (v === "" || v == null ? $prefs.removeValueForKey(k) : $prefs.setValueForKey(String(v), k))
       } : null;
+
+  // 2035-12-31 23:59:59 UTC+8（严格小于 32 位有符号整数上限 2147483647，防止客户端 int32 解析溢出为负数判会员与桌面图标过期）
+  const SAFE_VIP_EXPIRE = 2082729599;
+  const SELF_UID_KEY = "WeiboPure_SelfUid";
+  const readSelfUid = () => {
+    try { return (store && store.read(SELF_UID_KEY)) || ""; } catch (_) { return ""; }
+  };
+  const rememberSelfUid = (uid) => {
+    const s = String(uid || "").trim();
+    if (!/^[1-9]\d{4,}$/.test(s) || !store) return;
+    try {
+      if (store.read(SELF_UID_KEY) !== s) store.write(s, SELF_UID_KEY);
+    } catch (_) {}
+  };
 
   // 1. 参数解析（前置轻量解析，兼容 Surge 字符串参数、Loon 对象参数、QX 本地存储及中英文键名）
   const args = {
@@ -134,7 +149,9 @@
       .replace(baseRe, (_, pfx, val) => pfx + (val.charAt(0) === '"' ? '"false"' : "false"))
       .replace(/("p_sg_pagev2_c82_enable"\s*:\s*)"1"/g, '$1"0"')
       // v23：推送奖励弹层（点赞 / 评论后弹「完成点赞任务 获得 x 元」）。值是实验分组名（如 "g1"），清空即关
-      .replace(/("p_push_layer_reward_enable"\s*:\s*)"[^"]+"/g, '$1""');
+      .replace(/("p_push_layer_reward_enable"\s*:\s*)"[^"]+"/g, '$1""')
+      // v24：点赞 / 推送任务奖励类开关改成下发实验分组名（"g1"、"g2"…），上面只认 true 的规则关不掉，这里不管什么值一律清空
+      .replace(/("(?![^"]*disable)(?:p_(?:feed_)?push_\w*(?:reward|task)\w*|p_feed_(?:attitude_bar_show_reward|content_show_reward_guide)\w*|p_\w*(?:like_?rewards?|rewards?_?like|taskrewards?)\w*)"\s*:\s*)"(?!false")[^"]+"/g, '$1""');
     if (args.block_vote && !args.clean_ai) {
       patched = patched.replace(/("p_feed_ruibin_enable_ai_vote"\s*:\s*)(true|"true"|"True")/g, (_, pfx, val) => pfx + (val.charAt(0) === '"' ? '"false"' : "false"));
     }
@@ -143,7 +160,7 @@
       patched = patched.replace(aiRe, (_, pfx, val) => pfx + (val.charAt(0) === '"' ? '"false"' : "false"));
     }
     if (url.includes("/2/client/get_grayfeature")) {
-      patched = patched.replace(/("ab_version"\s*:\s*)(\d+)/, (_, pfx, num) => pfx + String(Number(num) + 8));
+      patched = patched.replace(/("ab_version"\s*:\s*)(\d+)/, (_, pfx, num) => pfx + String(Number(num) + 9));
     }
     return $done(patched === rawBody ? {} : { body: patched });
   }
@@ -171,18 +188,21 @@
 
   // 识别是否为「微博轻享版（原国际版）」请求（兼顾 URL 参数与 POST 请求头 User-Agent: WeiboOverseas / com.weibo.international）
   let reqUA = "";
+  let reqLogUid = "";
   const reqHeaders = $request && $request.headers;
   if (reqHeaders && typeof reqHeaders === "object") {
     reqUA = reqHeaders["User-Agent"] || reqHeaders["user-agent"] || "";
-    if (!reqUA) {
+    reqLogUid = reqHeaders["X-Log-Uid"] || reqHeaders["x-log-uid"] || "";
+    if (!reqUA || !reqLogUid) {
       for (const hk of Object.keys(reqHeaders)) {
-        if (hk.toLowerCase() === "user-agent") {
-          reqUA = reqHeaders[hk] || "";
-          break;
-        }
+        const lk = hk.toLowerCase();
+        if (!reqUA && lk === "user-agent") reqUA = reqHeaders[hk] || "";
+        else if (!reqLogUid && lk === "x-log-uid") reqLogUid = reqHeaders[hk] || "";
       }
     }
   }
+  reqLogUid = String(reqLogUid || "").trim();
+  if (/^[1-9]\d{4,}$/.test(reqLogUid)) rememberSelfUid(reqLogUid);
   const isIntl =
     url.includes("c=weicoabroad") ||
     url.includes("Weibo_intl") ||
@@ -203,6 +223,17 @@
   // 点赞接口零损耗快速放行：不含任务领金币/红包弹窗字段时 0ms 原样直通，绝不影响点赞落库与动效
   if (url.includes("/2/like/set_like")) {
     if (!/(?:"(?:task|task_info|external_task|t_token|ug_info|ug_task|redpacket|red_packet|hongbao|float_info|incentive_info)"|"金币"|"领现金")/i.test(rawBody)) {
+      return $done({});
+    }
+  }
+
+  // 用户资料接口前置分流：仅在冷启动自检或读取本人账号时进入续期，查看任何他人主页 0ms 原样直通（零 JSON.parse 开销、绝不改他人会员状态）
+  if (url.includes("/2/users/show")) {
+    const mUid = url.match(/[?&]uid=(\d+)/);
+    const qUid = mUid ? mUid[1] : "";
+    const knownSelf = reqLogUid || readSelfUid();
+    const isLaunchSelf = /[?&]get_teenager=1(?:&|$)/.test(url);
+    if (!isLaunchSelf && ((qUid && knownSelf && qUid !== knownSelf) || (!knownSelf && !rawBody.includes('"email"')))) {
       return $done({});
     }
   }
@@ -322,23 +353,41 @@
       return modified === false ? $done({}) : finish();
     }
 
-    // 7. 桌面图标/个性挂件/底栏浅色皮肤解锁与客户端来源推广条清理
+    // 7. 桌面图标/个性挂件/底栏皮肤解锁与客户端来源推广条清理
     if (url.includes("/aj/appicon/")) {
-      if (obj.data && Array.isArray(obj.data.list)) {
-        for (const item of obj.data.list) if (item && item.cardType) item.cardType = 2;
+      if (obj.data && typeof obj.data === "object") {
+        if (Array.isArray(obj.data.list)) {
+          for (const item of obj.data.list) {
+            if (item && typeof item === "object") item.cardType = 2;
+          }
+        }
+        if (Array.isArray(obj.data.expire)) obj.data.expire = [];
       }
       return finish();
     }
     if (url.includes("/aj/iconstyle/")) {
-      if (obj.data && Array.isArray(obj.data.list)) {
-        for (const item of obj.data.list) {
-          if (item && typeof item === "object") item.have = true;
+      if (obj.data && typeof obj.data === "object") {
+        if (Array.isArray(obj.data.list)) {
+          for (const item of obj.data.list) {
+            if (item && typeof item === "object") item.have = true;
+          }
         }
+        if (Array.isArray(obj.data.expire)) obj.data.expire = [];
       }
       return finish();
     }
     if (url.includes("/!/client/light_skin")) {
       if (obj.data && typeof obj.data === "object") obj.data.canUse = 1;
+      return finish();
+    }
+    if (url.includes("/2/client/skin")) {
+      obj.mbtype = 12;
+      obj.mbrank = 7;
+      if (Array.isArray(obj.list)) {
+        for (const s of obj.list) {
+          if (s && typeof s === "object" && "isvip" in s) s.isvip = 0;
+        }
+      }
       return finish();
     }
     if (url.includes("/littleskin/preview")) {
@@ -350,13 +399,32 @@
       return finish();
     }
 
-    // 8. 登录、启动中断配置、全局激活与红点
+    // 8. 登录、本人冷启动资料自检、启动中断配置、全局激活与红点（保活双端个性桌面图标）
+    const applySelfVipUser = (u) => {
+      if (!u || typeof u !== "object") return;
+      Object.assign(u, {
+        mbtype: 12, mbrank: 7, member_type: 1, svip: 1, vvip: 1,
+        mb_expire_time: SAFE_VIP_EXPIRE
+      });
+      del(u, ["icons", "avatargj_id", "avatar_extend_info", "cardid"]);
+    };
     if (url.includes("/2/account/login")) {
-      if (isIntl && obj.user && typeof obj.user === "object") {
-        Object.assign(obj.user, { mbtype: 12, mbrank: 7, member_type: 1, svip: 1, vvip: 1 });
-        del(obj.user, ["icons", "avatargj_id", "avatar_extend_info", "cardid"]);
-      }
+      const loginUid = String(obj.uid || (obj.user && (obj.user.idstr || obj.user.id)) || "");
+      if (loginUid) rememberSelfUid(loginUid);
+      if (obj.user && typeof obj.user === "object") applySelfVipUser(obj.user);
       obj.interceptad_type = "";
+      return finish();
+    }
+    if (url.includes("/2/users/show")) {
+      const objUid = String(obj.idstr || obj.id || "");
+      const knownSelf = reqLogUid || readSelfUid();
+      const isSelf =
+        (objUid && knownSelf && objUid === knownSelf) ||
+        /[?&]get_teenager=1(?:&|$)/.test(url) ||
+        Object.prototype.hasOwnProperty.call(obj, "email");
+      if (!isSelf) return $done({});
+      if (objUid) rememberSelfUid(objUid);
+      applySelfVipUser(obj);
       return finish();
     }
 
@@ -366,6 +434,7 @@
     }
 
     if (url.includes("/2/push/active")) {
+      if (obj.tabbar && Array.isArray(obj.tabbar.uids) && obj.tabbar.uids[0]) rememberSelfUid(obj.tabbar.uids[0]);
       del(obj, [
         "compose_add_guide", "floating_windows_force_show", "interceptad", "interceptad_cardlist",
         "loginconfig", "profile_lotties", "ug_red_paper", "weibo_pic_banner", "pic_viewer_banner",
@@ -394,9 +463,9 @@
       }
       del(obj, ["checkin_popup", "video_redpacket", "task_popup"]);
       del(obj, ["hot_channel", "operate_channel", "force_channel"]);
-      if (typeof obj.abtest_version_number === "number") obj.abtest_version_number += 8;
-      if (typeof obj.abserver_version === "string" && obj.abserver_version && !obj.abserver_version.endsWith("_wp8")) {
-        obj.abserver_version = obj.abserver_version.replace(/_wp\d+$/, "") + "_wp8";
+      if (typeof obj.abtest_version_number === "number") obj.abtest_version_number += 9;
+      if (typeof obj.abserver_version === "string" && obj.abserver_version && !obj.abserver_version.endsWith("_wp9")) {
+        obj.abserver_version = obj.abserver_version.replace(/_wp\d+$/, "") + "_wp9";
       }
       if (args.clean_ai) obj.ai_preload_config = {};
       if (args.clean_message) delete obj.groupscheme;
@@ -1001,6 +1070,7 @@
   return finish();
 
   function handleProfileMe(root) {
+    if (root.mineinfo && root.mineinfo.uid) rememberSelfUid(root.mineinfo.uid);
     delete root.vipHeaderBgImage;
     if (!Array.isArray(root.items)) return;
 
@@ -1162,14 +1232,15 @@
         d.assistant_name = [];
         d.assistant_url = [];
       }
-      if (d.vip_info && typeof d.vip_info === "object") {
-        Object.assign(d.vip_info, {
-          is_intl_vip: 1, is_vip: 1, is_svip: 1, is_at_vip: 1,
-          intl_vip_etime: 4102415999, endtime: 4102415999, svip_etime: 4102415999,
-          intl_vip_ctime: 1704067200, intl_vip_ment: 1,
-          vipicon: { icon: "", scheme: "", days: 3650, text: "", vip_code: 1, level: 7, svip_code: 1, svip_level: 7 }
-        });
-      }
+      const mOpenUid = reqUrl.match(/[?&]user_id=(\d+)/);
+      if (mOpenUid && mOpenUid[1]) rememberSelfUid(mOpenUid[1]);
+      if (!d.vip_info || typeof d.vip_info !== "object") d.vip_info = {};
+      Object.assign(d.vip_info, {
+        is_intl_vip: 1, is_vip: 1, is_svip: 1, is_at_vip: 1,
+        intl_vip_etime: SAFE_VIP_EXPIRE, endtime: SAFE_VIP_EXPIRE, svip_etime: SAFE_VIP_EXPIRE,
+        intl_vip_ctime: 1704067200, intl_vip_ment: 1,
+        vipicon: { icon: "", scheme: "", days: 3285, text: "", vip_code: 1, level: 7, svip_code: 1, svip_level: 7 }
+      });
       if (args.clean_ai) {
         Object.assign(d, {
           search_ai_tab_enable: 0, search_ai_tab_scheme: "",
