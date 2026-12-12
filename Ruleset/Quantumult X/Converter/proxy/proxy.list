@@ -1,11 +1,11 @@
 # Name: proxy
-# Updated: 2026-12-11 13:54:51 UTC
+# Updated: 2026-12-12 05:04:51 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, Loyalsoldier, MetaCubeX, Sukka, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Global.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/proxy.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/geolocation-!cn.json ; https://ruleset.skk.moe/List/non_ip/global.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 19703
+# Rules: 19699
 # Managed by: Ver.187x Rule Aggregator
 
 host,epc-de-agent-proxy.germanywestcentral.cloudapp.azure.com,ssid
@@ -7334,7 +7334,6 @@ host-suffix,froth.zone,ssid
 host-suffix,frprn.com,ssid
 host-suffix,fruitycams.com,ssid
 host-suffix,fscked.org,ssid
-host-suffix,fsdn.com,ssid
 host-suffix,fse.tv,ssid
 host-suffix,fsmone.com,ssid
 host-suffix,fssta.com,ssid
@@ -14608,7 +14607,6 @@ host-suffix,sexyteenssite.com,ssid
 host-suffix,sexytuber.com,ssid
 host-suffix,sexywetpussy.com,ssid
 host-suffix,sexzy4.com,ssid
-host-suffix,sf.net,ssid
 host-suffix,sfileydy.com,ssid
 host-suffix,sfmcompile.club,ssid
 host-suffix,sfshibao.com,ssid
@@ -15199,8 +15197,6 @@ host-suffix,soumo.info,ssid
 host-suffix,soundofhope.org,ssid
 host-suffix,soup.io,ssid
 host-suffix,soupofmedia.com,ssid
-host-suffix,sourceforge.com,ssid
-host-suffix,sourceforge.net,ssid
 host-suffix,sourcewadio.com,ssid
 host-suffix,sourcingforebay.net,ssid
 host-suffix,sourcingforebay.tv,ssid

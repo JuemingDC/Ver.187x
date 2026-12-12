@@ -1,11 +1,11 @@
 # Name: cn
-# Updated: 2026-12-11 13:54:51 UTC
+# Updated: 2026-12-12 05:04:51 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, DH-Teams, Loyalsoldier, MetaCubeX, QuixoticHeart, Sukka, V2Fly, gaoyifan
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaIP.list ; https://raw.githubusercontent.com/DH-Teams/DH-Geo_AS_IP_CN/main/Geo_AS_IP_CN_All_Surge.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/direct.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/cn.json ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/apple-cn.list ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china6.txt ; https://ruleset.skk.moe/List/non_ip/domestic.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 121217
+# Rules: 121221
 # Managed by: Ver.187x Rule Aggregator
 
 DOMAIN,api.blipsandchitz.me
@@ -16189,6 +16189,7 @@ DOMAIN-SUFFIX,bjxyjy.com
 DOMAIN-SUFFIX,bjxzlou.com
 DOMAIN-SUFFIX,bjyah.com
 DOMAIN-SUFFIX,bjyald.com
+DOMAIN-SUFFIX,bjybzjx.com
 DOMAIN-SUFFIX,bjyc.online
 DOMAIN-SUFFIX,bjycwa.com
 DOMAIN-SUFFIX,bjycxh.com
@@ -16451,6 +16452,7 @@ DOMAIN-SUFFIX,bluetime.com
 DOMAIN-SUFFIX,bluetowngroup.com
 DOMAIN-SUFFIX,bluetrum.com
 DOMAIN-SUFFIX,bluewhaleremote.com
+DOMAIN-SUFFIX,blueyeeeee.xyz
 DOMAIN-SUFFIX,bluezz.net
 DOMAIN-SUFFIX,blurdev.com
 DOMAIN-SUFFIX,blw.moe
@@ -85173,6 +85175,7 @@ DOMAIN-SUFFIX,sztaijier.com
 DOMAIN-SUFFIX,sztalent.org
 DOMAIN-SUFFIX,sztanzo.com
 DOMAIN-SUFFIX,sztara.com
+DOMAIN-SUFFIX,sztbkj.com
 DOMAIN-SUFFIX,sztc.com
 DOMAIN-SUFFIX,sztcg.com
 DOMAIN-SUFFIX,sztd123.com
@@ -93446,7 +93449,6 @@ DOMAIN-SUFFIX,wepie.com
 DOMAIN-SUFFIX,wepieoa.com
 DOMAIN-SUFFIX,weplayapp.com
 DOMAIN-SUFFIX,weplaybubble.com
-DOMAIN-SUFFIX,weplayer.cc
 DOMAIN-SUFFIX,weplaymore.com
 DOMAIN-SUFFIX,weplus.com
 DOMAIN-SUFFIX,weproedu.com
@@ -113817,6 +113819,7 @@ IP-CIDR,163.227.40.0/23,no-resolve
 IP-CIDR,163.228.0.0/16,no-resolve
 IP-CIDR,163.244.246.0/24,no-resolve
 IP-CIDR,163.47.4.0/22,no-resolve
+IP-CIDR,163.52.246.0/23,no-resolve
 IP-CIDR,163.52.28.0/23,no-resolve
 IP-CIDR,163.53.0.0/20,no-resolve
 IP-CIDR,163.53.128.0/21,no-resolve
@@ -121182,6 +121185,7 @@ IP-CIDR6,2a12:49c4:f400::/39,no-resolve
 IP-CIDR6,2a12:49c4:f600::/40,no-resolve
 IP-CIDR6,2a12:6f40:800::/37,no-resolve
 IP-CIDR6,2a12:cb41:1200::/44,no-resolve
+IP-CIDR6,2a12:cb41:1300::/44,no-resolve
 IP-CIDR6,2a12:cb41:13f0::/44,no-resolve
 IP-CIDR6,2a12:dd47:db2c::/48,no-resolve
 IP-CIDR6,2a13:1800::/29,no-resolve
