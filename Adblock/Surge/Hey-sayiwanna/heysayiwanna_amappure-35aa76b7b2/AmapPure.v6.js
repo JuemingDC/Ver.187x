@@ -1,6 +1,7 @@
 /*
  * Hey高德地图！v5（适配高德地图 17.06.0）
  *
+ * 脚本 v6（模块仍是 v5，没真机确认前不升）：有的账号首页会多一排「设置家 / 设置单位」，是多收了一张出行预测卡，只留常去地点那张。
  * v5：修首页偶尔闪一下「探索本地」（美食 / 酒店 / 景点… 六个格子 +「网络不畅，请稍后重试」）。
  *   原因：从别的页面回到首页时，App 会单独刷新一次首页（ajx_refresh_type=2_4、back_home_qs=1），
  *   服务器有时只回一句 code 60001、没有任何卡片；我们又去掉了信息流，首页下面就空了，
@@ -49,6 +50,7 @@ function homeStream(text) {
   const blocks = text.split("\n\n");
   let changed = false;
   const kept = [];
+  let seenSpot = false;
   for (const blk of blocks) {
     const lines = blk.split("\n");
     const di = lines.findIndex((l) => l.startsWith("data: "));
@@ -57,6 +59,11 @@ function homeStream(text) {
     try { ev = JSON.parse(lines[di].slice(6)); } catch (_) { kept.push(blk); continue; }
     if (!ev || typeof ev !== "object") { kept.push(blk); continue; }
     if (isFeedCard(ev.component)) { changed = true; continue; }
+    // v6：有的账号会多收一张「去 xx · 42 公里 · 导航」的出行预测卡（也叫 NestCard），在 17.06 上会画成第二排「设置家 / 设置单位」，
+    //     看着像重叠。只留带常去地点（freqSpot）的那一张，而且只留一张。
+    const nest = nestKind(ev.component);
+    if (nest === "other" || (nest === "spot" && seenSpot)) { changed = true; continue; }
+    if (nest === "spot") seenSpot = true;
     if ("next_page_num" in ev) {
       delete ev.next_page_num;
       lines[di] = "data: " + JSON.stringify(ev);
@@ -96,6 +103,19 @@ function homeReplay() {
     if (!o || typeof o.body !== "string" || !o.t || Date.now() - o.t > HOME_CACHE_MAX_AGE) return null;
     return o.body;
   } catch (_) { return null; }
+}
+
+function nestKind(comp) {
+  const mods = comp && comp.data && comp.data.data && comp.data.data.modules;
+  if (!mods || typeof mods !== "object") return null;
+  let nest = null;
+  for (const k in mods) {
+    const m = mods[k];
+    if (!m || m.card_id !== "NestCard") continue;
+    nest = /"freqSpot"|"scrollButton"/.test(JSON.stringify(m)) ? "spot" : "other";
+    if (nest === "spot") return nest;
+  }
+  return nest;
 }
 
 function isFeedCard(comp) {
