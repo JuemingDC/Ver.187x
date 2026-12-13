@@ -1,9 +1,15 @@
 /*
- * 小蚕霸王餐去广告与界面精简 v2（脚本 v2b，适配小蚕霸王餐 3.23.5）
+ * 小蚕霸王餐去广告与界面精简 v3（适配小蚕霸王餐 3.23.5）
  * Surge / Egern / Loon / Quantumult X 通用
  *
  * 小蚕所有接口都走 https://gw.xiaocantech.com/rpc，靠请求头 methodname 区分。
  * 只处理下面列出的方法，其余请求原样放行（第一行就返回，不解析 JSON）。
+ *
+ * v3：
+ *   1. 首页「你有一单可免单 · 邀请 1 人即得抽免单资格」弹窗：App 自己发的 UserBeenInvited 一律回「没受邀」（以前只改我的页那条）；
+ *      免单活动网页本身不碰。
+ *   2. 首页最底部「立即签到免费抽 1000 元京东 E 卡」横条：首页 / 我的页的 UserSignInDays 回「今天已签」；
+ *      会员页签到（请求头带 env）原样放行。
  *
  * v2（第二次推送：首页顶部改成纯红底、整块金刚区和右侧「抽免单」悬浮窗去掉）：
  *   1. 修掉登录：冷启动时 App 先用「用户 ID = 0」发出 IsNewUserAndShowPopup，服务器回 401，
@@ -144,13 +150,21 @@ const H = {
     return ch;
   },
 
-  // 我的页「邀好友可免单 · 今日下单可参与抽免单」横条（只改我的页那条请求，赚钱页、下单流程不碰）
+  // 首页「你有一单可免单 · 邀请 1 人抽免单」弹窗、我的页「邀好友可免单」横条：App 自己发的请求一律标成没受邀；
+  // 免单活动网页本身（UA 是 Mozilla 开头）不碰，主动点进去照常能用
   "SilkwormFreeOrderClient.UserBeenInvited": (j, o, hd) => {
-    if (!/;\s*$/.test(header(hd, "user-agent"))) return false;
+    if (!/^XC;/i.test(header(hd, "user-agent"))) return false;
     let ch = false;
     if (j.is_invited === true) { j.is_invited = false; ch = true; }
     if (j.is_participate === true) { j.is_participate = false; ch = true; }
     return ch;
+  },
+
+  // 首页最底部「立即签到免费抽 1000 元京东 E 卡 · 去签到」横条：首页 / 我的页问「今天签了没」时回答已签；
+  // 会员页签到（请求头带 env）原样放行，签到、抽奖照常
+  "VipRightsService.UserSignInDays": (j, o, hd) => {
+    if (header(hd, "env") !== "" || j.is_today_signed !== false) return false;
+    j.is_today_signed = true; return true;
   },
 
   // 首页右侧「可提现 · 抽免单 · 领取」悬浮窗

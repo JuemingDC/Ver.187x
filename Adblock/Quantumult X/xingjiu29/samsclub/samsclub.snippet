@@ -1,0 +1,22 @@
+# Name: 山姆去广告
+# Category: Ver.187x
+# Description: 移除弹窗广告、精简首页、精简购物车页、精简我的页、精简搜索页
+# Author: 杏九
+# Tags: 去广告
+# Icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/89/42/39/894239bb-47a9-0cef-91f8-d2e343c95599/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg
+
+# Conversion time: 2026-12-13 17:27:16 +08:00
+# Source: https://raw.githubusercontent.com/xingjiu29/SamsClub/main/SamsClub.plugin
+
+# [filter_local]
+
+# [rewrite_local]
+^https?:\/\/api-sams\.walmartmobile\.cn\/ url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/samsclub/xingjiu29_samsclub-request-rewrite-api-sams-.walmartmobile-.cn.js
+^https?:\/\/api-sams\.walmartmobile\.cn\/ url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/samsclub/request-rewrite-api-sams-.walmartmobile-.cn.js
+^https?:\/\/api-sams\.walmartmobile\.cn\/api\/v\d+\/sams\/goods-sr-portal\/cartRecommend url reject-dict
+# 山姆去广告
+^https?:\/\/api-sams\.walmartmobile\.cn\/api\/v\d+\/sams\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/samsclub/SamsClub.js
+
+# [mitm]
+hostname = api-sams.walmartmobile.cn
+

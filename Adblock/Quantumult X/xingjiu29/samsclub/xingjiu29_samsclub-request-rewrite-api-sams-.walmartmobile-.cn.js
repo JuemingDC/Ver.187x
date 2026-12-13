@@ -359,7 +359,7 @@ function __rtHeaderReplace(n, p, r, f = "") { const w = String(n).toLowerCase();
         __rtHeaders[k] = __rtRegexReplace(__rtHeaders[k], p, f, r); }
 function __rtKey(n) { return Object.keys(__rtHeaders).find(k => k.toLowerCase() === String(n).toLowerCase()); }
 if ((() => {
-    const result = evaluateCondition({ "type": "comparison", "operator": "~=", "left": { "type": "variable", "name": "url" }, "right": { "type": "regex", "pattern": "^https?:\\/\\/apimobile\\.meituan\\.com\\/", "flags": "", "raw": "/^https?:\\\\/\\\\/apimobile\\.meituan\\.com\\\\//" }, "capture": null }, { url: $request.url, request: $request, response: typeof $response !== "undefined" ? $response : {}, arguments: {} });
+    const result = evaluateCondition({ "type": "comparison", "operator": "~=", "left": { "type": "variable", "name": "url" }, "right": { "type": "regex", "pattern": "^https?:\\/\\/api-sams\\.walmartmobile\\.cn\\/", "flags": "", "raw": "/^https?:\\\\/\\\\/api-sams\\.walmartmobile\\.cn\\\\//" }, "capture": null }, { url: $request.url, request: $request, response: typeof $response !== "undefined" ? $response : {}, arguments: {} });
     Object.assign(__rtCaptures, result.captures);
     return result.matched;
 })()) {

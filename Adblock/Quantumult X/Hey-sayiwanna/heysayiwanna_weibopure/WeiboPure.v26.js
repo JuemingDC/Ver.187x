@@ -1,4 +1,6 @@
 // WeiboPure.v24.js — 微博 & 微博轻享版全合一极速去广告、双端屏蔽投票水帖、60年免溢出防刷新与精简脚本 (Hey-sayiwanna)
+// v26：网关地址清空后 App 会改连包里写死的备用网关 gw.im.weibo.cn:8080（点赞后 0.46 秒推「完成点赞任务」，关注后推「完成关注任务」气泡），模块规则一并拒绝 gw.im / quicgateway.im；从微信点开别人分享的微博会调 !/ug/activity_assist_assists 弹「给好友助力成功」，!/ug/ 下接口一律本地回空。
+// v26：微博分享信息里的红包字段 rp_alert_scheme / rp_share_tip / rp_passcode（指向「领钱」小程序弹窗）在所有接口里一律清空（以前只清了详情页 loadedInfo 一处，detailInfo.extend.sharecontent 漏了）；点赞 / 关注后弹的「领钱」弹窗走的是消息网关长连接（gateway.im.weibo.cn:8080，加密，抓包里点赞 0.4 秒后它推下来一条 App 就弹），私信入口配置里把网关地址清空、模块规则把网关断掉；私信走另一条 api.im.weibo.cn，不受影响。
 // v25：任务中心整个封掉——「更多功能」里删掉「任务中心」卡片，任务中心网页和它的接口由模块本地回空（Map Local），点关注后弹的「开启 TA 的推送提醒」引导和铁粉任务、任务中心类灰度开关一律关；灰度标记升到 _wp10 / +10，App 下次启动重新拉开关。
 // v24：1) 补关点赞奖励弹窗（服务器把奖励开关改成实验分组名如 "g1"，凡推送/点赞/任务奖励类开关一律清空并升至 _wp9 / +9）；2) 修复双端「个性图标」几天后掉回默认图标：补齐 account/login 与冷启动 users/show（仅限本人账号，查看他人主页 0ms 直通）、client/skin 的会员有效态与 mb_expire_time，并将轻享版 open_app 的 4102415999 改为 32 位安全时间戳 2082729599（防 int32 溢出为负数判过期）。
 // v23：点赞、评论后弹出的「完成点赞任务 获得 x 元 · 领取奖励」奖励弹窗不是普通接口下发，是 App 收到推送后自己弹的：在灰度开关里关掉 p_push_layer_reward_enable（推送奖励弹层），并把灰度版本标记 7 改成 8，让 App 下次启动重新拉一次开关；去掉「默认进关注」参数和功能，首页默认进哪页、关注分组都按官方来。
@@ -20,7 +22,7 @@
       [/^https?:\/\/m?api\.weibo\.c(?:n|om)\/2\/direct_messages\/ai_may_be_ask_(?:show|generate)(?:\?|$)/, "{\"code\":0,\"data\":{}}"],
       [/^https?:\/\/m?api\.weibo\.c(?:n|om)\/2\/statuses\/container_timeline_topic\?(?:.*&)?(?:fid|flowId|fromlog)=232590_-_left_discovery/, "{\"items\":[],\"moreInfo\":{\"noMore\":true}}"],
       [/^https?:\/\/m?api\.weibo\.c(?:n|om)\/2\/(?:!\/)?live\/media_homelist(?:\?|$)/, "{\"code\":100000,\"data\":[],\"msg\":\"succ\"}"],
-      [/^https?:\/\/m?api\.weibo\.c(?:n|om)\/2\/(?:!\/task\/[\w\/]*|checkin\/(?:add|show|list|stream|popup|task|reward|info)|ug\/(?:checkin|task|gold|coin|incentive|welfare)\/[\w\/]*)(?:\?|$)/, "{\"status\":40000,\"show\":0,\"show_time\":0,\"msg\":\"\",\"data\":{}}"],
+      [/^https?:\/\/m?api\.weibo\.c(?:n|om)\/2\/(?:!\/(?:task|ug)\/[\w\/]*|checkin\/(?:add|show|list|stream|popup|task|reward|info)|ug\/(?:checkin|task|gold|coin|incentive|welfare)\/[\w\/]*)(?:\?|$)/, "{\"status\":40000,\"show\":0,\"show_time\":0,\"msg\":\"\",\"data\":{}}"],
       [/^https?:\/\/weibointl\.api\.weibo\.c(?:n|om)\/portal\.php\?(?:.*&)?a=get_coopen_ads(?:&|$)/, "{\"retcode\":0,\"info\":\"\",\"data\":{\"ad_list\":[],\"pic_ad\":[],\"gdt_video_ad_ios\":[],\"gdt_video_ad_android\":{},\"display_ad\":0,\"close_cyt\":1,\"ad_ios_id\":null,\"app_ad_ios_id\":null,\"reserve_ad_ios_id\":\"\",\"reserve_app_ad_ios_id\":\"\",\"ad_duration\":604800,\"ad_cd_interval\":604800}}"],
       [/^https?:\/\/weibointl\.api\.weibo\.c(?:n|om)\/portal\.php\?(?:.*&)?a=get_searching_info(?:&|$)/, "{\"retcode\":0,\"info\":\"\",\"data\":{\"expiration_time\":\"86400\",\"cards\":[{\"tip\":\"\u641c\u7d22\u5fae\u535a\",\"word\":\"\"}]}}"],
       [/^https?:\/\/weibointl\.api\.weibo\.c(?:n|om)\/portal\.php\?(?:.*&)?a=(?:hot_search_users|treehole)(?:&|$)/, "{\"retcode\":0,\"info\":\"\",\"data\":[],\"ext\":{}}"],
@@ -297,7 +299,24 @@
     }
     return changed;
   };
-  const finish = () => $done({ body: JSON.stringify(obj) });
+  // v26：微博分享信息里的红包字段（rp_alert_scheme 指向小程序 da2y4wmxgh 的 sharePopup「领钱」弹窗），点赞后 App 照它弹窗；凡出现一律清空
+  const RP_KEYS = ["rp_alert_scheme", "rp_share_tip", "rp_passcode"];
+  const scrubRp = (o, depth) => {
+    if (!o || typeof o !== "object" || depth > 40) return;
+    if (Array.isArray(o)) {
+      for (const x of o) scrubRp(x, depth + 1);
+      return;
+    }
+    for (const k in o) {
+      const v = o[k];
+      if (RP_KEYS.includes(k)) o[k] = "";
+      else if (v && typeof v === "object") scrubRp(v, depth + 1);
+    }
+  };
+  const finish = () => {
+    if (rawBody.includes("rp_alert_scheme") || rawBody.includes("rp_passcode")) scrubRp(obj, 0);
+    $done({ body: JSON.stringify(obj) });
+  };
 
   // v21：消息页「动态」里官方号推的领奖励 / 领红包通知（如「微博任务」：你完成了一项任务，快去领取奖励）
   const TASK_MSG_UIDS = new Set(["6336710565"]);
@@ -356,6 +375,10 @@
 
     // 5. 私信长连接入口配置（去消息页左上角发现群、福袋与 AI 机器人）
     if (url.includes("dp.im.weibo.cn/entrance")) {
+      // v26：点赞 / 关注后「领钱」弹窗走消息网关（gw，gateway.im.weibo.cn:8080）推下来，网关地址全清空（私信用的 ps / platform_ps 不动）
+      if (Array.isArray(obj.gw)) obj.gw = [];
+      if (Array.isArray(obj.kylin_gw)) obj.kylin_gw = [];
+      if (Array.isArray(obj.quic_gw)) obj.quic_gw = []; // v26：QUIC 网关 quicgateway.im.weibo.cn:8070 也清掉
       if (args.clean_message) {
         obj.enable_lucky_bag = 0;
         del(obj.ext, ["discovery_group_scheme", "goldfans_scheme", "goldfans_icon_url"]);
