@@ -208,7 +208,21 @@
                 try {
                     if (typeof $argument === "undefined" || $argument === null)
                         return def;
-                    if (typeof $argument === "object" && !Array.isArray($argument) && name in $argument) {
+                    if (Array.isArray($argument)) {
+                        for (var i = 0; i < $argument.length; i++) {
+                            var item = $argument[i];
+                            if (item && typeof item === "object" && name in item) {
+                                return toBool(item[name], def);
+                            }
+                            if (typeof item === "string") {
+                                var am = item.match(new RegExp('"' + name + '"\\s*:\\s*"?([^",}]+)"?'));
+                                if (am)
+                                    return toBool(am[1], def);
+                            }
+                        }
+                        return def;
+                    }
+                    if (typeof $argument === "object" && name in $argument) {
                         return toBool($argument[name], def);
                     }
                     if (typeof $argument === "string") {
@@ -238,7 +252,9 @@
                 "搜索热榜",
                 "互动专区1",
                 "三排圈",
-                "一拖四"
+                "一拖四",
+                "广告",
+                "推广"
             ];
             if (hideMemberCard)
                 BLOCK_TITLES.push("会员中心入口");
@@ -339,6 +355,30 @@
                     handled = true;
                     console.log("HEMA_FEED cleared=" + pageName + "|" + removed);
                 }
+            }
+            if (!handled && url.indexOf("querynoshopbanner") >= 0) {
+                try {
+                    if (j.data && j.data.model && Array.isArray(j.data.model.banners)) {
+                        removed = j.data.model.banners.length;
+                        j.data.model.banners = [];
+                        j.data.empty = "true";
+                        j.data.successAndHasData = "false";
+                    }
+                }
+                catch (e) { }
+                handled = true;
+                console.log("HEMA_NOSHOP removed=" + removed);
+            }
+            if (!handled && url.indexOf("querychannelfeedstream") >= 0) {
+                try {
+                    if (j.data && Array.isArray(j.data.scenes)) {
+                        removed = j.data.scenes.length;
+                        j.data.scenes = [];
+                    }
+                }
+                catch (e) { }
+                handled = true;
+                console.log("HEMA_CHANNEL_FEED cleared=" + removed);
             }
             if (!handled) {
                 (function walk(o, depth) {

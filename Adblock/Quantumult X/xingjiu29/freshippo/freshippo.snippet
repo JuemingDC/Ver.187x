@@ -4,12 +4,14 @@
 # Tags: 去广告
 # Icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/62/87/c5/6287c516-8cb9-0605-796c-f33f1fb8acaf/AppIcon-0-1x_U007emarketing-0-8-0-sRGB-85-220-0.png/512x512bb.jpg
 
-# Conversion time: 2026-12-12 19:11:42 +08:00
+# Conversion time: 2026-12-13 19:57:18 +08:00
 # Source: https://raw.githubusercontent.com/xingjiu29/Freshippo/main/Freshippo.plugin
 
 # [filter_local]
 
 # [rewrite_local]
+^https?:\/\/acs-m\.freshippo\.com\/ url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/freshippo/xingjiu29_freshippo-request-rewrite-acs-m-.freshippo-.com.js
+^https?:\/\/acs-m\.freshippo\.com\/ url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/freshippo/request-rewrite-acs-m-.freshippo-.com.js
 # 盒马开屏
 ^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querysinglepage\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/freshippo/Freeshippo.js
 # 盒马首页
@@ -27,6 +29,14 @@
 # 盒马底部瀑布流
 # Quantumult X saved arguments: wayx.arguments.b45684d52f102dd0 (JSON object); saved values override defaults; remove this key to reset.
 ^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querytabfeedstream\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/freshippo/Freeshippo.js#_rt_argument=%7B%22value%22%3A%7B%22mine_hide_member_card%22%3Atrue%2C%22mine_hide_toolbar%22%3Atrue%7D%2C%22storeKey%22%3A%22wayx.arguments.b45684d52f102dd0%22%7D
+# 盒马新版首页
+# Quantumult X saved arguments: wayx.arguments.b45684d52f102dd0 (JSON object); saved values override defaults; remove this key to reset.
+^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.queryChannelPage\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/freshippo/Freeshippo.js#_rt_argument=%7B%22value%22%3A%7B%22mine_hide_member_card%22%3Atrue%2C%22mine_hide_toolbar%22%3Atrue%7D%2C%22storeKey%22%3A%22wayx.arguments.b45684d52f102dd0%22%7D
+# 盒马新版瀑布流
+# Quantumult X saved arguments: wayx.arguments.b45684d52f102dd0 (JSON object); saved values override defaults; remove this key to reset.
+^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querychannelfeedstream\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/freshippo/Freeshippo.js#_rt_argument=%7B%22value%22%3A%7B%22mine_hide_member_card%22%3Atrue%2C%22mine_hide_toolbar%22%3Atrue%7D%2C%22storeKey%22%3A%22wayx.arguments.b45684d52f102dd0%22%7D
+# 盒马无店banner
+^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querynoshopbanner\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/freshippo/Freeshippo.js
 
 # [mitm]
 hostname = acs-m.freshippo.com
