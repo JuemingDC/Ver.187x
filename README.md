@@ -9,9 +9,9 @@ Quantumult X · Surge · BoxJs
 
 | 资源 | 用途 | 条目 |
 | :--- | :--- | ---: |
-| [Adblock](#adblock) | 去广告 | 429 |
+| [Adblock](#adblock) | 去广告 | 428 |
 | [Ruleset](#ruleset) | 分流规则 | 30 |
-| [Module](#module) | 功能模块 | 51 |
+| [Module](#module) | 功能模块 | 52 |
 | [Boxjs](#boxjs) | 订阅 | 1 |
 
 选对应客户端的「导入」或「安装」。手动添加时可打开 Raw 复制地址。
@@ -522,13 +522,12 @@ Quantumult X · Surge · BoxJs
 </details>
 
 <details>
-<summary><strong>xingjiu29</strong> · 14 项</summary>
+<summary><strong>xingjiu29</strong> · 13 项</summary>
 
 | 资源 | Quantumult X | Surge |
 | :--- | :--- | :--- |
 | 3HK去广告 | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FQuantumult%2520X%2Fxingjiu29%2F3hk%2F3hk.snippet%2C%20tag%3D3HK%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/3hk/3hk.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FSurge%2Fxingjiu29%2F3hk%2F3hk.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/3hk/3hk.sgmodule) |
 | 大麦去广告 | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FQuantumult%2520X%2Fxingjiu29%2Fdamai%2Fdamai.snippet%2C%20tag%3D%E5%A4%A7%E9%BA%A6%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/damai/damai.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FSurge%2Fxingjiu29%2Fdamai%2Fdamai.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/damai/damai.sgmodule) |
-| 大众点评去广告 | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FQuantumult%2520X%2Fxingjiu29%2Fdianping-dingping%2Fdianping-dingping.snippet%2C%20tag%3D%E5%A4%A7%E4%BC%97%E7%82%B9%E8%AF%84%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping-dingping/dianping-dingping.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FSurge%2Fxingjiu29%2Fdianping-dingping%2Fdianping-dingping.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/dianping-dingping/dianping-dingping.sgmodule) |
 | 飞猪去广告 | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FQuantumult%2520X%2Fxingjiu29%2Ffliggy%2Ffliggy.snippet%2C%20tag%3D%E9%A3%9E%E7%8C%AA%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/fliggy/fliggy.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FSurge%2Fxingjiu29%2Ffliggy%2Ffliggy.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/fliggy/fliggy.sgmodule) |
 | foodpanda去广告 | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FQuantumult%2520X%2Fxingjiu29%2Ffoodpanda%2Ffoodpanda.snippet%2C%20tag%3Dfoodpanda%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/foodpanda/foodpanda.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FSurge%2Fxingjiu29%2Ffoodpanda%2Ffoodpanda.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/foodpanda/foodpanda.sgmodule) |
 | 盒马去广告 | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FQuantumult%2520X%2Fxingjiu29%2Ffreshippo%2Ffreshippo.snippet%2C%20tag%3D%E7%9B%92%E9%A9%AC%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/freshippo/freshippo.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FSurge%2Fxingjiu29%2Ffreshippo%2Ffreshippo.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/freshippo/freshippo.sgmodule) |
@@ -682,11 +681,12 @@ Quantumult X · Surge · BoxJs
 </details>
 
 <details>
-<summary><strong>Hey-sayiwanna</strong> · 2 项</summary>
+<summary><strong>Hey-sayiwanna</strong> · 3 项</summary>
 
 | 资源 | Quantumult X | Surge |
 | :--- | :--- | :--- |
 | Hey苹果直连！ | — | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FHey-sayiwanna%2Fheysayiwanna_appledirect%2Fheysayiwanna_appledirect.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/Hey-sayiwanna/heysayiwanna_appledirect/heysayiwanna_appledirect.sgmodule) |
+| Hey公考雷达！ | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FQuantumult%2520X%2FHey-sayiwanna%2Fheysayiwanna_gongkaoleidapure-5d4aa8c777%2Fheysayiwanna_gongkaoleidapure-5d4aa8c777.snippet%2C%20tag%3DHey%E5%85%AC%E8%80%83%E9%9B%B7%E8%BE%BE%EF%BC%81%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/Hey-sayiwanna/heysayiwanna_gongkaoleidapure-5d4aa8c777/heysayiwanna_gongkaoleidapure-5d4aa8c777.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FHey-sayiwanna%2Fheysayiwanna_gongkaoleidapure-5d4aa8c777%2Fheysayiwanna_gongkaoleidapure-5d4aa8c777.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/Hey-sayiwanna/heysayiwanna_gongkaoleidapure-5d4aa8c777/heysayiwanna_gongkaoleidapure-5d4aa8c777.sgmodule) |
 | Hey小蚕霸王餐！ | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FQuantumult%2520X%2FHey-sayiwanna%2Fheysayiwanna_xiaocanpure-4353b42a94%2Fheysayiwanna_xiaocanpure-4353b42a94.snippet%2C%20tag%3DHey%E5%B0%8F%E8%9A%95%E9%9C%B8%E7%8E%8B%E9%A4%90%EF%BC%81%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/Hey-sayiwanna/heysayiwanna_xiaocanpure-4353b42a94/heysayiwanna_xiaocanpure-4353b42a94.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FHey-sayiwanna%2Fheysayiwanna_xiaocanpure-4353b42a94%2Fheysayiwanna_xiaocanpure-4353b42a94.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/Hey-sayiwanna/heysayiwanna_xiaocanpure-4353b42a94/heysayiwanna_xiaocanpure-4353b42a94.sgmodule) |
 
 </details>

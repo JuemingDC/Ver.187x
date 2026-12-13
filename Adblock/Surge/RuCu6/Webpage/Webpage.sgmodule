@@ -7,7 +7,7 @@
 
 # Author: RuCu6[https://github.com/RuCu6]
 # Icon: https://rucu6.pages.dev/Icons/app/webpage.png
-# Updated: 2026-12-11 11:19
+# Updated: 2026-12-13 11:04
 
 # Source: https://rucu6.pages.dev/Plugins/webpage.lpx
 
@@ -104,5 +104,8 @@ pornhub_web_ads = type=http-response,pattern=(?i)^https:\/\/cn\.pornhub\.com\/(?
 # wumaobi //wumaobi.com
 wumaobi_web_ads = type=http-response,pattern=(?i)^https:\/\/(?:baihubi\.com|baihuse\.com|paipancon\.com|wumaob\.com|wumaobi\.com|wumaobi\.org)\/,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/RuCu6/Webpage/myblockads.js,requires-body=true
 
+# 123AV //123av.com, www.123av.com, sadie-shop.site, *.sadie-shop.site
+123av_web_ads = type=http-response,pattern=(?i)^https:\/\/(?:(?:www\.)?123av\.com|(?:[^\/]+\.)?sadie-shop\.site)\/(?!(?:favicon|css|js|img|images|api|cdn-cgi|robots\.txt|sitemap)),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/RuCu6/Webpage/response-rewrite-www-.-123av-.com-.-sadie-shop-.site-favicon-css-js-img-images-api-cdn-cgi-robots-.txt-sitemap.js,requires-body=true
+
 [MITM]
-hostname = %APPEND% *.google.cn, asserts.avple.tv, kelee.one, rule.kelee.one, e-hentai.org, exhentai.org, *.pornhub.com, boxer.baidu.com, m.baidu.com, www.baidu.com, zhidao.baidu.com, m.douban.com, www.hgeme.com, www.xn--wcv59z.com, yhg007.com, *.111107?.xyz, 18hlw.com, 8olbt.imsatcmn.cc, javranking.cc, miniapp2.52ywy.com, *.zimuquan*.top, *.zimuquan*.uk, *.zimuquan*.com, hanime1.me, javdb.com, missav.ai, missav.fans, missav.ws, wumaobi.com, paipancon.com, baihuse.com, wumaob.com, wumaobi.org, baihubi.com
+hostname = %APPEND% *.google.cn, asserts.avple.tv, kelee.one, rule.kelee.one, e-hentai.org, exhentai.org, *.pornhub.com, boxer.baidu.com, m.baidu.com, www.baidu.com, zhidao.baidu.com, m.douban.com, www.hgeme.com, www.xn--wcv59z.com, yhg007.com, *.111107?.xyz, 18hlw.com, 8olbt.imsatcmn.cc, javranking.cc, miniapp2.52ywy.com, *.zimuquan*.top, *.zimuquan*.uk, *.zimuquan*.com, hanime1.me, javdb.com, missav.ai, missav.fans, missav.ws, wumaobi.com, paipancon.com, baihuse.com, wumaob.com, wumaobi.org, baihubi.com, 123av.com, www.123av.com, sadie-shop.site, *.sadie-shop.site

@@ -197,18 +197,11 @@ else {
             return new decoder('utf-8', { fatal: true }).decode(data);
         })(value, body, (function (legacy, native = {}) {
             let legacyProvider;
-            const text = value => {
-                if (typeof value === 'symbol')
-                    throw new TypeError('Cannot convert a Symbol to a string');
-                return String(value);
-            };
-            const dictionary = value => {
-                if (value === undefined || value === null)
-                    return {};
-                if (typeof value !== 'object' && typeof value !== 'function')
-                    throw new TypeError('Options must be an object');
-                return value;
-            };
+            const text = value => { if (typeof value === 'symbol')
+                throw new TypeError('Cannot convert a Symbol to a string'); return String(value); };
+            const dictionary = value => { if (value === undefined || value === null)
+                return {}; if (typeof value !== 'object' && typeof value !== 'function')
+                throw new TypeError('Options must be an object'); return value; };
             const arrayBufferLength = Object.getOwnPropertyDescriptor(ArrayBuffer.prototype, 'byteLength').get;
             const typedPrototype = Object.getPrototypeOf(Uint8Array.prototype), typedGet = name => Object.getOwnPropertyDescriptor(typedPrototype, name).get, dataGet = name => Object.getOwnPropertyDescriptor(DataView.prototype, name).get;
             const typedName = Object.getOwnPropertyDescriptor(typedPrototype, Symbol.toStringTag).get, typedLength = typedGet('length'), typedBuffer = typedGet('buffer'), typedOffset = typedGet('byteOffset'), typedBytes = typedGet('byteLength'), dataBuffer = dataGet('buffer'), dataOffset = dataGet('byteOffset'), dataBytes = dataGet('byteLength'), setBytes = Uint8Array.prototype.set;
@@ -229,66 +222,42 @@ else {
                 }
                 throw new TypeError('Expected an ArrayBuffer or view');
             };
-            const scalar = (s, index) => {
-                let cp = s.charCodeAt(index), read = 1;
-                if (cp >= 0xd800 && cp <= 0xdbff) {
-                    const low = s.charCodeAt(index + 1);
-                    if (low >= 0xdc00 && low <= 0xdfff) {
-                        cp = 0x10000 + ((cp - 0xd800) << 10) + (low - 0xdc00);
-                        read = 2;
-                    }
-                    else
-                        cp = 0xfffd;
+            const scalar = (s, index) => { let cp = s.charCodeAt(index), read = 1; if (cp >= 0xd800 && cp <= 0xdbff) {
+                const low = s.charCodeAt(index + 1);
+                if (low >= 0xdc00 && low <= 0xdfff) {
+                    cp = 0x10000 + ((cp - 0xd800) << 10) + (low - 0xdc00);
+                    read = 2;
                 }
-                else if (cp >= 0xdc00 && cp <= 0xdfff)
+                else
                     cp = 0xfffd;
-                return { cp, read };
-            };
+            }
+            else if (cp >= 0xdc00 && cp <= 0xdfff)
+                cp = 0xfffd; return { cp, read }; };
             const sequence = cp => cp <= 0x7f ? [cp] : cp <= 0x7ff ? [0xc0 | (cp >> 6), 0x80 | (cp & 63)] : cp <= 0xffff ? [0xe0 | (cp >> 12), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63)] : [0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63)];
             const encoderInstances = new WeakSet();
-            const encoderBrand = value => {
-                if (!encoderInstances.has(value))
-                    throw new TypeError('Illegal TextEncoder receiver');
-            };
+            const encoderBrand = value => { if (!encoderInstances.has(value))
+                throw new TypeError('Illegal TextEncoder receiver'); };
             class TextEncoder {
                 constructor() { encoderInstances.add(this); }
                 get encoding() { encoderBrand(this); return 'utf-8'; }
-                encode(input = undefined) {
-                    encoderBrand(this);
-                    const s = input === undefined ? '' : text(input), out = [];
-                    for (let i = 0; i < s.length;) {
-                        const point = scalar(s, i);
-                        out.push(...sequence(point.cp));
-                        i += point.read;
-                    }
-                    return new Uint8Array(out);
-                }
-                encodeInto(input, destination) {
-                    encoderBrand(this);
-                    if (arguments.length < 2)
-                        throw new TypeError('Two arguments required');
-                    const s = text(input);
-                    if (typedName.call(destination) !== 'Uint8Array')
-                        throw new TypeError('Uint8Array destination required');
-                    const capacity = typedLength.call(destination);
-                    let read = 0, written = 0;
-                    while (read < s.length) {
-                        const point = scalar(s, read), bytes = sequence(point.cp);
-                        if (written + bytes.length > capacity)
-                            break;
-                        setBytes.call(destination, bytes, written);
-                        written += bytes.length;
-                        read += point.read;
-                    }
-                    return { read, written };
-                }
+                encode(input = undefined) { encoderBrand(this); const s = input === undefined ? '' : text(input), out = []; for (let i = 0; i < s.length;) {
+                    const point = scalar(s, i);
+                    out.push(...sequence(point.cp));
+                    i += point.read;
+                } return new Uint8Array(out); }
+                encodeInto(input, destination) { encoderBrand(this); if (arguments.length < 2)
+                    throw new TypeError('Two arguments required'); const s = text(input); if (typedName.call(destination) !== 'Uint8Array')
+                    throw new TypeError('Uint8Array destination required'); const capacity = typedLength.call(destination); let read = 0, written = 0; while (read < s.length) {
+                    const point = scalar(s, read), bytes = sequence(point.cp);
+                    if (written + bytes.length > capacity)
+                        break;
+                    setBytes.call(destination, bytes, written);
+                    written += bytes.length;
+                    read += point.read;
+                } return { read, written }; }
             }
-            const decoders = new WeakMap(), decoderState = value => {
-                const state = decoders.get(value);
-                if (!state)
-                    throw new TypeError('Illegal TextDecoder receiver');
-                return state;
-            };
+            const decoders = new WeakMap(), decoderState = value => { const state = decoders.get(value); if (!state)
+                throw new TypeError('Illegal TextDecoder receiver'); return state; };
             const reset = state => { state.point = 0; state.seen = 0; state.need = 0; state.lower = 0x80; state.upper = 0xbf; };
             class TextDecoder {
                 constructor(label = 'utf-8', options = undefined) {
@@ -326,20 +295,13 @@ else {
                         state.bom = false;
                     }
                     state.stream = stream;
-                    const emit = cp => {
-                        if (!state.bom) {
-                            state.bom = true;
-                            if (cp === 0xfeff && !state.ignoreBOM)
-                                return;
-                        }
-                        out.push(cp <= 0xffff ? String.fromCharCode(cp) : String.fromCharCode(0xd800 + ((cp - 0x10000) >> 10), 0xdc00 + ((cp - 0x10000) & 1023)));
-                    };
-                    const error = () => {
-                        reset(state);
-                        if (state.fatal)
-                            throw new TypeError('Invalid UTF-8 data');
-                        emit(0xfffd);
-                    };
+                    const emit = cp => { if (!state.bom) {
+                        state.bom = true;
+                        if (cp === 0xfeff && !state.ignoreBOM)
+                            return;
+                    } out.push(cp <= 0xffff ? String.fromCharCode(cp) : String.fromCharCode(0xd800 + ((cp - 0x10000) >> 10), 0xdc00 + ((cp - 0x10000) & 1023))); };
+                    const error = () => { reset(state); if (state.fatal)
+                        throw new TypeError('Invalid UTF-8 data'); emit(0xfffd); };
                     for (let i = 0; i < bytes.length; i++) {
                         const b = bytes[i];
                         if (!state.need) {
@@ -400,39 +362,25 @@ else {
                 get [Symbol.toStringTag]() { return 'DOMException'; }
             }
             const invalid = () => { throw typeof DOMException === 'function' ? new DOMException('Invalid Base64 character', 'InvalidCharacterError') : new PortableInvalidCharacterError('Invalid Base64 character'); };
-            function atob(value) {
-                if (!arguments.length)
-                    throw new TypeError('One argument required');
-                let s = text(value).replace(/[\t\n\f\r ]/g, '');
-                if (s.length % 4 === 0)
-                    s = s.replace(/==?$/, '');
-                if (s.length % 4 === 1 || /[^A-Za-z0-9+/]/.test(s))
+            function atob(value) { if (!arguments.length)
+                throw new TypeError('One argument required'); let s = text(value).replace(/[\t\n\f\r ]/g, ''); if (s.length % 4 === 0)
+                s = s.replace(/==?$/, ''); if (s.length % 4 === 1 || /[^A-Za-z0-9+/]/.test(s))
+                invalid(); let bits = 0, buffer = 0, out = ''; for (let i = 0; i < s.length; i++) {
+                buffer = (buffer << 6) | alphabet.indexOf(s[i]);
+                bits += 6;
+                if (bits >= 8) {
+                    bits -= 8;
+                    out += String.fromCharCode((buffer >> bits) & 255);
+                }
+            } return out; }
+            function btoa(value) { if (!arguments.length)
+                throw new TypeError('One argument required'); const s = text(value); let out = ''; for (let i = 0; i < s.length; i += 3) {
+                const a = s.charCodeAt(i), b = s.charCodeAt(i + 1), c = s.charCodeAt(i + 2);
+                if (a > 255 || b > 255 || c > 255)
                     invalid();
-                let bits = 0, buffer = 0, out = '';
-                for (let i = 0; i < s.length; i++) {
-                    buffer = (buffer << 6) | alphabet.indexOf(s[i]);
-                    bits += 6;
-                    if (bits >= 8) {
-                        bits -= 8;
-                        out += String.fromCharCode((buffer >> bits) & 255);
-                    }
-                }
-                return out;
-            }
-            function btoa(value) {
-                if (!arguments.length)
-                    throw new TypeError('One argument required');
-                const s = text(value);
-                let out = '';
-                for (let i = 0; i < s.length; i += 3) {
-                    const a = s.charCodeAt(i), b = s.charCodeAt(i + 1), c = s.charCodeAt(i + 2);
-                    if (a > 255 || b > 255 || c > 255)
-                        invalid();
-                    const word = (a << 16) | ((b || 0) << 8) | (c || 0);
-                    out += alphabet[(word >>> 18) & 63] + alphabet[(word >>> 12) & 63] + (i + 1 < s.length ? alphabet[(word >>> 6) & 63] : '=') + (i + 2 < s.length ? alphabet[word & 63] : '=');
-                }
-                return out;
-            }
+                const word = (a << 16) | ((b || 0) << 8) | (c || 0);
+                out += alphabet[(word >>> 18) & 63] + alphabet[(word >>> 12) & 63] + (i + 1 < s.length ? alphabet[(word >>> 6) & 63] : '=') + (i + 2 < s.length ? alphabet[word & 63] : '=');
+            } return out; }
             return { TextEncoder, TextDecoder, atob, btoa };
         })(undefined, { TextDecoder: globalThis.TextDecoder }).TextDecoder);
         function __rtView(value, phase) {
