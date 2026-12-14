@@ -1,11 +1,11 @@
 # Name: cn
-# Updated: 2026-12-13 09:26:33 UTC
+# Updated: 2026-12-14 12:45:05 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, DH-Teams, Loyalsoldier, MetaCubeX, QuixoticHeart, Sukka, V2Fly, gaoyifan
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaIP.list ; https://raw.githubusercontent.com/DH-Teams/DH-Geo_AS_IP_CN/main/Geo_AS_IP_CN_All_Surge.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/direct.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/cn.json ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/apple-cn.list ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china6.txt ; https://ruleset.skk.moe/List/non_ip/domestic.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 121223
+# Rules: 121221
 # Managed by: Ver.187x Rule Aggregator
 
 host,api.blipsandchitz.me,direct
@@ -14923,7 +14923,6 @@ host-suffix,betaenv.com,direct
 host-suffix,betaflare.com,direct
 host-suffix,betahub.tech,direct
 host-suffix,betaidc.com,direct
-host-suffix,betaints.com,direct
 host-suffix,betamao.me,direct
 host-suffix,betaquantity.com,direct
 host-suffix,betasmart.tech,direct
@@ -52838,7 +52837,6 @@ host-suffix,jikejiang.com,direct
 host-suffix,jikejiazhuang.com,direct
 host-suffix,jikejishu.com,direct
 host-suffix,jikeq.com,direct
-host-suffix,jikewan.com,direct
 host-suffix,jikexiaojiang.com,direct
 host-suffix,jikexiu.com,direct
 host-suffix,jikexueyuan.com,direct
@@ -86897,6 +86895,7 @@ host-suffix,the9.com,direct
 host-suffix,theantiagingshow.com,direct
 host-suffix,thearenacapital.com,direct
 host-suffix,theateliercouture.com,direct
+host-suffix,theatomdata.com,direct
 host-suffix,thebeastshop.com,direct
 host-suffix,thebeijinger.com,direct
 host-suffix,thebeijingnews.com,direct
@@ -93449,7 +93448,6 @@ host-suffix,wepie.com,direct
 host-suffix,wepieoa.com,direct
 host-suffix,weplayapp.com,direct
 host-suffix,weplaybubble.com,direct
-host-suffix,weplayer.cc,direct
 host-suffix,weplaymore.com,direct
 host-suffix,weplus.com,direct
 host-suffix,weproedu.com,direct
