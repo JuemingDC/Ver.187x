@@ -3,7 +3,7 @@
 # Description: 移除网页广告。
 # Author: RuCu6[https://github.com/RuCu6]
 # Icon: https://rucu6.pages.dev/Icons/app/webpage.png
-# Updated: 2026-12-13 11:04
+# Updated: 2026-12-13 23:42
 
 # Source: https://rucu6.pages.dev/Plugins/webpage.lpx
 
@@ -12,6 +12,7 @@
 # 黑料网
 host, 18hlw.com, PROXY
 host, 8olbt.imsatcmn.cc, PROXY
+host, heiliao.com, PROXY
 {# 移花宫 #} host, yhg007.com, PROXY
 
 # [rewrite_local]
@@ -63,9 +64,12 @@ host, 8olbt.imsatcmn.cc, PROXY
 (?i)^https:\/\/(?:yhg007\.com|[a-z]{8}\.111107\d\.xyz)\/search-[^\/]+\.html url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/Webpage/myblockads.js
 
 # ======= ooxx ======= #
-# 黑料网 //18hlw.com, 8olbt.imsatcmn.cc
+# 123AV //123av.com, www.123av.com, sadie-shop.site, *.sadie-shop.site
+# 123av_web_ads
+(?i)^https:\/\/(?:(www\.)?123av\.com|([^\/]+\.)?sadie-shop\.site)\/(?!(favicon|css|js|img|images|api|cdn-cgi|robots\.txt|sitemap)) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/Webpage/response-rewrite-www-.-123av-.com-.-sadie-shop-.site-favicon-css-js-img-images-api-cdn-cgi-robots-.txt-sitemap.js
+
 # 18hlw_web_ads
-(?i)^https:\/\/(?:18hlw\.com|8olbt\.imsatcmn\.cc)\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/Webpage/myblockads.js
+{# 黑料网 //18hlw.com, 8olbt.imsatcmn.cc #} (?i)^https:\/\/(?:18hlw\.com|8olbt\.imsatcmn\.cc|heiliao\.com)\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/Webpage/myblockads.js
 
 # javrk_web_ads
 {# 什么值得冲 //javranking.cc #} (?i)^https:\/\/javranking\.cc\/(?:zh-hans|en)\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/Webpage/myblockads.js
@@ -94,8 +98,5 @@ host, 8olbt.imsatcmn.cc, PROXY
 # wumaobi_web_ads
 {# wumaobi //wumaobi.com #} (?i)^https:\/\/(?:baihubi\.com|baihuse\.com|paipancon\.com|wumaob\.com|wumaobi\.com|wumaobi\.org)\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/Webpage/myblockads.js
 
-# 123av_web_ads
-{# 123AV //123av.com, www.123av.com, sadie-shop.site, *.sadie-shop.site #} (?i)^https:\/\/(?:(?:www\.)?123av\.com|(?:[^\/]+\.)?sadie-shop\.site)\/(?!(?:favicon|css|js|img|images|api|cdn-cgi|robots\.txt|sitemap)) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/Webpage/response-rewrite-123AV-123av.com-www.123av.com-sadie-shop.site-.sadie-shop.site-www-.-123av-.com-.-sadie-shop-.site-favicon-css-js-img-images-api-cdn-cgi-robots-.txt-sitemap.js
-
 # [mitm]
-hostname = *.google.cn, asserts.avple.tv, kelee.one, rule.kelee.one, e-hentai.org, exhentai.org, *.pornhub.com, boxer.baidu.com, m.baidu.com, www.baidu.com, zhidao.baidu.com, m.douban.com, www.hgeme.com, www.xn--wcv59z.com, yhg007.com, *.111107?.xyz, 18hlw.com, 8olbt.imsatcmn.cc, javranking.cc, miniapp2.52ywy.com, *.zimuquan*.top, *.zimuquan*.uk, *.zimuquan*.com, hanime1.me, javdb.com, missav.ai, missav.fans, missav.ws, wumaobi.com, paipancon.com, baihuse.com, wumaob.com, wumaobi.org, baihubi.com, 123av.com, www.123av.com, sadie-shop.site, *.sadie-shop.site
+hostname = *.google.cn, asserts.avple.tv, kelee.one, rule.kelee.one, e-hentai.org, exhentai.org, *.pornhub.com, boxer.baidu.com, m.baidu.com, www.baidu.com, zhidao.baidu.com, m.douban.com, www.hgeme.com, www.xn--wcv59z.com, yhg007.com, *.111107?.xyz, 123av.com, www.123av.com, sadie-shop.site, *.sadie-shop.site, 18hlw.com, 8olbt.imsatcmn.cc, heiliao.com, javranking.cc, miniapp2.52ywy.com, *.zimuquan*.top, *.zimuquan*.uk, *.zimuquan*.com, hanime1.me, javdb.com, missav.ai, missav.fans, missav.ws, wumaobi.com, paipancon.com, baihuse.com, wumaob.com, wumaobi.org, baihubi.com
