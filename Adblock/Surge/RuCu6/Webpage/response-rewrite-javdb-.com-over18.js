@@ -11,7 +11,10 @@ else {
             const isHtml = /^\s*<!DOCTYPE html>/i.test($response.body);
             if (isHtml) {
                 let body = $response.body;
-                if (/^https:\/\/(?:18hlw\.com|8olbt\.imsatcmn\.cc)\//.test(url)) {
+                if (/^https:\/\/(?:18hlw\.com|8olbt\.imsatcmn\.cc|heiliao\.com)\//.test(url)) {
+                    body = body
+                        .replace(/window\.__SSP_ENABLED__\s*=\s*true/, "window.__SSP_ENABLED__ = false")
+                        .replace(/<script[^>]*\bsrc="[^"]*(?:ssp-site|ssp-bootstrap|pgx-renderer|bottom-popup-ads-core|bottom_popup_poll|web-sdk-)[^"]*"[^>]*><\/script>/g, "");
                     const cssBlock = `
       <style>
         #copy-img,
@@ -23,13 +26,20 @@ else {
         .client-only-placeholder > p:has(> img[alt="710X240"]),
         .client-only-placeholder > p:has(> img[alt="710X240"]) + p,
         .client-only-placeholder > p:has(> img[alt="812X400"]),
+        .component-advertises,
         .editormd-preview blockquote,
         .editormd-preview p a,
         .footer,
         .gotoclick,
         .infomation,
         .list-sec,
-        .relation { 
+        .pgx-slot,
+        .recommend-software,
+        .relation,
+        .slider-banners,
+        .slf-ad-list-type-a,
+        .ssp-placement,
+        .xqbj-footer { 
           display: none !important; 
         } 
       </style>
