@@ -1,11 +1,11 @@
 # Name: proxy
-# Updated: 2026-12-12 05:04:51 UTC
+# Updated: 2026-12-14 12:45:05 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, Loyalsoldier, MetaCubeX, Sukka, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Global.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/proxy.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/geolocation-!cn.json ; https://ruleset.skk.moe/List/non_ip/global.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 19714
+# Rules: 19715
 # Managed by: Ver.187x Rule Aggregator
 
 DOMAIN,epc-de-agent-proxy.germanywestcentral.cloudapp.azure.com
@@ -2471,6 +2471,7 @@ DOMAIN-SUFFIX,alefbank.com
 DOMAIN-SUFFIX,alexanderstreet.com
 DOMAIN-SUFFIX,alexlur.org
 DOMAIN-SUFFIX,alfa.me
+DOMAIN-SUFFIX,alfabank.sale
 DOMAIN-SUFFIX,alforattv.net
 DOMAIN-SUFFIX,alhayat.com
 DOMAIN-SUFFIX,alhs.link

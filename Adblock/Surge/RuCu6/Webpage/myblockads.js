@@ -1,4 +1,4 @@
-// 2026-12-06 10:59
+// 2026-12-13 23:47
 // 网页元素 #===id, .===class, .div > p:has(> a[target="_blank"])
 
 const url = $request.url;
@@ -7,8 +7,18 @@ const isHtml = /^\s*<!DOCTYPE html>/i.test($response.body);
 if (isHtml) {
   let body = $response.body;
 
-  if (/^https:\/\/(?:18hlw\.com|8olbt\.imsatcmn\.cc)\//.test(url)) {
+  if (/^https:\/\/(?:18hlw\.com|8olbt\.imsatcmn\.cc|heiliao\.com)\//.test(url)) {
     // 黑料网：addbox底部常驻按钮 application-popup广告弹窗 footer页脚信息 gotoclick信息流广告 infomation首页底部推广 list-sec底部推广栏目 relation大家都在搜
+    // 新版（heiliao.com）广告系统：SSP 广告位 .ssp-placement（article_1 信息流 710x240 / btnads_1 底部 710x80，ssp-site/ssp-bootstrap 填充）、
+    // PGX 推广位 .pgx-slot（b1 横幅 / float 悬浮轮播 .slider-banners，pgx-renderer 拉 pgx-feed.json 渲染，详情页另有 .slf-ad-list-type-a / .recommend-software）、
+    // 底部弹窗 .component-advertises（bottom-popup-ads-core + bottom_popup_poll 拉 popup-feed.json）、web-sdk 广告 SDK（/api/sdk/ad/request）
+    // 先关 SSP 开关并摘掉广告脚本让广告位根本不填充，再用 CSS 收起空容器
+    body = body
+      .replace(/window\.__SSP_ENABLED__\s*=\s*true/, "window.__SSP_ENABLED__ = false")
+      .replace(
+        /<script[^>]*\bsrc="[^"]*(?:ssp-site|ssp-bootstrap|pgx-renderer|bottom-popup-ads-core|bottom_popup_poll|web-sdk-)[^"]*"[^>]*><\/script>/g,
+        ""
+      );
     const cssBlock = `
       <style>
         #copy-img,
@@ -20,13 +30,20 @@ if (isHtml) {
         .client-only-placeholder > p:has(> img[alt="710X240"]),
         .client-only-placeholder > p:has(> img[alt="710X240"]) + p,
         .client-only-placeholder > p:has(> img[alt="812X400"]),
+        .component-advertises,
         .editormd-preview blockquote,
         .editormd-preview p a,
         .footer,
         .gotoclick,
         .infomation,
         .list-sec,
-        .relation { 
+        .pgx-slot,
+        .recommend-software,
+        .relation,
+        .slider-banners,
+        .slf-ad-list-type-a,
+        .ssp-placement,
+        .xqbj-footer { 
           display: none !important; 
         } 
       </style>

@@ -1,0 +1,57 @@
+# Name: 大众点评去广告
+# Category: Ver.187x
+# Description: 移除开屏广告、精简首页、支持自定义首页、精简我的页、支持自定义我的页、精简搜索页、移除搜索框填充词
+# Author: @SummerSun @杏九
+# Updated: 2026-12-13
+# Tags: 去广告
+# Icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/dc/f3/c5/dcf3c59c-ad17-7bea-5972-ccd8a164deb9/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.jpeg/512x512bb.jpg
+
+# Conversion time: 2026-12-14 20:45:47 +08:00
+# Source: https://raw.githubusercontent.com/xingjiu29/Dianping/main/Dianping.plugin
+
+# [filter_local]
+
+# [rewrite_local]
+(?i)^https?:\/\/mapi\.dianping\.com\/mapi\/operating\/loadsplashconfig\.bin url reject
+# 点评-去首页签到入口与顶部频道开关
+# Quantumult X saved arguments: wayx.arguments.78eafa37d391f4f7 (JSON object); saved values override defaults; remove this key to reset.
+^https?:\/\/mapi\.dianping\.com\/mapi\/dphomepage\/homeframe\.bin url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/Dianping-Home.js#_rt_argument=%7B%22value%22%3A%7B%22hide_tab_city%22%3Afalse%2C%22hide_tab_hottopic%22%3Atrue%2C%22hide_tab_nearby%22%3Atrue%2C%22hide_tab_follow%22%3Atrue%7D%2C%22storeKey%22%3A%22wayx.arguments.78eafa37d391f4f7%22%7D
+# 点评-去点评榜单免费试
+^https?:\/\/mapi\.dianping\.com\/mapi\/dphomepage\/indexmodules\.bin url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/Dianping-Home.js
+# 点评-去首页侧边栏
+^https?:\/\/mapi\.dianping\.com\/mapi\/dphomepage\/operationcomponents\.bin url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/Dianping-Home.js
+# 点评-去我的页四宫格
+^https?:\/\/mapi\.dianping\.com\/mapi\/mytabfeedpromotev2\.bin url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/Dianping-Home.js
+# 点评-去我的页四宫格新版
+^https?:\/\/mapi\.dianping\.com\/mapi\/mytabfeedpromote\.bin url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/Dianping-Home.js
+# 点评-我的页工具与笔记
+# Quantumult X saved arguments: wayx.arguments.78eafa37d391f4f7 (JSON object); saved values override defaults; remove this key to reset.
+^https?:\/\/mapi\.dianping\.com\/mapi\/getmytabelementsv2\.bin url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/Dianping-Home.js#_rt_argument=%7B%22value%22%3A%7B%22my_hide_wallet_row%22%3Atrue%7D%2C%22storeKey%22%3A%22wayx.arguments.78eafa37d391f4f7%22%7D
+# 点评-我的页工具与笔记v3
+# Quantumult X saved arguments: wayx.arguments.78eafa37d391f4f7 (JSON object); saved values override defaults; remove this key to reset.
+^https?:\/\/mapi\.dianping\.com\/mapi\/getmytabelementsv3\.bin url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/Dianping-Home.js#_rt_argument=%7B%22value%22%3A%7B%22my_hide_wallet_row%22%3Atrue%7D%2C%22storeKey%22%3A%22wayx.arguments.78eafa37d391f4f7%22%7D
+# 点评-我的页工具与笔记新版
+# Quantumult X saved arguments: wayx.arguments.78eafa37d391f4f7 (JSON object); saved values override defaults; remove this key to reset.
+^https?:\/\/mapi\.dianping\.com\/mapi\/getmytabelements\.bin url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/Dianping-Home.js#_rt_argument=%7B%22value%22%3A%7B%22my_hide_wallet_row%22%3Atrue%7D%2C%22storeKey%22%3A%22wayx.arguments.78eafa37d391f4f7%22%7D
+# 点评-生活家计划
+^https?:\/\/mapi\.dianping\.com\/mapi\/noble\/mytablifeartistcard\.bin url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/Dianping-Home.js
+# 点评-打卡足迹
+^https?:\/\/mapi\.dianping\.com\/mapi\/user\.bin url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/Dianping-Home.js
+# 点评-去收藏浏览区
+^https?:\/\/mapi\.dianping\.com\/mapi\/halo\/halo\.newparam url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/Dianping-Halo.js
+# 点评-首页搜索热词
+^https?:\/\/mapi\.dianping\.com\/mapi\/searchindexprompt\.bin url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/Dianping-Search.js
+# 点评-搜索热点空响应
+^https?:\/\/mapi\.dianping\.com\/mapi\/hotsuggest\.bin url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/Dianping-Search.js
+# 点评-搜索发现空响应
+^https?:\/\/mapi\.dianping\.com\/mapi\/searchdirectsuggest\.bin url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/Dianping-Search.js
+# 点评-去首页信息流
+# Quantumult X saved arguments: wayx.arguments.72cce89a29b8cf6b (JSON object); saved values override defaults; remove this key to reset.
+^https?:\/\/mapi\.dianping\.com\/mapi\/guesslike\/indexfeeds\.bin url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/Dianping-Feed.js#_rt_argument=%7B%22value%22%3A%7B%22home_hide_feed%22%3Atrue%7D%2C%22storeKey%22%3A%22wayx.arguments.72cce89a29b8cf6b%22%7D
+# 点评-去境外首页信息流
+# Quantumult X saved arguments: wayx.arguments.72cce89a29b8cf6b (JSON object); saved values override defaults; remove this key to reset.
+^https?:\/\/mapi\.dianping\.com\/mapi\/guesslike\/overseafeeds\.bin url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/Dianping-Feed.js#_rt_argument=%7B%22value%22%3A%7B%22home_hide_feed%22%3Atrue%7D%2C%22storeKey%22%3A%22wayx.arguments.72cce89a29b8cf6b%22%7D
+
+# [mitm]
+hostname = mapi.dianping.com
+
