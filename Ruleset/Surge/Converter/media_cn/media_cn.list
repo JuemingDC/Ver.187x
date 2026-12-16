@@ -1,11 +1,11 @@
 # Name: media_cn
-# Updated: 2026-12-10 07:38:41 UTC
+# Updated: 2026-12-15 18:36:11 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, MetaCubeX, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaMedia.list ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-companies.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-dev.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-entertainment.json
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 1416
+# Rules: 1415
 # Managed by: Ver.187x Rule Aggregator
 
 DOMAIN,aqqmusic.tc.qq.com
@@ -227,7 +227,6 @@ DOMAIN-SUFFIX,aixifan.com
 DOMAIN-SUFFIX,aki-game.com
 DOMAIN-SUFFIX,aki-game2.com
 DOMAIN-SUFFIX,ali213.net
-DOMAIN-SUFFIX,alicloudccp.com
 DOMAIN-SUFFIX,aligames.com
 DOMAIN-SUFFIX,alipan.com
 DOMAIN-SUFFIX,aliwx.net

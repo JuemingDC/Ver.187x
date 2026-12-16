@@ -1,11 +1,11 @@
 # Name: cn
-# Updated: 2026-12-14 12:45:05 UTC
+# Updated: 2026-12-16 00:00:52 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, DH-Teams, Loyalsoldier, MetaCubeX, QuixoticHeart, Sukka, V2Fly, gaoyifan
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaIP.list ; https://raw.githubusercontent.com/DH-Teams/DH-Geo_AS_IP_CN/main/Geo_AS_IP_CN_All_Surge.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/direct.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/cn.json ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/apple-cn.list ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china6.txt ; https://ruleset.skk.moe/List/non_ip/domestic.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 121221
+# Rules: 121230
 # Managed by: Ver.187x Rule Aggregator
 
 host,api.blipsandchitz.me,direct
@@ -9938,6 +9938,7 @@ host-suffix,adyuedong.com,direct
 host-suffix,adzhp.cc,direct
 host-suffix,adzhp.net,direct
 host-suffix,adzhp.site,direct
+host-suffix,adzhp.xyz,direct
 host-suffix,adznb.com,direct
 host-suffix,adzshd.com,direct
 host-suffix,ae-inbr.xin,direct
@@ -11085,6 +11086,7 @@ host-suffix,alicdn.net,direct
 host-suffix,alicloudapi-inner.com,direct
 host-suffix,alicloudapi.com,direct
 host-suffix,alicloudcc.com,direct
+host-suffix,alicloudccp.com,direct
 host-suffix,alicloudddos.com,direct
 host-suffix,alicloudlayer.com,direct
 host-suffix,alicloudsec.com,direct
@@ -25386,6 +25388,7 @@ host-suffix,csgjhzzx.com,direct
 host-suffix,csgjjt.com,direct
 host-suffix,csgkjt.com,direct
 host-suffix,csgky.net,direct
+host-suffix,csgo2.wiki,direct
 host-suffix,csgocn.net,direct
 host-suffix,csgongshui.com,direct
 host-suffix,csgozbt.com,direct
@@ -28888,7 +28891,6 @@ host-suffix,dnsbubu.com,direct
 host-suffix,dnscdn004.com,direct
 host-suffix,dnsce.com,direct
 host-suffix,dnscnc.com,direct
-host-suffix,dnscourse.xyz,direct
 host-suffix,dnsdaquan.com,direct
 host-suffix,dnsddos.com,direct
 host-suffix,dnsdizhi.com,direct
@@ -45823,6 +45825,7 @@ host-suffix,hopebook.net,direct
 host-suffix,hopechart.com,direct
 host-suffix,hopecool.com,direct
 host-suffix,hopeda.com,direct
+host-suffix,hopegoo.com,direct
 host-suffix,hopegoocdn.com,direct
 host-suffix,hopemedinc.com,direct
 host-suffix,hopenoah.com,direct
@@ -52837,6 +52840,7 @@ host-suffix,jikejiang.com,direct
 host-suffix,jikejiazhuang.com,direct
 host-suffix,jikejishu.com,direct
 host-suffix,jikeq.com,direct
+host-suffix,jikewan.com,direct
 host-suffix,jikexiaojiang.com,direct
 host-suffix,jikexiu.com,direct
 host-suffix,jikexueyuan.com,direct
@@ -57589,6 +57593,7 @@ host-suffix,kr-tencentclb.work,direct
 host-suffix,kr126.com,direct
 host-suffix,krahag.com,direct
 host-suffix,krd168.com,direct
+host-suffix,krene.com,direct
 host-suffix,krenzheng.com,direct
 host-suffix,kridol.com,direct
 host-suffix,krioqxi.com,direct
@@ -71959,6 +71964,7 @@ host-suffix,prcfe.com,direct
 host-suffix,prcvalve.com,direct
 host-suffix,precision-biotech.com,direct
 host-suffix,precision-biz.com,direct
+host-suffix,prelookvision.com,direct
 host-suffix,preludeid.com,direct
 host-suffix,premedglobal.com,direct
 host-suffix,presenceall.com,direct
@@ -98922,6 +98928,7 @@ host-suffix,xn--p5t28ylet56a.com,direct
 host-suffix,xn--pss89e6xl72g.com,direct
 host-suffix,xn--ptua509t.com,direct
 host-suffix,xn--q20av2y36ac54a.com,direct
+host-suffix,xn--q2yz96cd1c.com,direct
 host-suffix,xn--qzwx3ij21azka.com,direct
 host-suffix,xn--r8s65df7admf92a.com,direct
 host-suffix,xn--rhqr3ykwbm05aegjqxb.com,direct
@@ -98936,6 +98943,7 @@ host-suffix,xn--ruqs20ac8b5z7av8ir2u.net,direct
 host-suffix,xn--ruqz9zcojm5sf19a.com,direct
 host-suffix,xn--s4t325g.com,direct
 host-suffix,xn--sosw2ge0bs10aoq0a.com,direct
+host-suffix,xn--sss604efuw.cc,direct
 host-suffix,xn--sss604efuw.com,direct
 host-suffix,xn--swts8irvtrtr.com,direct
 host-suffix,xn--tfr181fg2az43a.com,direct
@@ -113791,6 +113799,7 @@ ip-cidr,161.189.0.0/16,direct
 ip-cidr,161.207.0.0/16,direct
 ip-cidr,162.105.0.0/16,direct
 ip-cidr,162.14.0.0/16,direct
+ip-cidr,162.4.168.0/24,direct
 ip-cidr,163.0.0.0/16,direct
 ip-cidr,163.125.0.0/16,direct
 ip-cidr,163.128.254.0/23,direct
