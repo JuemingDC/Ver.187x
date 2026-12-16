@@ -1,0 +1,38 @@
+name: Actions storage retention
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/storage-retention.yml']
+  schedule:
+    - cron: '19 0 * * *'
+  workflow_dispatch:
+
+# Modified: 2026-12-16 (chance). Do not check out code or modify release files.
+permissions:
+  actions: write
+concurrency: actions-storage-retention
+jobs:
+  prune:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Remove artifacts and caches older than 24 hours
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cutoff=$(date -u -d '24 hours ago' +%s)
+          for kind in artifacts caches; do
+            endpoint="repos/$GITHUB_REPOSITORY/actions/$kind"
+            # Snapshot all pages before deleting so pagination cannot skip items.
+            gh api --paginate "$endpoint?per_page=100" > "$RUNNER_TEMP/$kind.json"
+            jq -r --argjson cutoff "$cutoff" '
+              (.artifacts // .actions_caches)[] |
+              select((.created_at | sub("\\.[0-9]+Z$";"Z") | fromdateiso8601) < $cutoff) |
+              .id' "$RUNNER_TEMP/$kind.json" > "$RUNNER_TEMP/$kind.ids"
+            while read -r id; do
+              gh api --method DELETE "$endpoint/$id"
+              echo "Removed $kind $id"
+            done < "$RUNNER_TEMP/$kind.ids"
+          done
