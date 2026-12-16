@@ -1,0 +1,29 @@
+# Name: Hey淘宝Global！
+# Category: Ver.187x
+# Description: v4：支持淘宝 10.69.16（地区选「全球」的国际版界面）。主要功能：首页顶栏加「闪购」频道，去掉首页活动横幅、秒杀直播新品栏，去掉购物车、订单列表、我的淘宝底部商品推荐和闪购频道的红包条、悬浮红包，顶栏频道和图标栏可自选。自定义：淘宝「我的淘宝 → 设置 → 通用设置 → 去广告设置」。
+# Author: Hey-sayiwanna
+# Homepage: https://github.com/Hey-sayiwanna/Surge-Modules
+# Platform: iOS,iPadOS
+# Updated: 2026-12-16
+# Tags: 去广告
+
+# Source: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoGlobal/TaobaoGlobal.plugin
+
+# [filter_local]
+# 拒绝一律用 REJECT-NO-DROP：普通 REJECT 被频繁命中会被 Loon 自动升级成静默丢弃，App 只能干等超时
+# 阿里调度表（AMDC）：淘宝国际版直接连写死的 IP（59.82.113.x、47.246.103.x）
+host, amdc.m.taobao.com, reject
+
+# [rewrite_local]
+^http:\/\/\d+\.\d+\.\d+\.\d+(?::\d+)?\/amdc\/mobileDispatch url reject
+^http:\/\/amdc\.m\.taobao\.com(?::\d+)?\/amdc\/mobileDispatch url reject
+# 淘宝Global去广告设置
+^https?:\/\/guide-acs\.m\.taobao\.com\/heyglobal\/ url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_taobaoglobal-5f179de3c9/TaobaoGlobal.v4.js
+# 淘宝Global商品推荐与闪购红包条
+^https?:\/\/(?:(?:guide-)?acs\.m\.taobao\.com(?:\.[\w.-]+)?\/gw\/mtop\.(?:ovs\.compass\.cn\.page\.ultron\.get|taobao\.wireless\.home\.awesome\.recommend)|waimai-guide\.ele\.me\/gw\/mtop\.alsc\.upp\.tbet\.floatrodassetquery)\/ url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_taobaoglobal-5f179de3c9/TaobaoGlobal.v4.js
+# 淘宝Global首页与设置入口
+^https?:\/\/(?:guide-)?acs\.m\.taobao\.com(?:\.[\w.-]+)?\/gw\/mtop\.taobao\.(?:wireless\.home\.newface\.awesome\.(?:get|newget)|reborn\.mclaren\.general\.setting\.get)\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_taobaoglobal-5f179de3c9/TaobaoGlobal.v4.js
+
+# [mitm]
+hostname = guide-acs.m.taobao.com, acs.m.taobao.com, waimai-guide.ele.me
+
