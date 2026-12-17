@@ -1,11 +1,11 @@
 # Name: microsoft_direct
-# Updated: 2026-12-04 09:55:01 UTC
+# Updated: 2026-12-17 04:51:53 UTC
 # Converted by: chance
 # Source Authors: MetaCubeX, QuixoticHeart, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/azure@cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/bing@cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-companies.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-dev.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-entertainment.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/microsoft@cn.json ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/microsoft-cn.list ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/microsoft.list
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 190
+# Rules: 189
 # Managed by: Ver.187x Rule Aggregator
 
 DOMAIN,b.c2r.ts.cdn.office.net
@@ -197,4 +197,3 @@ DOMAIN-SUFFIX,trustcenter.cn
 DOMAIN-SUFFIX,windowsazure.cn
 DOMAIN-SUFFIX,windowsazurestatus.cn
 DOMAIN-SUFFIX,xboxlive.cn
-DOMAIN-SUFFIX,unity3dcloud.cn

@@ -1,5 +1,5 @@
 # Name: media
-# Updated: 2026-12-15 18:36:11 UTC
+# Updated: 2026-12-17 04:51:53 UTC
 # Converted by: chance
 # Source Authors: ACL4SSR, Centralmatrix3, DustinWin, MetaCubeX, Sukka, V2Fly
 # Category: Ver.187x
@@ -133,6 +133,7 @@ DOMAIN,sentry.ppy.sh
 DOMAIN,spectator.ppy.sh
 DOMAIN,staticasiafox.akamaized.net
 DOMAIN,stats.telega.info
+DOMAIN,supercell.helpshift.com
 DOMAIN,supercell.zendesk.com
 DOMAIN,tmdb-image-prod.b-cdn.net
 DOMAIN,tmdb-web-image-prod.b-cdn.net
@@ -180,12 +181,11 @@ DOMAIN-SUFFIX,dca-ll-livedazn-dznlivejp.s.llnwi.net
 DOMAIN-SUFFIX,debian.map.fastlydns.net
 DOMAIN-SUFFIX,edge.api.brightcove.com
 DOMAIN-SUFFIX,gtlsca.nat.gov.tw
+DOMAIN-SUFFIX,hbo.com.edgesuite.net
 DOMAIN-SUFFIX,hbo.map.fastly.net
 DOMAIN-SUFFIX,hbomaxdash.s.llnwi.net
 DOMAIN-SUFFIX,hulu.hb.omtrdc.net
 DOMAIN-SUFFIX,hulu.sc.omtrdc.net
-DOMAIN-SUFFIX,naver.com.akadns.net
-DOMAIN-SUFFIX,naverads.com.akadns.net
 DOMAIN-SUFFIX,s-bid.rmp.rakuten.com
 DOMAIN-SUFFIX,1010.com.hk
 DOMAIN-SUFFIX,2gis.com.cy

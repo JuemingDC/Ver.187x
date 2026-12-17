@@ -1,11 +1,11 @@
 # Name: proxy
-# Updated: 2026-12-14 12:45:05 UTC
+# Updated: 2026-12-17 04:51:53 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, Loyalsoldier, MetaCubeX, Sukka, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Global.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/proxy.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/geolocation-!cn.json ; https://ruleset.skk.moe/List/non_ip/global.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 19715
+# Rules: 19719
 # Managed by: Ver.187x Rule Aggregator
 
 DOMAIN,epc-de-agent-proxy.germanywestcentral.cloudapp.azure.com
@@ -667,7 +667,6 @@ DOMAIN-SUFFIX,tufos.com.br
 DOMAIN-SUFFIX,tui.orzdream.com
 DOMAIN-SUFFIX,tvbc.com.cn
 DOMAIN-SUFFIX,tw.streetvoice.com
-DOMAIN-SUFFIX,twimg.edgesuite.net
 DOMAIN-SUFFIX,twister.net.co
 DOMAIN-SUFFIX,uab.com.mm
 DOMAIN-SUFFIX,umsoplaneta.com.br
@@ -759,7 +758,6 @@ DOMAIN-SUFFIX,volvotrucks.com.ua
 DOMAIN-SUFFIX,vpn.cjb.net
 DOMAIN-SUFFIX,warbler.iconfactory.net
 DOMAIN-SUFFIX,waveomoney.com.mm
-DOMAIN-SUFFIX,wego.here.com
 DOMAIN-SUFFIX,wiki.cnitter.com
 DOMAIN-SUFFIX,wiki.esu.im
 DOMAIN-SUFFIX,wiki.jqueryui.com
@@ -5549,6 +5547,7 @@ DOMAIN-SUFFIX,difangwenge.org
 DOMAIN-SUFFIX,digicert-cn.com
 DOMAIN-SUFFIX,digicert-validation.com
 DOMAIN-SUFFIX,digicert.cn
+DOMAIN-SUFFIX,digicert.com
 DOMAIN-SUFFIX,digisfera.com
 DOMAIN-SUFFIX,digital-anime.com
 DOMAIN-SUFFIX,digital-rb.com
@@ -6139,6 +6138,7 @@ DOMAIN-SUFFIX,edgecompute.app
 DOMAIN-SUFFIX,edgekey.net
 DOMAIN-SUFFIX,edgekey88.net
 DOMAIN-SUFFIX,edgemeplease.com
+DOMAIN-SUFFIX,edgesuite.net
 DOMAIN-SUFFIX,edicypages.com
 DOMAIN-SUFFIX,edisebay.com
 DOMAIN-SUFFIX,edmontonchina.cn
@@ -8293,6 +8293,7 @@ DOMAIN-SUFFIX,hentaizilla.com
 DOMAIN-SUFFIX,hentaizz.net
 DOMAIN-SUFFIX,henti-night.com
 DOMAIN-SUFFIX,heqinglian.net
+DOMAIN-SUFFIX,here.com
 DOMAIN-SUFFIX,herexxx.com
 DOMAIN-SUFFIX,heritage.org
 DOMAIN-SUFFIX,hernudepics.com
@@ -8457,6 +8458,7 @@ DOMAIN-SUFFIX,hnntube.com
 DOMAIN-SUFFIX,hobonichielog.com
 DOMAIN-SUFFIX,hochi.news
 DOMAIN-SUFFIX,hochu.tv
+DOMAIN-SUFFIX,hockeyapp.net
 DOMAIN-SUFFIX,hoes.com
 DOMAIN-SUFFIX,hola.com
 DOMAIN-SUFFIX,holdemstripem.com
@@ -12527,6 +12529,7 @@ DOMAIN-SUFFIX,omg.blog
 DOMAIN-SUFFIX,omghk.com
 DOMAIN-SUFFIX,omgili.com
 DOMAIN-SUFFIX,omgteens.com
+DOMAIN-SUFFIX,omniroot.com
 DOMAIN-SUFFIX,omnitalk.com
 DOMAIN-SUFFIX,omnitalk.org
 DOMAIN-SUFFIX,omoplanet.com
@@ -13365,6 +13368,7 @@ DOMAIN-SUFFIX,pttvan.org
 DOMAIN-SUFFIX,pttweb.cc
 DOMAIN-SUFFIX,ptwxz.com
 DOMAIN-SUFFIX,pu82.vip
+DOMAIN-SUFFIX,public-trust.com
 DOMAIN-SUFFIX,publicagentxxx.com
 DOMAIN-SUFFIX,publicsexhub.com
 DOMAIN-SUFFIX,puffin.com

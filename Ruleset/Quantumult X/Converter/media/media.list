@@ -1,5 +1,5 @@
 # Name: media
-# Updated: 2026-12-15 18:36:11 UTC
+# Updated: 2026-12-17 04:51:53 UTC
 # Converted by: chance
 # Source Authors: ACL4SSR, Centralmatrix3, DustinWin, MetaCubeX, Sukka, V2Fly
 # Category: Ver.187x
@@ -133,6 +133,7 @@ host,sentry.ppy.sh,ssid
 host,spectator.ppy.sh,ssid
 host,staticasiafox.akamaized.net,ssid
 host,stats.telega.info,ssid
+host,supercell.helpshift.com,ssid
 host,supercell.zendesk.com,ssid
 host,tmdb-image-prod.b-cdn.net,ssid
 host,tmdb-web-image-prod.b-cdn.net,ssid
@@ -180,12 +181,11 @@ host-suffix,dca-ll-livedazn-dznlivejp.s.llnwi.net,ssid
 host-suffix,debian.map.fastlydns.net,ssid
 host-suffix,edge.api.brightcove.com,ssid
 host-suffix,gtlsca.nat.gov.tw,ssid
+host-suffix,hbo.com.edgesuite.net,ssid
 host-suffix,hbo.map.fastly.net,ssid
 host-suffix,hbomaxdash.s.llnwi.net,ssid
 host-suffix,hulu.hb.omtrdc.net,ssid
 host-suffix,hulu.sc.omtrdc.net,ssid
-host-suffix,naver.com.akadns.net,ssid
-host-suffix,naverads.com.akadns.net,ssid
 host-suffix,s-bid.rmp.rakuten.com,ssid
 host-suffix,1010.com.hk,ssid
 host-suffix,2gis.com.cy,ssid
