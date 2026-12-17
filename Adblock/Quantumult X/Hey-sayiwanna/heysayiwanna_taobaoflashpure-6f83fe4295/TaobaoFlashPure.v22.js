@@ -189,7 +189,7 @@
             } return out; }
             return { TextEncoder, TextDecoder, atob, btoa };
         })((undefined), { TextDecoder: typeof TextDecoder === 'undefined' ? undefined : TextDecoder }), response: typeof $response === 'undefined' ? undefined : $response, done: $done, task: typeof $task === 'undefined' ? undefined : $task, prefs: typeof $prefs === 'undefined' ? undefined : $prefs, environment: typeof $environment === 'undefined' ? undefined : $environment, global: globalThis };
-    const __rtContexts = { "request": { "qx": { "apiPlan": { "source": { "responseStatus": "status", "responseTrailers": "h2_trailers", "scriptStartTime": "date", "binaryField": "body", "store": { "style": "store", "read": "read", "write": "write", "remove": null, "undefinedDeletes": true }, "http": { "responseTrailers": "h2_trailers", "style": "callback", "root": "$httpClient", "optionsRoot": null, "redirect": "auto-redirect", "cookie": "auto-cookie", "tls": "insecure", "policy": "node", "timeoutMs": 1, "directPolicy": "DIRECT", "defaults": { "redirect": true, "cookie": true, "tls": true } }, "notification": { "root": "$notification.post", "open": "openUrl", "media": "mediaUrl", "action": null, "openAction": null, "stringLink": true, "delay": true }, "completion": { "statusEncoding": "number", "synthetic": "response" }, "argument": "typed" }, "target": { "responseStatus": "statusCode", "responseTrailers": null, "scriptStartTime": "absent", "binaryField": "bodyBytes", "store": { "style": "prefs", "read": "valueForKey", "write": "setValueForKey", "remove": "removeValueForKey", "undefinedDeletes": false }, "http": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "notification": { "root": "$notify", "open": "open-url", "media": "media-url", "action": null, "openAction": null, "stringLink": false, "delay": false }, "completion": { "statusEncoding": "line", "synthetic": "flat" }, "argument": "absent" }, "qxHttp": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "methods": ["get", "post", "put", "delete", "head", "options", "patch"] }, "phase": "request", "responseBody": false, "name": "TaobaoFlashPure.v20.js" } }, "response": { "qx": { "apiPlan": { "source": { "responseStatus": "status", "responseTrailers": "h2_trailers", "scriptStartTime": "date", "binaryField": "body", "store": { "style": "store", "read": "read", "write": "write", "remove": null, "undefinedDeletes": true }, "http": { "responseTrailers": "h2_trailers", "style": "callback", "root": "$httpClient", "optionsRoot": null, "redirect": "auto-redirect", "cookie": "auto-cookie", "tls": "insecure", "policy": "node", "timeoutMs": 1, "directPolicy": "DIRECT", "defaults": { "redirect": true, "cookie": true, "tls": true } }, "notification": { "root": "$notification.post", "open": "openUrl", "media": "mediaUrl", "action": null, "openAction": null, "stringLink": true, "delay": true }, "completion": { "statusEncoding": "number", "synthetic": "response" }, "argument": "typed" }, "target": { "responseStatus": "statusCode", "responseTrailers": null, "scriptStartTime": "absent", "binaryField": "bodyBytes", "store": { "style": "prefs", "read": "valueForKey", "write": "setValueForKey", "remove": "removeValueForKey", "undefinedDeletes": false }, "http": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "notification": { "root": "$notify", "open": "open-url", "media": "media-url", "action": null, "openAction": null, "stringLink": false, "delay": false }, "completion": { "statusEncoding": "line", "synthetic": "flat" }, "argument": "absent" }, "qxHttp": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "methods": ["get", "post", "put", "delete", "head", "options", "patch"] }, "phase": "response", "responseBody": true, "name": "淘宝闪购核心净化" } } }, __rtConfig = __rtContexts[__rtHost.response === undefined ? 'request' : 'response']?.[__rtTarget];
+    const __rtContexts = { "request": { "qx": { "apiPlan": { "source": { "responseStatus": "status", "responseTrailers": "h2_trailers", "scriptStartTime": "date", "binaryField": "body", "store": { "style": "store", "read": "read", "write": "write", "remove": null, "undefinedDeletes": true }, "http": { "responseTrailers": "h2_trailers", "style": "callback", "root": "$httpClient", "optionsRoot": null, "redirect": "auto-redirect", "cookie": "auto-cookie", "tls": "insecure", "policy": "node", "timeoutMs": 1, "directPolicy": "DIRECT", "defaults": { "redirect": true, "cookie": true, "tls": true } }, "notification": { "root": "$notification.post", "open": "openUrl", "media": "mediaUrl", "action": null, "openAction": null, "stringLink": true, "delay": true }, "completion": { "statusEncoding": "number", "synthetic": "response" }, "argument": "typed" }, "target": { "responseStatus": "statusCode", "responseTrailers": null, "scriptStartTime": "absent", "binaryField": "bodyBytes", "store": { "style": "prefs", "read": "valueForKey", "write": "setValueForKey", "remove": "removeValueForKey", "undefinedDeletes": false }, "http": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "notification": { "root": "$notify", "open": "open-url", "media": "media-url", "action": null, "openAction": null, "stringLink": false, "delay": false }, "completion": { "statusEncoding": "line", "synthetic": "flat" }, "argument": "absent" }, "qxHttp": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "methods": ["get", "post", "put", "delete", "head", "options", "patch"] }, "phase": "request", "responseBody": false, "name": "TaobaoFlashPure.v22.js" } }, "response": { "qx": { "apiPlan": { "source": { "responseStatus": "status", "responseTrailers": "h2_trailers", "scriptStartTime": "date", "binaryField": "body", "store": { "style": "store", "read": "read", "write": "write", "remove": null, "undefinedDeletes": true }, "http": { "responseTrailers": "h2_trailers", "style": "callback", "root": "$httpClient", "optionsRoot": null, "redirect": "auto-redirect", "cookie": "auto-cookie", "tls": "insecure", "policy": "node", "timeoutMs": 1, "directPolicy": "DIRECT", "defaults": { "redirect": true, "cookie": true, "tls": true } }, "notification": { "root": "$notification.post", "open": "openUrl", "media": "mediaUrl", "action": null, "openAction": null, "stringLink": true, "delay": true }, "completion": { "statusEncoding": "number", "synthetic": "response" }, "argument": "typed" }, "target": { "responseStatus": "statusCode", "responseTrailers": null, "scriptStartTime": "absent", "binaryField": "bodyBytes", "store": { "style": "prefs", "read": "valueForKey", "write": "setValueForKey", "remove": "removeValueForKey", "undefinedDeletes": false }, "http": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "notification": { "root": "$notify", "open": "open-url", "media": "media-url", "action": null, "openAction": null, "stringLink": false, "delay": false }, "completion": { "statusEncoding": "line", "synthetic": "flat" }, "argument": "absent" }, "qxHttp": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "methods": ["get", "post", "put", "delete", "head", "options", "patch"] }, "phase": "response", "responseBody": true, "name": "淘宝闪购核心净化" } } }, __rtConfig = __rtContexts[__rtHost.response === undefined ? 'request' : 'response']?.[__rtTarget];
     if (!__rtConfig)
         throw new Error('Unregistered HTTP source/target declaration');
     const __rtRunSource = (0, function (__rtScope) {
@@ -219,7 +219,7 @@
                     return IS_QX ? $done({ status: "HTTP/1.1 " + status + (status === 200 ? " OK" : " Bad Request"), headers, body })
                         : $done({ response: { status, headers, body } });
                 };
-                const SET_KEY = "TaobaoFlashPure_settings", POOL_KEY = "TaobaoFlashPure_kk_pool", FILT_KEY = "TaobaoFlashPure_filter_cache_mini";
+                const SET_KEY = "TaobaoFlashPure_settings", POOL_KEY = "TaobaoFlashPure_kk_pool", FILT_KEY = "TaobaoFlashPure_filter_cache_mini", TB_POOL_KEY = "TaobaoFlashPure_kk_pool_tb";
                 if (typeof $response === "undefined") {
                     if (url.includes("/tbpure/"))
                         return settingsPage();
@@ -273,6 +273,13 @@
                     return true;
                 };
                 const hasAny = (s, arr) => arr.some((x) => s.includes(x));
+                const IS_TB = (() => {
+                    const h = (typeof $request !== "undefined" && $request && $request.headers) || {};
+                    for (const k of Object.keys(h))
+                        if (k.toLowerCase() === "x-appkey")
+                            return String(h[k]) === "21380790";
+                    return false;
+                })();
                 const span = (s, from, to, key) => {
                     const kq = '"' + key + '"';
                     let i = s.indexOf(kq, from);
@@ -605,6 +612,20 @@
                     }
                     return ch ? send(obj) : $done({});
                 }
+                if (url.includes("waimai.channel.pagequery")) {
+                    if (!hasAny(raw, ['"pintuan_et_head"', '"pintuan_float_template"']))
+                        return $done({});
+                    const obj = JSON.parse(raw), pd = obj && obj.data;
+                    if (!pd || typeof pd !== "object")
+                        return $done({});
+                    const PT = ["pintuan_et_head", "pintuan_float_template"];
+                    let ch = false;
+                    if (pd.structure && filt(pd.structure, "root", (n) => !PT.includes(String((n && n.code) || n || ""))))
+                        ch = true;
+                    if (pd.data && del(pd.data, PT))
+                        ch = true;
+                    return ch ? send(obj) : $done({});
+                }
                 if (url.includes("homepagev")) {
                     const isFeed = url.includes("collection.homepagev") || url.includes("homepagev1.meishi");
                     if (isFeed && !hasAny(raw, ['"isAd":true', '"isAd":"true"', '"reason":"广告"', '"bizCode":"banner"', '"cardType":"banner"', "_ad_", "ad_carousel", "brand_1tN"]))
@@ -622,6 +643,8 @@
                         "miniapp_xsd_super_subsidy_new", "home_sceneCard_container_v3", "home_sceneCardV3_timelinerefresh", "homepage_redpackage_use_banner_v1",
                         "home_navigation_atmosphere"
                     ]);
+                    if (IS_TB)
+                        DROP.add("frontend_float_template");
                     if (pd.structure && filt(pd.structure, "root", (n) => !DROP.has(String((n && n.code) || ""))))
                         ch = true;
                     if (dm && del(dm, DROP))
@@ -761,6 +784,112 @@
                             }
                         }
                     }
+                    const LK = IS_TB && dm && !isFeed && dm.miniapp_xsd_links && dm.miniapp_xsd_links.fields;
+                    if (LK && Array.isArray(LK.landingPageList) && !LK.landingPageList.some((x) => x && (x.bizType === "hey_search" || x.pageText === "搜索"))) {
+                        LK.landingPageList.unshift({
+                            bizType: "hey_search", isNeedCDPFeedBack: false, pageText: "搜索",
+                            pageIcon: "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/search.png",
+                            pageUrl: "https://h5.ele.me/minisearch?uniapp_id=1100347&uniapp_page=eleme_tb_search&channel_code=20202&from=miniapp.taobao&channelInfo=%7B%22subSubChannel%22%3A%22miniapp.taobao.et%22%7D&disableNav=YES&forceThemis=true&alsc_exsrc=ES0006273380"
+                        });
+                        ch = true;
+                    }
+                    const TK = "miniapp_xsd_kingkong", tk = IS_TB && dm && !isFeed && dm[TK] && dm[TK].fields;
+                    if (tk) {
+                        const tS = Array.isArray(tk.staticKingKong) ? tk.staticKingKong : [], tD = Array.isArray(tk.dynamicKingKong) ? tk.dynamicKingKong : [];
+                        const tOf = (it) => String(it.title || it.entryName || it.name || "").trim();
+                        const stripT = (it) => {
+                            let h = del(it, ["alsc_ad_infos", "cdpFeedBackCode", "cdpFeedBackId", "label", "labelColor", "labelObjectId", "labelImgUrl", "labelImgUrlV2", "labelStyleInfo", "iconTag", "bubble", "superscript", "cornerMark", "badge", "kingKongTag"]);
+                            if (it.isNeedCDPFeedBack === true || it.isNeedCDPFeedBack === "true") {
+                                it.isNeedCDPFeedBack = false;
+                                h = true;
+                            }
+                            return h;
+                        };
+                        const items = tS.concat(tD).filter((it) => it && typeof it === "object");
+                        let tp = [];
+                        try {
+                            tp = JSON.parse(rStore(TB_POOL_KEY) || "[]");
+                        }
+                        catch (_) {
+                            tp = [];
+                        }
+                        const tMap = new Map();
+                        if (Array.isArray(tp))
+                            for (const x of tp)
+                                if (x && x.title)
+                                    tMap.set(String(x.title).trim(), x);
+                        let tDirty = false;
+                        for (const it of items) {
+                            const t = tOf(it);
+                            if (!t || isDropKk(t, String(it.bizCode || "")) || !it.herfUrl || !it.actionUrl)
+                                continue;
+                            const pv = tMap.get(t);
+                            if (!pv || pv.actionUrl !== it.actionUrl || pv.herfUrl !== it.herfUrl) {
+                                tMap.set(t, { title: t, actionUrl: it.actionUrl, herfUrl: it.herfUrl, bizCode: it.bizCode, id: it.id });
+                                tDirty = true;
+                            }
+                        }
+                        if (tDirty)
+                            wStore(JSON.stringify(Array.from(tMap.values()).slice(0, 32)), TB_POOL_KEY);
+                        const hideT = () => {
+                            if (pd.structure)
+                                filt(pd.structure, "root", (n) => String((n && n.code) || "") !== TK);
+                            delete dm[TK];
+                            ch = true;
+                        };
+                        if (cfg.kk_mode === "none")
+                            hideT();
+                        else if (cfg.kk_mode === "custom") {
+                            const bMap = new Map();
+                            for (const b of getBuiltinKk()) {
+                                const m = /^eleme:\/\/web\?[^#]*?[?&]url=([^&]+)/.exec(b.actionUrl);
+                                if (m) {
+                                    try {
+                                        bMap.set(b.title, { title: b.title, herfUrl: b.herfUrl, actionUrl: decodeURIComponent(m[1]), bizCode: b.bizCode });
+                                    }
+                                    catch (_) { }
+                                }
+                            }
+                            const ALIAS = { "买药": "看病买药", "买菜": "水果买菜", "鲜花": "鲜花礼品", "水果鲜花": "鲜花礼品", "天天爆红包": "天天红包", "红包": "天天红包" };
+                            const lMap = new Map();
+                            for (const it of items) {
+                                const t = tOf(it);
+                                if (t && !lMap.has(t)) {
+                                    const cp = Object.assign({}, it, { title: t });
+                                    stripT(cp);
+                                    lMap.set(t, cp);
+                                }
+                            }
+                            const tpl = tS[0] && tS[0].type, picked = [], used = new Set();
+                            for (const rn of cfg.kk_list) {
+                                const tgt = ALIAS[rn] || rn, cand = lMap.get(rn) || lMap.get(tgt) || tMap.get(rn) || tMap.get(tgt) || bMap.get(rn) || bMap.get(tgt);
+                                if (cand && !used.has(cand.title)) {
+                                    used.add(cand.title);
+                                    const o = Object.assign({}, cand);
+                                    if (tpl !== undefined && o.type === undefined)
+                                        o.type = tpl;
+                                    picked.push(o);
+                                }
+                            }
+                            if (!picked.length)
+                                hideT();
+                            else {
+                                tk.staticKingKong = picked;
+                                tk.dynamicKingKong = [];
+                                ch = true;
+                            }
+                        }
+                        else {
+                            const keep = (it) => it && typeof it === "object" && !isDropKk(tOf(it), String(it.bizCode || ""));
+                            if (filt(tk, "staticKingKong", keep))
+                                ch = true;
+                            if (filt(tk, "dynamicKingKong", keep))
+                                ch = true;
+                            for (const it of (tk.staticKingKong || []).concat(tk.dynamicKingKong || []))
+                                if (it && typeof it === "object" && stripT(it))
+                                    ch = true;
+                        }
+                    }
                     const AD_RE = /(?:^banner$|_ad_(?:1tn|cell|magex)|ad_carousel|puzzle_ad|brand_1tN|coupons_plus_ad|creative_erect_ad|creative_extra_ad|newretail_ad|hot_pot_lover_ad)/i;
                     const isTrue = (v) => v === true || v === "true";
                     const isAd = (it) => {
@@ -853,7 +982,7 @@
                         const setItem = {
                             bizId: "tbpure_settings", entry: false, needLogin: "0", position: 1, title: "去广告设置",
                             image: "https://nr-op.elemecdn.com/image/mussel-1776429866260677.png",
-                            jumpUrl: "eleme://web?target_name=&navType=0&animation_type=1&title=%E5%8E%BB%E5%B9%BF%E5%91%8A%E8%AE%BE%E7%BD%AE&navColor=&url=https%3A%2F%2Fshopping.ele.me%2Ftbpure%2Fsettings",
+                            jumpUrl: IS_TB ? "https://shopping.ele.me/tbpure/settings" : "eleme://web?target_name=&navType=0&animation_type=1&title=%E5%8E%BB%E5%B9%BF%E5%91%8A%E8%AE%BE%E7%BD%AE&navColor=&url=https%3A%2F%2Fshopping.ele.me%2Ftbpure%2Fsettings",
                             userTrack: { bizParamMap: { groupName: "常用功能", realtitle: "去广告设置" } }
                         };
                         if (nf.moreFunctionsInlineMode !== true && Array.isArray(nf.items) && !nf.items.some((it) => it && it.allFunctionsEntry)) {
@@ -1002,9 +1131,20 @@
                     if (Array.isArray(pool))
                         for (const p of pool)
                             addN(p && p.title);
+                    try {
+                        const tp = JSON.parse(rStore(TB_POOL_KEY) || "[]");
+                        if (Array.isArray(tp))
+                            for (const p of tp)
+                                addN(p && p.title);
+                    }
+                    catch (_) { }
                     for (const t of cfg.kk_list)
                         addN(t);
                     const D = JSON.stringify({ cur: cfg, options: names }).replace(/</g, "\\u003c");
+                    const ua = (() => { const h = ($request && $request.headers) || {}; for (const k of Object.keys(h))
+                        if (k.toLowerCase() === "user-agent")
+                            return String(h[k]); return ""; })();
+                    const tbLink = /AliApp\(TB\//.test(ua) ? '<a class="card link" href="https://guide-acs.m.taobao.com/heyglobal/settings"><span>淘宝首页的去广告设置</span><small>顶栏频道、活动横幅、图标栏（需要装 Hey淘宝Global！）</small><i>›</i></a>' : "";
                     const html = '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>去广告设置</title><style>' +
                         ':root{--bg:#f2f2f7;--card:#fff;--fg:#1c1c1e;--sub:#8e8e93;--line:#e5e5ea;--acc:#ff3b30;--pill:#f2f2f7;--sel:#ff6200}' +
                         '@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--fg:#f2f2f7;--sub:#98989f;--line:#38383a;--pill:#2c2c2e}}' +
@@ -1021,8 +1161,9 @@
                         '.bar button{flex:1;height:46px;border:0;border-radius:12px;font-size:16px;font-weight:600}.save{background:var(--acc);color:#fff}.reset{background:var(--card);color:var(--fg)}' +
                         '.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px}.row span{font-size:15px}.row small{display:block;font-size:12px;color:var(--sub);margin-top:3px;line-height:1.4}' +
                         '.sw{position:relative;flex:none;width:51px;height:31px;border-radius:16px;background:var(--line);transition:background .2s}.sw:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .2s}.sw.on{background:#34c759}.sw.on:after{transform:translateX(20px)}' +
+                        '.link{display:flex;flex-wrap:wrap;align-items:center;padding:13px 16px;margin-bottom:14px;color:var(--fg);text-decoration:none}.link span{flex:1;font-size:15px}.link i{font-style:normal;color:var(--sub);font-size:20px}.link small{order:3;width:100%;font-size:12px;color:var(--sub);margin-top:3px}' +
                         '.note{font-size:12px;color:var(--sub);margin:10px 4px;line-height:1.5}#toast{position:fixed;left:50%;top:42%;transform:translateX(-50%);background:rgba(0,0,0,.82);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;display:none;z-index:99;white-space:nowrap}' +
-                        '</style></head><body><div class="sec">首页顶部按钮</div>' +
+                        '</style></head><body>' + tbLink + '<div class="sec">首页顶部按钮</div>' +
                         '<div class="card"><div class="seg" id="seg">' +
                         '<button type="button" data-m="default">默认精简</button><button type="button" data-m="custom">自选显示</button><button type="button" data-m="none">全部去除</button>' +
                         '</div><div id="modeDesc"></div><div id="kkBox" style="display:none"><div id="orderTip"></div><div class="chips" id="chips"></div>' +
@@ -1033,7 +1174,7 @@
                         '<div class="row" id="followRow" style="border-top:1px solid var(--line)"><div><span>我的关注 · 常点的店</span><small>AI 点外卖版排在更多功能上面的那块卡片，普通版本来就不显示</small></div><div class="sw" id="followSw"></div></div></div>' +
                         '<div class="sec" style="margin-top:18px">底栏</div><div class="card"><div class="row"><div><span>底栏中间是「AI 点外卖」？</span><small>这是服务器早先下发、App 存在手机里的。开着本模块把淘宝闪购卸载重装一次，打开后中间就变回自带的「爆红包」，之后不会再变回来</small></div></div></div>' +
                         '<div class="sec" style="margin-top:18px">搜索页</div><div class="card"><div class="row" id="searchRow"><div><span>搜索发现和推荐榜单</span><small>点搜索框后下面的热词和「专属好店 / 为你精选」榜单；历史搜索一直保留</small></div><div class="sw" id="searchSw"></div></div></div>' +
-                        '<div class="note">其余去广告与底栏精简一直开着。保存后把淘宝闪购从后台划掉重新打开生效；点「恢复默认」切回默认精简。</div>' +
+                        '<div class="note">其余去广告与底栏精简一直开着。「首页顶部按钮」同时管淘宝里「闪购」频道顶部那一排。保存后把淘宝闪购（或淘宝）从后台划掉重新打开生效；点「恢复默认」切回默认精简。</div>' +
                         '<div class="bar"><button type="button" class="reset" id="reset">恢复默认</button><button type="button" class="save" id="save">保存</button></div><div id="toast"></div>' +
                         '<script>var D=' + D + ',S={kk_mode:D.cur.kk_mode||"default",kk_list:(D.cur.kk_list||[]).slice(),keep_hb:D.cur.keep_hb!==false,keep_vip:D.cur.keep_vip===true,show_search:D.cur.show_search!==false,show_follow:D.cur.show_follow===true};' +
                         'var segs=document.querySelectorAll("#seg button"),descEl=document.getElementById("modeDesc"),kkBox=document.getElementById("kkBox"),chipsEl=document.getElementById("chips"),tipEl=document.getElementById("orderTip"),extraEl=document.getElementById("extraIn");' +
@@ -1052,7 +1193,7 @@
                         'function toast(m){var t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},1700)}' +
                         'document.getElementById("save").onclick=function(){var list=S.kk_list.slice();if(S.kk_mode==="custom"&&extraEl.value.trim()){extraEl.value.split(/[,，、;\\s]+/).forEach(function(x){x=x.trim();if(x&&list.indexOf(x)<0){list.push(x);if(D.options.indexOf(x)<0)D.options.push(x)}});extraEl.value="";S.kk_list=list;rChips()}' +
                         'var p={kk_mode:S.kk_mode==="custom"&&!list.length?"none":S.kk_mode,kk_list:S.kk_mode==="custom"?list:[],keep_hb:S.keep_hb,keep_vip:S.keep_vip,show_search:S.show_search,show_follow:S.show_follow};' +
-                        'req("/tbpure/save?d="+encodeURIComponent(JSON.stringify(p))+"&t="+Date.now(),function(j){toast(j&&j.ok?"已保存，重开淘宝闪购生效":"保存失败：代理软件没接管这个页面");if(j&&j.ok){S.kk_mode=p.kk_mode;rSeg()}})};' +
+                        'req("/tbpure/save?d="+encodeURIComponent(JSON.stringify(p))+"&t="+Date.now(),function(j){toast(j&&j.ok?"已保存，划掉 App 重开生效":"保存失败：代理软件没接管这个页面");if(j&&j.ok){S.kk_mode=p.kk_mode;rSeg()}})};' +
                         'function req(u,cb){try{var x=new XMLHttpRequest();x.open("GET",u,true);x.timeout=8000;x.onload=function(){var j=null;try{j=JSON.parse(x.responseText)}catch(e){}cb(j)};x.onerror=x.ontimeout=function(){cb(null)};x.send()}catch(e){cb(null)}}' +
                         'var armed=0;document.getElementById("reset").onclick=function(){var b=this;if(!armed){armed=1;b.textContent="再点一次确认";setTimeout(function(){armed=0;b.textContent="恢复默认"},2500);return}' +
                         'req("/tbpure/reset?t="+Date.now(),function(j){toast(j&&j.ok?"已恢复默认":"恢复失败：代理软件没接管这个页面");if(j&&j.ok)setTimeout(function(){location.reload()},800)})};' +

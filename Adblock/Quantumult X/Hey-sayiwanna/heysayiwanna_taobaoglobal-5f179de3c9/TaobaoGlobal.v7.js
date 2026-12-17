@@ -189,14 +189,15 @@
             } return out; }
             return { TextEncoder, TextDecoder, atob, btoa };
         })((undefined), { TextDecoder: typeof TextDecoder === 'undefined' ? undefined : TextDecoder }), response: typeof $response === 'undefined' ? undefined : $response, done: $done, prefs: typeof $prefs === 'undefined' ? undefined : $prefs, environment: typeof $environment === 'undefined' ? undefined : $environment, global: globalThis };
-    const __rtContexts = { "request": { "qx": { "apiPlan": { "target": { "responseStatus": "statusCode", "responseTrailers": null, "scriptStartTime": "absent", "binaryField": "bodyBytes", "store": { "style": "prefs", "read": "valueForKey", "write": "setValueForKey", "remove": "removeValueForKey", "undefinedDeletes": false }, "http": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "notification": { "root": "$notify", "open": "open-url", "media": "media-url", "action": null, "openAction": null, "stringLink": false, "delay": false }, "completion": { "statusEncoding": "line", "synthetic": "flat" }, "argument": "absent" } }, "phase": "request", "responseBody": false, "name": "TaobaoGlobal.v4.js" } }, "response": { "qx": { "apiPlan": { "target": { "responseStatus": "statusCode", "responseTrailers": null, "scriptStartTime": "absent", "binaryField": "bodyBytes", "store": { "style": "prefs", "read": "valueForKey", "write": "setValueForKey", "remove": "removeValueForKey", "undefinedDeletes": false }, "http": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "notification": { "root": "$notify", "open": "open-url", "media": "media-url", "action": null, "openAction": null, "stringLink": false, "delay": false }, "completion": { "statusEncoding": "line", "synthetic": "flat" }, "argument": "absent" } }, "phase": "response", "responseBody": true, "name": "淘宝Global首页与设置入口" } } }, __rtConfig = __rtContexts[__rtHost.response === undefined ? 'request' : 'response']?.[__rtTarget];
+    const __rtContexts = { "request": { "qx": { "apiPlan": { "target": { "responseStatus": "statusCode", "responseTrailers": null, "scriptStartTime": "absent", "binaryField": "bodyBytes", "store": { "style": "prefs", "read": "valueForKey", "write": "setValueForKey", "remove": "removeValueForKey", "undefinedDeletes": false }, "http": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "notification": { "root": "$notify", "open": "open-url", "media": "media-url", "action": null, "openAction": null, "stringLink": false, "delay": false }, "completion": { "statusEncoding": "line", "synthetic": "flat" }, "argument": "absent" } }, "phase": "request", "responseBody": false, "name": "TaobaoGlobal.v7.js" } }, "response": { "qx": { "apiPlan": { "target": { "responseStatus": "statusCode", "responseTrailers": null, "scriptStartTime": "absent", "binaryField": "bodyBytes", "store": { "style": "prefs", "read": "valueForKey", "write": "setValueForKey", "remove": "removeValueForKey", "undefinedDeletes": false }, "http": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "notification": { "root": "$notify", "open": "open-url", "media": "media-url", "action": null, "openAction": null, "stringLink": false, "delay": false }, "completion": { "statusEncoding": "line", "synthetic": "flat" }, "argument": "absent" } }, "phase": "response", "responseBody": true, "name": "淘宝Global首页与设置入口" } } }, __rtConfig = __rtContexts[__rtHost.response === undefined ? 'request' : 'response']?.[__rtTarget];
     if (!__rtConfig)
         throw new Error('Unregistered HTTP source/target declaration');
     const __rtRunSource = (0, function (__rtScope) {
         return (function ($request, $persistentStore, $done, $response) {
             function heyGlobal() {
                 const url = (typeof $request !== "undefined" && $request && $request.url) || "";
-                const SET_KEY = "TaobaoGlobal_settings", POOL_KEY = "TaobaoGlobal_icon_pool", TAB_POOL_KEY = "TaobaoGlobal_tab_pool";
+                const SET_KEY = "TaobaoGlobal_settings", POOL_KEY = "TaobaoGlobal_icon_pool", TAB_POOL_KEY = "TaobaoGlobal_tab_pool", MTB_POOL_KEY = "TaobaoGlobal_mtb_pool";
+                const ADSET = "去广告设置", ADSET_ICON = "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoGlobal/adset.png";
                 const PAGE = "https://guide-acs.m.taobao.com/heyglobal/settings";
                 const rStore = (k) => { try {
                     return $persistentStore.read(k);
@@ -212,15 +213,21 @@
                 } };
                 const echo = (status, type, body) => $done({ response: { status, headers: { "Content-Type": type, "Cache-Control": "no-store" }, body } });
                 const OK = ["SUCCESS::调用成功"];
-                const DEF = { tab_mode: "all", tab_list: [], banner: false, box: false, icon_mode: "all", icon_list: [] };
+                const DEF = { tab_mode: "all", tab_list: [], banner: false, box: false, icon_mode: "all", icon_list: [], mtb_mode: "all", mtb_list: [], cart_coupon: true };
                 function getCfg() {
                     const c = JSON.parse(JSON.stringify(DEF));
                     try {
                         const s = JSON.parse(rStore(SET_KEY) || "null");
                         if (s && typeof s === "object") {
-                            for (const k of ["banner", "box"])
+                            for (const k of ["banner", "box", "cart_coupon"])
                                 if (typeof s[k] === "boolean")
                                     c[k] = s[k];
+                            if (s.mtb_mode === "custom" || s.mtb_mode === "none")
+                                c.mtb_mode = s.mtb_mode;
+                            if (Array.isArray(s.mtb_list))
+                                c.mtb_list = s.mtb_list.map((x) => String(x || "").trim()).filter(Boolean).slice(0, 30);
+                            if (c.mtb_mode === "custom" && !c.mtb_list.length)
+                                c.mtb_mode = "none";
                             if (s.tab_mode === "custom")
                                 c.tab_mode = "custom";
                             if (Array.isArray(s.tab_list))
@@ -302,7 +309,7 @@
                 const body = $response && $response.body;
                 if (!body || typeof body !== "string")
                     return $done({});
-                if (/mtop\.taobao\.reborn\.mclaren\.general\.setting\.get/.test(url)) {
+                if (/mtop\.taobao\.mclaren\.menue\.get/.test(url)) {
                     let obj;
                     try {
                         obj = JSON.parse(body);
@@ -317,11 +324,130 @@
                         groupTitle: "去广告",
                         items: [{
                                 key: "hey_global", style: "linkStyle", title: "去广告设置",
-                                subTitle: "首页顶栏频道、活动横幅、图标栏（Hey淘宝Global）",
+                                subTitle: "首页、购物车、我的淘宝，也能跳到淘宝闪购的设置",
                                 showRedPoint: "false", linkStyle: { url: PAGE }
                             }]
                     });
                     return $done({ body: JSON.stringify(obj) });
+                }
+                if (/mtop\.taobao\.reborn\.mclaren(?:\.pageback)?\//.test(url)) {
+                    let obj;
+                    try {
+                        obj = JSON.parse(body);
+                    }
+                    catch (_) {
+                        return $done({});
+                    }
+                    const d = obj && obj.data;
+                    const dm = d && (d.hierarchy || d.container) ? d.data : d;
+                    if (!dm || typeof dm !== "object")
+                        return $done({});
+                    const cfg = getCfg(), drop = [];
+                    let ch = 0;
+                    for (const k of Object.keys(dm)) {
+                        if (!dm[k] || typeof dm[k] !== "object")
+                            continue;
+                        const tag = String(dm[k].tag || k.replace(/_\d+$/, ""));
+                        if (/^(?:promotionCardModule|newBannerModule)/.test(tag))
+                            drop.push(k);
+                        else if (/^appModule/.test(tag) && dm[k] && dm[k].fields && Array.isArray(dm[k].fields.list)) {
+                            if (cfg.mtb_mode === "none") {
+                                drop.push(k);
+                                continue;
+                            }
+                            const am = dm[k], ev = am.events && typeof am.events === "object" ? am.events : (am.events = {});
+                            const items = am.fields.list.map((g) => (g && g["0"]) || null).filter((x) => x && typeof x === "object");
+                            const tOf = (it) => String(it.title || "").trim();
+                            try {
+                                const pool = JSON.parse(rStore(MTB_POOL_KEY) || "[]"), seen = Array.isArray(pool) ? pool.slice() : [];
+                                let dirty = false;
+                                for (const it of items) {
+                                    const t = tOf(it);
+                                    if (t && t !== ADSET && seen.indexOf(t) < 0) {
+                                        seen.push(t);
+                                        dirty = true;
+                                    }
+                                }
+                                if (dirty)
+                                    wStore(JSON.stringify(seen.slice(-40)), MTB_POOL_KEY);
+                            }
+                            catch (_) { }
+                            const mine = { eventCode: "heyAdSet_0", spm: "a2141.7631743.999.99", bizCode: "heyAdSet", icon: ADSET_ICON, title: ADSET, url: PAGE, utParam: {} };
+                            ev.heyAdSet_0 = [{ tag: "openUrl", type: "openUrl", fields: { pageType: "H5", method: "GET", url: PAGE } }];
+                            const base = items.filter((it) => it.bizCode !== "heyAdSet");
+                            let keep;
+                            if (cfg.mtb_mode === "custom") {
+                                keep = [];
+                                for (const name of cfg.mtb_list) {
+                                    const hit = name === ADSET ? mine : base.find((it) => tOf(it) === name);
+                                    if (hit && keep.indexOf(hit) < 0)
+                                        keep.push(hit);
+                                }
+                                if (!keep.length) {
+                                    drop.push(k);
+                                    continue;
+                                }
+                            }
+                            else
+                                keep = [mine].concat(base);
+                            am.fields.list = keep.map((it, i) => { it.index = String(i); return { "0": it }; });
+                            ch++;
+                        }
+                    }
+                    for (const k of drop)
+                        delete dm[k];
+                    const st = d.hierarchy && d.hierarchy.structure;
+                    if (st && typeof st === "object")
+                        for (const pk of Object.keys(st)) {
+                            if (Array.isArray(st[pk])) {
+                                const b = st[pk].filter((x) => drop.indexOf(x) < 0);
+                                if (b.length !== st[pk].length) {
+                                    st[pk] = b;
+                                    ch++;
+                                }
+                            }
+                        }
+                    for (const k of drop)
+                        if (st && k in st)
+                            delete st[k];
+                    return ch || drop.length ? $done({ body: JSON.stringify(obj) }) : $done({});
+                }
+                if (/mtop\.trade\.(?:query|update)\.bag\//.test(url)) {
+                    if (body.indexOf("cartTimePromotion") < 0 && body.indexOf("topAdBanner") < 0)
+                        return $done({});
+                    let obj;
+                    try {
+                        obj = JSON.parse(body);
+                    }
+                    catch (_) {
+                        return $done({});
+                    }
+                    const d = obj && obj.data, dm = d && d.data;
+                    if (!dm || typeof dm !== "object")
+                        return $done({});
+                    const cfg = getCfg(), drop = [];
+                    let ch = 0;
+                    for (const k of Object.keys(dm)) {
+                        const tag = String((dm[k] && dm[k].tag) || "");
+                        if (tag === "cartTimePromotion")
+                            drop.push(k);
+                        else if (tag === "topAdBanner" && !cfg.cart_coupon)
+                            drop.push(k);
+                    }
+                    const inp = (d.linkage && Array.isArray(d.linkage.input)) ? d.linkage.input : [];
+                    for (const k of drop)
+                        if (inp.indexOf(k) < 0)
+                            delete dm[k];
+                    const st = d.hierarchy && d.hierarchy.structure;
+                    if (st && typeof st === "object" && drop.length)
+                        for (const pk of Object.keys(st)) {
+                            if (Array.isArray(st[pk])) {
+                                const b = st[pk].filter((x) => drop.indexOf(x) < 0);
+                                if (b.length !== st[pk].length)
+                                    st[pk] = b;
+                            }
+                        }
+                    return ch || drop.length ? $done({ body: JSON.stringify(obj) }) : $done({});
                 }
                 if (!/newface\.awesome\.(?:get|newget)/.test(url) || body.indexOf("_intl") < 0)
                     return $done({});
@@ -533,11 +659,15 @@
                         }
                         const mode = inc.icon_mode === "custom" || inc.icon_mode === "none" ? inc.icon_mode : "all";
                         const list = Array.isArray(inc.icon_list) ? Array.from(new Set(inc.icon_list.map((x) => String(x || "").trim()).filter(Boolean))).slice(0, 30) : [];
+                        const mmode = inc.mtb_mode === "custom" || inc.mtb_mode === "none" ? inc.mtb_mode : "all";
+                        const mlist = Array.isArray(inc.mtb_list) ? Array.from(new Set(inc.mtb_list.map((x) => String(x || "").trim()).filter(Boolean))).slice(0, 30) : [];
                         const tlist = Array.isArray(inc.tab_list) ? Array.from(new Set(inc.tab_list.map((x) => String(x || "").trim()).filter((x) => x && x !== "推荐"))).slice(0, 30) : [];
                         wStore(JSON.stringify({
                             tab_mode: inc.tab_mode === "custom" ? "custom" : "all", tab_list: inc.tab_mode === "custom" ? tlist : [],
                             banner: inc.banner === true, box: inc.box === true,
-                            icon_mode: mode === "custom" && !list.length ? "none" : mode, icon_list: mode === "custom" ? list : []
+                            icon_mode: mode === "custom" && !list.length ? "none" : mode, icon_list: mode === "custom" ? list : [],
+                            cart_coupon: inc.cart_coupon !== false,
+                            mtb_mode: mmode === "custom" && !mlist.length ? "none" : mmode, mtb_list: mmode === "custom" ? mlist : []
                         }), SET_KEY);
                         return echo(200, "application/json; charset=utf-8", '{"ok":true}');
                     }
@@ -568,7 +698,20 @@
                     }
                     catch (_) { }
                     cfg.tab_list.forEach(addT);
-                    const D = JSON.stringify({ cur: cfg, options: names, tabs: tnames }).replace(/</g, "\\u003c");
+                    const mnames = [], mseen = {};
+                    const addM = (t) => { t = String(t || "").trim(); if (t && !mseen[t]) {
+                        mseen[t] = 1;
+                        mnames.push(t);
+                    } };
+                    [ADSET, "飞猪", "Bonus", "淘金币", "AI陪你逛", "短剧", "芭芭农场", "火爆连连消", "淘宝省钱卡", "贪吃苹果蛇", "小流浪旅舍", "淘宝人生", "更多頻道"].forEach(addM);
+                    try {
+                        const pool = JSON.parse(rStore(MTB_POOL_KEY) || "[]");
+                        if (Array.isArray(pool))
+                            pool.forEach(addM);
+                    }
+                    catch (_) { }
+                    cfg.mtb_list.forEach(addM);
+                    const D = JSON.stringify({ cur: cfg, options: names, tabs: tnames, mtbs: mnames }).replace(/</g, "\\u003c");
                     const html = '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>去广告设置</title><style>' +
                         ':root{--bg:#f2f2f7;--card:#fff;--fg:#1c1c1e;--sub:#8e8e93;--line:#e5e5ea;--acc:#ff5000;--pill:#f2f2f7;--sel:#ff5000}' +
                         '@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--fg:#f2f2f7;--sub:#98989f;--line:#38383a;--pill:#2c2c2e}}' +
@@ -585,7 +728,9 @@
                         '.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:.5px solid var(--line)}' +
                         '.bar button{flex:1;height:46px;border:0;border-radius:12px;font-size:16px;font-weight:600}.save{background:var(--acc);color:#fff}.reset{background:var(--card);color:var(--fg)}' +
                         '.note{font-size:12px;color:var(--sub);margin:12px 4px;line-height:1.5}#toast{position:fixed;left:50%;top:42%;transform:translateX(-50%);background:rgba(0,0,0,.82);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;display:none;z-index:99;white-space:nowrap}' +
+                        '.link{display:flex;flex-wrap:wrap;align-items:center;padding:13px 16px;margin-bottom:6px;color:var(--fg);text-decoration:none}.link span{flex:1;font-size:15px}.link i{font-style:normal;color:var(--sub);font-size:20px}.link small{order:3;width:100%;font-size:12px;color:var(--sub);margin-top:3px}' +
                         '</style></head><body>' +
+                        '<a class="card link" href="https://shopping.ele.me/tbpure/settings"><span>闪购频道的去广告设置</span><small>闪购顶部那排按钮、我的闪购等（需要装 Hey淘宝闪购！）</small><i>›</i></a>' +
                         '<div class="sec">首页顶栏频道（地区选「全球」时）</div><div class="card"><div class="seg" id="tseg">' +
                         '<button type="button" data-m="all">全部显示</button><button type="button" data-m="custom">自选显示</button>' +
                         '</div><div id="tDesc" class="desc"></div><div id="tBox" class="box" style="display:none"><div id="tTip" class="tip"></div><div class="chips" id="tChips"></div>' +
@@ -597,9 +742,14 @@
                         '<button type="button" data-m="all">全部显示</button><button type="button" data-m="custom">自选显示</button><button type="button" data-m="none">全部去除</button>' +
                         '</div><div id="modeDesc" class="desc"></div><div id="iconBox" class="box" style="display:none"><div id="orderTip" class="tip"></div><div class="chips" id="chips"></div>' +
                         '<div class="tools"><button type="button" id="clearAll">清空重选</button></div></div></div>' +
-                        '<div class="note">开关打开 = 显示。购物车、订单列表、我的淘宝底部的商品推荐，闪购频道底部的外卖红包条和悬浮红包，一直去掉。保存后回首页下拉刷新，或把淘宝从后台划掉重新打开生效；「恢复默认」= 顶栏全部显示（含闪购）、图标栏全部显示、横幅和秒杀栏去掉。</div>' +
+                        '<div class="sec">购物车</div><div class="card"><div class="row" id="couponRow"><div><span>「N 张消费券待使用」提醒条</span><small>购物车顶部、商品列表上面那一条</small></div><div class="sw" id="couponSw"></div></div></div>' +
+                        '<div class="sec">我的淘宝 · 订单下面那排图标（飞猪 / 淘金币…）</div><div class="card"><div class="seg" id="mseg">' +
+                        '<button type="button" data-m="all">全部显示</button><button type="button" data-m="custom">自选显示</button><button type="button" data-m="none">全部去除</button>' +
+                        '</div><div id="mDesc" class="desc"></div><div id="mBox" class="box" style="display:none"><div id="mTip" class="tip"></div><div class="chips" id="mChips"></div>' +
+                        '<div class="tools"><button type="button" id="mClear">清空重选</button></div></div></div>' +
+                        '<div class="note">开关打开 = 显示。一直去掉的：购物车、订单列表、我的淘宝底部的商品推荐；购物车底部「加购商品降价啦」条；我的淘宝的「双旦礼遇季」这类促销卡；闪购频道底部的外卖红包条和悬浮红包。保存后把淘宝从后台划掉重新打开生效；「恢复默认」= 顶栏全部显示（含闪购）、首页图标栏全部显示、横幅和秒杀栏去掉、消费券提醒条保留、我的淘宝图标全部显示。</div>' +
                         '<div class="bar"><button type="button" class="reset" id="reset">恢复默认</button><button type="button" class="save" id="save">保存</button></div><div id="toast"></div>' +
-                        '<script>var D=' + D + ',S={tab_mode:D.cur.tab_mode==="custom"?"custom":"all",tab_list:(D.cur.tab_list||[]).slice(),banner:D.cur.banner===true,box:D.cur.box===true,icon_mode:D.cur.icon_mode||"all",icon_list:(D.cur.icon_list||[]).slice()};' +
+                        '<script>var D=' + D + ',S={tab_mode:D.cur.tab_mode==="custom"?"custom":"all",tab_list:(D.cur.tab_list||[]).slice(),banner:D.cur.banner===true,box:D.cur.box===true,icon_mode:D.cur.icon_mode||"all",icon_list:(D.cur.icon_list||[]).slice(),cart_coupon:D.cur.cart_coupon!==false,mtb_mode:D.cur.mtb_mode||"all",mtb_list:(D.cur.mtb_list||[]).slice()};' +
                         'function $(i){return document.getElementById(i)}' +
                         'function chips(el,tip,list,opts,emptyTip,prefix){el.innerHTML="";var n=list.length;tip.textContent=n?("已按顺序选 "+n+" 个："+prefix+list.join(" → ")):emptyTip;' +
                         'opts.forEach(function(nm){var idx=list.indexOf(nm),c=document.createElement("div");c.className=idx>=0?"chip on":"chip";' +
@@ -618,15 +768,21 @@
                         'for(var i=0;i<segs.length;i++)segs[i].onclick=function(){S.icon_mode=this.getAttribute("data-m");if(S.icon_mode==="custom"&&!S.icon_list.length)S.icon_list.push("淘金币","飞猪旅行","物流中心");rSeg()};' +
                         '$("clearAll").onclick=function(){S.icon_list.length=0;rSeg()};' +
                         'function tg(row,sw,k){var e=$(sw);function r(){e.className=S[k]?"sw on":"sw"}$(row).onclick=function(){S[k]=!S[k];r()};r()}' +
-                        'tg("bannerRow","bannerSw","banner");tg("boxRow","boxSw","box");' +
+                        'tg("bannerRow","bannerSw","banner");tg("boxRow","boxSw","box");tg("couponRow","couponSw","cart_coupon");' +
+                        'var msegs=document.querySelectorAll("#mseg button");' +
+                        'function rM(){for(var i=0;i<msegs.length;i++)msegs[i].className=msegs[i].getAttribute("data-m")===S.mtb_mode?"on":"";' +
+                        'if(S.mtb_mode==="custom"){$("mDesc").style.display="none";$("mBox").style.display="block";chips($("mChips"),$("mTip"),S.mtb_list,D.mtbs,"按想要的顺序点选要留下的图标（一个都不选直接保存 = 全部去除）","")}' +
+                        'else{$("mBox").style.display="none";$("mDesc").style.display="block";$("mDesc").textContent=S.mtb_mode==="none"?"整排图标去掉（去广告设置还能从 设置 页最上面进）。":"全部显示，最前面是「去广告设置」。"}}' +
+                        'for(var i=0;i<msegs.length;i++)msegs[i].onclick=function(){S.mtb_mode=this.getAttribute("data-m");if(S.mtb_mode==="custom"&&!S.mtb_list.length)S.mtb_list.push("去广告设置","淘金币","飞猪");rM()};' +
+                        '$("mClear").onclick=function(){S.mtb_list.length=0;rM()};' +
                         'function toast(m){var t=$("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},1700)}' +
                         'function req(u,cb){try{var x=new XMLHttpRequest();x.open("GET",u,true);x.timeout=8000;x.onload=function(){var j=null;try{j=JSON.parse(x.responseText)}catch(e){}cb(j)};x.onerror=x.ontimeout=function(){cb(null)};x.send()}catch(e){cb(null)}}' +
-                        '$("save").onclick=function(){var p={tab_mode:S.tab_mode,tab_list:S.tab_mode==="custom"?S.tab_list:[],banner:S.banner,box:S.box,icon_mode:S.icon_mode==="custom"&&!S.icon_list.length?"none":S.icon_mode,icon_list:S.icon_mode==="custom"?S.icon_list:[]};' +
-                        'req("/heyglobal/save?d="+encodeURIComponent(JSON.stringify(p))+"&t="+Date.now(),function(j){toast(j&&j.ok?"已保存，回首页下拉刷新生效":"保存失败：代理软件没接管这个页面");if(j&&j.ok){S.icon_mode=p.icon_mode;rSeg()}})};' +
+                        '$("save").onclick=function(){var p={tab_mode:S.tab_mode,tab_list:S.tab_mode==="custom"?S.tab_list:[],banner:S.banner,box:S.box,icon_mode:S.icon_mode==="custom"&&!S.icon_list.length?"none":S.icon_mode,icon_list:S.icon_mode==="custom"?S.icon_list:[],cart_coupon:S.cart_coupon,mtb_mode:S.mtb_mode==="custom"&&!S.mtb_list.length?"none":S.mtb_mode,mtb_list:S.mtb_mode==="custom"?S.mtb_list:[]};' +
+                        'req("/heyglobal/save?d="+encodeURIComponent(JSON.stringify(p))+"&t="+Date.now(),function(j){toast(j&&j.ok?"已保存，划掉淘宝重开生效":"保存失败：代理软件没接管这个页面");if(j&&j.ok){S.icon_mode=p.icon_mode;S.mtb_mode=p.mtb_mode;rSeg();rM()}})};' +
                         'var armed=0;$("reset").onclick=function(){var b=this;if(!armed){armed=1;b.textContent="再点一次确认";setTimeout(function(){armed=0;b.textContent="恢复默认"},2500);return}' +
                         'req("/heyglobal/reset?t="+Date.now(),function(j){toast(j&&j.ok?"已恢复默认":"恢复失败：代理软件没接管这个页面");if(j&&j.ok)setTimeout(function(){location.reload()},800)})};' +
                         'rT();' +
-                        'rSeg();</script></body></html>';
+                        'rSeg();rM();</script></body></html>';
                     return echo(200, "text/html; charset=utf-8", html);
                 }
             }

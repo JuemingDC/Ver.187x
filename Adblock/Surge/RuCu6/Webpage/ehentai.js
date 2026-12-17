@@ -1376,8 +1376,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                     done(e) { $done({ ...e }); }
                     abort() { $done({ abort: !0 }); }
                 }, b = class extends y {
+                    createResponse(e) { return Object.create(e, { bodyBytes: { get() { return this.body; }, set(r) { this.body = r; } }, trailers: { get() { return this.h2_trailers; }, set(r) { this.h2_trailers = r; } } }); }
                     setupArgument(e) { super.setupArgument(e), typeof $argument == "object" && Object.assign(this.argument, $argument); }
-                    fetch(e) { return e.timeout = (e.timeout ?? 5) * 1e3, e.alpn = "h2", super.fetch(e); }
+                    fetch(e) { return e.timeout = (e.timeout ?? 5) * 1e3, e.alpn = "h2", e.policy && (e.node = e.policy), super.fetch(e); }
                     notify(e = "", r = "", s = "", o = {}) { let { openUrl: n, mediaUrl: i, clipboard: a, delay: u } = o, d = { openUrl: n, mediaUrl: i, clipboard: a }; $notification.post(e, r, s, d, u); }
                     abort() { $done(); }
                 };
@@ -1387,20 +1388,20 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                     run() { let e = l.createInstance(); x(this.middleware)(e).catch(r => e.onerror(r)).finally(() => e.end()); }
                 };
                 var O = (t, e) => e().then(() => { t.state.type = "response"; });
-                var S = async (t, e) => { t.state.message = new DOMParser().parseFromString(t.response.body, "text/html"), await e(), t.response.body = `<!DOCTYPE HTML>${t.state.message.documentElement.outerHTML}`; };
+                var v = async (t, e) => { t.state.message = new DOMParser().parseFromString(t.response.body, "text/html"), await e(), t.response.body = `<!DOCTYPE HTML>${t.state.message.documentElement.outerHTML}`; };
                 var A = (t, e) => { if (!(t.response.headers["content-type"] || t.response.headers["Content-Type"] || "").includes("text/html"))
-                    throw new Error("Content-Type must be text/html"); return e(); }, $ = (t, e) => { let { message: r, nodeFilters: s, injectScript: o, injectStyle: n } = t.state; if (s && s.forEach(({ selector: i, predicate: a }) => { j(U(r, i).filter(a)); }), o) {
+                    throw new Error("Content-Type must be text/html"); return e(); }, $ = (t, e) => { let { message: r, nodeFilters: s, injectScript: o, injectStyle: n } = t.state; if (s && s.forEach(({ selector: i, predicate: a }) => { U(j(r, i).filter(a)); }), o) {
                     let i = r.createElement("script");
-                    i.textContent = o, v(r.head, i);
+                    i.textContent = o, S(r.head, i);
                 } if (n) {
                     let i = r.createElement("style");
-                    i.textContent = n, v(r.head, i);
+                    i.textContent = n, S(r.head, i);
                 } return e(); };
-                function U(t, e) { return Array.from(t.querySelectorAll(e)); }
-                function v(t, ...e) { return e.map(r => t.appendChild(r)); }
-                function j(t) { return t.map(e => e.parentElement?.removeChild(e)); }
-                var H = (t, e) => (t.state.injectScript = "\"use strict\";(()=>{window.onload=function(){let c=[\"\\u5CE1\\u8C37\\u8F6E\\u6905\\u4EBA\"],o=[],t=document.querySelectorAll(\".c1\");for(let n=0;n<t.length;n++){let e=t[n],s=Number(e.querySelector(\".c5 > span\")?.innerText),l=e.querySelector(\".c3 > a\")?.innerText,r=e.querySelector(\".c6\")?.innerText;s<0&&(e.style.display=\"none\"),c.includes(l)&&(e.style.display=\"none\"),o.some(i=>r.includes(i))&&(e.style.display=\"none\")}};})();\n", e());
-                new g().use(O).use(A).use(S).use(H).use($).run();
+                function j(t, e) { return Array.from(t.querySelectorAll(e)); }
+                function S(t, ...e) { return e.map(r => t.appendChild(r)); }
+                function U(t) { return t.map(e => e.parentElement?.removeChild(e)); }
+                var H = (t, e) => (t.state.injectScript = "\"use strict\";(()=>{window.onload=function(){let o=[\"\\u5CE1\\u8C37\\u8F6E\\u6905\\u4EBA\"],c=[],n=document.querySelectorAll(\".c1\");for(let t=0;t<n.length;t++){let e=n[t],s=Number(e.querySelector(\".c5 > span\")?.textContent),l=e.querySelector(\".c3 > a\")?.textContent,r=e.querySelector(\".c6\")?.textContent;s<0&&(e.style.display=\"none\"),o.includes(l)&&(e.style.display=\"none\"),c.some(i=>r.includes(i))&&(e.style.display=\"none\")}};})();\n", e());
+                new g().use(O).use(A).use(v).use(H).use($).run();
             }).call(this);
         }
     });

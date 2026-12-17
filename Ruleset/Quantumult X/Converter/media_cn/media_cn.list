@@ -1,11 +1,11 @@
 # Name: media_cn
-# Updated: 2026-12-15 18:36:11 UTC
+# Updated: 2026-12-17 01:20:31 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, MetaCubeX, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaMedia.list ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-companies.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-dev.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-entertainment.json
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 1415
+# Rules: 1418
 # Managed by: Ver.187x Rule Aggregator
 
 host,aqqmusic.tc.qq.com,direct
@@ -252,6 +252,7 @@ host-suffix,apifox.com,direct
 host-suffix,apipost.cn,direct
 host-suffix,apipost.net,direct
 host-suffix,appeeres.com,direct
+host-suffix,appmiaoda.com,direct
 host-suffix,arcaea.cn,direct
 host-suffix,arknights.com,direct
 host-suffix,askdiandian.com,direct
@@ -918,6 +919,7 @@ host-suffix,mindspore.cn,direct
 host-suffix,minimaxi.com,direct
 host-suffix,missevan.com,direct
 host-suffix,miyoushe.com,direct
+host-suffix,moark.com,direct
 host-suffix,mogoo.com,direct
 host-suffix,mojidoc.com,direct
 host-suffix,momocdn.com,direct
@@ -1134,6 +1136,7 @@ host-suffix,sxlcdn.cn,direct
 host-suffix,sxlcdn.com,direct
 host-suffix,syxlgame.com,direct
 host-suffix,t.cn,direct
+host-suffix,tabbit.com,direct
 host-suffix,tadu.com,direct
 host-suffix,taihe.com,direct
 host-suffix,taihemusic.cn,direct

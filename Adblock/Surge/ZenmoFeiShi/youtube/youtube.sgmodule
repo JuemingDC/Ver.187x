@@ -1,28 +1,36 @@
-#!name=YouTube去广告隐藏Shorts版@Aioneas
+#!name=YouTube 自动增强
 #!category=Ver.187x
 # Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/Youtube.png
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
 
 [Rule]
-# Name: YouTube去广告隐藏Shorts版@Aioneas
+# Name: YouTube 自动增强
 # Author: 怎么肥事
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Youtube.snippet
-# Upstream author=DivineEngine + app2smile + Maasea + ddgksf2013 + Aioneas + Oneasai + ZenmoFeiShi
-# Upstream name=YouTube去广告隐藏Shorts版@Aioneas
-# Upstream desc=基于稳定版，额外去除首页Shorts，去除首页shorts区块，去除视频播内嵌购推荐卡
+# Upstream name = YouTube 自动增强
+# Upstream author = TG@ZenMoFiShi
+# Upstream update = 2026-12-16
+# Upstream desc = 去广告、自动最高画质、Shorts 与首页推荐过滤、原生简体字幕与独立翻译
 
 [URL Rewrite]
 ^https?:\/\/[\w-]+\.googlevideo\.com\/(?!dclk_video_ads).+?&ctier=L(&.+?),ctier,(.+) https://$1$2$3 302
 
 [Map Local]
-^https?:\/\/[\w-]+\.googlevideo\.com\/(?!(dclk_video_ads|videoplayback\?)).+&oad data-type=text data="" status-code=200
+^https?:\/\/[\w-]+\.googlevideo\.com\/(?!(dclk_video_ads|videoplayback\?|initplayback(?:\?|$))).+[?&]oad(?:=|&|$) data-type=text data="" status-code=200
 ^https?:\/\/(www|s)\.youtube\.com\/api\/stats\/ads data-type=text data="" status-code=200
 ^https?:\/\/(www|s)\.youtube\.com\/(pagead|ptracking) data-type=text data="" status-code=200
 ^https?:\/\/s\.youtube\.com\/api\/stats\/qoe\?adcontext data-type=text data="" status-code=200
+^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player\/ad_break(?:\?.*)?$ data-type=text data="" status-code=200
 
 [Script]
-zenmofeishi_youtube_1 = type=http-response,pattern=^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ZenmoFeiShi/youtube/youtube.response.js,requires-body=true
+zenmofeishi_youtube_1 = type=http-request,pattern=^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event(?:\?.*)?$,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ZenmoFeiShi/youtube/yt-auto-header.js,requires-body=false
+zenmofeishi_youtube_2 = type=http-request,pattern=^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player(?:\?.*)?$,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ZenmoFeiShi/youtube/yt-auto-request.js,requires-body=true,binary-body-mode=true
+zenmofeishi_youtube_3 = type=http-request,pattern=^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback(?:\?.*)?$,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ZenmoFeiShi/youtube/yt-auto-request.js,requires-body=true,binary-body-mode=true
+zenmofeishi_youtube_4 = type=http-request,pattern=^https?:\/\/[\w-]+\.googlevideo\.com\/videoplayback(?:\?.*)?$,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ZenmoFeiShi/youtube/yt-auto-request.js,requires-body=true,binary-body-mode=true
+zenmofeishi_youtube_5 = type=http-response,pattern=^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(navigation\/resolve_url|browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|offline\/get_download_action|get_watch|config|log_event)(?:\?.*)?$,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ZenmoFeiShi/youtube/yt-auto-response.js,requires-body=true,binary-body-mode=true
+zenmofeishi_youtube_6 = type=http-response,pattern=^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback(?:\?.*)?$,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ZenmoFeiShi/youtube/yt-auto-response.js,requires-body=true,binary-body-mode=true
+zenmofeishi_youtube_7 = type=http-response,pattern=^https?:\/\/(?:(?:www|m)\.)?youtube\.com\/api\/timedtext\?(?:.*&)?ytqx_translate=zh-Hans(?:&|$),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ZenmoFeiShi/youtube/yt-auto-response.js,requires-body=true,binary-body-mode=true
 
 [MITM]
-hostname = %APPEND% *.googlevideo.com, redirector*.googlevideo.com, www.youtube.com, s.youtube.com, youtubei.googleapis.com
+hostname = %APPEND% *.googlevideo.com, www.youtube.com, m.youtube.com, s.youtube.com, youtubei.googleapis.com

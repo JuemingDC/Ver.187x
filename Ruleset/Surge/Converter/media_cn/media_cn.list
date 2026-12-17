@@ -1,11 +1,11 @@
 # Name: media_cn
-# Updated: 2026-12-15 18:36:11 UTC
+# Updated: 2026-12-17 01:20:31 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, MetaCubeX, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaMedia.list ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-companies.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-dev.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-entertainment.json
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 1415
+# Rules: 1418
 # Managed by: Ver.187x Rule Aggregator
 
 DOMAIN,aqqmusic.tc.qq.com
@@ -252,6 +252,7 @@ DOMAIN-SUFFIX,apifox.com
 DOMAIN-SUFFIX,apipost.cn
 DOMAIN-SUFFIX,apipost.net
 DOMAIN-SUFFIX,appeeres.com
+DOMAIN-SUFFIX,appmiaoda.com
 DOMAIN-SUFFIX,arcaea.cn
 DOMAIN-SUFFIX,arknights.com
 DOMAIN-SUFFIX,askdiandian.com
@@ -918,6 +919,7 @@ DOMAIN-SUFFIX,mindspore.cn
 DOMAIN-SUFFIX,minimaxi.com
 DOMAIN-SUFFIX,missevan.com
 DOMAIN-SUFFIX,miyoushe.com
+DOMAIN-SUFFIX,moark.com
 DOMAIN-SUFFIX,mogoo.com
 DOMAIN-SUFFIX,mojidoc.com
 DOMAIN-SUFFIX,momocdn.com
@@ -1134,6 +1136,7 @@ DOMAIN-SUFFIX,sxlcdn.cn
 DOMAIN-SUFFIX,sxlcdn.com
 DOMAIN-SUFFIX,syxlgame.com
 DOMAIN-SUFFIX,t.cn
+DOMAIN-SUFFIX,tabbit.com
 DOMAIN-SUFFIX,tadu.com
 DOMAIN-SUFFIX,taihe.com
 DOMAIN-SUFFIX,taihemusic.cn
