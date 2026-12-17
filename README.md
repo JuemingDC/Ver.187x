@@ -9,7 +9,7 @@ Quantumult X · Surge · BoxJs
 
 | 资源 | 用途 | 条目 |
 | :--- | :--- | ---: |
-| [Adblock](#adblock) | 去广告 | 432 |
+| [Adblock](#adblock) | 去广告 | 431 |
 | [Ruleset](#ruleset) | 分流规则 | 30 |
 | [Module](#module) | 功能模块 | 52 |
 | [Boxjs](#boxjs) | 订阅 | 1 |
@@ -547,7 +547,7 @@ Quantumult X · Surge · BoxJs
 </details>
 
 <details>
-<summary><strong>怎么肥事 · ZenmoFeiShi</strong> · 28 项</summary>
+<summary><strong>怎么肥事 · ZenmoFeiShi</strong> · 27 项</summary>
 
 | 资源 | Quantumult X | Surge |
 | :--- | :--- | :--- |
@@ -577,8 +577,7 @@ Quantumult X · Surge · BoxJs
 | XCamera广告净化合集 | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FQuantumult%2520X%2FZenmoFeiShi%2Fxhey-ad-clean%2Fxhey-ad-clean.snippet%2C%20tag%3DXCamera%E5%B9%BF%E5%91%8A%E5%87%80%E5%8C%96%E5%90%88%E9%9B%86%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ZenmoFeiShi/xhey-ad-clean/xhey-ad-clean.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FSurge%2FZenmoFeiShi%2Fxhey-ad-clean%2Fxhey-ad-clean.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ZenmoFeiShi/xhey-ad-clean/xhey-ad-clean.sgmodule) |
 | xterm256 | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FQuantumult%2520X%2FZenmoFeiShi%2Fxterm256%2Fxterm256.snippet%2C%20tag%3Dxterm256%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ZenmoFeiShi/xterm256/xterm256.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FSurge%2FZenmoFeiShi%2Fxterm256%2Fxterm256.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ZenmoFeiShi/xterm256/xterm256.sgmodule) |
 | X字幕 (xzimu) 无限翻译次数 | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FQuantumult%2520X%2FZenmoFeiShi%2Fxzimu-unlock%2Fxzimu-unlock.snippet%2C%20tag%3DX%E5%AD%97%E5%B9%95%20%28xzimu%29%20%E6%97%A0%E9%99%90%E7%BF%BB%E8%AF%91%E6%AC%A1%E6%95%B0%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ZenmoFeiShi/xzimu-unlock/xzimu-unlock.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FSurge%2FZenmoFeiShi%2Fxzimu-unlock%2Fxzimu-unlock.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ZenmoFeiShi/xzimu-unlock/xzimu-unlock.sgmodule) |
-| YouTube去广告隐藏Shorts版@Aioneas | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FQuantumult%2520X%2FZenmoFeiShi%2Fyoutube%2Fyoutube.snippet%2C%20tag%3DYouTube%E5%8E%BB%E5%B9%BF%E5%91%8A%E9%9A%90%E8%97%8FShorts%E7%89%88%40Aioneas%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ZenmoFeiShi/youtube/youtube.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FSurge%2FZenmoFeiShi%2Fyoutube%2Fyoutube.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ZenmoFeiShi/youtube/youtube.sgmodule) |
-| YouTube 强制简体中文字幕 | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FQuantumult%2520X%2FZenmoFeiShi%2Fyt-zh%2Fyt-zh.snippet%2C%20tag%3DYouTube%20%E5%BC%BA%E5%88%B6%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%E5%AD%97%E5%B9%95%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ZenmoFeiShi/yt-zh/yt-zh.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FSurge%2FZenmoFeiShi%2Fyt-zh%2Fyt-zh.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ZenmoFeiShi/yt-zh/yt-zh.sgmodule) |
+| YouTube 自动增强 | [导入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FQuantumult%2520X%2FZenmoFeiShi%2Fyoutube%2Fyoutube.snippet%2C%20tag%3DYouTube%20%E8%87%AA%E5%8A%A8%E5%A2%9E%E5%BC%BA%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ZenmoFeiShi/youtube/youtube.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FSurge%2FZenmoFeiShi%2Fyoutube%2Fyoutube.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ZenmoFeiShi/youtube/youtube.sgmodule) |
 
 </details>
 
