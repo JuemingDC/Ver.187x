@@ -1,11 +1,11 @@
 # Name: proxy
-# Updated: 2026-12-14 12:45:05 UTC
+# Updated: 2026-12-17 04:51:53 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, Loyalsoldier, MetaCubeX, Sukka, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Global.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/proxy.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/geolocation-!cn.json ; https://ruleset.skk.moe/List/non_ip/global.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 19700
+# Rules: 19704
 # Managed by: Ver.187x Rule Aggregator
 
 host,epc-de-agent-proxy.germanywestcentral.cloudapp.azure.com,ssid
@@ -658,7 +658,6 @@ host-suffix,tufos.com.br,ssid
 host-suffix,tui.orzdream.com,ssid
 host-suffix,tvbc.com.cn,ssid
 host-suffix,tw.streetvoice.com,ssid
-host-suffix,twimg.edgesuite.net,ssid
 host-suffix,twister.net.co,ssid
 host-suffix,uab.com.mm,ssid
 host-suffix,umsoplaneta.com.br,ssid
@@ -750,7 +749,6 @@ host-suffix,volvotrucks.com.ua,ssid
 host-suffix,vpn.cjb.net,ssid
 host-suffix,warbler.iconfactory.net,ssid
 host-suffix,waveomoney.com.mm,ssid
-host-suffix,wego.here.com,ssid
 host-suffix,wiki.cnitter.com,ssid
 host-suffix,wiki.esu.im,ssid
 host-suffix,wiki.jqueryui.com,ssid
@@ -5537,6 +5535,7 @@ host-suffix,difangwenge.org,ssid
 host-suffix,digicert-cn.com,ssid
 host-suffix,digicert-validation.com,ssid
 host-suffix,digicert.cn,ssid
+host-suffix,digicert.com,ssid
 host-suffix,digisfera.com,ssid
 host-suffix,digital-anime.com,ssid
 host-suffix,digital-rb.com,ssid
@@ -6127,6 +6126,7 @@ host-suffix,edgecompute.app,ssid
 host-suffix,edgekey.net,ssid
 host-suffix,edgekey88.net,ssid
 host-suffix,edgemeplease.com,ssid
+host-suffix,edgesuite.net,ssid
 host-suffix,edicypages.com,ssid
 host-suffix,edisebay.com,ssid
 host-suffix,edmontonchina.cn,ssid
@@ -8281,6 +8281,7 @@ host-suffix,hentaizilla.com,ssid
 host-suffix,hentaizz.net,ssid
 host-suffix,henti-night.com,ssid
 host-suffix,heqinglian.net,ssid
+host-suffix,here.com,ssid
 host-suffix,herexxx.com,ssid
 host-suffix,heritage.org,ssid
 host-suffix,hernudepics.com,ssid
@@ -8445,6 +8446,7 @@ host-suffix,hnntube.com,ssid
 host-suffix,hobonichielog.com,ssid
 host-suffix,hochi.news,ssid
 host-suffix,hochu.tv,ssid
+host-suffix,hockeyapp.net,ssid
 host-suffix,hoes.com,ssid
 host-suffix,hola.com,ssid
 host-suffix,holdemstripem.com,ssid
@@ -12513,6 +12515,7 @@ host-suffix,omg.blog,ssid
 host-suffix,omghk.com,ssid
 host-suffix,omgili.com,ssid
 host-suffix,omgteens.com,ssid
+host-suffix,omniroot.com,ssid
 host-suffix,omnitalk.com,ssid
 host-suffix,omnitalk.org,ssid
 host-suffix,omoplanet.com,ssid
@@ -13351,6 +13354,7 @@ host-suffix,pttvan.org,ssid
 host-suffix,pttweb.cc,ssid
 host-suffix,ptwxz.com,ssid
 host-suffix,pu82.vip,ssid
+host-suffix,public-trust.com,ssid
 host-suffix,publicagentxxx.com,ssid
 host-suffix,publicsexhub.com,ssid
 host-suffix,puffin.com,ssid
