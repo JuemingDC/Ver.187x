@@ -1,11 +1,11 @@
 # Name: steam_proxy
-# Updated: 2026-12-03 23:50:03 UTC
+# Updated: 2026-12-18 05:26:36 UTC
 # Converted by: chance
-# Source Authors: Centralmatrix3, MetaCubeX, V2Fly
+# Source Authors: Centralmatrix3, V2Fly
 # Category: Ver.187x
-# Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Steam.list ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-entertainment.json
+# Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Steam.list
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 44
+# Rules: 39
 # Managed by: Ver.187x Rule Aggregator
 
 DOMAIN,a4e8s8k3.map2.ssl.hwcdn.net
@@ -27,12 +27,8 @@ DOMAIN,steamvideo-a.akamaihd.net
 DOMAIN-SUFFIX,edge.steam-dns.top.comcast.net
 DOMAIN-SUFFIX,steam.cdn.orcon.net.nz
 DOMAIN-SUFFIX,steam.cdn.slingshot.co.nz
-DOMAIN-SUFFIX,steam.apac.qtlglb.com
 DOMAIN-SUFFIX,steam.cdn.on.net
 DOMAIN-SUFFIX,steam.cdn.webra.ru
-DOMAIN-SUFFIX,steam.eca.qtlglb.com
-DOMAIN-SUFFIX,steam.naeu.qtlglb.com
-DOMAIN-SUFFIX,steam.ru.qtlglb.com
 DOMAIN-SUFFIX,dota2.com
 DOMAIN-SUFFIX,fanatical.com
 DOMAIN-SUFFIX,humblebundle.com
@@ -46,7 +42,6 @@ DOMAIN-SUFFIX,steamconnecttest.com
 DOMAIN-SUFFIX,steamdeck.com
 DOMAIN-SUFFIX,steamgames.com
 DOMAIN-SUFFIX,steamos.cloud
-DOMAIN-SUFFIX,steampowered.com
 DOMAIN-SUFFIX,steamstat.us
 DOMAIN-SUFFIX,steamstatic.com
 DOMAIN-SUFFIX,underlords.com

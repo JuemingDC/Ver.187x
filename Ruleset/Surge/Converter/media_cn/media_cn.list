@@ -1,11 +1,11 @@
 # Name: media_cn
-# Updated: 2026-12-17 04:51:53 UTC
+# Updated: 2026-12-18 05:26:36 UTC
 # Converted by: chance
-# Source Authors: Centralmatrix3, MetaCubeX, V2Fly
+# Source Authors: Centralmatrix3, V2Fly
 # Category: Ver.187x
-# Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaMedia.list ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-companies.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-dev.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-entertainment.json
+# Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaMedia.list
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 1419
+# Rules: 1425
 # Managed by: Ver.187x Rule Aggregator
 
 DOMAIN,aqqmusic.tc.qq.com
@@ -308,6 +308,7 @@ DOMAIN-SUFFIX,bilibili.cn
 DOMAIN-SUFFIX,bilibili.co
 DOMAIN-SUFFIX,bilibili.com
 DOMAIN-SUFFIX,bilibili.net
+DOMAIN-SUFFIX,bilibili.tv
 DOMAIN-SUFFIX,bilibiligame.cn
 DOMAIN-SUFFIX,bilibiligame.co
 DOMAIN-SUFFIX,bilibiligame.net
@@ -639,6 +640,7 @@ DOMAIN-SUFFIX,hbooker.com
 DOMAIN-SUFFIX,hdslb.com
 DOMAIN-SUFFIX,hdslb.org
 DOMAIN-SUFFIX,hdyxgame.com
+DOMAIN-SUFFIX,heavenlywind.cc
 DOMAIN-SUFFIX,heiyan.com
 DOMAIN-SUFFIX,heiyanimg.com
 DOMAIN-SUFFIX,hero.com
@@ -722,6 +724,7 @@ DOMAIN-SUFFIX,inke.cn
 DOMAIN-SUFFIX,inkuai.com
 DOMAIN-SUFFIX,inkwai.com
 DOMAIN-SUFFIX,instreet.com
+DOMAIN-SUFFIX,iq.com
 DOMAIN-SUFFIX,iqiyi.com
 DOMAIN-SUFFIX,iqiyipic.com
 DOMAIN-SUFFIX,ishuqi.com
@@ -833,6 +836,7 @@ DOMAIN-SUFFIX,lanzouy.com
 DOMAIN-SUFFIX,lanzov.com
 DOMAIN-SUFFIX,laohu.com
 DOMAIN-SUFFIX,lazyer.net
+DOMAIN-SUFFIX,ldmnq.com
 DOMAIN-SUFFIX,le.com
 DOMAIN-SUFFIX,leautolink.com
 DOMAIN-SUFFIX,lecloud.com
@@ -858,6 +862,7 @@ DOMAIN-SUFFIX,lizhiinc.com
 DOMAIN-SUFFIX,longtugame.com
 DOMAIN-SUFFIX,lovengame.com
 DOMAIN-SUFFIX,lrts.me
+DOMAIN-SUFFIX,lsplayer.com
 DOMAIN-SUFFIX,ludosuperstar.cn
 DOMAIN-SUFFIX,ludoworld.net
 DOMAIN-SUFFIX,luojilab.com
@@ -1325,6 +1330,7 @@ DOMAIN-SUFFIX,xyzfm.space
 DOMAIN-SUFFIX,xzw.com
 DOMAIN-SUFFIX,yamibo.com
 DOMAIN-SUFFIX,ycgame.com
+DOMAIN-SUFFIX,yeshen.com
 DOMAIN-SUFFIX,yeyou.com
 DOMAIN-SUFFIX,yeyoucdn.com
 DOMAIN-SUFFIX,ygduoyi.com

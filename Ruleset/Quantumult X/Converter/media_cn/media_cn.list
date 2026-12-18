@@ -1,11 +1,11 @@
 # Name: media_cn
-# Updated: 2026-12-17 04:51:53 UTC
+# Updated: 2026-12-18 05:26:36 UTC
 # Converted by: chance
-# Source Authors: Centralmatrix3, MetaCubeX, V2Fly
+# Source Authors: Centralmatrix3, V2Fly
 # Category: Ver.187x
-# Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaMedia.list ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-companies.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-dev.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-entertainment.json
+# Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaMedia.list
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 1419
+# Rules: 1425
 # Managed by: Ver.187x Rule Aggregator
 
 host,aqqmusic.tc.qq.com,direct
@@ -308,6 +308,7 @@ host-suffix,bilibili.cn,direct
 host-suffix,bilibili.co,direct
 host-suffix,bilibili.com,direct
 host-suffix,bilibili.net,direct
+host-suffix,bilibili.tv,direct
 host-suffix,bilibiligame.cn,direct
 host-suffix,bilibiligame.co,direct
 host-suffix,bilibiligame.net,direct
@@ -639,6 +640,7 @@ host-suffix,hbooker.com,direct
 host-suffix,hdslb.com,direct
 host-suffix,hdslb.org,direct
 host-suffix,hdyxgame.com,direct
+host-suffix,heavenlywind.cc,direct
 host-suffix,heiyan.com,direct
 host-suffix,heiyanimg.com,direct
 host-suffix,hero.com,direct
@@ -722,6 +724,7 @@ host-suffix,inke.cn,direct
 host-suffix,inkuai.com,direct
 host-suffix,inkwai.com,direct
 host-suffix,instreet.com,direct
+host-suffix,iq.com,direct
 host-suffix,iqiyi.com,direct
 host-suffix,iqiyipic.com,direct
 host-suffix,ishuqi.com,direct
@@ -833,6 +836,7 @@ host-suffix,lanzouy.com,direct
 host-suffix,lanzov.com,direct
 host-suffix,laohu.com,direct
 host-suffix,lazyer.net,direct
+host-suffix,ldmnq.com,direct
 host-suffix,le.com,direct
 host-suffix,leautolink.com,direct
 host-suffix,lecloud.com,direct
@@ -858,6 +862,7 @@ host-suffix,lizhiinc.com,direct
 host-suffix,longtugame.com,direct
 host-suffix,lovengame.com,direct
 host-suffix,lrts.me,direct
+host-suffix,lsplayer.com,direct
 host-suffix,ludosuperstar.cn,direct
 host-suffix,ludoworld.net,direct
 host-suffix,luojilab.com,direct
@@ -1325,6 +1330,7 @@ host-suffix,xyzfm.space,direct
 host-suffix,xzw.com,direct
 host-suffix,yamibo.com,direct
 host-suffix,ycgame.com,direct
+host-suffix,yeshen.com,direct
 host-suffix,yeyou.com,direct
 host-suffix,yeyoucdn.com,direct
 host-suffix,ygduoyi.com,direct

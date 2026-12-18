@@ -1,11 +1,11 @@
 # Name: apple
-# Updated: 2026-12-18 04:11:00 UTC
+# Updated: 2026-12-18 05:26:36 UTC
 # Converted by: chance
 # Source Authors: ACL4SSR, Centralmatrix3, DustinWin, MetaCubeX, QuixoticHeart, Sukka, Tartarus2014, V2Fly
 # Category: Ver.187x
-# Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Apple.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/GlobalMedia.list ; https://raw.githubusercontent.com/DustinWin/ruleset_geodata/sing-box-ruleset/media.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/apple-update.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-companies.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-dev.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-entertainment.json ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/apple-cn.list ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/apple-proxy.list ; https://raw.githubusercontent.com/Tartarus2014/Loon-Script/master/Rule/Apple/TestFlight.lsr ; https://ruleset.skk.moe/List/non_ip/stream.conf
+# Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Apple.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/GlobalMedia.list ; https://raw.githubusercontent.com/DustinWin/ruleset_geodata/sing-box-ruleset/media.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/apple-update.json ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/apple-cn.list ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/apple-proxy.list ; https://raw.githubusercontent.com/Tartarus2014/Loon-Script/master/Rule/Apple/TestFlight.lsr ; https://ruleset.skk.moe/List/non_ip/stream.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 1882
+# Rules: 1864
 # Managed by: Ver.187x Rule Aggregator
 
 host,api.smoot.apple.cn,direct
@@ -185,20 +185,12 @@ host-suffix,wkms-public.apple.com,direct
 host-suffix,www.apple.com,direct
 host-suffix,xp.apple.com,direct
 host,docs-assets.developer.apple.com,ssid
-host,hls-svod.itunes.apple.com,ssid
-host,js-cdn.music.apple.com,ssid
-host,np-edge.itunes.apple.com,ssid
-host,play-edge.itunes.apple.com,ssid
-host,sandbox.itunes.apple.com,ssid
-host,uts-api.itunes.apple.com,ssid
 host,apple.comscoreresearch.com,ssid
 host,beta.apple.com,ssid
 host,cdn.apple-cloudkit.com,ssid
 host,cp4.cloudflare.com,ssid
 host,cvws.icloud-content.com,ssid
 host,developer.apple.com,ssid
-host,devimages-cdn.apple.com,ssid
-host,devstreaming-cdn.apple.com,ssid
 host,mask-api.icloud.com,ssid
 host,mask-h2.icloud.com,ssid
 host,mask.icloud.com,ssid
@@ -208,14 +200,10 @@ host,news-edge.apple.com,ssid
 host,news-events.apple.com,ssid
 host,testflight.apple.com,ssid
 host,tv.applemusic.com,ssid
-host-suffix,audio-ssl.itunes.apple.com,ssid
-host-suffix,hls-amt.itunes.apple.com,ssid
-host-suffix,hls.itunes.apple.com,ssid
 host-suffix,blobstore.apple.com,ssid
 host-suffix,tv.apple.com,ssid
 host-suffix,apple-dns.net,ssid
 host-suffix,apple.news,ssid
-host-suffix,cdn-apple.com,ssid
 host-suffix,safebrowsing.apple,ssid
 host,gsp4-cn.ls.apple.com.edgekey.net.globalredir.akadns.net,direct
 host,cl2.apple.com.edgekey.net.globalredir.akadns.net,direct
@@ -468,8 +456,6 @@ host-suffix,courier-push-apple.com.akadns.net,direct
 host-suffix,icloud.com.akadns.net,direct
 host-suffix,icloud.com.edgekey.net,direct
 host-suffix,ls-apple.com.akadns.net,direct
-host-suffix,naver.com.akadns.net,direct
-host-suffix,naverads.com.akadns.net,direct
 host-suffix,origin-apple.com.akadns.net,direct
 host-suffix,push-apple.com.akadns.net,direct
 host-suffix,12diasderegalosdeitunes.co.cr,direct
@@ -570,8 +556,6 @@ host-suffix,beats1.com.cn,direct
 host-suffix,beats2.com.cn,direct
 host-suffix,beatsbydre.com.cn,direct
 host-suffix,captive.apple.com,direct
-host-suffix,developer.apple.com,direct
-host-suffix,developerservices2.apple.com,direct
 host-suffix,ecgapp.com.cn,direct
 host-suffix,emac.co.in,direct
 host-suffix,ibook.co.nz,direct
@@ -615,13 +599,11 @@ host-suffix,macbookair.com.es,direct
 host-suffix,macbookpro.com.au,direct
 host-suffix,macos.com.au,direct
 host-suffix,mr-apple.com.tw,direct
-host-suffix,playgrounds-cdn.apple.com,direct
 host-suffix,podcast.apple.com,direct
 host-suffix,podcasts.apple.com,direct
 host-suffix,quicktime.com.au,direct
 host-suffix,researchkit.com.cn,direct
 host-suffix,swiftui.com.cn,direct
-host-suffix,timestamp.apple.com,direct
 host-suffix,webobjects.co.uk,direct
 host-suffix,100beatscheap.com,direct
 host-suffix,12diasdepresentesdeitunes.com,direct

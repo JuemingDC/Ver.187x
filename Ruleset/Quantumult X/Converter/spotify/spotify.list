@@ -1,19 +1,27 @@
 # Name: spotify
-# Updated: 2026-12-04 09:55:01 UTC
+# Updated: 2026-12-18 05:26:36 UTC
 # Converted by: chance
-# Source Authors: ACL4SSR, Centralmatrix3, DustinWin, MetaCubeX, Sukka, V2Fly
+# Source Authors: ACL4SSR, Centralmatrix3, DustinWin, Sukka, V2Fly
 # Category: Ver.187x
-# Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/GlobalMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Spotify.list ; https://raw.githubusercontent.com/DustinWin/ruleset_geodata/sing-box-ruleset/media.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-entertainment.json ; https://ruleset.skk.moe/List/non_ip/stream.conf
+# Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/GlobalMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Spotify.list ; https://raw.githubusercontent.com/DustinWin/ruleset_geodata/sing-box-ruleset/media.json ; https://ruleset.skk.moe/List/non_ip/stream.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 17
+# Rules: 24
 # Managed by: Ver.187x Rule Aggregator
 
 host,spotify.map.fastly.net,ssid
 host,spotify.map.fastlylb.net,ssid
+host,audio4-ak-spotify-com.akamaized.net,ssid
+host,cdn-spotify-experiments.conductrics.com,ssid
+host,heads-ak-spotify-com.akamaized.net,ssid
+host,heads4-ak-spotify-com.akamaized.net,ssid
+host-suffix,spotify.com.edgesuite.net,ssid
+host-suffix,byspotify.com,ssid
+host-suffix,lifeatspotify.com,ssid
 host-suffix,pscdn.co,ssid
 host-suffix,scdn.co,ssid
 host-suffix,spoti.fi,ssid
 host-suffix,spotify-everywhere.com,ssid
+host-suffix,spotify.com,ssid
 host-suffix,spotify.design,ssid
 host-suffix,spotify.link,ssid
 host-suffix,spotifycdn.com,ssid
@@ -23,5 +31,4 @@ host-suffix,spotifycodes.com,ssid
 host-suffix,spotifyforbrands.com,ssid
 host-suffix,spotifyforvendors.com,ssid
 host-suffix,spotifyjobs.com,ssid
-host-keyword,spotify.com,ssid
-host-keyword,-spotify-,ssid
+host-suffix,tospotify.com,ssid
