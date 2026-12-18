@@ -1,52 +1,31 @@
 # Name: proxy
-# Updated: 2026-12-17 04:51:53 UTC
+# Updated: 2026-12-18 04:11:00 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, Loyalsoldier, MetaCubeX, Sukka, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Global.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/proxy.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/geolocation-!cn.json ; https://ruleset.skk.moe/List/non_ip/global.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 19704
+# Rules: 19664
 # Managed by: Ver.187x Rule Aggregator
 
-host,epc-de-agent-proxy.germanywestcentral.cloudapp.azure.com,ssid
-host,eset-prod-ca48648d0ce7cadf.elb.eu-central-1.amazonaws.com,ssid
-host,misa-prod.s3.ap-northeast-1.amazonaws.com,ssid
-host,asahishimbun.sc.omtrdc.net,ssid
-host,csis-prod.s3.amazonaws.com,ssid
-host,ebay-25-assets.s3-us-west-1.amazonaws.com,ssid
-host,ecapi-pchome.cdn.hinet.net,ssid
-host,fontshop-prod-responsive-images.s3.amazonaws.com,ssid
-host,funko.my.site.com,ssid
 host,gitlab-assets.oss-cn-hongkong.aliyuncs.com,ssid
-host,nurofensk-prod-env.eu-west-1.elasticbeanstalk.com,ssid
 host,public-us-pingsx.api.clonoth.com,ssid
-host,standchartbank.sc.omtrdc.net,ssid
-host,standchartbank.tt.omtrdc.net,ssid
 host,store.ui.com.cn,ssid
-host,time.asia.apple.com,ssid
-host,time.euro.apple.com,ssid
 host,time.smg.gov.mo,ssid
-host,venmo.s3.amazonaws.com,ssid
-host,zeenews-fonts.s3.amazonaws.com,ssid
 host,zftksc.cdn-settings.appsflyersdk.com,ssid
 host,zftksc.launches.appsflyersdk.com,ssid
-host,acd89244c803f7181.awsglobalaccelerator.com,ssid
-host,afa7f374f51cc8991.awsglobalaccelerator.com,ssid
 host,aistudio.google.com,ssid
 host,api.githubcopilot.com,ssid
 host,api.groq.com,ssid
 host,api.together.xyz,ssid
 host,bard.google.com,ssid
 host,bbs.boingboing.net,ssid
-host,bybit-exchange.github.io,ssid
 host,bybit.ada.support,ssid
 host,ccmdl.adobe.com,ssid
 host,cloud.oracle.com,ssid
 host,community.oneplus.com,ssid
 host,console.groq.com,ssid
 host,courses.myecnu.org,ssid
-host,d33wubrfki0l68.cloudfront.net,ssid
-host,d3r7nsslvs6aaf.cloudfront.net,ssid
 host,databank.worldbank.org,ssid
 host,deutschewelle.h-cdn.com,ssid
 host,dl.begellhouse.com,ssid
@@ -58,13 +37,10 @@ host,hub.slarker.me,ssid
 host,imperial.insendi.com,ssid
 host,izattime.qcomgeo2.com,ssid
 host,live-patreon-marketing.pantheonsite.io,ssid
-host,matsuridayo.github.io,ssid
 host,medone-education.thieme.com,ssid
-host,metacubex.github.io,ssid
 host,notebooklm.google.com,ssid
 host,ntp.aliyun.com,ssid
 host,ntp.tencent.com,ssid
-host,ntp.ubuntu.com,ssid
 host,ntp0.ntp-servers.net,ssid
 host,ntp1.aliyun.com,ssid
 host,ntp1.ntp-servers.net,ssid
@@ -85,7 +61,6 @@ host,ntp6.aliyun.com,ssid
 host,ntp6.ntp-servers.net,ssid
 host,ntp7.aliyun.com,ssid
 host,ntp7.ntp-servers.net,ssid
-host,rabbit-hole-1.gitbook.io,ssid
 host,rss.4040940.xyz,ssid
 host,rss.datuan.dev,ssid
 host,rss.littlebaby.life,ssid
@@ -100,24 +75,8 @@ host,rsshub.rssforever.com,ssid
 host,rsshub.umzzz.com,ssid
 host,rsshub2.asailor.org,ssid
 host,straitsx-826709081262441084-b790f87a2ae6fd417434295.freshchat.com,ssid
-host,throneproj.github.io,ssid
-host,time.aws.com,ssid
-host,time.facebook.com,ssid
-host,time.google.com,ssid
-host,time.windows.com,ssid
 host,time.xtracloud.net,ssid
-host,time1.facebook.com,ssid
-host,time1.google.com,ssid
-host,time2.facebook.com,ssid
-host,time2.google.com,ssid
-host,time3.facebook.com,ssid
-host,time3.google.com,ssid
-host,time4.facebook.com,ssid
-host,time4.google.com,ssid
-host,time5.facebook.com,ssid
-host,trojan-gfw.github.io,ssid
 host,widgets.stripst.com,ssid
-host,xtls.github.io,ssid
 host,xtratime.qcomgeo2.com,ssid
 host,yangzhi.app,ssid
 host-suffix,aiv-cdn.net.c.footprint.net,ssid
@@ -11428,6 +11387,7 @@ host-suffix,mnewstv.com,ssid
 host-suffix,mobile01.com,ssid
 host-suffix,mobileinternational.com,ssid
 host-suffix,mobilevrxxx.com,ssid
+host-suffix,mobilism.org,ssid
 host-suffix,mobmyanmar.com,ssid
 host-suffix,mobypicture.com,ssid
 host-suffix,mocloudplus.com,ssid
