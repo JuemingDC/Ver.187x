@@ -10,11 +10,11 @@
 # Source: https://raw.githubusercontent.com/xingjiu29/Starbucks/main/Starbucks.plugin
 
 [Script]
-星巴克-去除开屏广告 = type=http-response,pattern=^https:\/\/bff\.starbucks\.com\.cn\/app-bff-api\/(auth|default)\/app-config\/full(\?|$),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/starbucks/Starbucks.js,requires-body=true,timeout=10
-星巴克-去除弹窗与推广 = type=http-response,pattern=^https:\/\/bff\.starbucks\.com\.cn\/app-bff-api\/(auth|default)\/event\/promotion\/distribution(\/refresh)?(\?|$),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/starbucks/Starbucks.js,requires-body=true,timeout=10
-星巴克-首页净化 = type=http-response,pattern=^https:\/\/bff\.starbucks\.com\.cn\/(bff2\/(api\/)?home\/v2|app-bff-api\/(auth|default)\/getRecommendStarNews|bff2\/marketing\/banners)(\?|$),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/starbucks/Starbucks.js,requires-body=true,timeout=10
-星巴克-我的页面净化 = type=http-response,pattern=^https:\/\/bff\.starbucks\.com\.cn\/(bff2\/user\/account\/profile|app-bff-api\/(auth|default)\/mine\/info)(\?|$),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/starbucks/Starbucks.js,requires-body=true,timeout=10
-星巴克-点单页横幅净化 = type=http-response,pattern=^https:\/\/bff\.starbucks\.com\.cn\/bff2\/merge\/(mop|mod)\/store-menu(\?|$),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/starbucks/Starbucks.js,requires-body=true,timeout=10
+星巴克-去除开屏广告 = type=http-response,pattern=^https:\/\/bff\.starbucks\.com\.cn\/app-bff-api\/(auth|default)\/app-config\/full(\?|$),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/starbucks/Starbucks.js,requires-body=true,timeout=10
+星巴克-去除弹窗与推广 = type=http-response,pattern=^https:\/\/bff\.starbucks\.com\.cn\/app-bff-api\/(auth|default)\/event\/promotion\/distribution(\/refresh)?(\?|$),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/starbucks/Starbucks.js,requires-body=true,timeout=10
+星巴克-首页净化 = type=http-response,pattern=^https:\/\/bff\.starbucks\.com\.cn\/(bff2\/(api\/)?home\/v2|app-bff-api\/(auth|default)\/getRecommendStarNews|bff2\/marketing\/banners)(\?|$),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/starbucks/Starbucks.js,requires-body=true,timeout=10
+星巴克-我的页面净化 = type=http-response,pattern=^https:\/\/bff\.starbucks\.com\.cn\/(bff2\/user\/account\/profile|app-bff-api\/(auth|default)\/mine\/info)(\?|$),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/starbucks/Starbucks.js,requires-body=true,timeout=10
+星巴克-点单页横幅净化 = type=http-response,pattern=^https:\/\/bff\.starbucks\.com\.cn\/bff2\/merge\/(mop|mod)\/store-menu(\?|$),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/starbucks/Starbucks.js,requires-body=true,timeout=10
 
 [MITM]
 hostname = %APPEND% bff.starbucks.com.cn

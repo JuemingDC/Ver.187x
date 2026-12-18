@@ -15,7 +15,7 @@
 # *********************************
 
 [Script]
-ddgksf2013_flightradar24-vip_1 = type=http-request,pattern=^https?:\/\/mobile\.flightradar24\.com\/mobile\/(user-session|\w{9}),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ddgksf2013/flightradar24-vip/flightradar24.vip.js,requires-body=false
+ddgksf2013_flightradar24-vip_1 = type=http-request,pattern=^https?:\/\/mobile\.flightradar24\.com\/mobile\/(user-session|\w{9}),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ddgksf2013/flightradar24-vip/flightradar24.vip.js,requires-body=false
 
 [MITM]
 hostname = %APPEND% mobile.flightradar24.com

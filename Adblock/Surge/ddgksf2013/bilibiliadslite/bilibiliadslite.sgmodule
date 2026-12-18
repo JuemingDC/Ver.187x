@@ -25,13 +25,13 @@
 ^https?:\/\/app\.bilibili\.com\/x\/v2\/splash\/show data-type=text data="" status-code=200
 
 [Script]
-ddgksf2013_bilibiliadslite_1 = type=http-response,pattern=^https:\/\/app\.bilibili\.com\/x\/v2\/splash\/list,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ddgksf2013/bilibiliadslite/bilibili.ads.js,requires-body=true
-ddgksf2013_bilibiliadslite_2 = type=http-response,pattern=^https?:\/\/app\.bilibili\.com\/x\/v2\/account\/myinfo\?,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ddgksf2013/bilibiliadslite/bilibili.ads.js,requires-body=true
-ddgksf2013_bilibiliadslite_3 = type=http-response,pattern=^https?:\/\/app\.bilibili\.com\/x\/v2\/feed\/index,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ddgksf2013/bilibiliadslite/bilibili.ads.js,requires-body=true
-ddgksf2013_bilibiliadslite_4 = type=http-response,pattern=^https?:\/\/app\.bilibili\.com\/x\/resource\/show\/tab,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ddgksf2013/bilibiliadslite/bilibili.ads.js,requires-body=true
-ddgksf2013_bilibiliadslite_5 = type=http-response,pattern=^https?:\/\/app\.bilibili\.com\/x\/v2\/account\/mine,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ddgksf2013/bilibiliadslite/bilibili.ads.js,requires-body=true
-ddgksf2013_bilibiliadslite_6 = type=http-response,pattern=^https?:\/\/app\.bilibili\.com\/x\/resource\/top\/activity,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ddgksf2013/bilibiliadslite/bilibili.ads.js,requires-body=true
-ddgksf2013_bilibiliadslite_7 = type=http-response,pattern=^https?:\/\/app\.bilibili\.com\/x\/v2\/search\/square,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ddgksf2013/bilibiliadslite/bilibili.ads.js,requires-body=true
+ddgksf2013_bilibiliadslite_1 = type=http-response,pattern=^https:\/\/app\.bilibili\.com\/x\/v2\/splash\/list,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/bilibiliadslite/bilibili.ads.js,requires-body=true
+ddgksf2013_bilibiliadslite_2 = type=http-response,pattern=^https?:\/\/app\.bilibili\.com\/x\/v2\/account\/myinfo\?,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/bilibiliadslite/bilibili.ads.js,requires-body=true
+ddgksf2013_bilibiliadslite_3 = type=http-response,pattern=^https?:\/\/app\.bilibili\.com\/x\/v2\/feed\/index,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/bilibiliadslite/bilibili.ads.js,requires-body=true
+ddgksf2013_bilibiliadslite_4 = type=http-response,pattern=^https?:\/\/app\.bilibili\.com\/x\/resource\/show\/tab,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/bilibiliadslite/bilibili.ads.js,requires-body=true
+ddgksf2013_bilibiliadslite_5 = type=http-response,pattern=^https?:\/\/app\.bilibili\.com\/x\/v2\/account\/mine,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/bilibiliadslite/bilibili.ads.js,requires-body=true
+ddgksf2013_bilibiliadslite_6 = type=http-response,pattern=^https?:\/\/app\.bilibili\.com\/x\/resource\/top\/activity,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/bilibiliadslite/bilibili.ads.js,requires-body=true
+ddgksf2013_bilibiliadslite_7 = type=http-response,pattern=^https?:\/\/app\.bilibili\.com\/x\/v2\/search\/square,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/bilibiliadslite/bilibili.ads.js,requires-body=true
 
 [MITM]
 hostname = %APPEND% app.bilibili.com

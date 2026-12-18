@@ -41,11 +41,11 @@
 ^https:\/\/sh-gateway\.shihuo\.cn\/v3\/sh-api\/daga\/myPage\/goodsList\/v1 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
-ishowshu_shihuo_1 = type=http-response,pattern=^https:\/\/sh-gateway\.shihuo\.cn\/v4\/services\/sh-appapi\/home\/info\/v1,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ishowshu/shihuo/shihuo.js,requires-body=true
-ishowshu_shihuo_2 = type=http-response,pattern=^https:\/\/sh-gateway\.shihuo\.cn\/v4\/services\/sh-appapi\/my\/info,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ishowshu/shihuo/shihuo.js,requires-body=true
-ishowshu_shihuo_3 = type=http-response,pattern=^https:\/\/sh-gateway\.shihuo\.cn\/v4\/services\/sh-appapi\/center\/config\?,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ishowshu/shihuo/shihuo.js,requires-body=true
-ishowshu_shihuo_4 = type=http-response,pattern=^https:\/\/sh-gateway\.shihuo\.cn\/v4\/services\/sh-appapi\/center\/info\?,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ishowshu/shihuo/shihuo.js,requires-body=true
-ishowshu_shihuo_5 = type=http-response,pattern=^https:\/\/sh-gateway\.shihuo\.cn\/v4\/services\/sh-applicationapi\/pti,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ishowshu/shihuo/shihuo.js,requires-body=true
+ishowshu_shihuo_1 = type=http-response,pattern=^https:\/\/sh-gateway\.shihuo\.cn\/v4\/services\/sh-appapi\/home\/info\/v1,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ishowshu/shihuo/shihuo.js,requires-body=true
+ishowshu_shihuo_2 = type=http-response,pattern=^https:\/\/sh-gateway\.shihuo\.cn\/v4\/services\/sh-appapi\/my\/info,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ishowshu/shihuo/shihuo.js,requires-body=true
+ishowshu_shihuo_3 = type=http-response,pattern=^https:\/\/sh-gateway\.shihuo\.cn\/v4\/services\/sh-appapi\/center\/config\?,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ishowshu/shihuo/shihuo.js,requires-body=true
+ishowshu_shihuo_4 = type=http-response,pattern=^https:\/\/sh-gateway\.shihuo\.cn\/v4\/services\/sh-appapi\/center\/info\?,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ishowshu/shihuo/shihuo.js,requires-body=true
+ishowshu_shihuo_5 = type=http-response,pattern=^https:\/\/sh-gateway\.shihuo\.cn\/v4\/services\/sh-applicationapi\/pti,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ishowshu/shihuo/shihuo.js,requires-body=true
 
 [MITM]
 hostname = %APPEND% sh-gateway.shihuo.cn, static.shihuocdn.cn

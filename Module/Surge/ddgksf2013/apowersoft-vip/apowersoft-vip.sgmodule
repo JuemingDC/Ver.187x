@@ -13,7 +13,7 @@
 # *********************************
 
 [Script]
-ddgksf2013_apowersoft-vip_1 = type=http-response,pattern=^https?:\/\/.*aoscdn\.com\/base\/vip\/v\d\/vips,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ddgksf2013/apowersoft-vip/apowersoft.vip.js,requires-body=true
+ddgksf2013_apowersoft-vip_1 = type=http-response,pattern=^https?:\/\/.*aoscdn\.com\/base\/vip\/v\d\/vips,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ddgksf2013/apowersoft-vip/apowersoft.vip.js,requires-body=true
 
 [MITM]
 hostname = %APPEND% *.aoscdn.com

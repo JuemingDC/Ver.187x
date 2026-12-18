@@ -12,7 +12,7 @@
 # Source: https://raw.githubusercontent.com/xingjiu29/Meruki/main/Meruki.plugin
 
 [Script]
-挖煤姬去广告 = type=http-response,pattern=^https:\/\/app\.meruki\.cn\/\?.*n=Sig\.Front\.,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/meruki/Meruki.js,requires-body=true,argument="{\"guides\":{{{guides}}},\"experiences\":{{{experiences}}},\"zones\":{{{zones}}},\"goods\":{{{goods}}},\"coupon\":{{{coupon}}},\"hotsearch\":{{{hotsearch}}}}"
+挖煤姬去广告 = type=http-response,pattern=^https:\/\/app\.meruki\.cn\/\?.*n=Sig\.Front\.,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/meruki/Meruki.js,requires-body=true,argument="{\"guides\":{{{guides}}},\"experiences\":{{{experiences}}},\"zones\":{{{zones}}},\"goods\":{{{goods}}},\"coupon\":{{{coupon}}},\"hotsearch\":{{{hotsearch}}}}"
 
 [MITM]
 hostname = %APPEND% app.meruki.cn, h5.meruki.cn, web.doorzo.cn

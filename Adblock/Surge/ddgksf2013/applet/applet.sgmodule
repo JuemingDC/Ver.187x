@@ -40,7 +40,7 @@
 http-response ^(http|https):\/\/mp\.weixin\.qq\.com\/mp\/getappmsgad advertisement ddgksf2013
 
 [Script]
-ddgksf2013_applet_1 = type=http-response,pattern=^https?:\/\/wx\.mygolbs\.com\/WxBusServer\/ApiData\.do,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ddgksf2013/applet/zhangshanggongjiao.js,requires-body=true
+ddgksf2013_applet_1 = type=http-response,pattern=^https?:\/\/wx\.mygolbs\.com\/WxBusServer\/ApiData\.do,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/applet/zhangshanggongjiao.js,requires-body=true
 ddgksf2013_applet_2 = type=http-response,pattern="^(https?://)?([a-zA-Z0-9]+(-[a-zA-Z0-9]+)*\.)+[a-zA-Z]{2,}(:\d+)?/wp-json/[a-zA-Z0-9_-]+/(mp\/)?v\d/posts",script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ddgksf2013/applet/applet.js,requires-body=true
 
 [MITM]

@@ -35,7 +35,7 @@ DOMAIN,httpdns.calorietech.com,REJECT
 http-response-jq ^https:\/\/api\.gotokeep\.com\/twins\/v1\/social\/tab\/friends '.data.modules |= map(select(.positions | type == "object" and (has("recommendReason") | not) and (has("recommendUsers") | not)))'
 
 [Script]
-ishowshu_keep_1 = type=http-response,pattern=^https:\/\/api\.gotokeep\.com\/config\/v3\/basic\?,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ishowshu/keep/keep.js,requires-body=true
+ishowshu_keep_1 = type=http-response,pattern=^https:\/\/api\.gotokeep\.com\/config\/v3\/basic\?,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ishowshu/keep/keep.js,requires-body=true
 
 [MITM]
 hostname = %APPEND% api.gotokeep.com, kad.gotokeep.com

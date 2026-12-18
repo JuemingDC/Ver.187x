@@ -11,7 +11,7 @@
 # Source: https://kelee.one/Tool/Loon/Lpx/BaiduSearchWebpage_remove_ads.lpx
 
 [Script]
-移除百度搜索首页信息流广告 = type=http-response,pattern="(?i)^https?:\/\/(www|m)\.baidu\.com\/?($|\?from=\w{8,9})",script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/Kelee/BaiduSearchWebpage_remove_ads/BaiduSearchHomePage_remove_ads.js,requires-body=true
+移除百度搜索首页信息流广告 = type=http-response,pattern="(?i)^https?:\/\/(www|m)\.baidu\.com\/?($|\?from=\w{8,9})",script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/BaiduSearchWebpage_remove_ads/BaiduSearchHomePage_remove_ads.js,requires-body=true
 
 [MITM]
 hostname = %APPEND% m.baidu.com, www.baidu.com

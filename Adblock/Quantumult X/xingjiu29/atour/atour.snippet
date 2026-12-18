@@ -1,0 +1,17 @@
+# Name: 亚朵去广告
+# Category: Ver.187x
+# Author: xingjiu29
+
+# Source: https://raw.githubusercontent.com/xingjiu29/Atour/main/Atour.snippet
+# Upstream name = 亚朵去广告
+# Upstream desc = 精简首页 精简搜索页 精简我的页
+# Upstream author = 杏九
+# Upstream homepage = https://github.com/xingjiu29/Atour
+# Upstream tag = 去广告
+
+# [rewrite_local]
+^https:\/\/api2\.yaduo\.com\/atourlife\/(activity\/appLaunch|material\/listMaterials|home\/homeUserDataV2|member\/queryMarketingDataV2)(\?.*)?$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/atour/Atour.js
+^https:\/\/user-gateway\.yaduo\.com\/api\/hotel\/(home\/resource|home\/recommend|search\/searchPageContent)(\?.*)?$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/atour/Atour.js
+
+# [mitm]
+hostname = api2.yaduo.com, user-gateway.yaduo.com

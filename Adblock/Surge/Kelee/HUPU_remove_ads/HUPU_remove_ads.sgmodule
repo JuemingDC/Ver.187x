@@ -23,10 +23,10 @@
 (?i)^https:\/\/games\.mobileapi\.hupu\.com\/3\/8\.0\.86\/bplapi\/banner\/getLocationBanners data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
-移除虎扑广告 = type=http-response,pattern=(?i)^https:\/\/fairy\.mobileapi\.hupu\.com\/mang\/preview\/banners,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/Kelee/HUPU_remove_ads/HUPU_remove_ads.js,requires-body=true
-移除虎扑广告-bbs-.mobileapi-.hupu-.com-d-d-.-d-.-d-bbsallapi-lego-data = type=http-response,pattern=(?i)^https:\/\/bbs\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bbsallapi\/lego\/data,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/Kelee/HUPU_remove_ads/HUPU_remove_ads.js,requires-body=true
-移除虎扑广告-games-.mobileapi-.hupu-.com-d-d-.-d-.-d-buffer-hotList = type=http-response,pattern=(?i)^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/buffer\/hotList,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/Kelee/HUPU_remove_ads/HUPU_remove_ads.js,requires-body=true
-移除虎扑广告-games-.mobileapi-.hupu-.com-d-d-.-d-.-d-bplapi-user-v1-more = type=http-response,pattern=(?i)^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bplapi\/user\/v1\/more,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/Kelee/HUPU_remove_ads/HUPU_remove_ads.js,requires-body=true
+移除虎扑广告 = type=http-response,pattern=(?i)^https:\/\/fairy\.mobileapi\.hupu\.com\/mang\/preview\/banners,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/HUPU_remove_ads/HUPU_remove_ads.js,requires-body=true
+移除虎扑广告-bbs-.mobileapi-.hupu-.com-d-d-.-d-.-d-bbsallapi-lego-data = type=http-response,pattern=(?i)^https:\/\/bbs\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bbsallapi\/lego\/data,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/HUPU_remove_ads/HUPU_remove_ads.js,requires-body=true
+移除虎扑广告-games-.mobileapi-.hupu-.com-d-d-.-d-.-d-buffer-hotList = type=http-response,pattern=(?i)^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/buffer\/hotList,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/HUPU_remove_ads/HUPU_remove_ads.js,requires-body=true
+移除虎扑广告-games-.mobileapi-.hupu-.com-d-d-.-d-.-d-bplapi-user-v1-more = type=http-response,pattern=(?i)^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bplapi\/user\/v1\/more,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/HUPU_remove_ads/HUPU_remove_ads.js,requires-body=true
 
 [MITM]
 hostname = %APPEND% games.mobileapi.hupu.com, fairy.mobileapi.hupu.com, bbs.mobileapi.hupu.com, goblin.hupu.com

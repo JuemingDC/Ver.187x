@@ -23,7 +23,7 @@ http-request ^https?:\/\/api-hyper\.walmartmobile\.cn\/ header-del x-zstd
 http-request ^https?:\/\/api-hyper\.walmartmobile\.cn\/ header-del X-Zstd
 
 [Script]
-沃尔玛去广告 = type=http-response,pattern=^https?:\/\/api-hyper\.walmartmobile\.cn\/,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/walmart/Walmart.js,requires-body=true,timeout=15,argument="{\"walmart_hide_newcomer\":{{{walmart_hide_newcomer}}},\"walmart_hide_card_row\":{{{walmart_hide_card_row}}}}"
+沃尔玛去广告 = type=http-response,pattern=^https?:\/\/api-hyper\.walmartmobile\.cn\/,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/walmart/Walmart.js,requires-body=true,timeout=15,argument="{\"walmart_hide_newcomer\":{{{walmart_hide_newcomer}}},\"walmart_hide_card_row\":{{{walmart_hide_card_row}}}}"
 
 [MITM]
 hostname = %APPEND% api-hyper.walmartmobile.cn

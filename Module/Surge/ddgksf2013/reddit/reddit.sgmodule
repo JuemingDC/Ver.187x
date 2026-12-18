@@ -13,7 +13,7 @@
 # Upstream author=RavelloH
 
 [Script]
-ddgksf2013_reddit_1 = type=http-request,pattern=^https?:\/\/gql(-fed)?\.reddit\.com,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ddgksf2013/reddit/main.js,requires-body=false
+ddgksf2013_reddit_1 = type=http-request,pattern=^https?:\/\/gql(-fed)?\.reddit\.com,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ddgksf2013/reddit/main.js,requires-body=false
 
 [MITM]
 hostname = %APPEND% gql.reddit.com, gql-fed.reddit.com

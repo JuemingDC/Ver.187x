@@ -25,7 +25,7 @@ http-request ^https?:\/\/api-sams\.walmartmobile\.cn\/ header-del X-Zstd
 ^https?:\/\/api-sams\.walmartmobile\.cn\/api\/v\d+\/sams\/goods-sr-portal\/cartRecommend data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
-山姆去广告 = type=http-response,pattern=^https?:\/\/api-sams\.walmartmobile\.cn\/api\/v\d+\/sams\/,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/samsclub/SamsClub.js,requires-body=true,timeout=10
+山姆去广告 = type=http-response,pattern=^https?:\/\/api-sams\.walmartmobile\.cn\/api\/v\d+\/sams\/,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/samsclub/SamsClub.js,requires-body=true,timeout=10
 
 [MITM]
 hostname = %APPEND% api-sams.walmartmobile.cn

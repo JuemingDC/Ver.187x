@@ -43,7 +43,7 @@ mtop\.trip\.ftaxi\.promotion\.cards\.suggest data-type=text data="{}" status-cod
 mtop\.trip\.hotel\.recommend data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
-飞猪去广告 = type=http-response,pattern=^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.(?:fliggy\.crm\.screen\.availablesplashstrategies|trip\.badge\.query|trip\.search\.hotword\.rax|fliggy\.traveldetail\.ultron\.detail\.thirdscreen\.get|fliggy\.ssif\.pattern\.home|fliggy\.guide\.pattern\.route)/[0-9.]+,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/fliggy/Fliggy.js,requires-body=true,timeout=30
+飞猪去广告 = type=http-response,pattern=^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.(?:fliggy\.crm\.screen\.availablesplashstrategies|trip\.badge\.query|trip\.search\.hotword\.rax|fliggy\.traveldetail\.ultron\.detail\.thirdscreen\.get|fliggy\.ssif\.pattern\.home|fliggy\.guide\.pattern\.route)/[0-9.]+,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/fliggy/Fliggy.js,requires-body=true,timeout=30
 
 [MITM]
 hostname = %APPEND% acs.m.taobao.com
