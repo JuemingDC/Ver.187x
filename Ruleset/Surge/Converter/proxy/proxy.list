@@ -1,36 +1,20 @@
 # Name: proxy
-# Updated: 2026-12-17 04:51:53 UTC
+# Updated: 2026-12-18 04:11:00 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, Loyalsoldier, MetaCubeX, Sukka, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Global.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/proxy.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/geolocation-!cn.json ; https://ruleset.skk.moe/List/non_ip/global.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 19719
+# Rules: 19681
 # Managed by: Ver.187x Rule Aggregator
 
-DOMAIN,epc-de-agent-proxy.germanywestcentral.cloudapp.azure.com
-DOMAIN,eset-prod-ca48648d0ce7cadf.elb.eu-central-1.amazonaws.com
-DOMAIN,misa-prod.s3.ap-northeast-1.amazonaws.com
-DOMAIN,asahishimbun.sc.omtrdc.net
-DOMAIN,csis-prod.s3.amazonaws.com
-DOMAIN,ebay-25-assets.s3-us-west-1.amazonaws.com
-DOMAIN,ecapi-pchome.cdn.hinet.net
-DOMAIN,fontshop-prod-responsive-images.s3.amazonaws.com
-DOMAIN,funko.my.site.com
 DOMAIN,gitlab-assets.oss-cn-hongkong.aliyuncs.com
-DOMAIN,nurofensk-prod-env.eu-west-1.elasticbeanstalk.com
 DOMAIN,public-us-pingsx.api.clonoth.com
-DOMAIN,standchartbank.sc.omtrdc.net
-DOMAIN,standchartbank.tt.omtrdc.net
 DOMAIN,store.storeimages.cdn-apple.com
 DOMAIN,store.ui.com.cn
 DOMAIN,time.smg.gov.mo
-DOMAIN,venmo.s3.amazonaws.com
-DOMAIN,zeenews-fonts.s3.amazonaws.com
 DOMAIN,zftksc.cdn-settings.appsflyersdk.com
 DOMAIN,zftksc.launches.appsflyersdk.com
-DOMAIN,acd89244c803f7181.awsglobalaccelerator.com
-DOMAIN,afa7f374f51cc8991.awsglobalaccelerator.com
 DOMAIN,aistudio.google.com
 DOMAIN,api.githubcopilot.com
 DOMAIN,api.groq.com
@@ -39,7 +23,6 @@ DOMAIN,app-site-association.cdn-apple.com
 DOMAIN,appleid.cdn-apple.com
 DOMAIN,bard.google.com
 DOMAIN,bbs.boingboing.net
-DOMAIN,bybit-exchange.github.io
 DOMAIN,bybit.ada.support
 DOMAIN,ccmdl.adobe.com
 DOMAIN,cloud.oracle.com
@@ -47,8 +30,6 @@ DOMAIN,community.oneplus.com
 DOMAIN,console.groq.com
 DOMAIN,courses.myecnu.org
 DOMAIN,cstat.cdn-apple.com
-DOMAIN,d33wubrfki0l68.cloudfront.net
-DOMAIN,d3r7nsslvs6aaf.cloudfront.net
 DOMAIN,databank.worldbank.org
 DOMAIN,deutschewelle.h-cdn.com
 DOMAIN,dl.begellhouse.com
@@ -60,15 +41,12 @@ DOMAIN,hub.slarker.me
 DOMAIN,imperial.insendi.com
 DOMAIN,izattime.qcomgeo2.com
 DOMAIN,live-patreon-marketing.pantheonsite.io
-DOMAIN,matsuridayo.github.io
 DOMAIN,medone-education.thieme.com
 DOMAIN,mensura.cdn-apple.com
-DOMAIN,metacubex.github.io
 DOMAIN,ml.cdn-apple.com
 DOMAIN,notebooklm.google.com
 DOMAIN,ntp.aliyun.com
 DOMAIN,ntp.tencent.com
-DOMAIN,ntp.ubuntu.com
 DOMAIN,ntp0.ntp-servers.net
 DOMAIN,ntp1.aliyun.com
 DOMAIN,ntp1.ntp-servers.net
@@ -90,7 +68,6 @@ DOMAIN,ntp6.ntp-servers.net
 DOMAIN,ntp7.aliyun.com
 DOMAIN,ntp7.ntp-servers.net
 DOMAIN,publicassets.cdn-apple.com
-DOMAIN,rabbit-hole-1.gitbook.io
 DOMAIN,rss.4040940.xyz
 DOMAIN,rss.datuan.dev
 DOMAIN,rss.littlebaby.life
@@ -106,26 +83,10 @@ DOMAIN,rsshub.umzzz.com
 DOMAIN,rsshub2.asailor.org
 DOMAIN,shazam-insights.cdn-apple.com
 DOMAIN,straitsx-826709081262441084-b790f87a2ae6fd417434295.freshchat.com
-DOMAIN,throneproj.github.io
-DOMAIN,time.aws.com
-DOMAIN,time.facebook.com
-DOMAIN,time.google.com
-DOMAIN,time.windows.com
 DOMAIN,time.xtracloud.net
-DOMAIN,time1.facebook.com
-DOMAIN,time1.google.com
-DOMAIN,time2.facebook.com
-DOMAIN,time2.google.com
-DOMAIN,time3.facebook.com
-DOMAIN,time3.google.com
-DOMAIN,time4.facebook.com
-DOMAIN,time4.google.com
-DOMAIN,time5.facebook.com
-DOMAIN,trojan-gfw.github.io
 DOMAIN,updates-http.cdn-apple.com
 DOMAIN,updates.cdn-apple.com
 DOMAIN,widgets.stripst.com
-DOMAIN,xtls.github.io
 DOMAIN,xtratime.qcomgeo2.com
 DOMAIN,yangzhi.app
 DOMAIN-SUFFIX,aiv-cdn.net.c.footprint.net
@@ -11442,6 +11403,7 @@ DOMAIN-SUFFIX,mnewstv.com
 DOMAIN-SUFFIX,mobile01.com
 DOMAIN-SUFFIX,mobileinternational.com
 DOMAIN-SUFFIX,mobilevrxxx.com
+DOMAIN-SUFFIX,mobilism.org
 DOMAIN-SUFFIX,mobmyanmar.com
 DOMAIN-SUFFIX,mobypicture.com
 DOMAIN-SUFFIX,mocloudplus.com

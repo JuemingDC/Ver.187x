@@ -1,11 +1,11 @@
 # Name: cn
-# Updated: 2026-12-17 01:20:31 UTC
+# Updated: 2026-12-18 04:11:00 UTC
 # Converted by: chance
-# Source Authors: Centralmatrix3, DH-Teams, Loyalsoldier, MetaCubeX, QuixoticHeart, Sukka, V2Fly, gaoyifan
+# Source Authors: Centralmatrix3, DH-Teams, Loyalsoldier, MetaCubeX, Sukka, V2Fly, gaoyifan
 # Category: Ver.187x
-# Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaIP.list ; https://raw.githubusercontent.com/DH-Teams/DH-Geo_AS_IP_CN/main/Geo_AS_IP_CN_All_Surge.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/direct.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/cn.json ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/apple-cn.list ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china6.txt ; https://ruleset.skk.moe/List/non_ip/domestic.conf
+# Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaIP.list ; https://raw.githubusercontent.com/DH-Teams/DH-Geo_AS_IP_CN/main/Geo_AS_IP_CN_All_Surge.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/direct.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/cn.json ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china6.txt ; https://ruleset.skk.moe/List/non_ip/domestic.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 121385
+# Rules: 121446
 # Managed by: Ver.187x Rule Aggregator
 
 host,api.blipsandchitz.me,direct
@@ -15,14 +15,17 @@ host,comet.jianguoyun.com,direct
 host,config.ubnt.com,direct
 host,dl.ubnt.com,direct
 host,i.dell.com,direct
-host,ocsp.globalsign.com,direct
-host,ocsp2.globalsign.com,direct
-host,time.izatcloud.net,direct
 host,acg.tv,direct
 host,b23.tv,direct
+host-suffix,m.mall.icbc.com.cn.icbcweb.akadns99.net,direct
+host-suffix,arabic.people.com.cn.akadns99.net,direct
 host-suffix,b.c2r.ts.cdn.office.net,direct
 host-suffix,f.c2r.ts.cdn.office.net,direct
 host-suffix,gs2.ww.prod.dl.playstation.net,direct
+host-suffix,info.support.web02.huawei.akadns99.net,direct
+host-suffix,j.people.com.cn.akadns99.net,direct
+host-suffix,russian.people.com.cn.akadns99.net,direct
+host-suffix,space-pek4.welink.web03.huawei.akadns99.net,direct
 host-suffix,azuremigrate.download.prss.microsoft.com,direct
 host-suffix,azuremigratetest.download.prss.microsoft.com,direct
 host-suffix,azurestackhub.download.prss.microsoft.com,direct
@@ -34,12 +37,16 @@ host-suffix,dcn01.ps4.update.playstation.net,direct
 host-suffix,dcn01.ps5.update.playstation.net,direct
 host-suffix,dreamspark.download.prss.microsoft.com,direct
 host-suffix,dreamsparkuat.download.prss.microsoft.com,direct
+host-suffix,en.people.cn.akadns99.net,direct
+host-suffix,global.prd.cdn.globalsign.com,direct
 host-suffix,gst.prod.dl.playstation.net,direct
+host-suffix,img.samsungapps.com.akadns99.net,direct
 host-suffix,itacademy.download.prss.microsoft.com,direct
 host-suffix,itacademyuat.download.prss.microsoft.com,direct
 host-suffix,lenovo.com.cdn.cloudflare.net,direct
 host-suffix,lex.download.prss.microsoft.com,direct
 host-suffix,lexuat.download.prss.microsoft.com,direct
+host-suffix,m-mall-origin.icbc.perf.akadns99.net,direct
 host-suffix,mbs.download.prss.microsoft.com,direct
 host-suffix,mpnbenefits.download.prss.microsoft.com,direct
 host-suffix,mpnbenefitsrtl.download.prss.microsoft.com,direct
@@ -48,6 +55,7 @@ host-suffix,msdn.download.prss.microsoft.com,direct
 host-suffix,msdprod-ad.download.prss.microsoft.com,direct
 host-suffix,msproduct.download.prss.microsoft.com,direct
 host-suffix,myvs.download.prss.microsoft.com,direct
+host-suffix,o3community.web03.huawei.akadns99.net,direct
 host-suffix,oemsoc.download.prss.microsoft.com,direct
 host-suffix,oemsocuat.download.prss.microsoft.com,direct
 host-suffix,officemkt.download.prss.microsoft.com,direct
@@ -69,6 +77,7 @@ host-suffix,cdn.shanghai.nyu.edu,direct
 host-suffix,cloud-neofussvr.sslcs.cdngc.net,direct
 host-suffix,createpoint.qti.qualcomm.com,direct
 host-suffix,download.visualstudio.microsoft.com,direct
+host-suffix,hostedocsp.atlas.globalsign.com,direct
 host-suffix,larksuite.com.ttdns1.com,direct
 host-suffix,larksuite.com.ttdns2.com,direct
 host-suffix,lx.cok.elexapp.com,direct
@@ -81,6 +90,8 @@ host-suffix,neofussvr.sslcs.cdngc.net,direct
 host-suffix,ocsp.us.cdnetworks.com,direct
 host-suffix,p.aty.sohu.com,direct
 host-suffix,qsb.browser.miui.srv,direct
+host-suffix,secure.staging.alphassl.com,direct
+host-suffix,secure.staging.globalsign.com,direct
 host-suffix,uat1.bfsspadserver.8le8le.com,direct
 host-suffix,vulcan.dl.playstation.net,direct
 host-suffix,z.gds.cnzz.com,direct
@@ -91,6 +102,7 @@ host-suffix,abcpost.com.au,direct
 host-suffix,account.htcvive.com,direct
 host-suffix,afp.adchina.com,direct
 host-suffix,airoha.com.tw,direct
+host-suffix,akashop1.akamai.com,direct
 host-suffix,alog.umeng.com,direct
 host-suffix,alog.umengcloud.com,direct
 host-suffix,alogs.umeng.com,direct
@@ -99,7 +111,12 @@ host-suffix,api.anythinktech.com,direct
 host-suffix,api.crisp.chat,direct
 host-suffix,ar.umeng.com,direct
 host-suffix,aspect-upush.umeng.com,direct
+host-suffix,assets.razerzone.com,direct
+host-suffix,assets2.razerzone.com,direct
 host-suffix,audid.umeng.com,direct
+host-suffix,avatar.razerzone.com,direct
+host-suffix,axon-assets-cdn.razerzone.com,direct
+host-suffix,axon-download-cdn.razerzone.com,direct
 host-suffix,baidu.com.hk,direct
 host-suffix,bankcomm.com.au,direct
 host-suffix,bankcomm.com.mo,direct
@@ -114,6 +131,7 @@ host-suffix,ccbintl.com.hk,direct
 host-suffix,ccmdls.adobe.com,direct
 host-suffix,ccs.umeng.com,direct
 host-suffix,cdn.zampdsp.com,direct
+host-suffix,certified-timestamp.globalsign.com,direct
 host-suffix,china.mintel.com,direct
 host-suffix,chinatelecom.com.hk,direct
 host-suffix,chinatelecom.com.mo,direct
@@ -129,6 +147,7 @@ host-suffix,cncc.bingj.com,direct
 host-suffix,cnimg.elex.com,direct
 host-suffix,cnlogs.umeng.com,direct
 host-suffix,cnlogs.umengcloud.com,direct
+host-suffix,college.globalsign.com,direct
 host-suffix,conpak.com.hk,direct
 host-suffix,console-integration.cdnetworks.com,direct
 host-suffix,console.cdnetworks.com,direct
@@ -138,8 +157,11 @@ host-suffix,copl.com.hk,direct
 host-suffix,cpro.baidustatic.com,direct
 host-suffix,crc.com.hk,direct
 host-suffix,crhealthcare.com.hk,direct
+host-suffix,crl.alphassl.com,direct
+host-suffix,crl.globalsign.com,direct
 host-suffix,crl.globalsign.net,direct
 host-suffix,crl.kaspersky.com,direct
+host-suffix,crl2.alphassl.com,direct
 host-suffix,ctexcel.com.hk,direct
 host-suffix,ctldl.windowsupdate.com,direct
 host-suffix,ctrip.co.id,direct
@@ -149,11 +171,14 @@ host-suffix,ctrip.com.hk,direct
 host-suffix,d4z1onkegyrs5.cloudfront.net,direct
 host-suffix,da.anythinktech.com,direct
 host-suffix,datk.anythinktech.com,direct
+host-suffix,deals-assets-cdn.razerzone.com,direct
+host-suffix,deals-images-cdn.razerzone.com,direct
 host-suffix,developer.htcvive.com,direct
 host-suffix,developer.vive.com,direct
 host-suffix,didimobility.co.jp,direct
 host-suffix,dingtalk.co.jp,direct
 host-suffix,dl.pinyuncloud.com,direct
+host-suffix,dl.razerzone.com,direct
 host-suffix,dns.iqiyi.com,direct
 host-suffix,docs.cdnetworks.com,direct
 host-suffix,documents.cdnetworks.com,direct
@@ -162,6 +187,7 @@ host-suffix,drivers.amd.com,direct
 host-suffix,dst.gov.mo,direct
 host-suffix,dup.baidustatic.com,direct
 host-suffix,emea.cdnetworks.com,direct
+host-suffix,epkipro.globalsign.com,direct
 host-suffix,europe.com.hk,direct
 host-suffix,europewatch.com.hk,direct
 host-suffix,exedus.com.co,direct
@@ -206,6 +232,7 @@ host-suffix,icbci.com.hk,direct
 host-suffix,img.samsungapps.com,direct
 host-suffix,iqiyi.demo.uwp,direct
 host-suffix,jd.co.th,direct
+host-suffix,jp.globalsign.com,direct
 host-suffix,jxlog.istreamsche.com,direct
 host-suffix,kaola.com.hk,direct
 host-suffix,kingdee.com.tw,direct
@@ -226,6 +253,8 @@ host-suffix,meizu.com.hk,direct
 host-suffix,melon.cdnetworks.com,direct
 host-suffix,mgplay.com.tw,direct
 host-suffix,midea.com.tr,direct
+host-suffix,mobileapp-assets-staging.razerzone.com,direct
+host-suffix,mobileapp-assets.razerzone.com,direct
 host-suffix,moto-one.com.hk,direct
 host-suffix,mtk.com.tw,direct
 host-suffix,my.st.com,direct
@@ -233,34 +262,58 @@ host-suffix,new-aaid.umeng.com,direct
 host-suffix,ntp.felixc.at,direct
 host-suffix,nvgate16.nvidia.com,direct
 host-suffix,oc.umeng.com,direct
+host-suffix,ocngs.globalsign.com,direct
+host-suffix,ocsp.globalsign.com,direct
+host-suffix,ocsp2.globalsign.com,direct
 host-suffix,officecdn.microsoft.com,direct
 host-suffix,one.edu.kg,direct
 host-suffix,p-bstarstatic.akamaized.net,direct
 host-suffix,p.bstarstatic.com,direct
 host-suffix,partner.cdnetworks.com,direct
+host-suffix,ping.ubnt.com,direct
 host-suffix,pingan.com.hk,direct
 host-suffix,play.craft.moe,direct
 host-suffix,plbslog.umeng.com,direct
 host-suffix,portalcdn.cdnetworks.com,direct
+host-suffix,profile.globalsign.com,direct
 host-suffix,qcc.qualcomm.com,direct
 host-suffix,qq.cn.com,direct
+host-suffix,razerid-assets-staging.razerzone.com,direct
+host-suffix,razerid-assets.razerzone.com,direct
+host-suffix,regist.alphassl.com,direct
+host-suffix,regist.globalsign.com,direct
 host-suffix,resolve.umeng.com,direct
+host-suffix,rzcsassets.razerzone.com,direct
 host-suffix,s.zampdsp.com,direct
 host-suffix,sdx.microsoft.com,direct
+host-suffix,seal.alphassl.com,direct
+host-suffix,secure.alphassl.com,direct
+host-suffix,secure.globalsign.com,direct
+host-suffix,secure2.alphassl.com,direct
 host-suffix,shavpn.amd.com,direct
 host-suffix,shavpn2.amd.com,direct
 host-suffix,shitsu.co.jp,direct
+host-suffix,shop.globalsign.com,direct
 host-suffix,sinowealth.com.hk,direct
+host-suffix,ssif1.globalsign.com,direct
 host-suffix,static.cdnetworks.com,direct
 host-suffix,static.eprintsw.com,direct
 host-suffix,stats.ipinyou.com,direct
+host-suffix,stg-certified-timestamp.globalsign.com,direct
 host-suffix,storeedge.microsoft.com,direct
 host-suffix,support-cn.samsung.com,direct
+host-suffix,support.globalsign.com,direct
 host-suffix,suz-vpn.amd.com,direct
+host-suffix,synapse-x-assets-staging.razerzone.com,direct
+host-suffix,synapse-x-assets.razerzone.com,direct
+host-suffix,synapse3ui-common-staging.razerzone.com,direct
+host-suffix,synapse3ui-common.razerzone.com,direct
 host-suffix,tanxlog.istreamsche.com,direct
 host-suffix,tdsdk.cpatrk.net,direct
 host-suffix,tencent.co.id,direct
 host-suffix,tencent.com.hk,direct
+host-suffix,testjp.globalsign.com,direct
+host-suffix,time.izatcloud.net,direct
 host-suffix,tk.anythinktech.com,direct
 host-suffix,tngdigital.com.my,direct
 host-suffix,tongji.linezing.com,direct
@@ -285,10 +338,13 @@ host-suffix,wegamex.com.hk,direct
 host-suffix,whoami.akamai.net,direct
 host-suffix,windowsupdate.microsoft.com,direct
 host-suffix,wondershare.com.br,direct
+host-suffix,www.alphassl.com,direct
 host-suffix,www.cdnetworks.com,direct
 host-suffix,www.com.my,direct
+host-suffix,www.dell-brand.com,direct
 host-suffix,www.djivideos.com,direct
 host-suffix,www.epsonconnect.com,direct
+host-suffix,www.globalsign.com,direct
 host-suffix,www.gov.mo,direct
 host-suffix,www.htc.com,direct
 host-suffix,www.redhat.com,direct
@@ -45986,6 +46042,7 @@ host-suffix,hotent.xyz,direct
 host-suffix,hotgamehl.com,direct
 host-suffix,hotgopark.com,direct
 host-suffix,hotiis.com,direct
+host-suffix,hotjk007.asia,direct
 host-suffix,hotkidclub.com,direct
 host-suffix,hotking.com,direct
 host-suffix,hotlcd.com,direct
@@ -62127,6 +62184,7 @@ host-suffix,lxns.net,direct
 host-suffix,lxny.vip,direct
 host-suffix,lxq7t234u.shop,direct
 host-suffix,lxqrmyy.com,direct
+host-suffix,lxqskj.com,direct
 host-suffix,lxrcsc.com,direct
 host-suffix,lxsales.com,direct
 host-suffix,lxsec.com,direct
@@ -66106,7 +66164,6 @@ host-suffix,mybxg.com,direct
 host-suffix,mycaidan.com,direct
 host-suffix,mycaigou.com,direct
 host-suffix,mycaijing.com,direct
-host-suffix,mycall.click,direct
 host-suffix,mycar58.com,direct
 host-suffix,mycaraok.com,direct
 host-suffix,mycarbar.com,direct
@@ -79425,6 +79482,7 @@ host-suffix,shcljoy.com,direct
 host-suffix,shclkj.com,direct
 host-suffix,shcmer.com,direct
 host-suffix,shcmhr.com,direct
+host-suffix,shcmnet.com,direct
 host-suffix,shcngz.com,direct
 host-suffix,shcsinfo.com,direct
 host-suffix,shcstheatre.com,direct
@@ -83269,6 +83327,7 @@ host-suffix,statickksmg.com,direct
 host-suffix,staticmeow.com,direct
 host-suffix,statics.cc,direct
 host-suffix,staticsdd.com,direct
+host-suffix,staticsim.com,direct
 host-suffix,staticsoe.com,direct
 host-suffix,staticsoem.com,direct
 host-suffix,staticswin.com,direct
@@ -90222,6 +90281,7 @@ host-suffix,ukve4smo9gapv.com,direct
 host-suffix,ukvisacenterd.com,direct
 host-suffix,ulab360.com,direct
 host-suffix,ulamps.com,direct
+host-suffix,ulanzistudio.com,direct
 host-suffix,ulanzou.com,direct
 host-suffix,ulapia.com,direct
 host-suffix,ule.com,direct
@@ -95107,6 +95167,7 @@ host-suffix,wozhuan.com,direct
 host-suffix,wp-china-yes.net,direct
 host-suffix,wp-hz.com,direct
 host-suffix,wpan123.com,direct
+host-suffix,wpassets-gamma.com,direct
 host-suffix,wpbattery.com,direct
 host-suffix,wpcio.com,direct
 host-suffix,wpcsh.com,direct

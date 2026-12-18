@@ -1,11 +1,11 @@
 # Name: cn
-# Updated: 2026-12-17 01:20:31 UTC
+# Updated: 2026-12-18 04:11:00 UTC
 # Converted by: chance
-# Source Authors: Centralmatrix3, DH-Teams, Loyalsoldier, MetaCubeX, QuixoticHeart, Sukka, V2Fly, gaoyifan
+# Source Authors: Centralmatrix3, DH-Teams, Loyalsoldier, MetaCubeX, Sukka, V2Fly, gaoyifan
 # Category: Ver.187x
-# Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaIP.list ; https://raw.githubusercontent.com/DH-Teams/DH-Geo_AS_IP_CN/main/Geo_AS_IP_CN_All_Surge.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/direct.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/cn.json ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/apple-cn.list ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china6.txt ; https://ruleset.skk.moe/List/non_ip/domestic.conf
+# Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaIP.list ; https://raw.githubusercontent.com/DH-Teams/DH-Geo_AS_IP_CN/main/Geo_AS_IP_CN_All_Surge.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/direct.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/cn.json ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china6.txt ; https://ruleset.skk.moe/List/non_ip/domestic.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 121385
+# Rules: 121446
 # Managed by: Ver.187x Rule Aggregator
 
 DOMAIN,api.blipsandchitz.me
@@ -15,14 +15,17 @@ DOMAIN,comet.jianguoyun.com
 DOMAIN,config.ubnt.com
 DOMAIN,dl.ubnt.com
 DOMAIN,i.dell.com
-DOMAIN,ocsp.globalsign.com
-DOMAIN,ocsp2.globalsign.com
-DOMAIN,time.izatcloud.net
 DOMAIN,acg.tv
 DOMAIN,b23.tv
+DOMAIN-SUFFIX,m.mall.icbc.com.cn.icbcweb.akadns99.net
+DOMAIN-SUFFIX,arabic.people.com.cn.akadns99.net
 DOMAIN-SUFFIX,b.c2r.ts.cdn.office.net
 DOMAIN-SUFFIX,f.c2r.ts.cdn.office.net
 DOMAIN-SUFFIX,gs2.ww.prod.dl.playstation.net
+DOMAIN-SUFFIX,info.support.web02.huawei.akadns99.net
+DOMAIN-SUFFIX,j.people.com.cn.akadns99.net
+DOMAIN-SUFFIX,russian.people.com.cn.akadns99.net
+DOMAIN-SUFFIX,space-pek4.welink.web03.huawei.akadns99.net
 DOMAIN-SUFFIX,azuremigrate.download.prss.microsoft.com
 DOMAIN-SUFFIX,azuremigratetest.download.prss.microsoft.com
 DOMAIN-SUFFIX,azurestackhub.download.prss.microsoft.com
@@ -34,12 +37,16 @@ DOMAIN-SUFFIX,dcn01.ps4.update.playstation.net
 DOMAIN-SUFFIX,dcn01.ps5.update.playstation.net
 DOMAIN-SUFFIX,dreamspark.download.prss.microsoft.com
 DOMAIN-SUFFIX,dreamsparkuat.download.prss.microsoft.com
+DOMAIN-SUFFIX,en.people.cn.akadns99.net
+DOMAIN-SUFFIX,global.prd.cdn.globalsign.com
 DOMAIN-SUFFIX,gst.prod.dl.playstation.net
+DOMAIN-SUFFIX,img.samsungapps.com.akadns99.net
 DOMAIN-SUFFIX,itacademy.download.prss.microsoft.com
 DOMAIN-SUFFIX,itacademyuat.download.prss.microsoft.com
 DOMAIN-SUFFIX,lenovo.com.cdn.cloudflare.net
 DOMAIN-SUFFIX,lex.download.prss.microsoft.com
 DOMAIN-SUFFIX,lexuat.download.prss.microsoft.com
+DOMAIN-SUFFIX,m-mall-origin.icbc.perf.akadns99.net
 DOMAIN-SUFFIX,mbs.download.prss.microsoft.com
 DOMAIN-SUFFIX,mpnbenefits.download.prss.microsoft.com
 DOMAIN-SUFFIX,mpnbenefitsrtl.download.prss.microsoft.com
@@ -48,6 +55,7 @@ DOMAIN-SUFFIX,msdn.download.prss.microsoft.com
 DOMAIN-SUFFIX,msdprod-ad.download.prss.microsoft.com
 DOMAIN-SUFFIX,msproduct.download.prss.microsoft.com
 DOMAIN-SUFFIX,myvs.download.prss.microsoft.com
+DOMAIN-SUFFIX,o3community.web03.huawei.akadns99.net
 DOMAIN-SUFFIX,oemsoc.download.prss.microsoft.com
 DOMAIN-SUFFIX,oemsocuat.download.prss.microsoft.com
 DOMAIN-SUFFIX,officemkt.download.prss.microsoft.com
@@ -69,6 +77,7 @@ DOMAIN-SUFFIX,cdn.shanghai.nyu.edu
 DOMAIN-SUFFIX,cloud-neofussvr.sslcs.cdngc.net
 DOMAIN-SUFFIX,createpoint.qti.qualcomm.com
 DOMAIN-SUFFIX,download.visualstudio.microsoft.com
+DOMAIN-SUFFIX,hostedocsp.atlas.globalsign.com
 DOMAIN-SUFFIX,larksuite.com.ttdns1.com
 DOMAIN-SUFFIX,larksuite.com.ttdns2.com
 DOMAIN-SUFFIX,lx.cok.elexapp.com
@@ -81,6 +90,8 @@ DOMAIN-SUFFIX,neofussvr.sslcs.cdngc.net
 DOMAIN-SUFFIX,ocsp.us.cdnetworks.com
 DOMAIN-SUFFIX,p.aty.sohu.com
 DOMAIN-SUFFIX,qsb.browser.miui.srv
+DOMAIN-SUFFIX,secure.staging.alphassl.com
+DOMAIN-SUFFIX,secure.staging.globalsign.com
 DOMAIN-SUFFIX,uat1.bfsspadserver.8le8le.com
 DOMAIN-SUFFIX,vulcan.dl.playstation.net
 DOMAIN-SUFFIX,z.gds.cnzz.com
@@ -91,6 +102,7 @@ DOMAIN-SUFFIX,abcpost.com.au
 DOMAIN-SUFFIX,account.htcvive.com
 DOMAIN-SUFFIX,afp.adchina.com
 DOMAIN-SUFFIX,airoha.com.tw
+DOMAIN-SUFFIX,akashop1.akamai.com
 DOMAIN-SUFFIX,alog.umeng.com
 DOMAIN-SUFFIX,alog.umengcloud.com
 DOMAIN-SUFFIX,alogs.umeng.com
@@ -99,7 +111,12 @@ DOMAIN-SUFFIX,api.anythinktech.com
 DOMAIN-SUFFIX,api.crisp.chat
 DOMAIN-SUFFIX,ar.umeng.com
 DOMAIN-SUFFIX,aspect-upush.umeng.com
+DOMAIN-SUFFIX,assets.razerzone.com
+DOMAIN-SUFFIX,assets2.razerzone.com
 DOMAIN-SUFFIX,audid.umeng.com
+DOMAIN-SUFFIX,avatar.razerzone.com
+DOMAIN-SUFFIX,axon-assets-cdn.razerzone.com
+DOMAIN-SUFFIX,axon-download-cdn.razerzone.com
 DOMAIN-SUFFIX,baidu.com.hk
 DOMAIN-SUFFIX,bankcomm.com.au
 DOMAIN-SUFFIX,bankcomm.com.mo
@@ -114,6 +131,7 @@ DOMAIN-SUFFIX,ccbintl.com.hk
 DOMAIN-SUFFIX,ccmdls.adobe.com
 DOMAIN-SUFFIX,ccs.umeng.com
 DOMAIN-SUFFIX,cdn.zampdsp.com
+DOMAIN-SUFFIX,certified-timestamp.globalsign.com
 DOMAIN-SUFFIX,china.mintel.com
 DOMAIN-SUFFIX,chinatelecom.com.hk
 DOMAIN-SUFFIX,chinatelecom.com.mo
@@ -129,6 +147,7 @@ DOMAIN-SUFFIX,cncc.bingj.com
 DOMAIN-SUFFIX,cnimg.elex.com
 DOMAIN-SUFFIX,cnlogs.umeng.com
 DOMAIN-SUFFIX,cnlogs.umengcloud.com
+DOMAIN-SUFFIX,college.globalsign.com
 DOMAIN-SUFFIX,conpak.com.hk
 DOMAIN-SUFFIX,console-integration.cdnetworks.com
 DOMAIN-SUFFIX,console.cdnetworks.com
@@ -138,8 +157,11 @@ DOMAIN-SUFFIX,copl.com.hk
 DOMAIN-SUFFIX,cpro.baidustatic.com
 DOMAIN-SUFFIX,crc.com.hk
 DOMAIN-SUFFIX,crhealthcare.com.hk
+DOMAIN-SUFFIX,crl.alphassl.com
+DOMAIN-SUFFIX,crl.globalsign.com
 DOMAIN-SUFFIX,crl.globalsign.net
 DOMAIN-SUFFIX,crl.kaspersky.com
+DOMAIN-SUFFIX,crl2.alphassl.com
 DOMAIN-SUFFIX,ctexcel.com.hk
 DOMAIN-SUFFIX,ctldl.windowsupdate.com
 DOMAIN-SUFFIX,ctrip.co.id
@@ -149,11 +171,14 @@ DOMAIN-SUFFIX,ctrip.com.hk
 DOMAIN-SUFFIX,d4z1onkegyrs5.cloudfront.net
 DOMAIN-SUFFIX,da.anythinktech.com
 DOMAIN-SUFFIX,datk.anythinktech.com
+DOMAIN-SUFFIX,deals-assets-cdn.razerzone.com
+DOMAIN-SUFFIX,deals-images-cdn.razerzone.com
 DOMAIN-SUFFIX,developer.htcvive.com
 DOMAIN-SUFFIX,developer.vive.com
 DOMAIN-SUFFIX,didimobility.co.jp
 DOMAIN-SUFFIX,dingtalk.co.jp
 DOMAIN-SUFFIX,dl.pinyuncloud.com
+DOMAIN-SUFFIX,dl.razerzone.com
 DOMAIN-SUFFIX,dns.iqiyi.com
 DOMAIN-SUFFIX,docs.cdnetworks.com
 DOMAIN-SUFFIX,documents.cdnetworks.com
@@ -162,6 +187,7 @@ DOMAIN-SUFFIX,drivers.amd.com
 DOMAIN-SUFFIX,dst.gov.mo
 DOMAIN-SUFFIX,dup.baidustatic.com
 DOMAIN-SUFFIX,emea.cdnetworks.com
+DOMAIN-SUFFIX,epkipro.globalsign.com
 DOMAIN-SUFFIX,europe.com.hk
 DOMAIN-SUFFIX,europewatch.com.hk
 DOMAIN-SUFFIX,exedus.com.co
@@ -206,6 +232,7 @@ DOMAIN-SUFFIX,icbci.com.hk
 DOMAIN-SUFFIX,img.samsungapps.com
 DOMAIN-SUFFIX,iqiyi.demo.uwp
 DOMAIN-SUFFIX,jd.co.th
+DOMAIN-SUFFIX,jp.globalsign.com
 DOMAIN-SUFFIX,jxlog.istreamsche.com
 DOMAIN-SUFFIX,kaola.com.hk
 DOMAIN-SUFFIX,kingdee.com.tw
@@ -226,6 +253,8 @@ DOMAIN-SUFFIX,meizu.com.hk
 DOMAIN-SUFFIX,melon.cdnetworks.com
 DOMAIN-SUFFIX,mgplay.com.tw
 DOMAIN-SUFFIX,midea.com.tr
+DOMAIN-SUFFIX,mobileapp-assets-staging.razerzone.com
+DOMAIN-SUFFIX,mobileapp-assets.razerzone.com
 DOMAIN-SUFFIX,moto-one.com.hk
 DOMAIN-SUFFIX,mtk.com.tw
 DOMAIN-SUFFIX,my.st.com
@@ -233,34 +262,58 @@ DOMAIN-SUFFIX,new-aaid.umeng.com
 DOMAIN-SUFFIX,ntp.felixc.at
 DOMAIN-SUFFIX,nvgate16.nvidia.com
 DOMAIN-SUFFIX,oc.umeng.com
+DOMAIN-SUFFIX,ocngs.globalsign.com
+DOMAIN-SUFFIX,ocsp.globalsign.com
+DOMAIN-SUFFIX,ocsp2.globalsign.com
 DOMAIN-SUFFIX,officecdn.microsoft.com
 DOMAIN-SUFFIX,one.edu.kg
 DOMAIN-SUFFIX,p-bstarstatic.akamaized.net
 DOMAIN-SUFFIX,p.bstarstatic.com
 DOMAIN-SUFFIX,partner.cdnetworks.com
+DOMAIN-SUFFIX,ping.ubnt.com
 DOMAIN-SUFFIX,pingan.com.hk
 DOMAIN-SUFFIX,play.craft.moe
 DOMAIN-SUFFIX,plbslog.umeng.com
 DOMAIN-SUFFIX,portalcdn.cdnetworks.com
+DOMAIN-SUFFIX,profile.globalsign.com
 DOMAIN-SUFFIX,qcc.qualcomm.com
 DOMAIN-SUFFIX,qq.cn.com
+DOMAIN-SUFFIX,razerid-assets-staging.razerzone.com
+DOMAIN-SUFFIX,razerid-assets.razerzone.com
+DOMAIN-SUFFIX,regist.alphassl.com
+DOMAIN-SUFFIX,regist.globalsign.com
 DOMAIN-SUFFIX,resolve.umeng.com
+DOMAIN-SUFFIX,rzcsassets.razerzone.com
 DOMAIN-SUFFIX,s.zampdsp.com
 DOMAIN-SUFFIX,sdx.microsoft.com
+DOMAIN-SUFFIX,seal.alphassl.com
+DOMAIN-SUFFIX,secure.alphassl.com
+DOMAIN-SUFFIX,secure.globalsign.com
+DOMAIN-SUFFIX,secure2.alphassl.com
 DOMAIN-SUFFIX,shavpn.amd.com
 DOMAIN-SUFFIX,shavpn2.amd.com
 DOMAIN-SUFFIX,shitsu.co.jp
+DOMAIN-SUFFIX,shop.globalsign.com
 DOMAIN-SUFFIX,sinowealth.com.hk
+DOMAIN-SUFFIX,ssif1.globalsign.com
 DOMAIN-SUFFIX,static.cdnetworks.com
 DOMAIN-SUFFIX,static.eprintsw.com
 DOMAIN-SUFFIX,stats.ipinyou.com
+DOMAIN-SUFFIX,stg-certified-timestamp.globalsign.com
 DOMAIN-SUFFIX,storeedge.microsoft.com
 DOMAIN-SUFFIX,support-cn.samsung.com
+DOMAIN-SUFFIX,support.globalsign.com
 DOMAIN-SUFFIX,suz-vpn.amd.com
+DOMAIN-SUFFIX,synapse-x-assets-staging.razerzone.com
+DOMAIN-SUFFIX,synapse-x-assets.razerzone.com
+DOMAIN-SUFFIX,synapse3ui-common-staging.razerzone.com
+DOMAIN-SUFFIX,synapse3ui-common.razerzone.com
 DOMAIN-SUFFIX,tanxlog.istreamsche.com
 DOMAIN-SUFFIX,tdsdk.cpatrk.net
 DOMAIN-SUFFIX,tencent.co.id
 DOMAIN-SUFFIX,tencent.com.hk
+DOMAIN-SUFFIX,testjp.globalsign.com
+DOMAIN-SUFFIX,time.izatcloud.net
 DOMAIN-SUFFIX,tk.anythinktech.com
 DOMAIN-SUFFIX,tngdigital.com.my
 DOMAIN-SUFFIX,tongji.linezing.com
@@ -285,10 +338,13 @@ DOMAIN-SUFFIX,wegamex.com.hk
 DOMAIN-SUFFIX,whoami.akamai.net
 DOMAIN-SUFFIX,windowsupdate.microsoft.com
 DOMAIN-SUFFIX,wondershare.com.br
+DOMAIN-SUFFIX,www.alphassl.com
 DOMAIN-SUFFIX,www.cdnetworks.com
 DOMAIN-SUFFIX,www.com.my
+DOMAIN-SUFFIX,www.dell-brand.com
 DOMAIN-SUFFIX,www.djivideos.com
 DOMAIN-SUFFIX,www.epsonconnect.com
+DOMAIN-SUFFIX,www.globalsign.com
 DOMAIN-SUFFIX,www.gov.mo
 DOMAIN-SUFFIX,www.htc.com
 DOMAIN-SUFFIX,www.redhat.com
@@ -45986,6 +46042,7 @@ DOMAIN-SUFFIX,hotent.xyz
 DOMAIN-SUFFIX,hotgamehl.com
 DOMAIN-SUFFIX,hotgopark.com
 DOMAIN-SUFFIX,hotiis.com
+DOMAIN-SUFFIX,hotjk007.asia
 DOMAIN-SUFFIX,hotkidclub.com
 DOMAIN-SUFFIX,hotking.com
 DOMAIN-SUFFIX,hotlcd.com
@@ -62127,6 +62184,7 @@ DOMAIN-SUFFIX,lxns.net
 DOMAIN-SUFFIX,lxny.vip
 DOMAIN-SUFFIX,lxq7t234u.shop
 DOMAIN-SUFFIX,lxqrmyy.com
+DOMAIN-SUFFIX,lxqskj.com
 DOMAIN-SUFFIX,lxrcsc.com
 DOMAIN-SUFFIX,lxsales.com
 DOMAIN-SUFFIX,lxsec.com
@@ -66106,7 +66164,6 @@ DOMAIN-SUFFIX,mybxg.com
 DOMAIN-SUFFIX,mycaidan.com
 DOMAIN-SUFFIX,mycaigou.com
 DOMAIN-SUFFIX,mycaijing.com
-DOMAIN-SUFFIX,mycall.click
 DOMAIN-SUFFIX,mycar58.com
 DOMAIN-SUFFIX,mycaraok.com
 DOMAIN-SUFFIX,mycarbar.com
@@ -79425,6 +79482,7 @@ DOMAIN-SUFFIX,shcljoy.com
 DOMAIN-SUFFIX,shclkj.com
 DOMAIN-SUFFIX,shcmer.com
 DOMAIN-SUFFIX,shcmhr.com
+DOMAIN-SUFFIX,shcmnet.com
 DOMAIN-SUFFIX,shcngz.com
 DOMAIN-SUFFIX,shcsinfo.com
 DOMAIN-SUFFIX,shcstheatre.com
@@ -83269,6 +83327,7 @@ DOMAIN-SUFFIX,statickksmg.com
 DOMAIN-SUFFIX,staticmeow.com
 DOMAIN-SUFFIX,statics.cc
 DOMAIN-SUFFIX,staticsdd.com
+DOMAIN-SUFFIX,staticsim.com
 DOMAIN-SUFFIX,staticsoe.com
 DOMAIN-SUFFIX,staticsoem.com
 DOMAIN-SUFFIX,staticswin.com
@@ -90222,6 +90281,7 @@ DOMAIN-SUFFIX,ukve4smo9gapv.com
 DOMAIN-SUFFIX,ukvisacenterd.com
 DOMAIN-SUFFIX,ulab360.com
 DOMAIN-SUFFIX,ulamps.com
+DOMAIN-SUFFIX,ulanzistudio.com
 DOMAIN-SUFFIX,ulanzou.com
 DOMAIN-SUFFIX,ulapia.com
 DOMAIN-SUFFIX,ule.com
@@ -95107,6 +95167,7 @@ DOMAIN-SUFFIX,wozhuan.com
 DOMAIN-SUFFIX,wp-china-yes.net
 DOMAIN-SUFFIX,wp-hz.com
 DOMAIN-SUFFIX,wpan123.com
+DOMAIN-SUFFIX,wpassets-gamma.com
 DOMAIN-SUFFIX,wpbattery.com
 DOMAIN-SUFFIX,wpcio.com
 DOMAIN-SUFFIX,wpcsh.com
