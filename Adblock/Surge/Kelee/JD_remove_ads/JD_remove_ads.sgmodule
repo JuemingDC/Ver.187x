@@ -23,7 +23,7 @@ http-response-jq (?i)^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=basi
 (?i)^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(searchBoxWord|stationPullService|uniformRecommend[06]) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
-移除京东广告 = type=http-response,pattern=(?i)^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/Kelee/JD_remove_ads/JD_remove_ads.js,requires-body=true
+移除京东广告 = type=http-response,pattern=(?i)^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/JD_remove_ads/JD_remove_ads.js,requires-body=true
 
 [MITM]
 hostname = %APPEND% api.m.jd.com

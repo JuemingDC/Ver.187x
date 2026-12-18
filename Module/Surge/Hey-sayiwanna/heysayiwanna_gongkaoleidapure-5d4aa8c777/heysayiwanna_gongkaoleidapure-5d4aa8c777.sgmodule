@@ -7,7 +7,7 @@
 # Upstream date=2026-12-17
 
 [Script]
-GKLD-Clean = type=http-response,pattern=^https?:\/\/api\.gongkaoleida\.com\/api\/(?:v2\/ad\/info|v5\/getGlobalPopupInfo|v1\/getUserOpenCreenAdStatus|v1\/index\/operate|home\/v6\/index|home\/v1\/enterprise\/header|v5\/my\/index|v[\d_]+\/faq\/remind\/index|v6\/remind\/examDynamic)\?,requires-body=true,max-size=1048576,timeout=10,engine=jsc,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/Hey-sayiwanna/heysayiwanna_gongkaoleidapure-5d4aa8c777/GongkaoleidaPure.v5.js,script-update-interval=86400
+GKLD-Clean = type=http-response,pattern=^https?:\/\/api\.gongkaoleida\.com\/api\/(?:v2\/ad\/info|v5\/getGlobalPopupInfo|v1\/getUserOpenCreenAdStatus|v1\/index\/operate|home\/v6\/index|home\/v1\/enterprise\/header|v5\/my\/index|v[\d_]+\/faq\/remind\/index|v6\/remind\/examDynamic)\?,requires-body=true,max-size=1048576,timeout=10,engine=jsc,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/Hey-sayiwanna/heysayiwanna_gongkaoleidapure-5d4aa8c777/GongkaoleidaPure.v5.js,script-update-interval=86400
 
 [MITM]
 hostname = %APPEND% api.gongkaoleida.com

@@ -140,7 +140,7 @@ http-response-jq ^https:\/\/api\.pinduoduo\.com\/api\/growth\/nagato\/app\/index
 http-response-jq ^https:\/\/api\.pinduoduo\.com\/order\/\d+-\d+\/shipping 'del(.shipping.banner_above_recommend)'
 
 [Script]
-ishowshu_pdd_1 = type=http-response,pattern=^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ishowshu/pdd/pdd.js,requires-body=true
+ishowshu_pdd_1 = type=http-response,pattern=^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ishowshu/pdd/pdd.js,requires-body=true
 
 [MITM]
 hostname = %APPEND% api.pinduoduo.com

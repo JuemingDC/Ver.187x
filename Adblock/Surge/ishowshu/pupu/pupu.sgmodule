@@ -45,8 +45,8 @@ http-response-jq ^https:\/\/j1\.pupuapi\.com\/client\/search\/hub\/search_box\/p
 http-response-jq ^https:\/\/j1\.pupuapi\.com\/client\/order_settlement\/detail '.data.member_card_v2 = []'
 
 [Script]
-ishowshu_pupu_1 = type=http-response,pattern=^https:\/\/j1\.pupuapi\.com\/client\/marketing\/advertisement\/v1,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ishowshu/pupu/pp.js,requires-body=true
-ishowshu_pupu_2 = type=http-response,pattern=^https:\/\/j1\.pupuapi\.com\/client\/order\/orders\/list\/v4,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ishowshu/pupu/pp.js,requires-body=true
+ishowshu_pupu_1 = type=http-response,pattern=^https:\/\/j1\.pupuapi\.com\/client\/marketing\/advertisement\/v1,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ishowshu/pupu/pp.js,requires-body=true
+ishowshu_pupu_2 = type=http-response,pattern=^https:\/\/j1\.pupuapi\.com\/client\/order\/orders\/list\/v4,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ishowshu/pupu/pp.js,requires-body=true
 
 [MITM]
 hostname = %APPEND% j1.pupuapi.com

@@ -12,9 +12,9 @@
 # Source: https://kelee.one/Tool/Loon/Lpx/mobileClouds_remove_ads.lpx
 
 [Script]
-移除开屏广告 = type=http-response,pattern=(?i)^https:\/\/jzts\.cmpassport\.com\/personalized\/getPushContent,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/Kelee/mobileClouds_remove_ads/mobileClouds_remove_ads.js,requires-body=true
+移除开屏广告 = type=http-response,pattern=(?i)^https:\/\/jzts\.cmpassport\.com\/personalized\/getPushContent,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/mobileClouds_remove_ads/mobileClouds_remove_ads.js,requires-body=true
 
-移除应用内广告 = type=http-response,pattern=(?i)^https:\/\/ad\.mcloud\.139\.com\/advertapi\/adv-filter\/,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/Kelee/mobileClouds_remove_ads/mobileClouds_remove_ads.js,requires-body=true
+移除应用内广告 = type=http-response,pattern=(?i)^https:\/\/ad\.mcloud\.139\.com\/advertapi\/adv-filter\/,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/mobileClouds_remove_ads/mobileClouds_remove_ads.js,requires-body=true
 
 [MITM]
 hostname = %APPEND% jzts.cmpassport.com, ad.mcloud.139.com

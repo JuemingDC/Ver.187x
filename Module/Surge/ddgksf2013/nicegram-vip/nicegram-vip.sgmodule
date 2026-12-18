@@ -25,7 +25,7 @@
 # *********************************
 
 [Script]
-ddgksf2013_nicegram-vip_1 = type=http-response,pattern=^https?:\/\/nicegram\.cloud\/api\/v\d\/(ai-assistant\/purchase-list|user\/info|telegram\/auth),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ddgksf2013/nicegram-vip/nicegram.vip.js,requires-body=true
+ddgksf2013_nicegram-vip_1 = type=http-response,pattern=^https?:\/\/nicegram\.cloud\/api\/v\d\/(ai-assistant\/purchase-list|user\/info|telegram\/auth),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ddgksf2013/nicegram-vip/nicegram.vip.js,requires-body=true
 
 [MITM]
 hostname = %APPEND% nicegram.cloud

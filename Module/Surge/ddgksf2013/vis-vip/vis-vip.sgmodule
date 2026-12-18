@@ -14,7 +14,7 @@
 
 [Script]
 ddgksf2013_vis-vip_1 = type=http-response,pattern=^https:\/\/rc\.visionarytech\.ltd\/.+\/(receipts$|subscribers\/[^/]+$),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ddgksf2013/vis-vip/revenuecat.vip.js,requires-body=true
-ddgksf2013_vis-vip_2 = type=http-request,pattern=^https:\/\/rc\.visionarytech\.ltd\/.+\/(receipts|subscribers),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ddgksf2013/vis-vip/deleteHeader.js,requires-body=false
+ddgksf2013_vis-vip_2 = type=http-request,pattern=^https:\/\/rc\.visionarytech\.ltd\/.+\/(receipts|subscribers),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ddgksf2013/vis-vip/deleteHeader.js,requires-body=false
 
 [MITM]
 hostname = %APPEND% rc.visionarytech.ltd

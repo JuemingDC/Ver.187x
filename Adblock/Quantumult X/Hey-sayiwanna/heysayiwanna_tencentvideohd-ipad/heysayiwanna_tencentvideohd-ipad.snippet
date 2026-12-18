@@ -1,10 +1,10 @@
 # Name: Hey腾讯视频HD！
 # Category: Ver.187x
-# Description: v1.21：支持腾讯视频 HD（iPad）9.04.90，基于 TG@ZenMoFiShi 的腾讯视频去广告修改。主要功能：去除开屏、暂停和页面广告，加快冷启动。自定义：插件参数里可隐藏个人中心「更多功能」。
+# Description: v1.22：支持腾讯视频 HD（iPad）9.04.90，基于 TG@ZenMoFiShi 的腾讯视频去广告修改。主要功能：去除开屏、暂停和页面广告，加快冷启动。自定义：插件参数里可隐藏个人中心「更多功能」。
 # Author: Hey-sayiwanna
 # Homepage: https://github.com/Hey-sayiwanna/Surge-Modules
 # Platform: iPadOS
-# Updated: 2026-12-07
+# Updated: 2026-12-18
 # Tags: 去广告
 
 # Source: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideoHD-iPad.plugin
@@ -23,6 +23,11 @@ host, omgid.qq.com, reject
 host, apd-pcdnvodstat.teg.tencent-cloud.net, reject
 host, iacc.rec.qq.com, reject
 host, trace.inlong.qq.com, reject
+host, pgdt.gtimg.cn, reject
+host, pgdt.ugdtimg.com, reject
+host, adsmind.gdtimg.com, reject
+host, adsmind.ugdtimg.com, reject
+host, qzs.gdtimg.com, reject
 
 # 腾讯视频核心接口、鉴权起播与流媒体 CDN 直连快速通道
 host, i.video.qq.com, direct
@@ -58,8 +63,8 @@ host, galileotelemetry.tencent.com, direct
 ^http:\/\/119\.29\.29\.98(?::[0-9]+)?\/ url reject
 ^https?:\/\/(?!fairplay\.)[^\/]+\.l\.qq\.com\/ url reject-dict
 # 腾讯视频HD二进制去广告
-# Quantumult X saved arguments: wayx.arguments.a346bf19eaaa8f79 (JSON object); saved values override defaults; remove this key to reset.
-^https?:\/\/(?:i\.video\.qq\.com\/|iacc\.qq\.com\/|bypass\.video\.qq\.com\/[^?]*)(?:\?.*)?$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_tencentvideohd-ipad/Txvideoad.ipad.v1.21.js#_rt_argument=%7B%22value%22%3A%7B%22drop_more%22%3Atrue%7D%2C%22storeKey%22%3A%22wayx.arguments.a346bf19eaaa8f79%22%7D
+# Quantumult X saved arguments: wayx.arguments.740bf6756b877c02 (JSON object); saved values override defaults; remove this key to reset.
+^https?:\/\/(?:i\.video\.qq\.com\/|iacc\.qq\.com\/|bypass\.video\.qq\.com\/[^?]*)(?:\?.*)?$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_tencentvideohd-ipad/Txvideoad.ipad.v1.22.js#_rt_argument=%7B%22value%22%3A%7B%22drop_more%22%3Atrue%7D%2C%22storeKey%22%3A%22wayx.arguments.740bf6756b877c02%22%7D
 
 # [mitm]
 hostname = i.video.qq.com, iacc.qq.com, bypass.video.qq.com, *.l.qq.com, -fairplay.l.qq.com

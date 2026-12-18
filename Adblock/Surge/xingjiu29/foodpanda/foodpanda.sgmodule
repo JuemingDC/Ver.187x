@@ -15,7 +15,7 @@ DOMAIN,at-display-as.deliveryhero.io,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,display-cdn.dh-adtech.net,REJECT,extended-matching,pre-matching
 
 [Script]
-xingjiu29_foodpanda_01 = type=http-response,pattern=^https:\/\/[a-z]+\.fd-api\.com\/graphql,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/foodpanda/foodpanda.js,requires-body=true,timeout=30
+xingjiu29_foodpanda_01 = type=http-response,pattern=^https:\/\/[a-z]+\.fd-api\.com\/graphql,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/foodpanda/foodpanda.js,requires-body=true,timeout=30
 
 [MITM]
 hostname = %APPEND% hk.fd-api.com, sg.fd-api.com, static.fd-api.com, global.fd-api.com, localization.fd-api.com, *.fd-api.com

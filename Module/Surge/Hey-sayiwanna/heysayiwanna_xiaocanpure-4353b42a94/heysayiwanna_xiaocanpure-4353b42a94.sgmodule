@@ -31,7 +31,7 @@ DOMAIN-SUFFIX,realtech-inc.com,DIRECT
 ^https?:\/\/web\.xinyifm\.cn\/oss\/xc-app-assets\/images\/lynx\/shopping-rebate\/tab_shopping_rebate_guide\.svga data-type=text data=" " status-code=404
 
 [Script]
-XiaocanPure-Core = type=http-response,pattern=^https?:\/\/gw\.xiaocantech\.com\/rpc(?:\?|$),requires-body=true,max-size=1048576,timeout=8,engine=jsc,argument="kk={{{option}}}",script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/Hey-sayiwanna/heysayiwanna_xiaocanpure-4353b42a94/XiaocanPure.v3.js,script-update-interval=86400
+XiaocanPure-Core = type=http-response,pattern=^https?:\/\/gw\.xiaocantech\.com\/rpc(?:\?|$),requires-body=true,max-size=1048576,timeout=8,engine=jsc,argument="kk={{{option}}}",script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/Hey-sayiwanna/heysayiwanna_xiaocanpure-4353b42a94/XiaocanPure.v3.js,script-update-interval=86400
 
 [MITM]
 hostname = %APPEND% gw.xiaocantech.com, web.xinyifm.cn

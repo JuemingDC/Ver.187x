@@ -10,8 +10,8 @@
 # Source: https://raw.githubusercontent.com/xingjiu29/3HK/main/3HK.plugin
 
 [Script]
-3HK弹窗 = type=http-response,pattern=^https:\/\/capps\.three\.com\.hk\/My3App\/banner,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/3hk/3HK.js,requires-body=true,timeout=10
-Travel AI = type=http-response,pattern=^https:\/\/capps\.three\.com\.hk\/My3App\/appConfig,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/3hk/3HK.js,requires-body=true,timeout=10
+3HK弹窗 = type=http-response,pattern=^https:\/\/capps\.three\.com\.hk\/My3App\/banner,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/3hk/3HK.js,requires-body=true,timeout=10
+Travel AI = type=http-response,pattern=^https:\/\/capps\.three\.com\.hk\/My3App\/appConfig,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/3hk/3HK.js,requires-body=true,timeout=10
 
 [MITM]
 hostname = %APPEND% capps.three.com.hk

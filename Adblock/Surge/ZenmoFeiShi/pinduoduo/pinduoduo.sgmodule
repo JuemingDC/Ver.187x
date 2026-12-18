@@ -32,9 +32,9 @@ IP-CIDR,183.194.214.21/32,REJECT,no-resolve
 IP-CIDR,117.185.244.145/32,REJECT,no-resolve
 
 [Script]
-zenmofeishi_pinduoduo_1 = type=http-response,pattern=^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub(\/refresh)?\?,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ZenmoFeiShi/pinduoduo/Pinduoduo.js,requires-body=true
-zenmofeishi_pinduoduo_2 = type=http-response,pattern=^https:\/\/api\.pinduoduo\.com\/api\/(aquarius|flow)\/hungary\/(window\/)?global\/,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ZenmoFeiShi/pinduoduo/Pinduoduo.js,requires-body=true
-zenmofeishi_pinduoduo_3 = type=http-response,pattern=^https:\/\/api\.pinduoduo\.com\/api\/growth\/nagato\/app\/index\/gather,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ZenmoFeiShi/pinduoduo/Pinduoduo.js,requires-body=true
+zenmofeishi_pinduoduo_1 = type=http-response,pattern=^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub(\/refresh)?\?,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ZenmoFeiShi/pinduoduo/Pinduoduo.js,requires-body=true
+zenmofeishi_pinduoduo_2 = type=http-response,pattern=^https:\/\/api\.pinduoduo\.com\/api\/(aquarius|flow)\/hungary\/(window\/)?global\/,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ZenmoFeiShi/pinduoduo/Pinduoduo.js,requires-body=true
+zenmofeishi_pinduoduo_3 = type=http-response,pattern=^https:\/\/api\.pinduoduo\.com\/api\/growth\/nagato\/app\/index\/gather,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ZenmoFeiShi/pinduoduo/Pinduoduo.js,requires-body=true
 
 [MITM]
 hostname = %APPEND% api.pinduoduo.com

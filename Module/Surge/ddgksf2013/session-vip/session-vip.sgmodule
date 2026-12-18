@@ -16,7 +16,7 @@
 (^https:\/\/api\.stayinsession\.com\/\?token=.*?&)(is_setapp\=false) $1is_setapp=true 302
 
 [Script]
-ddgksf2013_session-vip_1 = type=http-response,pattern=^https:\/\/api\.stayinsession\.com\/user\/detail,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ddgksf2013/session-vip/session.vip.js,requires-body=true
+ddgksf2013_session-vip_1 = type=http-response,pattern=^https:\/\/api\.stayinsession\.com\/user\/detail,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ddgksf2013/session-vip/session.vip.js,requires-body=true
 
 [MITM]
 hostname = %APPEND% api.stayinsession.com

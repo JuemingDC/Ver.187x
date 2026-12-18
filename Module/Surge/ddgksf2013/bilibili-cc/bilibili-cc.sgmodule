@@ -23,7 +23,7 @@
 # > 哔哩哔哩繁体CC字幕转中文简体（2023-04-11）@ddgksf2013
 
 [Script]
-ddgksf2013_bilibili-cc_1 = type=http-response,pattern=^https?:\/\/.*\.hdslb\.com\/bfs\/subtitle\/.+\.json,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ddgksf2013/bilibili-cc/bilibili_cc.js,requires-body=true
+ddgksf2013_bilibili-cc_1 = type=http-response,pattern=^https?:\/\/.*\.hdslb\.com\/bfs\/subtitle\/.+\.json,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ddgksf2013/bilibili-cc/bilibili_cc.js,requires-body=true
 
 [MITM]
 hostname = %APPEND% aisubtitle.hdslb.com,i0.hdslb.com

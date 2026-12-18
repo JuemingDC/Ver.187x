@@ -1,4 +1,4 @@
-// 2026-07-04 14:30
+// 2026-12-18 17:17
 
 const url = $request.url;
 const isResp = typeof $response !== "undefined";
@@ -11,6 +11,52 @@ switch (isResp) {
       body = body.replace(/spinit\(\)/g, "rucu6()");
     } catch (err) {
       console.log(`草榴社区-评论区广告, 出现异常: ` + err);
+    }
+    break;
+
+  // 泊链停车缴费-广告接口空响应与广告容器隐藏
+  case /^https:\/\/[^\/]+\.bolinkpay\.com\/((nj\/|nw\/)?unionapi\/(index\.html|ad\/(getad|popUpBehavior))|capp\/api\/(information\/(getad|queryWxMotivate)|cappadinfo\/getADInfo))(\?|$)/.test(url):
+    try {
+      // 被 await 的接口回空数据（REJECT 会被请求封装延迟 5 秒，卡住扫码/支付）；
+      // 其余广告接口与知蛛 SDK 由插件 [Rule] 直接 REJECT，不进本分支。
+      const emptyBodies = [
+        ["/capp/api/information/queryWxMotivate", { status: 0, msg: "成功", data: null }],
+        ["/capp/api/information/getad", { status: 0, msg: "成功", data: null }],
+        ["/capp/api/cappadinfo/getADInfo", { status: 0, msg: "成功", data: [] }],
+        ["/unionapi/ad/getad", { state: 0, data: { adList: [], keyWord: "" } }],
+        ["/unionapi/ad/popUpBehavior", { state: 1, data: null }],
+      ];
+      const empty = emptyBodies.find(([path]) => new RegExp(`${path.replace(/\//g, "\\/")}(?:[?#]|$)`).test(url));
+      if (empty) {
+        body = JSON.stringify(empty[1]);
+      } else if (/\/unionapi\/index\.html(?:\?|$)/.test(url) && body && !body.includes("bolink-ad-hide")) {
+        // 广告容器初始 show 或拿到空列表仍 show，注入 CSS 压掉空白壳
+        const css = [
+          ".ad-marketing-container",
+          ".ad-adverting-container",
+          ".duty-cycle",
+          "#marketingContainer",
+          "#advertContainer",
+          "#advertInfo",
+          ".marketing-item",
+          ".adverting-item",
+          ".sdk-ad",
+          ".img-pos",
+          ".img-pos-error",
+          ".advert-sdk-pos",
+          ".fangxinting-card",
+          ".security_warm_tip",
+          ".peacePopupContainer",
+          ".peacePopInfo",
+          ".login-coupon-btn",
+          ".coupon-login-popup",
+          "#marketing-launch",
+        ].join(",");
+        const style = `<style id="bolink-ad-hide">${css}{display:none!important}</style>`;
+        body = body.includes("</head>") ? body.replace("</head>", `${style}</head>`) : style + body;
+      }
+    } catch (err) {
+      console.log(`泊链停车缴费, 出现异常: ` + err);
     }
     break;
 

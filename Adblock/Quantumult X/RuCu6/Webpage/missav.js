@@ -59,6 +59,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */
 (function () {
+    const __rtTarget = typeof $loon === 'string' ? 'loon' : typeof $task !== 'undefined' && typeof $task.fetch === 'function' ? 'qx' : typeof $environment !== 'undefined' && $environment['surge-version'] ? 'surge' : null;
     const __rtHost = { request: typeof $request === 'undefined' ? undefined : $request, codecs: (function (legacy, native = {}) {
             let legacyProvider;
             const text = value => { if (typeof value === 'symbol')
@@ -246,7 +247,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                 out += alphabet[(word >>> 18) & 63] + alphabet[(word >>> 12) & 63] + (i + 1 < s.length ? alphabet[(word >>> 6) & 63] : '=') + (i + 2 < s.length ? alphabet[word & 63] : '=');
             } return out; }
             return { TextEncoder, TextDecoder, atob, btoa };
-        })((undefined), { TextDecoder: typeof TextDecoder === 'undefined' ? undefined : TextDecoder }), response: typeof $response === 'undefined' ? undefined : $response, done: $done, task: typeof $task === 'undefined' ? undefined : $task, prefs: typeof $prefs === 'undefined' ? undefined : $prefs, notifyQx: typeof $notify === 'undefined' ? undefined : $notify, environment: typeof $environment === 'undefined' ? undefined : $environment, script: typeof $script === 'undefined' ? undefined : $script, compression: undefined, aes: undefined, global: globalThis, setTimeout: typeof setTimeout === 'undefined' ? undefined : setTimeout, url: (function (codecs) {
+        })((undefined), { TextDecoder: typeof TextDecoder === 'undefined' ? undefined : TextDecoder }), response: typeof $response === 'undefined' ? undefined : $response, done: $done, task: typeof $task === 'undefined' ? undefined : $task, http: typeof $httpClient === 'undefined' ? undefined : $httpClient, prefs: typeof $prefs === 'undefined' ? undefined : $prefs, store: typeof $persistentStore === 'undefined' ? undefined : $persistentStore, notifyQx: typeof $notify === 'undefined' ? undefined : $notify, notify: typeof $notification === 'undefined' ? undefined : $notification, argument: typeof $argument === 'undefined' ? undefined : $argument, environment: typeof $environment === 'undefined' ? undefined : $environment, script: typeof $script === 'undefined' ? undefined : $script, loon: typeof $loon === 'undefined' ? undefined : $loon, utils: typeof $utils === 'undefined' ? undefined : $utils, compression: undefined, crypto: typeof $crypto === 'undefined' ? undefined : $crypto, aes: undefined, global: globalThis, setTimeout: typeof setTimeout === 'undefined' ? undefined : setTimeout, url: (function (codecs) {
             const TextEncoder = codecs.TextEncoder, TextDecoder = codecs.TextDecoder;
             var __rtProvider = (() => { var A2 = Object.create; var Q = Object.defineProperty; var s2 = Object.getOwnPropertyDescriptor; var n2 = Object.getOwnPropertyNames; var i2 = Object.getPrototypeOf, F2 = Object.prototype.hasOwnProperty; var E2 = (u, e) => () => (u && (e = u(u = 0)), e); var w = (u, e) => () => (e || u((e = { exports: {} }).exports, e), e.exports), R1 = (u, e) => { for (var t in e)
                 Q(u, t, { get: e[t], enumerable: !0 }); }, L1 = (u, e, t, r) => { if (e && typeof e == "object" || typeof e == "function")
@@ -1306,9 +1307,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             ;
             return __rtProvider;
         }) };
-    if ((__rtHost.response === undefined ? 'request' : 'response') !== "response")
+    const __rtContexts = { "response": { "qx": { "apiPlan": { "source": { "responseStatus": "status", "responseTrailers": "h2_trailers", "scriptStartTime": "date", "binaryField": "body", "store": { "style": "store", "read": "read", "write": "write", "remove": null, "undefinedDeletes": true }, "http": { "responseTrailers": "h2_trailers", "style": "callback", "root": "$httpClient", "optionsRoot": null, "redirect": "auto-redirect", "cookie": "auto-cookie", "tls": "insecure", "policy": "node", "timeoutMs": 1, "directPolicy": "DIRECT", "defaults": { "redirect": true, "cookie": true, "tls": true } }, "notification": { "root": "$notification.post", "open": "openUrl", "media": "mediaUrl", "action": null, "openAction": null, "stringLink": true, "delay": true }, "completion": { "statusEncoding": "number", "synthetic": "response" }, "argument": "typed" }, "target": { "responseStatus": "statusCode", "responseTrailers": null, "scriptStartTime": "absent", "binaryField": "bodyBytes", "store": { "style": "prefs", "read": "valueForKey", "write": "setValueForKey", "remove": "removeValueForKey", "undefinedDeletes": false }, "http": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "notification": { "root": "$notify", "open": "open-url", "media": "media-url", "action": null, "openAction": null, "stringLink": false, "delay": false }, "completion": { "statusEncoding": "line", "synthetic": "flat" }, "argument": "absent" }, "qxHttp": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "methods": ["get", "post", "put", "delete", "head", "options", "patch"] }, "to": "qx" }, "surge": { "apiPlan": { "source": { "responseStatus": "status", "responseTrailers": "h2_trailers", "scriptStartTime": "date", "binaryField": "body", "store": { "style": "store", "read": "read", "write": "write", "remove": null, "undefinedDeletes": true }, "http": { "responseTrailers": "h2_trailers", "style": "callback", "root": "$httpClient", "optionsRoot": null, "redirect": "auto-redirect", "cookie": "auto-cookie", "tls": "insecure", "policy": "node", "timeoutMs": 1, "directPolicy": "DIRECT", "defaults": { "redirect": true, "cookie": true, "tls": true } }, "notification": { "root": "$notification.post", "open": "openUrl", "media": "mediaUrl", "action": null, "openAction": null, "stringLink": true, "delay": true }, "completion": { "statusEncoding": "number", "synthetic": "response" }, "argument": "typed" }, "target": { "responseStatus": "status", "responseTrailers": "trailers", "scriptStartTime": "epoch-seconds", "binaryField": "body", "store": { "style": "store", "read": "read", "write": "write", "remove": null, "undefinedDeletes": false }, "http": { "responseTrailers": "trailers", "style": "callback", "root": "$httpClient", "optionsRoot": null, "redirect": "auto-redirect", "cookie": "auto-cookie", "tls": "insecure", "policy": "policy", "timeoutMs": 1000, "directPolicy": "DIRECT", "defaults": { "redirect": true, "cookie": true, "tls": false } }, "notification": { "root": "$notification.post", "open": "url", "media": "media-url", "action": "action", "openAction": "open-url", "stringLink": false, "delay": false }, "completion": { "statusEncoding": "number", "synthetic": "response" }, "argument": "string" }, "qxHttp": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "methods": ["get", "post", "put", "delete", "head", "options", "patch"] }, "to": "surge" } } }, __rtConfig = __rtContexts[__rtHost.response === undefined ? 'request' : 'response']?.[__rtTarget];
+    if (!__rtConfig)
         throw new Error('Unregistered HTTP source/target declaration');
-    const __rtConfig = { "apiPlan": { "source": { "responseStatus": "status", "responseTrailers": "h2_trailers", "scriptStartTime": "date", "binaryField": "body", "store": { "style": "store", "read": "read", "write": "write", "remove": null, "undefinedDeletes": true }, "http": { "responseTrailers": "h2_trailers", "style": "callback", "root": "$httpClient", "optionsRoot": null, "redirect": "auto-redirect", "cookie": "auto-cookie", "tls": "insecure", "policy": "node", "timeoutMs": 1, "directPolicy": "DIRECT", "defaults": { "redirect": true, "cookie": true, "tls": true } }, "notification": { "root": "$notification.post", "open": "openUrl", "media": "mediaUrl", "action": null, "openAction": null, "stringLink": true, "delay": true }, "completion": { "statusEncoding": "number", "synthetic": "response" }, "argument": "typed" }, "target": { "responseStatus": "statusCode", "responseTrailers": null, "scriptStartTime": "absent", "binaryField": "bodyBytes", "store": { "style": "prefs", "read": "valueForKey", "write": "setValueForKey", "remove": "removeValueForKey", "undefinedDeletes": false }, "http": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "notification": { "root": "$notify", "open": "open-url", "media": "media-url", "action": null, "openAction": null, "stringLink": false, "delay": false }, "completion": { "statusEncoding": "line", "synthetic": "flat" }, "argument": "absent" }, "qxHttp": { "responseTrailers": null, "style": "promise", "root": "$task.fetch", "optionsRoot": "opts", "redirect": "redirection", "cookie": "auto-cookie", "tls": "skip-cert-verify", "policy": "policy", "timeoutMs": null, "directPolicy": "direct", "defaults": { "redirect": true, "cookie": false, "tls": false } }, "methods": ["get", "post", "put", "delete", "head", "options", "patch"] } };
     const __rtRunSource = (0, function (__rtScope) {
         with (__rtScope) {
             return (function () {
@@ -1468,7 +1469,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             }
         };
         const buffer = value => { const b = bytes(value); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); };
-        const binaryBody = value => { const field = "bodyBytes", alternate = field === 'body' ? 'bodyBytes' : 'body'; return binary(value[field]) ? value[field] : binary(value[alternate]) ? value[alternate] : undefined; };
+        const binaryBody = value => { const field = target.binaryField, alternate = field === 'body' ? 'bodyBytes' : 'body'; return binary(value[field]) ? value[field] : binary(value[alternate]) ? value[alternate] : undefined; };
         const status = value => {
             if (typeof value === 'number' && Number.isInteger(value) && value >= 100 && value <= 599)
                 return value;
@@ -1492,7 +1493,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                 return fail('trailers require a dictionary or field/value array');
             return Object.assign({}, headers(value));
         }
-        const headerView = value => headers(value);
+        const headerView = value => headers(config.to === 'surge' && Array.isArray(value) ? Object.fromEntries(trailers(value).map(row => [row.field, row.value])) : value);
         function trailerView(result, sourceField, targetField, available) {
             if (targetField && sourceField !== targetField) {
                 const present = own(result, targetField), value = result[targetField];
@@ -1518,23 +1519,24 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                     result.path = rawPath(originalRequest);
             }
             ;
-            if (requestRole && false && true && !own(result, 'id') && host.request && typeof host.request.sessionIndex === 'string') {
+            if (requestRole && false && config.to === 'qx' && !own(result, 'id') && host.request && typeof host.request.sessionIndex === 'string') {
                 result.id = host.request.sessionIndex;
             }
             const nativeHeaders = value.headers;
             if (nativeHeaders !== undefined)
                 result.headers = headerView(nativeHeaders);
             if (!requestRole)
-                trailerView(result, "h2_trailers", null, true);
-            if (own(value, "statusCode")) {
-                result["status"] = status(value["statusCode"]);
-                delete result["statusCode"];
+                trailerView(result, "h2_trailers", target.responseTrailers, true);
+            if (own(value, target.responseStatus)) {
+                result["status"] = status(value[target.responseStatus]);
+                if ("status" !== target.responseStatus)
+                    delete result[target.responseStatus];
             }
             const data = binaryBody(value);
             {
                 if (data !== undefined && (typeof result.body !== 'string')) {
                     const body = bytes(data);
-                    result.body = ("response" === (requestRole ? 'request' : 'response') || requestRole && false)
+                    result.body = config.to === 'qx' && true && true && ("response" === (requestRole ? 'request' : 'response') || requestRole && false)
                         ? (function (value, data, decoder) {
                             const headers = value.headers || {};
                             const header = name => headers[Object.keys(headers).find(key => key.toLowerCase() === name)];
@@ -1566,13 +1568,19 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             if (!synthetic && false && false && own(out, 'path')) {
                 if (typeof out.path !== 'string' || !out.path.startsWith('/') || /[\r\n]/.test(out.path))
                     fail('QX request path must be an absolute request path');
-                ;
+                if (config.to !== 'qx') {
+                    if (!originalRequest)
+                        fail('QX request path requires the original HTTP URL');
+                    if (!own(out, 'url') || out.url === (host.request && host.request.url))
+                        out.url = originalRequest[1] + '://' + originalRequest[2] + out.path;
+                    delete out.path;
+                }
             }
             if (own(out, 'statusCode') && !own(out, 'status'))
                 out.status = out.statusCode;
             delete out.statusCode;
             if (own(out, 'status'))
-                out.status = statusLine(out.status);
+                out.status = target.completion.statusEncoding === 'line' ? statusLine(out.status) : status(out.status);
             if (own(out, 'headers')) {
                 if (!out.headers || typeof out.headers !== 'object' || Array.isArray(out.headers))
                     fail('completion headers require a dictionary');
@@ -1583,18 +1591,36 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                 delete out.bodyBytes;
             }
             if (binary(out.body)) {
-                {
+                if (target.binaryField === 'bodyBytes') {
                     out.bodyBytes = buffer(out.body);
                     delete out.body;
                 }
+                else
+                    out.body = bytes(out.body);
             }
-            ;
-            for (const key of Object.keys(out))
-                if (!['url', 'headers', 'body', 'bodyBytes', 'status', 'abort', ...([]), ...([]), ...([])].includes(key)) {
+            if (config.to === 'surge') {
+                ;
+                if (own(out, 'h2_trailers') && true && true && true && !synthetic)
+                    out.trailers = out.h2_trailers;
+                for (const key of ['h2_trailers', 'node', 'policy'])
                     delete out[key];
+                if (own(out, 'trailers')) {
+                    if (!synthetic && out.trailers !== undefined)
+                        out.trailers = trailers(out.trailers);
+                    else
+                        delete out.trailers;
                 }
-            delete out.abort;
-            if (!synthetic && true && own(out, 'headers') && !own(out, 'body') && !own(out, 'bodyBytes') && true) {
+            }
+            for (const key of Object.keys(out))
+                if (!['url', 'headers', 'body', 'bodyBytes', 'status', 'abort', ...(config.to === 'qx' && false && !synthetic ? ['path'] : []), ...(config.to === 'loon' ? ['h2_trailers'] : []), ...(config.to === 'surge' ? ['trailers'] : [])].includes(key)) {
+                    if (config.to === 'qx')
+                        delete out[key];
+                    else
+                        fail('unmapped completion field: ' + key);
+                }
+            if (target.completion.synthetic === 'flat')
+                delete out.abort;
+            if (target.completion.synthetic === 'flat' && !synthetic && true && own(out, 'headers') && !own(out, 'body') && !own(out, 'bodyBytes') && true) {
                 const original = host.response;
                 const data = original && binaryBody(original);
                 if (data !== undefined && data !== null)
@@ -1631,7 +1657,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                 ;
             const out = message(payload, synthetic);
             if (synthetic) {
-                {
+                if (target.completion.synthetic === 'flat') {
                     fail('QX synthetic response requires an echo declaration');
                     return finish(out);
                 }
@@ -1657,7 +1683,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                 requestBody = input.bodyBytes;
             if (requestBody !== undefined) {
                 if (binary(requestBody))
-                    req["bodyBytes"] = buffer(requestBody);
+                    req[target.binaryField] = target.http.style === 'promise' ? buffer(requestBody) : bytes(requestBody);
                 else
                     req.body = requestBody;
             }
@@ -1667,29 +1693,31 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             if (own(options, http.policy)) {
                 const policyValue = options[http.policy];
                 if (policyValue === http.directPolicy)
-                    mapped["policy"] = "direct";
+                    mapped["policy"] = target.http.directPolicy;
+                else if (config.to === 'surge' && typeof policyValue === 'string' && policyValue.includes(','))
+                    mapped['policy-descriptor'] = policyValue;
                 else
                     mapped["policy"] = policyValue;
             }
-            if (style === 'callback' && input['body-base64'] && true) {
+            if (style === 'callback' && input['body-base64'] && "loon" !== config.to) {
                 if (typeof input.body !== 'string')
                     fail('body-base64 requires a String body');
                 const raw = host.codecs.atob(input.body), data = new Uint8Array(raw.length);
                 for (let i = 0; i < raw.length; i++)
                     data[i] = raw.charCodeAt(i);
                 delete req.body;
-                req["bodyBytes"] = buffer(data);
+                req[target.binaryField] = target.http.style === 'promise' ? buffer(data) : data;
             }
-            {
+            if (target.http.style === 'promise') {
                 req.method = verb.toUpperCase();
                 req.opts = mapped;
                 return { req, verb };
             }
             Object.assign(req, mapped);
-            if (http.timeoutMs !== null && false && own(input, 'timeout'))
-                req.timeout = input.timeout * http.timeoutMs / null;
+            if (http.timeoutMs !== null && target.http.timeoutMs !== null && own(input, 'timeout'))
+                req.timeout = input.timeout * http.timeoutMs / target.http.timeoutMs;
             for (const key of ['binary-mode', 'body-base64', 'alpn'])
-                if (style === 'callback' && own(input, key) && (key !== 'body-base64' || false) && (key !== 'alpn' || false))
+                if (style === 'callback' && own(input, key) && (key !== 'body-base64' || "loon" === config.to) && (key !== 'alpn' || "loon" === config.to))
                     req[key] = input[key];
             if (style === 'promise')
                 req['binary-mode'] = true;
@@ -1708,10 +1736,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                 const normalize = (native, data) => {
                     if (!native)
                         return reject({ error: 'HTTP transport returned no response' });
-                    const out = { statusCode: status(native["statusCode"]), headers: headerView(native.headers || {}) };
+                    const out = { statusCode: status(native[target.responseStatus]), headers: headerView(native.headers || {}) };
                     if (binary(data)) {
                         out.bodyBytes = buffer(data);
-                        if (typeof native.body === 'string')
+                        if (target.http.style === 'promise' && typeof native.body === 'string')
                             out.body = native.body;
                         else {
                             const type = out.headers['content-type'] || '', match = typeof type === 'string' && /charset\s*=\s*["']?([^;\s"']+)/i.exec(type);
@@ -1732,7 +1760,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                         out.body = data;
                     resolve(out);
                 };
-                {
+                if (target.http.style === 'promise') {
                     let promise;
                     try {
                         promise = host.task.fetch(plan.req);
@@ -1750,6 +1778,30 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                         }
                     }, reject);
                 }
+                else {
+                    const fn = host.http && host.http[plan.verb];
+                    if (typeof fn !== 'function') {
+                        reject(new TypeError('Native HTTP method unavailable'));
+                        return;
+                    }
+                    try {
+                        fn.call(host.http, plan.req, (error, r, data) => {
+                            if (error) {
+                                reject({ error });
+                                return;
+                            }
+                            try {
+                                normalize(r, data);
+                            }
+                            catch (e) {
+                                reject(e);
+                            }
+                        });
+                    }
+                    catch (error) {
+                        reject(error);
+                    }
+                }
             });
         }
         const http = {};
@@ -1758,14 +1810,28 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                 if (typeof callback !== 'function')
                     return fail('HTTP callback required');
                 const plan = transport(input, 'callback', method);
-                ;
+                if (target.http.style === 'callback') {
+                    const fn = host.http && host.http[method];
+                    if (typeof fn !== 'function')
+                        return fail('native HTTP method unavailable');
+                    return fn.call(host.http, plan.req, (error, r, data) => {
+                        if (error)
+                            return callback(error, r, data);
+                        if (!r)
+                            return callback('HTTP transport returned no response', r, data);
+                        const result = Object.assign({}, r, { headers: headerView(r.headers || {}) });
+                        trailerView(result, "h2_trailers", target.http.responseTrailers, true);
+                        result.status = status(r[target.responseStatus]);
+                        return callback(null, result, data);
+                    });
+                }
                 return host.task.fetch(plan.req).then(r => {
                     if (!r)
                         return callback('HTTP transport returned no response', undefined, undefined);
                     return callback(null, { status: status(r.statusCode), headers: headers(r.headers || {}) }, input && input['binary-mode'] && own(r, 'bodyBytes') ? bytes(r.bodyBytes) : r.body);
                 }, e => callback(e && e.error || e, undefined, undefined));
             };
-        const nativeStore = host.prefs;
+        const nativeStore = target.store.style === 'prefs' ? host.prefs : host.store;
         const storageKey = key => {
             if (key === undefined) {
                 const name = "missav_web_ads";
@@ -1777,17 +1843,18 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                 return fail('storage key must be String');
             return key;
         };
-        const store = { read: key => nativeStore["valueForKey"](storageKey(key)), write: (value, key) => {
+        const store = { read: key => nativeStore[target.store.read](storageKey(key)), write: (value, key) => {
                 key = storageKey(key);
                 if (value === null || (value === undefined && true))
-                    return nativeStore["removeValueForKey"](key);
+                    return target.store.remove ? nativeStore[target.store.remove](key) : nativeStore[target.store.write](null, key);
                 if (typeof value !== 'string')
                     return fail('storage value must be String or deletion marker');
-                return nativeStore["setValueForKey"](value, key);
+                return nativeStore[target.store.write](value, key);
             } };
         store.remove = () => {
-            ;
-            {
+            if (config.to === 'loon')
+                return host.store.remove();
+            if (config.to === 'qx') {
                 host.prefs.removeAllValues();
                 return;
             }
@@ -1799,75 +1866,102 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                 if (typeof value !== 'string')
                     return fail('QX storage value must be String');
                 return store.write(value, key);
-            }, removeValueForKey: key => nativeStore["removeValueForKey"](prefKey(key)) };
+            }, removeValueForKey: key => target.store.remove ? nativeStore[target.store.remove](prefKey(key)) : nativeStore[target.store.write](null, prefKey(key)) };
         ;
         ;
         function notify(title = '', subtitle = '', body = '', option, delay) {
-            ;
+            if ("loon" === config.to)
+                return config.to === 'qx' ? host.notifyQx(title, subtitle, body, option) : host.notify.post(title, subtitle, body, option, delay);
             const raw = typeof option === 'object' && option !== null ? option : {}, mapped = {};
             const open = typeof option === 'string' && true ? option : raw["openUrl"];
             const copy = raw['clipboard'];
             if (typeof open === 'string') {
-                mapped["open-url"] = open;
+                if (config.to === 'surge') {
+                    mapped.action = 'open-url';
+                    mapped.url = open;
+                }
+                else
+                    mapped[target.notification.open] = open;
             }
             if (typeof copy === 'string') {
-                mapped['update-pasteboard'] = copy;
+                if (config.to === 'surge') {
+                    delete mapped.url;
+                    mapped.action = 'clipboard';
+                    mapped.text = copy;
+                }
+                else if (config.to === 'qx')
+                    mapped['update-pasteboard'] = copy;
             }
             const media = raw["mediaUrl"];
             if (typeof media === 'string') {
                 if (/^https?:\/\//i.test(media))
                     mapped["media-url"] = media;
-                else
-                    ;
+                else if (config.to === 'surge') {
+                    const uri = /^data:(image\/(?:png|jpeg|gif|webp));base64,([\s\S]*)$/i.exec(media);
+                    let data = uri ? uri[2] : media, decoded;
+                    try {
+                        decoded = host.codecs.atob(data);
+                    }
+                    catch { }
+                    if (decoded) {
+                        let mime = decoded.startsWith('\x89PNG\r\n\x1a\n') ? 'image/png' : decoded.startsWith('\xff\xd8\xff') ? 'image/jpeg' : /^GIF8[79]a/.test(decoded) ? 'image/gif' : decoded.startsWith('RIFF') && decoded.slice(8, 12) === 'WEBP' ? 'image/webp' : undefined;
+                        if (mime && (!uri || uri[1].toLowerCase() === mime)) {
+                            mapped['media-base64'] = host.codecs.btoa(decoded);
+                            mapped['media-base64-mime'] = mime;
+                        }
+                    }
+                }
             }
-            const post = host.notifyQx;
+            const post = config.to === 'qx' ? host.notifyQx : host.notify.post.bind(host.notify);
             return Object.keys(mapped).length ? post(title, subtitle, body, mapped) : post(title, subtitle, body);
         }
-        let argument = undefined;
-        const env = host.environment || {}, variables = env.variables;
-        let payload = variables && own(variables, '_rt_argument') ? variables._rt_argument : undefined;
-        if (payload === undefined && typeof env.sourcePath === 'string') {
-            const fragment = env.sourcePath.indexOf('#');
-            if (fragment >= 0)
-                for (const part of env.sourcePath.slice(fragment + 1).split('&')) {
-                    const eq = part.indexOf('=');
-                    if (eq >= 0 && part.slice(0, eq) === '_rt_argument') {
-                        payload = decodeURIComponent(part.slice(eq + 1));
-                        break;
-                    }
-                }
-        }
-        if (payload !== undefined) {
-            const text = String(payload);
-            const envelope = JSON.parse(text.startsWith('{') ? text : decodeURIComponent(text));
-            if (!envelope || typeof envelope !== 'object' || !own(envelope, 'value'))
-                fail('invalid Quantumult X argument payload');
-            argument = envelope.value;
-            if (typeof envelope.storeKey === 'string' && envelope.storeKey.startsWith('wayx.arguments.') && host.prefs) {
-                try {
-                    const saved = host.prefs.valueForKey(envelope.storeKey);
-                    if (saved !== undefined && saved !== null) {
-                        const value = JSON.parse(saved);
-                        if (typeof argument === 'string') {
-                            if (typeof value !== 'string')
-                                throw Error('expected a JSON string');
-                            argument = value;
+        let argument = target.argument === 'absent' ? undefined : host.argument;
+        if (config.to === 'qx') {
+            const env = host.environment || {}, variables = env.variables;
+            let payload = variables && own(variables, '_rt_argument') ? variables._rt_argument : undefined;
+            if (payload === undefined && typeof env.sourcePath === 'string') {
+                const fragment = env.sourcePath.indexOf('#');
+                if (fragment >= 0)
+                    for (const part of env.sourcePath.slice(fragment + 1).split('&')) {
+                        const eq = part.indexOf('=');
+                        if (eq >= 0 && part.slice(0, eq) === '_rt_argument') {
+                            payload = decodeURIComponent(part.slice(eq + 1));
+                            break;
                         }
-                        else {
-                            if (!value || typeof value !== 'object' || Array.isArray(value))
-                                throw Error('expected a JSON object');
-                            const merged = Object.assign({}, argument);
-                            for (const key of Object.keys(value)) {
-                                if (!own(merged, key) || typeof merged[key] !== typeof value[key])
-                                    throw Error('unknown argument or incompatible type: ' + key);
-                                merged[key] = value[key];
+                    }
+            }
+            if (payload !== undefined) {
+                const text = String(payload);
+                const envelope = JSON.parse(text.startsWith('{') ? text : decodeURIComponent(text));
+                if (!envelope || typeof envelope !== 'object' || !own(envelope, 'value'))
+                    fail('invalid Quantumult X argument payload');
+                argument = envelope.value;
+                if (typeof envelope.storeKey === 'string' && envelope.storeKey.startsWith('wayx.arguments.') && host.prefs) {
+                    try {
+                        const saved = host.prefs.valueForKey(envelope.storeKey);
+                        if (saved !== undefined && saved !== null) {
+                            const value = JSON.parse(saved);
+                            if (typeof argument === 'string') {
+                                if (typeof value !== 'string')
+                                    throw Error('expected a JSON string');
+                                argument = value;
                             }
-                            argument = merged;
+                            else {
+                                if (!value || typeof value !== 'object' || Array.isArray(value))
+                                    throw Error('expected a JSON object');
+                                const merged = Object.assign({}, argument);
+                                for (const key of Object.keys(value)) {
+                                    if (!own(merged, key) || typeof merged[key] !== typeof value[key])
+                                        throw Error('unknown argument or incompatible type: ' + key);
+                                    merged[key] = value[key];
+                                }
+                                argument = merged;
+                            }
                         }
                     }
-                }
-                catch (error) {
-                    console.log('WayX ignored invalid saved arguments for ' + envelope.storeKey + ': ' + error.message);
+                    catch (error) {
+                        console.log('WayX ignored invalid saved arguments for ' + envelope.storeKey + ': ' + error.message);
+                    }
                 }
             }
         }
@@ -1880,13 +1974,14 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         const environment = Object.assign({}, host.environment);
         const overlay = {
             $request: request, $response: response, $done: done, $script: script,
-            $task: { fetch: taskFetch }, $httpClient: http,
-            $prefs: prefs, $persistentStore: store,
-            $notify: notify, $notification: { post: notify },
-            $argument: argument, $environment: environment, $loon: undefined
+            $task: config.to === 'qx' || false ? { fetch: taskFetch } : undefined, $httpClient: http,
+            $prefs: config.to === 'qx' || false ? prefs : undefined, $persistentStore: store,
+            $notify: config.to === 'qx' || false ? notify : undefined, $notification: { post: notify },
+            $argument: argument, $environment: environment, $loon: config.to === 'loon' ? host.loon : undefined
         };
         overlay.$utils = (function (host, config) {
-            ;
+            if ("loon" === config.to && host.utils && typeof host.utils.gzip === 'function' && typeof host.utils.ungzip === 'function')
+                return host.utils;
             let provider;
             const proto = Object.getPrototypeOf(Uint8Array.prototype);
             const get = name => Object.getOwnPropertyDescriptor(proto, name).get;
@@ -1898,8 +1993,17 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             };
             const run = (method, value) => {
                 const input = byteView(value);
-                ;
-                ;
+                if ("loon" === config.to && host.utils && typeof host.utils[method] === 'function')
+                    return host.utils[method](input);
+                if (config.to === 'surge' && method === 'ungzip' && host.utils && typeof host.utils.ungzip === 'function') {
+                    const nativeResult = host.utils.ungzip(input);
+                    if (nativeResult === null || nativeResult === undefined) {
+                        const error = new Error('invalid gzip data');
+                        error.code = 'DECOMPRESSION_FAILED';
+                        throw error;
+                    }
+                    return nativeResult;
+                }
                 try {
                     if (!provider)
                         provider = host.compression();
@@ -1918,10 +2022,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                     throw error;
                 }
             };
-            return Object.assign({}, undefined, { gzip: value => run('gzip', value), ungzip: value => run('ungzip', value) });
+            return Object.assign({}, "loon" === config.to ? host.utils : undefined, { gzip: value => run('gzip', value), ungzip: value => run('ungzip', value) });
         })(host, config);
         overlay.$crypto = (function (host, config) {
-            ;
+            if (config.to === 'loon' && host.crypto && host.crypto.aes && typeof host.crypto.aes.encrypt === 'function' && typeof host.crypto.aes.decrypt === 'function')
+                return host.crypto;
             let provider;
             const proto = Object.getPrototypeOf(Uint8Array.prototype), get = name => Object.getOwnPropertyDescriptor(proto, name).get, tag = Object.getOwnPropertyDescriptor(proto, Symbol.toStringTag).get;
             const view = (value, name) => {
@@ -2033,43 +2138,47 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         overlay.global = global;
         return run.call(global, scope);
     });
-    return (function (nativeDone, run) {
-        let attempted = false, nativeFailed = false, nativeError;
-        const done = (value, map) => {
-            if (attempted)
-                return;
-            if (map)
-                value = map(value);
-            attempted = true;
+    const __rtExecute = () => __rtApplyApis(__rtConfig, __rtHost, __rtRunSource);
+    if (({ "response": ["qx", "surge"] }[__rtHost.response === undefined ? 'request' : 'response'] || []).includes(__rtTarget)) {
+        return (function (nativeDone, run) {
+            let attempted = false, nativeFailed = false, nativeError;
+            const done = (value, map) => {
+                if (attempted)
+                    return;
+                if (map)
+                    value = map(value);
+                attempted = true;
+                try {
+                    return nativeDone(value);
+                }
+                catch (error) {
+                    nativeFailed = true;
+                    nativeError = error;
+                    throw error;
+                }
+            };
+            const recover = error => {
+                if (nativeFailed && error === nativeError)
+                    throw error;
+                try {
+                    if (typeof console !== 'undefined' && typeof console.log === 'function')
+                        console.log('[CONV] HTTP script failed; ' + (attempted ? 'completion already submitted' : 'passing through unchanged'), error);
+                }
+                catch { }
+                if (!attempted)
+                    return done({});
+            };
             try {
-                return nativeDone(value);
+                const result = run(done);
+                return result && typeof result.then === 'function' ? Promise.resolve(result).catch(recover) : result;
             }
             catch (error) {
-                nativeFailed = true;
-                nativeError = error;
-                throw error;
+                return recover(error);
             }
-        };
-        const recover = error => {
-            if (nativeFailed && error === nativeError)
-                throw error;
-            try {
-                if (typeof console !== 'undefined' && typeof console.log === 'function')
-                    console.log('[CONV] HTTP script failed; ' + (attempted ? 'completion already submitted' : 'passing through unchanged'), error);
-            }
-            catch { }
-            if (!attempted)
-                return done({});
-        };
-        try {
-            const result = run(done);
-            return result && typeof result.then === 'function' ? Promise.resolve(result).catch(recover) : result;
-        }
-        catch (error) {
-            return recover(error);
-        }
-    })(__rtHost.done, __rtGuardDone => {
-        __rtHost.done = __rtGuardDone;
-        return __rtApplyApis(__rtConfig, __rtHost, __rtRunSource);
-    });
+        })(__rtHost.done, __rtGuardDone => {
+            __rtHost.done = __rtGuardDone;
+            return __rtExecute();
+        });
+    }
+    return __rtExecute();
 })();
