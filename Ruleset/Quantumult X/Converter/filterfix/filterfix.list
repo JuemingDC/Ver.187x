@@ -1,11 +1,11 @@
 # Name: filterfix
-# Updated: 2026-12-03 23:58:47 UTC
+# Updated: 2026-12-18 05:26:36 UTC
 # Converted by: chance
 # Source Authors: 奶思 / fmz200
 # Category: Ver.187x
 # Sources: https://github.com/fmz200/wool_scripts/raw/main/QuantumultX/filter/filterFix.list
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 60
+# Rules: 59
 # Managed by: Ver.187x Rule Aggregator
 
 # #!name=分流修正
@@ -103,7 +103,6 @@ host-keyword,ls.apple.com,direct
 host-keyword,gsa.apple.com,direct
 host-keyword,ess.apple.com,direct
 host,itunes.apple.com,direct
-host-keyword,amp-api.podcasts.apple.com,ssid
 host-keyword,ctc.qzs.qzone.qq.com,direct
 host,analytics.strava.com,direct
 host,fairplay.l.qq.com,direct

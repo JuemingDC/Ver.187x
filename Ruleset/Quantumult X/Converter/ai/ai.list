@@ -1,11 +1,11 @@
 # Name: ai
-# Updated: 2026-12-18 04:11:00 UTC
+# Updated: 2026-12-18 05:26:36 UTC
 # Converted by: chance
-# Source Authors: ACL4SSR, Centralmatrix3, MetaCubeX, QuixoticHeart, Sukka, V2Fly
+# Source Authors: ACL4SSR, Centralmatrix3, QuixoticHeart, Sukka, V2Fly
 # Category: Ver.187x
-# Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Claude.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Gemini.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/GlobalMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/OpenAI.list ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-companies.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-dev.json ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/apple-proxy.list ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/microsoft.list ; https://ruleset.skk.moe/List/ip/ai.conf ; https://ruleset.skk.moe/List/non_ip/ai.conf
+# Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Claude.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Gemini.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/GlobalMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/OpenAI.list ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/apple-proxy.list ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/microsoft.list ; https://ruleset.skk.moe/List/ip/ai.conf ; https://ruleset.skk.moe/List/non_ip/ai.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 1105
+# Rules: 1108
 # Managed by: Ver.187x Rule Aggregator
 
 host,anthropic.com.cdn.cloudflare.net,ssid
@@ -14,11 +14,14 @@ host,http-intake.logs.us5.datadoghq.com,ssid
 host,o1158394.ingest.us.sentry.io,ssid
 host,o207216.ingest.us.sentry.io,ssid
 host,o33249.ingest.us.sentry.io,ssid
+host,openaiassets.blob.core.windows.net,ssid
+host,openaicomproductionae4b.blob.core.windows.net,ssid
 host,aicode.clients.google.com,ssid
 host,aicode.clients6.google.com,ssid
 host,alkalicore-pa.clients.google.com,ssid
 host,alkalicore-pa.clients6.google.com,ssid
 host,alkalimakersuite-pa.clients.google.com,ssid
+host,alkalimakersuite-pa.clients6.google.com,ssid
 host,antigravity.static.usercontent.goog,ssid
 host,apple-relay.mask.apple-dns.net,ssid
 host,appsgenaiserver-pa.clients.google.com,ssid
@@ -30,9 +33,11 @@ host,gspe1-ssl.ls.apple.com,ssid
 host,o207216.ingest.sentry.io,ssid
 host,o33249.ingest.sentry.io,ssid
 host,o4504926511693824.ingest.sentry.io,ssid
+host,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net,ssid
 host,ppl-ai-file-upload.s3.amazonaws.com,ssid
 host,production-copilot-host-westus.webpubsub.azure.com,ssid
 host,webchannel-alkalimakersuite-pa.clients.google.com,ssid
+host,webchannel-alkalimakersuite-pa.clients6.google.com,ssid
 host,ai.google.dev,ssid
 host,anthropic-com.ghost.io,ssid
 host,antigravity-pa.googleapis.com,ssid
@@ -51,9 +56,13 @@ host,copilot-workspace.githubnext.com,ssid
 host,daily-cloudcode-pa.googleapis.com,ssid
 host,notebooklm-pa.googleapis.com,ssid
 host,notebooklm.googleapis.com,ssid
+host,openai.qualtrics.com,ssid
+host,openaicom.imgix.net,ssid
 host,pplx-res.cloudinary.com,ssid
+host,production-openaicom-storage.azureedge.net,ssid
 host,servd-anthropic-website.b-cdn.net,ssid
 host,browser-intake-datadoghq.com,ssid
+host-suffix,openai.com.cdn.cloudflare.net,ssid
 host-suffix,coderabbit.gallery.vsassets.io,ssid
 host-suffix,gateway.ai.cloudflare.com,ssid
 host-suffix,grazie.aws.intellij.net,ssid
@@ -77,6 +86,7 @@ host-suffix,flow.google.com,ssid
 host-suffix,geller-pa.googleapis.com,ssid
 host-suffix,gemini.google.com,ssid
 host-suffix,gemini.gstatic.com,ssid
+host-suffix,generativelanguage.googleapis.com,ssid
 host-suffix,grok.x.com,ssid
 host-suffix,host.livekit.cloud,ssid
 host-suffix,jules.google.com,ssid
@@ -85,6 +95,7 @@ host-suffix,makersuite.google.com,ssid
 host-suffix,notebook.google.com,ssid
 host-suffix,notebooklm.google.com,ssid
 host-suffix,opal.google.com,ssid
+host-suffix,openaiapi-site.azureedge.net,ssid
 host-suffix,proactivebackend-pa.googleapis.com,ssid
 host-suffix,robinfrontend-pa.googleapis.com,ssid
 host-suffix,stitch.withgoogle.com,ssid
@@ -185,7 +196,6 @@ host-suffix,intercomcdn.com,ssid
 host-suffix,jasper.ai,ssid
 host-suffix,jetbrains.ai,ssid
 host-suffix,jules.google,ssid
-host-suffix,kimi.ai,ssid
 host-suffix,kiro.dev,ssid
 host-suffix,labs.google,ssid
 host-suffix,langchain.com,ssid
@@ -202,9 +212,7 @@ host-suffix,meta.ai,ssid
 host-suffix,metaaiusercontent.com,ssid
 host-suffix,metaaivm.com,ssid
 host-suffix,midjourney.com,ssid
-host-suffix,minimax.io,ssid
 host-suffix,mistral.ai,ssid
-host-suffix,moonshot.ai,ssid
 host-suffix,mozilla.ai,ssid
 host-suffix,muse.ai,ssid
 host-suffix,notebook.google,ssid
@@ -217,6 +225,10 @@ host-suffix,oaistatsig.com,ssid
 host-suffix,oaiusercontent.com,ssid
 host-suffix,ollama.com,ssid
 host-suffix,opal.google,ssid
+host-suffix,openai.com,ssid
+host-suffix,openai.org,ssid
+host-suffix,openaifoundation.org,ssid
+host-suffix,openaimerge.com,ssid
 host-suffix,openart.ai,ssid
 host-suffix,openclaw.ai,ssid
 host-suffix,opencode.ai,ssid
@@ -229,10 +241,7 @@ host-suffix,plannotator.ai,ssid
 host-suffix,poe.com,ssid
 host-suffix,poecdn.net,ssid
 host-suffix,pplx.ai,ssid
-host-suffix,qoder.com,ssid
-host-suffix,qwen.ai,ssid
 host-suffix,qwen.com,ssid
-host-suffix,qwenlm.ai,ssid
 host-suffix,searchgpt.com,ssid
 host-suffix,sider.ai,ssid
 host-suffix,sora.com,ssid
@@ -254,11 +263,6 @@ host-suffix,x.ai,ssid
 host-suffix,youmind.ai,ssid
 host-suffix,youmind.com,ssid
 host-suffix,youmind.site,ssid
-host-keyword,alkalimakersuite-pa.clients6.google.com,ssid
-host-keyword,colab,ssid
-host-keyword,developerprofiles,ssid
-host-keyword,generativelanguage,ssid
-host-keyword,openai,ssid
 ip-cidr,102.37.57.54/32,ssid
 ip-cidr,104.211.223.134/32,ssid
 ip-cidr,104.211.77.132/32,ssid
@@ -1112,4 +1116,3 @@ ip-cidr,9.205.89.33/32,ssid
 ip-cidr,9.205.91.41/32,ssid
 ip-cidr,9.205.94.183/32,ssid
 ip-cidr,9.205.94.184/31,ssid
-ip-asn,399358,ssid
