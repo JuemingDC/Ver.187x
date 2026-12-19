@@ -1,0 +1,17 @@
+# Name: XianyuPure
+# Category: Ver.187x
+# Author: Hey-sayiwanna
+
+# Source: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.qx.conf
+# Hey闲鱼！ v5 (Quantumult X)
+# 适配闲鱼 7.29.60（自定义：我的 → 去广告设置）
+
+# [mitm]
+hostname = acs.m.goofish.com, g-acs.m.goofish.com, h5.m.goofish.com
+
+# [rewrite_local]
+^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.(?:idle\.idleadv\.scene\.restore|idle\.mini\.game\.recommend\.user\.profile)\/ url reject-200
+
+^https?:\/\/h5\.m\.goofish\.com\/hey-xianyu-settings url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_xianyupure-1f9ae52fe0/XianyuPure.v5.js
+
+^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.(?:taobao\.idlecommerce\.splash\.(?:async\.)?ads|taobao\.idlehome\.home\.(?:nextfresh|circle\.list)|taobao\.idle\.local\.home|taobao\.idle\.user\.strategy\.(?:list|get)|idle\.user\.page\.my\.adapter|taobao\.idle\.item\.buy\.feeds|taobao\.idle\.awesome\.detail\.unit|taobao\.idlemtopsearch\.(?:search|search\.shade|item\.search\.activate|search\.activate\.(?:tablist|trendlist)|search\.discover)|taobao\.idle\.ai\.apps\.(?:buyer\.agent\.gray|abtest\.buyer\.assistant\.hit\.check)|taobao\.idlemessage\.(?:super\.top\.session\.query|session\.sync|profile\.notice\.list)|taobao\.idle\.publish\.button\.list)\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_xianyupure-1f9ae52fe0/XianyuPure.v5.js

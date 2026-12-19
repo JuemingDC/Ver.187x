@@ -1,11 +1,11 @@
 # Name: cn
-# Updated: 2026-12-18 05:26:36 UTC
+# Updated: 2026-12-19 04:05:06 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, DH-Teams, Loyalsoldier, MetaCubeX, Sukka, V2Fly, gaoyifan
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaIP.list ; https://raw.githubusercontent.com/DH-Teams/DH-Geo_AS_IP_CN/main/Geo_AS_IP_CN_All_Surge.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/direct.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/cn.json ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china6.txt ; https://ruleset.skk.moe/List/non_ip/domestic.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 121789
+# Rules: 121793
 # Managed by: Ver.187x Rule Aggregator
 
 DOMAIN,c.android.clients.google.com
@@ -36976,6 +36976,7 @@ DOMAIN-SUFFIX,geohey.com
 DOMAIN-SUFFIX,geoidc.com
 DOMAIN-SUFFIX,geolong.com
 DOMAIN-SUFFIX,geometryauto.com
+DOMAIN-SUFFIX,geometryworkshopgames.com
 DOMAIN-SUFFIX,geons.host
 DOMAIN-SUFFIX,geosheen.com
 DOMAIN-SUFFIX,geospatialsmart.com
@@ -75576,6 +75577,7 @@ DOMAIN-SUFFIX,radius-america.com
 DOMAIN-SUFFIX,radleybagssaleuk.org
 DOMAIN-SUFFIX,radnova.com
 DOMAIN-SUFFIX,rafflesmedicalchina.com
+DOMAIN-SUFFIX,ragbear.com
 DOMAIN-SUFFIX,ragdgs.com
 DOMAIN-SUFFIX,rahisystems-cn.com
 DOMAIN-SUFFIX,raidc.com
@@ -94409,6 +94411,7 @@ DOMAIN-SUFFIX,whmvc.net
 DOMAIN-SUFFIX,whmxrj.com
 DOMAIN-SUFFIX,whmylike.cc
 DOMAIN-SUFFIX,whmzkf.com
+DOMAIN-SUFFIX,whmzwltech.com
 DOMAIN-SUFFIX,whnewcando.com
 DOMAIN-SUFFIX,whnfc.com
 DOMAIN-SUFFIX,whnyd.com
@@ -109382,6 +109385,7 @@ DOMAIN-SUFFIX,zp365.com
 DOMAIN-SUFFIX,zp515.com
 DOMAIN-SUFFIX,zparking-tech.com
 DOMAIN-SUFFIX,zpascal.net
+DOMAIN-SUFFIX,zpath.vip
 DOMAIN-SUFFIX,zpb365.com
 DOMAIN-SUFFIX,zpc-cn.com
 DOMAIN-SUFFIX,zpcdi.com

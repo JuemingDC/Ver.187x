@@ -1,11 +1,11 @@
 # Name: cn
-# Updated: 2026-12-18 05:26:36 UTC
+# Updated: 2026-12-19 04:05:06 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, DH-Teams, Loyalsoldier, MetaCubeX, Sukka, V2Fly, gaoyifan
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaIP.list ; https://raw.githubusercontent.com/DH-Teams/DH-Geo_AS_IP_CN/main/Geo_AS_IP_CN_All_Surge.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/direct.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/cn.json ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china6.txt ; https://ruleset.skk.moe/List/non_ip/domestic.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 121789
+# Rules: 121793
 # Managed by: Ver.187x Rule Aggregator
 
 host,c.android.clients.google.com,direct
@@ -36976,6 +36976,7 @@ host-suffix,geohey.com,direct
 host-suffix,geoidc.com,direct
 host-suffix,geolong.com,direct
 host-suffix,geometryauto.com,direct
+host-suffix,geometryworkshopgames.com,direct
 host-suffix,geons.host,direct
 host-suffix,geosheen.com,direct
 host-suffix,geospatialsmart.com,direct
@@ -75576,6 +75577,7 @@ host-suffix,radius-america.com,direct
 host-suffix,radleybagssaleuk.org,direct
 host-suffix,radnova.com,direct
 host-suffix,rafflesmedicalchina.com,direct
+host-suffix,ragbear.com,direct
 host-suffix,ragdgs.com,direct
 host-suffix,rahisystems-cn.com,direct
 host-suffix,raidc.com,direct
@@ -94409,6 +94411,7 @@ host-suffix,whmvc.net,direct
 host-suffix,whmxrj.com,direct
 host-suffix,whmylike.cc,direct
 host-suffix,whmzkf.com,direct
+host-suffix,whmzwltech.com,direct
 host-suffix,whnewcando.com,direct
 host-suffix,whnfc.com,direct
 host-suffix,whnyd.com,direct
@@ -109382,6 +109385,7 @@ host-suffix,zp365.com,direct
 host-suffix,zp515.com,direct
 host-suffix,zparking-tech.com,direct
 host-suffix,zpascal.net,direct
+host-suffix,zpath.vip,direct
 host-suffix,zpb365.com,direct
 host-suffix,zpc-cn.com,direct
 host-suffix,zpcdi.com,direct
