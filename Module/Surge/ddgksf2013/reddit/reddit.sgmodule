@@ -3,8 +3,6 @@
 # Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/reddit.png
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: Reddit 自动翻译
 # Author: RavelloH
 # Source: https://gist.githubusercontent.com/RavelloH/68ed0626dae69a1ce7c8ad6887087ea1/raw/main.snippet

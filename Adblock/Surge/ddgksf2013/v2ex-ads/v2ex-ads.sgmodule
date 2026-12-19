@@ -2,8 +2,6 @@
 #!category=Ver.187x
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: V2ex网页
 # Author: ddgksf2013
 # Source: https://ddgksf2013.top/scripts/v2ex.ads.js
@@ -11,7 +9,6 @@
 # 墨鱼自用V2EX网页去广告
 # 2026-07-07
 # https://t.me/ddgksf2021
-# *********************************
 
 [Map Local]
 ^https?:\/\/pagead.*googlesyndication\.com\/pagead data-type=text data="" status-code=200
@@ -22,3 +19,4 @@ ddgksf2013_v2ex-ads_1 = type=http-response,pattern=^https?:\/\/.*v2ex\.com\/(?!(
 
 [MITM]
 hostname = %APPEND% *.v2ex.com, pagead*.googlesyndication.com
+# *********************************

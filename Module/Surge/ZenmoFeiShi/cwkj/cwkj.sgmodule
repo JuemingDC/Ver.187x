@@ -2,22 +2,20 @@
 #!category=Ver.187x
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: 畅玩空间
 # Author: 怎么肥事
 # Module group: 解锁会员
 # Converted by: chance
-# Conversion time: 2026-12-19 17:08:35 +08:00
+# Conversion time: 2026-12-19 17:44:06 +08:00
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Cwkj.snippet
 # Upstream name = 畅玩空间
 # Upstream author = 怎么肥事
 # Upstream update = 2026-4-14
 // 用户信息 - 修改等级/VIP
-// 用户公开信息 - 修改等级/VIP
 
 [Body Rewrite]
 http-response-jq ^https:\/\/play\.wo1wan\.com\/nextgame\/igwuser\/userinfo '.info.LevelInfo.Level = 999 | .info.LevelInfo.VipLevel = 8 | .info.LevelInfo.Svip = 8 | .info.LevelInfo.VipExpires = "2099-01-01T00:00:00Z" | .info.LevelInfo.SVipExpires = "2099-01-01T00:00:00Z"'
+// 用户公开信息 - 修改等级/VIP
 http-response-jq ^https:\/\/play\.wo1wan\.com\/nextgame\/igwuser\/useropeninfo '.data.LevelInfo.Level = 999 | .data.LevelInfo.VipLevel = 8 | .data.LevelInfo.Svip = 8 | .data.LevelInfo.VipExpires = "2099-01-01T00:00:00Z" | .data.LevelInfo.SVipExpires = "2099-01-01T00:00:00Z"'
 
 [MITM]

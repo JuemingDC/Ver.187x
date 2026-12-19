@@ -3,13 +3,11 @@
 # Icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/LaiChong.png
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: 莱充 签到与视频任务
 # Author: 怎么肥事
 # Module group: 定时任务
 # Converted by: chance
-# Conversion time: 2026-12-19 17:08:35 +08:00
+# Conversion time: 2026-12-19 17:44:06 +08:00
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/laichong.snippet
 # Upstream name = 莱充 签到与视频任务
 # Upstream author = TG@ZenMoFiShi

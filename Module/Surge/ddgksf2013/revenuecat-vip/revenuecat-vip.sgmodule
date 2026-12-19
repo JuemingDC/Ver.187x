@@ -2,8 +2,6 @@
 #!category=Ver.187x
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: RevenueCat
 # Author: ddgksf2013
 # Source: https://ddgksf2013.top/scripts/revenuecat.vip.js
@@ -22,12 +20,12 @@
 # > ScriptURL         https://ddgksf2013.top/scripts/revenuecat.vip.js
 # ========解锁列表======== #
 # https://appraven.net/collection/77299969
-# ～ RevenueCat@ddgksf2013
-# *********************************
 
 [Script]
+# ～ RevenueCat@ddgksf2013
 ddgksf2013_revenuecat-vip_1 = type=http-response,pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts$|subscribers\/[^/]+$),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ddgksf2013/revenuecat-vip/revenuecat.vip.js,requires-body=true
 ddgksf2013_revenuecat-vip_2 = type=http-request,pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts|subscribers),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ddgksf2013/revenuecat-vip/deleteHeader.js,requires-body=false
 
 [MITM]
 hostname = %APPEND% api.revenuecat.com, api.rc-backup.com
+# *********************************

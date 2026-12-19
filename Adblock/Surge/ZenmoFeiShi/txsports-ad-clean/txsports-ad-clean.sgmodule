@@ -2,8 +2,6 @@
 #!category=Ver.187x
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: 腾讯体育净化
 # Author: 怎么肥事
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/txsports-ad-clean.snippet

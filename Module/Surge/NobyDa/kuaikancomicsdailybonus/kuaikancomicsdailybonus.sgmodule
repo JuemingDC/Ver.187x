@@ -6,13 +6,12 @@
 # Module group: 定时任务
 # Converted by: chance
 # Upstream category=🐻 NobyDa
+# Source: https://raw.githubusercontent.com/NobyDa/Script/master/Surge/Module/KuaiKanComicsDailyBonus.sgmodule
+# Conversion time: 2026-12-19 17:44:34 +08:00
 
 [Script]
 快看漫画[签到] = type=cron,cronexp="{{{cron}}}",wake-system=1,script-update-interval=0,timeout=60,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/NobyDa/kuaikancomicsdailybonus/KKMH.js
-
 {{{sessionScript}}} = type=http-request,pattern=^https?:\/\/api\.kkmh\.com\/v\d\/passport\/user,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/NobyDa/kuaikancomicsdailybonus/KKMH.js
 
 [MITM]
 {{{mitmHost}}} = %APPEND% api.kkmh.com
-# Source: https://raw.githubusercontent.com/NobyDa/Script/master/Surge/Module/KuaiKanComicsDailyBonus.sgmodule
-# Conversion time: 2026-12-19 17:08:59 +08:00

@@ -2,13 +2,11 @@
 #!category=Ver.187x
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: 老百姓大药房 签到
 # Author: 怎么肥事
 # Module group: 定时任务
 # Converted by: chance
-# Conversion time: 2026-12-19 17:08:35 +08:00
+# Conversion time: 2026-12-19 17:44:06 +08:00
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/lbx.snippet
 # Upstream name = 老百姓大药房 签到
 # Upstream author = 怎么肥事

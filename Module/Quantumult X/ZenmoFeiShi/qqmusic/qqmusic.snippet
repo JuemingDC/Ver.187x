@@ -3,12 +3,12 @@
 # Author: 怎么肥事
 # Module group: 定时任务
 # Converted by: chance
-# Conversion time: 2026-12-19 17:08:35 +08:00
-
+# Conversion time: 2026-12-19 17:44:06 +08:00
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/qqmusic.snippet
 # Upstream name = QQ音乐 签到与金币领奖
 # Upstream author = TG@ZenMoFiShi
 # Upstream update = 2026-12-19
+# Source: https://zenmofeishi.github.io/Qx/#rule/qqmusic
 
 # [rewrite_local]
 ^https:\/\/u6\.y\.qq\.com\/cgi-bin\/musics\.fcg\?(?:[^&]*&)*_webcgikey=GetSignInSummary(?:_[A-Za-z0-9_]+)?(?:&|$) url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/qqmusic/qqmusic.js
@@ -16,7 +16,5 @@
 # [mitm]
 hostname = u6.y.qq.com
 
-
-# Source: https://zenmofeishi.github.io/Qx/#rule/qqmusic
 # [task_local]
 0,5,10,15,20,25,30,35,40,45,50,55 * * * * https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/qqmusic/qqmusic.js, tag=QQ音乐全部任务, enabled=true

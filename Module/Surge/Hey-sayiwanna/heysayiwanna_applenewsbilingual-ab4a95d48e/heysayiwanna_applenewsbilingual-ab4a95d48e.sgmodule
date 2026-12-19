@@ -8,6 +8,7 @@
 # Upstream category=Surge去广告
 # Upstream date=2026-12-18
 # Upstream version=3
+# Source: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/AppleNews/AppleNewsBilingual.sgmodule
 
 [Rule]
 # 1. Apple News 核心双广告域名（iadsdk.apple.com 含 news.iadsdk.apple.com + iadcontent.apple.com）及 iAd 配套广告接口秒断
@@ -29,5 +30,3 @@ AppleNewsBilingual = type=http-response,pattern=^https?:\/\/c\.apple\.news\/(?:(
 
 [MITM]
 hostname = %APPEND% c.apple.news
-
-# Source: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/AppleNews/AppleNewsBilingual.sgmodule

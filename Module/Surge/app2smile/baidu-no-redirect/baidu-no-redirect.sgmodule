@@ -3,15 +3,12 @@
 #!desc=app2smile_baidu-no-redirect
 # Module group: 功能增强
 # Converted by: chance
-
 # 使用网页版百度搜索,在搜索结果中点击关键词时防跳转AppStore
-
 # Source: https://raw.githubusercontent.com/app2smile/rules/master/plugin/baidu-no-redirect.plugin
+# Conversion time: 2026-12-19 17:09:00 +08:00
 
 [Script]
 百度防跳转 = type=http-response,pattern=^https:\/\/boxer\.baidu\.com\/scheme\?scheme,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/app2smile/baidu-no-redirect/baidu-no-redirect.js,timeout=10
 
 [MITM]
 hostname = %APPEND% boxer.baidu.com
-
-# Conversion time: 2026-12-19 17:09:00 +08:00

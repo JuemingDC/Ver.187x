@@ -3,12 +3,12 @@
 # Author: 怎么肥事
 # Module group: 定时任务
 # Converted by: chance
-# Conversion time: 2026-12-19 17:08:35 +08:00
-
+# Conversion time: 2026-12-19 17:44:06 +08:00
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/wytc.snippet
 # Upstream name = 芜优停车 签到与积分任务
 # Upstream author = TG@ZenMoFiShi
 # Upstream update = 2026-12-17
+# Source: https://zenmofeishi.github.io/Qx/#rule/wytc
 
 # [rewrite_local]
 ^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/ url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/wytc/wytc.js
@@ -17,7 +17,5 @@
 # [mitm]
 hostname = parking.whcsbc.com
 
-
-# Source: https://zenmofeishi.github.io/Qx/#rule/wytc
 # [task_local]
 5 9 * * * https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/wytc/wytc.js, tag=芜优停车签到与积分任务, enabled=true

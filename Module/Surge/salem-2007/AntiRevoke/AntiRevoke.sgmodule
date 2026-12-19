@@ -16,37 +16,30 @@
 # Source: https://raw.githubusercontent.com/salem-2007/apple-cert-block/main/AntiRevoke.plugin
 # Note: 屏蔽在线状态检查不延长证书有效期，也不保证已吊销应用可用。
 # Note: 源包含第三方 CA 的 OCSP/CRL 域名，作用范围不限于 Apple 应用签名。
-
 # =========================================
 # AntiRevoke - Core
 # Only blocks certificate verification
 # =========================================
 
 [Rule]
-
 # Apple OCSP
 DOMAIN,ocsp.apple.com,REJECT
 DOMAIN,ocsp2.apple.com,REJECT
-
 # Apple Validation
 DOMAIN,valid.apple.com,REJECT
 DOMAIN,ppq.apple.com,REJECT
 DOMAIN,ppq-ext.v.aaplimg.com,REJECT
-
 # Apple CRL
 DOMAIN,crl.apple.com,REJECT
 DOMAIN,certs.apple.com,REJECT
-
 # DigiCert
 DOMAIN,ocsp.digicert.com,REJECT
 DOMAIN,ocsp.digicert.cn,REJECT
 DOMAIN,crl3.digicert.com,REJECT
 DOMAIN,crl4.digicert.com,REJECT
-
 # Entrust
 DOMAIN,ocsp.entrust.net,REJECT
 DOMAIN,crl.entrust.net,REJECT
-
 # Sectigo / USERTrust
 DOMAIN,ocsp.sectigo.com,REJECT
 DOMAIN,crl.sectigo.com,REJECT

@@ -2,8 +2,6 @@
 #!category=Ver.187x
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: Emby增强[墨鱼整理版]
 # Author: renzhipeng
 # Source: https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/Function/EmbyPlugin.conf
@@ -19,22 +17,22 @@
 // @Version           V1.0.2
 // @ScriptURL         https://raw.githubusercontent.com/ddgksf2013/Rewrite/refs/heads/master/Function/EmbyPlugin.conf
 // ==/UserScript==
-# > 播放解锁
-# > 添加外部播放器连接
-# > 打开外部播放器
-# > 资源路径伪静态
-# > 下载文件重命名
-# > 解决QX抓取某些公益服该请求乱码问题
-# Modified: 2026-11-01 (chance). Repair missing CRLF capture references; replace only an existing Accept-Encoding field.
 
 [Header Rewrite]
+# > 解决QX抓取某些公益服该请求乱码问题
+# Modified: 2026-11-01 (chance). Repair missing CRLF capture references; replace only an existing Accept-Encoding field.
 http-request \/Users\/\w{32}\/Items\/\d+\? header-replace Accept-Encoding gzip, deflate, br
 
 [Script]
+# > 播放解锁
 ddgksf2013_embyplugin_1 = type=http-response,pattern=^https?:\/\/mb3admin\.com\/admin\/service\/registration\/validateDevice,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ddgksf2013/embyplugin/unlock.js,requires-body=true
+# > 添加外部播放器连接
 ddgksf2013_embyplugin_2 = type=http-response,pattern=\/[Uu]sers\/\w{32}\/[Ii]tems\/\d+\??,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ddgksf2013/embyplugin/emby-plugin.js,requires-body=true
+# > 打开外部播放器
 ddgksf2013_embyplugin_3 = type=http-request,pattern=\/plugin\/scheme,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ddgksf2013/embyplugin/emby-plugin.js,requires-body=false
+# > 资源路径伪静态
 ddgksf2013_embyplugin_4 = type=http-request,pattern=(\/[Vv]ideos\/\d+\/stream\/.+\?.+&filename)|(\/[Vv]ideos\/\d+\/\w{32}\/[Ss]ubtitles\/\d+\/.+\?.+&filename),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ddgksf2013/embyplugin/emby-plugin.js,requires-body=false
+# > 下载文件重命名
 ddgksf2013_embyplugin_5 = type=http-response,pattern=(\/[Vv]ideos\/\d+\/stream\?.+&filename)|(\/[Vv]ideos\/\d+\/\w{32}\/[Ss]ubtitles\/.+&filename),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ddgksf2013/embyplugin/download_file_rename.js,requires-body=false
 
 [MITM]

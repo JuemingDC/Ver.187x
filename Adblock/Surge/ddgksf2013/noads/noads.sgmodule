@@ -2,8 +2,6 @@
 #!category=Ver.187x
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: 中国移动
 # Author: Yuheng
 # Source: https://raw.githubusercontent.com/Yuheng0101/X/refs/heads/main/Scripts/ChinaMobile/NoAds.js
@@ -26,24 +24,24 @@
 # 特别说明:
 # 由于App内大部分活动都使用web-view嵌入H5的形式且链接不定, 故不对内部活动进行相关广告去除。
 # *****************************************
-# 启动页
-# 首页 - 下拉
-# 首页 - 悬浮广告
-# 弹窗
-# 办理 - 横幅
-# 我的 - 弹窗
-# ****************************************
 
 [Map Local]
+# 弹窗
 ^https?:\/\/h\.app\.coc\.10086\.cn\/biz-orange\/DH\/popupWindow\/getDetail data-type=text data="" status-code=200
 
 [Script]
+# 启动页
 ddgksf2013_noads_1 = type=http-response,pattern=^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/startInit$,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ddgksf2013/noads/NoAds.js,requires-body=true
+# 首页 - 下拉
 ddgksf2013_noads_2 = type=http-response,pattern=^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/newTopPullSecond\/getNewTopPullList,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ddgksf2013/noads/NoAds.js,requires-body=true
+# 首页 - 悬浮广告
 ddgksf2013_noads_3 = type=http-response,pattern=^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/emotionMarket\/getEmotionMarketNew,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ddgksf2013/noads/NoAds.js,requires-body=true
 ddgksf2013_noads_4 = type=http-response,pattern=^https?:\/\/h\.app\.coc\.10086\.cn\/biz-orange\/DH\/homeArea\/getTopAreaList,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ddgksf2013/noads/NoAds.js,requires-body=true
+# 办理 - 横幅
 ddgksf2013_noads_5 = type=http-response,pattern=^https?:\/\/h\.app\.coc\.10086\.cn\/biz-orange\/DH\/navigation\/getNavigationNewInfo,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ddgksf2013/noads/NoAds.js,requires-body=true
+# 我的 - 弹窗
 ddgksf2013_noads_6 = type=http-response,pattern=^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/friendShake\/getShakeList,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ddgksf2013/noads/NoAds.js,requires-body=true
 
 [MITM]
 hostname = %APPEND% client.app.coc.10086.cn, h.app.coc.10086.cn
+# ****************************************

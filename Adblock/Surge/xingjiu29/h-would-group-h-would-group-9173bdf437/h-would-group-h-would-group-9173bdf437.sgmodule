@@ -7,6 +7,7 @@
 # Upstream homepage=https://github.com/xingjiu29/H-Would-Group
 # Upstream icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f9/29/b7/f929b755-1557-1574-6109-6cc4b48e8b3e/AppIcon-0-1x_U007ephone-0-11-0-85-220-0.png/512x512bb.jpg
 # Upstream category=去广告
+# Source: https://raw.githubusercontent.com/xingjiu29/H-Would-Group/main/H%20Would%20Group.sgmodule
 
 [Script]
 华住会-静态配置同步 = type=http-request,pattern=^https:\/\/hweb-manager\.huazhu\.com\/config\/getStaticConfig,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/h-would-group-h-would-group-9173bdf437/H_20Would_20Group-Surge.js,requires-body=true,timeout=20,argument=removeTabMall={{{removeTabMall}}}&removeTabService={{{removeTabService}}}&removeTabMember={{{removeTabMember}}}&removeSearchWord={{{removeSearchWord}}}&removeHomeNewGuest={{{removeHomeNewGuest}}}&removeHomeQuickEntry={{{removeHomeQuickEntry}}}&removeHomeMember={{{removeHomeMember}}}&removeHomeActivity={{{removeHomeActivity}}}&removeHomeBrand={{{removeHomeBrand}}}&removeHomeAbout={{{removeHomeAbout}}}&removeMeTools={{{removeMeTools}}}&removeDetailRecommend={{{removeDetailRecommend}}}
@@ -15,5 +16,3 @@
 
 [MITM]
 hostname = %APPEND% hweb-manager.huazhu.com, hweb-hotel.huazhu.com, hweb-personalcenter.huazhu.com, res-pub.huazhu.com, callback.huazhu.com
-
-# Source: https://raw.githubusercontent.com/xingjiu29/H-Would-Group/main/H%20Would%20Group.sgmodule

@@ -1,7 +1,6 @@
 # Name: Hey微博！
 # Category: Ver.187x
 # Author: Hey-sayiwanna
-
 # Source: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/WeiboPure.qx.conf
 # Upstream name=Hey微博！
 # Upstream desc=v28：支持微博 16.12.0、微博轻享版 7.2.9。主要功能：去除开屏广告及各类弹窗广告，去信息流、评论区广告，封掉任务中心，精简首页和我的页面（QX 没有分流规则，点赞 / 关注领钱弹窗去不掉）。自定义：轻享版在「我 → 设置 → 极简模式」。
@@ -11,15 +10,13 @@
 
 # [mitm]
 hostname = api.weibo.cn, mapi.weibo.com, weibointl.api.weibo.cn, dp.im.weibo.cn, m.weibo.cn, *.uve.weibo.com, tqt.weibo.cn, new.vip.weibo.cn, ai.s.weibo.com, sdkmonitor.biz.weibo.com, dns.weibo.cn, spotlight.sinaimg.cn, huodong.weibo.cn, adstrategy.biz.weibo.com, kadmimage.biz.weibo.com, brandvideo.biz.weibo.com, adimg.vue.weibo.com, zymo.mps.weibo.com, alitui.weibo.com, alitui.weibo.com.cn, wax.weibo.com, wax.weibo.com.cn, tui.weibo.com, adpinpai.video.weibocdn.com, game.weibo.com, game.weibo.cn, sbeacon.sina.com.cn, api.touch-moblie.com, *.api.touch-moblie.com
-
 # 一、微博私有 HTTPDNS（明文 HTTP，不用解密就能拦）：拦掉后 App 改走系统 DNS，重写才管得到
+
 # [rewrite_local]
 ^http:\/\/(?:[0-9]+\.){3}[0-9]+(?:\/v?\d+)?\/(?:sign_)?(?:(?:d|ss)[46]?|resolve)\?appkey= url reject
-
 # 二、纯广告图片、曝光监播、第三方开屏 SDK、Spotlight 词包与游戏推广域名（和 Surge 版分流里的拒绝规则相同）
 ^https?:\/\/(?:dns\.weibo\.cn|spotlight\.sinaimg\.cn|huodong\.weibo\.cn|adstrategy\.biz\.weibo\.com|kadmimage\.biz\.weibo\.com|brandvideo\.biz\.weibo\.com|adimg\.uve\.weibo\.com|adimg\.vue\.weibo\.com|fastimage\.uve\.weibo\.com|click\.uve\.weibo\.com|datacollection\.uve\.weibo\.com|preload-click\.uve\.weibo\.com|preload-impression\.uve\.weibo\.com|zymo\.mps\.weibo\.com|alitui\.weibo\.com|alitui\.weibo\.com\.cn|wax\.weibo\.com|wax\.weibo\.com\.cn|tui\.weibo\.com|adpinpai\.video\.weibocdn\.com|game\.weibo\.com|game\.weibo\.cn|sbeacon\.sina\.com\.cn)(?::\d+)?\/ url reject
 ^https?:\/\/(?:[^\/:]+\.)?(?:api\.touch-moblie\.com)(?::\d+)?\/ url reject
-
 # 三、开屏、AI 智搜预载、超话抽屉、直播横栏、任务红包、信息流广告与轻享版开屏 / 搜索推广：本地应答（内容与 Surge 版 Map Local 完全一致，放在脚本前面优先生效）
 ^https?:\/\/sdkmonitor\.biz\.weibo\.com\/common-resource(?:\?|$) url reject-dict
 ^https?:\/\/ai\.s\.weibo\.com\/api\/chat\/pm\/preload\.json url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_weibopure/WeiboPure.v28.js
@@ -35,7 +32,6 @@ hostname = api.weibo.cn, mapi.weibo.com, weibointl.api.weibo.cn, dp.im.weibo.cn,
 ^https?:\/\/tqt\.weibo\.cn\/(?:api\/fortune\/decisionMaker|data\/collect\.php|sdk\/v\d+\/conf) url reject-dict
 ^https?:\/\/bootrealtime\.uve\.weibo\.com\/v\d+\/ad\/realtime url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_weibopure/WeiboPure.v28.js
 ^https?:\/\/sdkapp\.uve\.weibo\.com\/interface\/sdk\/(?:get-lbs-cell-info\.php|sdkconfig\.php) url reject-dict
-
 # 四、开屏预下载清理、轻享版 portal 与 VIP 图标、主版全部页面净化（和 Surge 版同一个脚本）
 ^https?:\/\/(?:bootpreload\.uve\.weibo\.com\/v\d+\/ad\/preload|sdkapp\.uve\.weibo\.com\/interface\/sdk\/sdkad\.php|wbapp\.uve\.weibo\.com\/(?:preload\/get_ad|wbapplua\/wbpullad\.lua))(?:\?|$) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_weibopure/WeiboPure.v28.js
 # v25：任务中心整个封掉：网页回空白页，任务 / 签到 / 积分接口回空 JSON；「更多功能」里删掉任务中心卡片

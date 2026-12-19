@@ -2,8 +2,6 @@
 #!category=Ver.187x
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: 看东方
 # Author: 树先生
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/bestv.snippet
@@ -11,25 +9,25 @@
 # Upstream desc = 移除广告
 # Upstream author = 树先生, baby
 # 开屏广告
-# 首页弹窗广告
-# 开屏广告（清除缓存）
-# 我的页面横幅
-# 直播源
-#^https:\/\/bp-api\.bestv\.cn\/cms\/api\/live\/studio\/id\/v4 url script-response-body https://github.com/ishowshu/qx/raw/refs/heads/main/script/bestv.js
-# nba/电视
-# HTML页面
 
 [URL Rewrite]
+# 首页弹窗广告
 ^https:\/\/bp-api\.bestv\.cn\/cms\/api\/advertise\/project\/advertise\/popup\/scene$ _ reject
+# 开屏广告（清除缓存）
 ^https:\/\/bp-api\.bestv\.cn\/cms\/api\/free\/open\/advertisingV2 _ reject
 
 [Map Local]
 ^https:\/\/bp-api\.bestv\.com\.cn\/cms\/api\/free\/open\/advertisingV2 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
+# 我的页面横幅
 ishowshu_bestv_1 = type=http-response,pattern=^https:\/\/bp-api\.bestv\.cn\/cms\/api\/advertise\/project\/userCenter,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ishowshu/bestv/bestv.js,requires-body=true
+# 直播源
+#^https:\/\/bp-api\.bestv\.cn\/cms\/api\/live\/studio\/id\/v4 url script-response-body https://github.com/ishowshu/qx/raw/refs/heads/main/script/bestv.js
+# nba/电视
 # Disabled: upstream resource unavailable
 # ishowshu_bestv_2 = type=http-response,pattern=https:\/\/bp-api\.bestv\.(?:com\.cn|cn)\/cms\/api\/(live\/studio\/id\/v8|c\/player\/common),script-path=[private archive URL omitted],requires-body=true
+# HTML页面
 # Disabled: upstream resource unavailable
 # ishowshu_bestv_3 = type=http-response,pattern=^https?:\/\/360\.com\/(?:video|nba\.m3u|dianshi\.m3u)$,script-path=[private archive URL omitted],requires-body=true
 

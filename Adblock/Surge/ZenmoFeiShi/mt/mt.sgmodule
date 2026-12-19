@@ -3,14 +3,14 @@
 # Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/meituan.png
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: 美团App 12.67.403
 # Author: 怎么肥事
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/MT.snippet
 # Upstream name = 美团App 12.67.403
 # Upstream author = TG@ZenMoFiShi
 # Upstream update = 2026.10.25
+
+[Rule]
 DOMAIN,shark-mt.meituan.com,REJECT
 DOMAIN,shark-default.meituan.com,REJECT
 DOMAIN,shark-dp.meituan.com,REJECT

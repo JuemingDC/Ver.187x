@@ -2,8 +2,6 @@
 #!category=Ver.187x
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: 埋堆堆净化[墨鱼版]
 # Author: ddgksf2013
 # Source: https://ddgksf2013.top/rewrite/MaiDuiDuiAds.conf
@@ -22,6 +20,8 @@
 // @Version           V1.0.2
 // @ScriptURL         https://ddgksf2013.top/rewrite/MaiDuiDuiAds.conf
 // ==/UserScript==
+
+[Rule]
 DOMAIN-SUFFIX,ubixioe.com,REJECT
 
 [Map Local]

@@ -2,17 +2,16 @@
 #!category=Ver.187x
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: 万年历
 # Author: ddgksf2013
 # Source: https://ddgksf2013.top/scripts/wannianli.vip.js
 # *************
 # 万年历Pro
 # https://t.me/ddgksf2021
+
+[Rule]
 DOMAIN,ad.51wnl-cq.com,REJECT
 DOMAIN,adn.51wnl-cq.com,REJECT
-# **************
 
 [Script]
 ddgksf2013_wannianli-vip_1 = type=http-response,pattern=^https?:\/\/r\.51wnl-cq\.com\/api\/Member\/IsMember,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ddgksf2013/wannianli-vip/wannianli.vip.js,requires-body=true
@@ -20,3 +19,4 @@ ddgksf2013_wannianli-vip_2 = type=http-response,pattern=https://r\.51wnl-cq\.com
 
 [MITM]
 hostname = %APPEND% r.51wnl-cq.com
+# **************

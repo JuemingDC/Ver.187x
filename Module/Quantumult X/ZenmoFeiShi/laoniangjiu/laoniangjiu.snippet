@@ -3,12 +3,12 @@
 # Author: 怎么肥事
 # Module group: 定时任务
 # Converted by: chance
-# Conversion time: 2026-12-19 17:08:35 +08:00
-
+# Conversion time: 2026-12-19 17:44:06 +08:00
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/laoniangjiu.snippet
 # Upstream name = 老娘舅中式快餐 签到与积分商城
 # Upstream author = TG@ZenMoFiShi
 # Upstream update = 2026-12-17
+# Source: https://zenmofeishi.github.io/Qx/#rule/laoniangjiu
 
 # [rewrite_local]
 ^https?:\/\/(?:webapi|qmwebapi)\.qmai\.cn\/web\/.* url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/laoniangjiu/laoniangjiu.js
@@ -17,7 +17,5 @@
 # [mitm]
 hostname = webapi.qmai.cn, qmwebapi.qmai.cn
 
-
-# Source: https://zenmofeishi.github.io/Qx/#rule/laoniangjiu
 # [task_local]
 10 0,2,4,6,8,10,12,14,16,18,20,22 * * * https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/laoniangjiu/laoniangjiu.js, tag=老娘舅中式快餐签到, enabled=true

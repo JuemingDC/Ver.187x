@@ -2,8 +2,6 @@
 #!category=Ver.187x
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name:  iRingo: 🌤 WeatherKit
 # Author: NSRingo
 # Source: https://github.com/NSRingo/WeatherKit/releases/latest/download/iRingo.WeatherKit.snippet
@@ -16,22 +14,21 @@
 # Upstream category =  iRingo
 # Upstream date = 2026-08-29 08:12:58
 # Upstream version = 3.3.2
-#[filter_local]
+
+[Rule]
 DOMAIN,weather-analytics-events.apple.com,REJECT
 DOMAIN-SUFFIX,tthr.apple.com,REJECT
 DOMAIN,tether.edge.apple,REJECT
-#[rewrite_local]
-# 🌤 WeatherKit.api.v1.availability.response
-# 🌤 WeatherKit.api.v1.airQualityScale.request
-# 🌤 WeatherKit.api.v1.weatherAlerts.response
-# 🌤 WeatherKit.api.v2.weather.response
-#[mitm]
 
 [Script]
+# 🌤 WeatherKit.api.v1.availability.response
 ddgksf2013_iringo-weatherkit_1 = type=http-response,pattern=^https?:\/\/weatherkit\.apple\.com\/api\/v1\/availability\/,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ddgksf2013/iringo-weatherkit/response.bundle.js,requires-body=true
+# 🌤 WeatherKit.api.v1.airQualityScale.request
 ddgksf2013_iringo-weatherkit_2 = type=http-request,pattern=^https?:\/\/weatherkit\.apple\.com\/api\/v1\/airQualityScale\/,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ddgksf2013/iringo-weatherkit/request.bundle.js,requires-body=false
+# 🌤 WeatherKit.api.v1.weatherAlerts.response
 ddgksf2013_iringo-weatherkit_3 = type=http-request,pattern=^https?:\/\/weatherkit\.apple\.com\/api\/v1\/weatherAlerts\?[^#]*&ids=[^&#]*-[0-9]{9}(?:&|$),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ddgksf2013/iringo-weatherkit/request.bundle.js,requires-body=false
 ddgksf2013_iringo-weatherkit_4 = type=http-request,pattern="^https?:\/\/weatherkit\.apple\.com\/api\/v1\/weatherAlerts\?[^#]*&ids=-?[0-9]+(?:\.[0-9]+)?,-?[0-9]+(?:\.[0-9]+)?(?:&|$)",script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ddgksf2013/iringo-weatherkit/request.bundle.js,requires-body=false
+# 🌤 WeatherKit.api.v2.weather.response
 ddgksf2013_iringo-weatherkit_5 = type=http-response,pattern=^https?:\/\/weatherkit\.apple\.com\/api\/v2\/weather\/,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ddgksf2013/iringo-weatherkit/response.bundle.js,requires-body=true
 
 [MITM]

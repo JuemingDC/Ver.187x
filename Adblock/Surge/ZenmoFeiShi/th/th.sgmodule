@@ -3,8 +3,6 @@
 # Icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Tuhu.png
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: 途虎养车净化
 # Author: 怎么肥事
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/TH.snippet
@@ -12,8 +10,6 @@
 # Upstream author = 怎么肥事
 # Upstream update = 2026-4-14
 // 营销弹窗 & 横幅 & 超级会员 & 推荐 & 搜索热词
-// 门店Tab - 移除横幅 + 过滤推广模块
-// 个人中心模块 - 移除多余入口
 
 [Map Local]
 ^https:\/\/mkt-gateway\.tuhu\.cn\/mkt-scene-marketing-service\/api\/scene\/queryScheme data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -23,7 +19,9 @@
 ^https:\/\/mkt-gateway\.tuhu\.cn\/mlp-product-search-api\/search\/helper\/defaultAndHotWord data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Body Rewrite]
+// 门店Tab - 移除横幅 + 过滤推广模块
 http-response-jq ^https:\/\/cl-gateway\.tuhu\.cn\/cl-shop-api\/shopTab\/getModuleForC 'del(.data.bannersList) | .data.cmsList |= map(select(.bottomMargin != 12))'
+// 个人中心模块 - 移除多余入口
 http-response-jq ^https:\/\/cl-gateway\.tuhu\.cn\/cl-common-api\/api\/personalCenter\/getCmsModuleList '.data.cmsList |= map(select(.moduleTypeId != 90 and .moduleTypeId != 17 and .moduleTypeId != 13 and .moduleTypeId != 35 and .moduleTypeId != 10 and .moduleTypeId != 7 and .mainTitle != "保养超值卡" and .mainTitle != "特价团购" and .mainTitle != "合作加盟" and .mainTitle != "抖音团购券兑换" and .mainTitle != "集团客户" and .mainTitle != "美团兑换" and .mainTitle != "评价途虎"))'
 
 [MITM]

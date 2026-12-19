@@ -8,6 +8,7 @@
 # Upstream homepage=https://github.com/xingjiu29/Taobao
 # Upstream icon=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/IMG_1502.png
 # Upstream category=去广告
+# Source: https://raw.githubusercontent.com/xingjiu29/Taobao/main/Taobao.sgmodule
 
 [Rule]
 AND,((DOMAIN,guide-acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
@@ -70,5 +71,3 @@ Taobao Global Mine = type=http-response, pattern=^https?:\/\/(?:acs|guide-acs|tr
 
 [MITM]
 hostname = %APPEND% acs.m.taobao.com, guide-acs.m.taobao.com, trade-acs.m.taobao.com, waimai-guide.ele.me, poplayer.template.alibaba.com
-
-# Source: https://raw.githubusercontent.com/xingjiu29/Taobao/main/Taobao.sgmodule

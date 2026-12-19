@@ -6,12 +6,10 @@
 # Platform: iOS
 # Updated: 2026-12-18
 # Tags: 去广告
-
 # Source: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideoAdBlock.plugin
 
 # [filter_local]
 # 1. 阻断需解密接口的 QUIC，防止 HTTP/3 绕过 MitM（统一用 REJECT-NO-DROP 防高频降级干等）
-
 # 2. 腾讯 HTTPDNS、私有旁路调度与广点通开屏素材秒断
 ip-cidr, 119.29.29.98/32, reject
 host, iacc.stgw.qq.com, reject
@@ -37,4 +35,3 @@ host, qzs.gdtimg.com, reject
 
 # [mitm]
 hostname = i.video.qq.com, iacc.qq.com, config.ab.qq.com, rdelivery.qq.com, *.l.qq.com, -fairplay.l.qq.com
-

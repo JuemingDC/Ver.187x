@@ -2,8 +2,6 @@
 #!category=Ver.187x
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: 三联中读
 # Author: ddgksf2013
 # Source: https://ddgksf2013.top/scripts/sanlianzhongdu.vip.js
@@ -17,7 +15,6 @@
 # > Feedback          📮 ddgksf2013@163.com 📮
 # > UpdateTime        2025-10-02
 # > ScriptURL         https://ddgksf2013.top/scripts/sanlianzhongdu.vip.js
-# *********************************
 
 [URL Rewrite]
 ^https?:\/\/apis\.lifeweek\.com\.cn\/api\/cueWord\/recommend _ reject
@@ -28,3 +25,4 @@ ddgksf2013_sanlianzhongdu-vip_2 = type=http-request,pattern=^https?:\/\/apis\.li
 
 [MITM]
 hostname = %APPEND% apis.lifeweek.com.cn
+# *********************************

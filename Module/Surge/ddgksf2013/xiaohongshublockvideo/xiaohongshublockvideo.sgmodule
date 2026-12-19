@@ -2,8 +2,6 @@
 #!category=Ver.187x
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: 小红书屏蔽首页及本地视频[墨鱼版]
 # Author: ddgksf2013
 # Source: https://ddgksf2013.top/rewrite/XiaoHongShuBlockVideo.conf

@@ -2,8 +2,6 @@
 #!category=Ver.187x
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: 哔哩哔哩繁体CC字幕转中文简体[墨鱼版]
 # Author: ddgksf2013
 # Source: https://raw.githubusercontent.com/ddgksf2013/Rewrite/refs/heads/master/Function/Bilibili_CC.conf
@@ -20,9 +18,9 @@
 // @Version           V1.0.12
 // @ScriptURL         https://raw.githubusercontent.com/ddgksf2013/Rewrite/refs/heads/master/Function/Bilibili_CC.conf
 // ==/UserScript==
-# > 哔哩哔哩繁体CC字幕转中文简体（2023-04-11）@ddgksf2013
 
 [Script]
+# > 哔哩哔哩繁体CC字幕转中文简体（2023-04-11）@ddgksf2013
 ddgksf2013_bilibili-cc_1 = type=http-response,pattern=^https?:\/\/.*\.hdslb\.com\/bfs\/subtitle\/.+\.json,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ddgksf2013/bilibili-cc/bilibili_cc.js,requires-body=true
 
 [MITM]

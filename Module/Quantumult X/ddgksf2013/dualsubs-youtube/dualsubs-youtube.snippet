@@ -1,7 +1,6 @@
 # Name: 🍿️ DualSubs: ▶️ YouTube
 # Category: Ver.187x
 # Author: DualSubs
-
 # Source: https://github.com/DualSubs/YouTube/releases/latest/download/DualSubs.YouTube.snippet
 # Upstream name = 🍿️ DualSubs: ▶️ YouTube
 # Upstream desc = YouTube 增强及双语字幕(歌词)
@@ -16,7 +15,6 @@
 #[rewrite_local]
 ^https:\/\/dualsubs\.github\.io\/api\/(?:get|set|delete)(?:\?.*)?$ url script-analyze-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ddgksf2013/dualsubs-youtube/api.js
 ^https?:\/\/([\w-]+)\.googlevideo\.com\/initplayback(\?.*oad=.+)$ url reject-dict
-
 #[Script]
 # YouTube
 # 🍿️ DualSubs.YouTube.Player.request.json
@@ -35,7 +33,6 @@
 ^https?:\/\/(www|m)\.youtube\.com\/api\/timedtext\?(.*)subtype=(Official|External) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ddgksf2013/dualsubs-youtube/Composite.Subtitles.response.bundle.js
 # 🍿️ DualSubs.YouTube.Translate.TimedText.response
 ^https?:\/\/(www|m)\.youtube\.com\/api\/timedtext\?(.*)subtype=Translate url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ddgksf2013/dualsubs-youtube/Translate.response.bundle.js
-
 # YouTube Music
 # 🍿️ DualSubs.YouTubeMusic.Browse.request.json
 ^https?:\/\/music\.youtube\.com\/youtubei\/v1\/browse(\?.+)?$ url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ddgksf2013/dualsubs-youtube/request.bundle.js

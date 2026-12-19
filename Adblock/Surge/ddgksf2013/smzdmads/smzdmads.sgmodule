@@ -2,8 +2,6 @@
 #!category=Ver.187x
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: 什么值得买净化[墨鱼版]
 # Author: ddgksf2013
 # Source: https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/SmzdmAds.conf
@@ -21,34 +19,34 @@
 // @Version           V1.0.3
 // @ScriptURL         https://raw.githubusercontent.com/ddgksf2013/Rewrite/refs/heads/master/AdBlock/SmzdmAds.conf
 // ==/UserScript==
-# > 搜索框填词@ddgksf2013
-# > 好价详情页去广告@blackmatrix7
-# > 好价详情页红包小助手@blackmatrix7
-# > Wiki@blackmatrix7
-# > 开屏去广告@blackmatrix7@ddgksf2013
-# > 首页去广告@blackmatrix7@ddgksf2013
-# > 好价去广告@blackmatrix7
-# > 好价详情页去广告@blackmatrix7
-# > 百科去广告@blackmatrix7
-# > 搜索结果去广告@blackmatrix7
-# > 搜索标签去广告@blackmatrix7
-# > 值会员权益中心banner广告@blackmatrix7
 
 [Map Local]
+# > 好价详情页去广告@blackmatrix7
 ^https?:\/\/haojia\.m\.smzdm\.com\/detail_modul\/other_modul data-type=text data="" status-code=200
+# > 好价详情页红包小助手@blackmatrix7
 ^https?:\/\/haojia\.m\.smzdm\.com\/detail_modul\/user_related_modul data-type=text data="" status-code=200
+# > Wiki@blackmatrix7
 ^https?:\/\/haojia\.m\.smzdm\.com\/detail_modul\/wiki_related_modul data-type=text data="" status-code=200
 
 [Script]
+# > 搜索框填词@ddgksf2013
 ddgksf2013_smzdmads_1 = type=http-response,pattern=^https?:\/\/s-api\.smzdm\.com\/sou\/search_default_keyword,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/smzdmads/smzdm_json.js,requires-body=true
+# > 开屏去广告@blackmatrix7@ddgksf2013
 ddgksf2013_smzdmads_2 = type=http-response,pattern=^https?:\/\/app-api\.smzdm\.com\/util\/loading,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/smzdmads/smzdm_json.js,requires-body=true
 ddgksf2013_smzdmads_3 = type=http-response,pattern=^https?:\/\/.*zdmimg\.com\/cpm\/api\/v\d\/advert_distribution\/get_all_advertise,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/smzdmads/smzdm_json.js,requires-body=true
+# > 首页去广告@blackmatrix7@ddgksf2013
 ddgksf2013_smzdmads_4 = type=http-response,pattern=^https?:\/\/homepage-api\.smzdm\.com\/v3\/home,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/smzdmads/smzdm_json.js,requires-body=true
+# > 好价去广告@blackmatrix7
 ddgksf2013_smzdmads_5 = type=http-response,pattern=^https?:\/\/haojia-api\.smzdm\.com\/home\/list,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/smzdmads/smzdm_json.js,requires-body=true
+# > 好价详情页去广告@blackmatrix7
 ddgksf2013_smzdmads_6 = type=http-response,pattern=^https?:\/\/haojia\.m\.smzdm\.com\/detail_modul\/article_releated_modul,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/smzdmads/smzdm_json.js,requires-body=true
+# > 百科去广告@blackmatrix7
 ddgksf2013_smzdmads_7 = type=http-response,pattern=^https?:\/\/baike-api\.smzdm\.com\/home_v3\/list,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/smzdmads/smzdm_json.js,requires-body=true
+# > 搜索结果去广告@blackmatrix7
 ddgksf2013_smzdmads_8 = type=http-response,pattern=^https?:\/\/s-api\.smzdm\.com\/sou\/list_v10,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/smzdmads/smzdm_json.js,requires-body=true
+# > 搜索标签去广告@blackmatrix7
 ddgksf2013_smzdmads_9 = type=http-response,pattern=^https?:\/\/s-api\.smzdm\.com\/sou\/filter\/tags\/hot_tags,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/smzdmads/smzdm_json.js,requires-body=true
+# > 值会员权益中心banner广告@blackmatrix7
 ddgksf2013_smzdmads_10 = type=http-response,pattern=^https?:\/\/zhiyou\.m\.smzdm\.com\/user\/vip\/ajax_get_banner,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/smzdmads/smzdm_json.js,requires-body=true
 
 [MITM]

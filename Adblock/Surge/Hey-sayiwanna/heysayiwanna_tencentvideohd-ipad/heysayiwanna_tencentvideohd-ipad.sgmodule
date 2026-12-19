@@ -4,6 +4,8 @@
 #!requirement=CORE_VERSION>=20
 #!arguments=drop_more:1,engine:jsc
 #!arguments-desc=drop_more: 是否隐藏个人中心底部“更多功能”区域（1=隐藏，0=保留）\nengine: 脚本引擎（jsc=默认，最快，每个请求少排队约 0.2–0.4 秒；webview=稳妥。如果 Surge 提示脚本内存过多或去广告失效，改成 webview 即可，不用重新推送）
+# Upstream auto-quic-block = true
+# Source: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideoHD-iPad.sgmodule
 
 [Rule]
 # 腾讯 HTTPDNS（119.29.29.98）：被拦截器频繁拒绝后会被 Surge 升级成“静默丢包”，App 要干等超时才回退系统 DNS；这里固定为立即拒绝，App 马上回退，不卡启动
@@ -62,6 +64,3 @@ TxVideoHD-Binary-Resp = type=http-response,pattern=^https?:\/\/(?:i\.video\.qq\.
 [MITM]
 hostname = %INSERT% -fairplay.l.qq.com, i.video.qq.com, iacc.qq.com, bypass.video.qq.com, *.l.qq.com
 h2 = true
-# Upstream auto-quic-block = true
-
-# Source: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideoHD-iPad.sgmodule

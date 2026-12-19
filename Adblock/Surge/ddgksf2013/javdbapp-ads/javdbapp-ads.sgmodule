@@ -2,23 +2,21 @@
 #!category=Ver.187x
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: JavDB应用
 # Author: ddgksf2013
 # Source: https://ddgksf2013.top/scripts/javdbapp.ads.js
 # *******
 # JAVDB IOS APP 去广告
 # 2026.01.01V1.0.6
-# > JavDB_开屏广告
-# > JavDB_Tab广告
-# > JavDB_播放页
-# ********
 
 [Script]
+# > JavDB_开屏广告
 ddgksf2013_javdbapp-ads_1 = type=http-response,pattern="^https?:\/\/[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+){1,3}(:\d+)?\/api\/v\d\/startup",script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/javdbapp-ads/javdbapp.ads.js,requires-body=true
+# > JavDB_Tab广告
 ddgksf2013_javdbapp-ads_2 = type=http-response,pattern="^https?:\/\/[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+){1,3}(:\d+)?\/api\/v\d\/ads",script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/javdbapp-ads/javdbapp.ads.js,requires-body=true
+# > JavDB_播放页
 ddgksf2013_javdbapp-ads_3 = type=http-response,pattern="^https?:\/\/[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+){1,3}(:\d+)?\/api\/v4\/movies",script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/javdbapp-ads/javdbapp.ads.js,requires-body=true
 
 [MITM]
 hostname = %APPEND% api.pxxgg.xyz, api.ujvnmkx.cn, jdforrepam.com, api.yijingluowangluo.xyz, api.wwwuh5.cn, api.ffaoa.com, apidd.*.com
+# ********

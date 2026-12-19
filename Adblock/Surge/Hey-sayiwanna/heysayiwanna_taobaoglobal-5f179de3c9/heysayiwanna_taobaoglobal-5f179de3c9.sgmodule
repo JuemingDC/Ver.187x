@@ -6,6 +6,7 @@
 # Upstream category=Surge去广告
 # Upstream date=2026-12-17
 # Upstream version=12
+# Source: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoGlobal/TaobaoGlobal.sgmodule
 
 [Rule]
 # 逼淘宝首页接口走 HTTPS（QUIC、私有协议的连接脚本碰不到）
@@ -41,5 +42,3 @@ TaobaoGlobal-Home = type=http-response,pattern=^https?:\/\/(?:guide-|trade-)?acs
 
 [MITM]
 hostname = %APPEND% guide-acs.m.taobao.com, acs.m.taobao.com, trade-acs.m.taobao.com, waimai-guide.ele.me
-
-# Source: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoGlobal/TaobaoGlobal.sgmodule

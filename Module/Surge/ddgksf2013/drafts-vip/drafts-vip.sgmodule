@@ -3,18 +3,16 @@
 # Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/Drafts.png
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: drafts
 # Author: ddgksf2013
 # Source: https://ddgksf2013.top/scripts/drafts.vip.js
 # *************
 # Drafts Pro
 # https://t.me/ddgksf2013
-# **************
 
 [Script]
 ddgksf2013_drafts-vip_1 = type=http-response,pattern=^https?:\/\/backend\.getdrafts\.com\/api\/v\d\/verification,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ddgksf2013/drafts-vip/drafts.vip.js,requires-body=true
 
 [MITM]
 hostname = %APPEND% backend.getdrafts.com
+# **************

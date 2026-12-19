@@ -2,8 +2,6 @@
 #!category=Ver.187x
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: 雷速体育
 # Author: 树先生
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/leisu.snippet
@@ -11,6 +9,8 @@
 # Upstream desc = 移除开屏和评论区广告
 # Upstream author = 树先生
 # Upstream date = 2026-09-09
+
+[Rule]
 DOMAIN,api-ad.chuangyuejoy.com,REJECT
 DOMAIN,dsp-tos.mongac.com,REJECT
 DOMAIN,et.tanx.com,REJECT

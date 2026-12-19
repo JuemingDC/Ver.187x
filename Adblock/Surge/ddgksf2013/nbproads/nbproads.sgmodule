@@ -2,8 +2,6 @@
 #!category=Ver.187x
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: NBPro净化[墨鱼版]
 # Author: ddgksf2013
 # Source: https://ddgksf2013.top/rewrite/NBProAds.conf
@@ -22,6 +20,8 @@
 // @Version           V1.0.3
 // @ScriptURL         https://ddgksf2013.top/rewrite/NBProAds.conf
 // ==/UserScript==
+
+[Rule]
 # > AnyThink / fusion mediation
 DOMAIN,capsinfo.anythink.com,REJECT
 DOMAIN,showtime.anythink.com,REJECT

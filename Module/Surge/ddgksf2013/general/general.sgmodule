@@ -2,14 +2,12 @@
 #!category=Ver.187x
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: Google重定向
 # Author: DivineEngine
 # Source: https://raw.githubusercontent.com/ddgksf2013/Rewrite/refs/heads/master/Html/General.conf
-# Redirect Google Search Service
 
 [URL Rewrite]
+# Redirect Google Search Service
 ^https?:\/\/(www.)?(g|google)\.cn https://www.google.com 302
 
 [MITM]

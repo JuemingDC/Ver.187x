@@ -3,8 +3,6 @@
 # Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/spotify.png
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: Spotify
 # Author: app2smile
 # Source: https://raw.githubusercontent.com/app2smile/rules/master/module/spotify.conf
