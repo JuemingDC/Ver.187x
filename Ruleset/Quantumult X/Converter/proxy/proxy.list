@@ -1,11 +1,11 @@
 # Name: proxy
-# Updated: 2026-12-19 04:05:06 UTC
+# Updated: 2026-12-19 08:39:42 UTC
 # Converted by: chance
 # Source Authors: MetaCubeX
 # Category: Ver.187x
 # Sources: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/gfw.json
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 3794
+# Rules: 3792
 # Managed by: Ver.187x Rule Aggregator
 
 host-suffix,library.usc.cuhk.edu.hk,ssid
@@ -3027,8 +3027,6 @@ host-suffix,suissl.com,ssid
 host-suffix,sumrando.com,ssid
 host-suffix,sundayguardianlive.com,ssid
 host-suffix,sunmedia.ca,ssid
-host-suffix,suno.ai,ssid
-host-suffix,suno.com,ssid
 host-suffix,sunporno.com,ssid
 host-suffix,supchina.com,ssid
 host-suffix,superpages.com,ssid

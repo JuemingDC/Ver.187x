@@ -3,7 +3,7 @@
 # Description: Walalala 自用去广告大合集。
 # Author: RuCu6[https://github.com/RuCu6]
 # Icon: https://rucu6.pages.dev/Icons/app/walalala.png
-# Updated: 2026-12-18 17:17
+# Updated: 2026-12-19 15:57
 
 # Source: https://rucu6.pages.dev/Plugins/myblockads.lpx
 
@@ -351,31 +351,31 @@ host, switch.cup.com.cn, reject
 (?i)^https:\/\/member\.alipan\.com\/v2\/activity\/sign_in_luckyBottle url reject-dict
 
 # 阿里巴巴 //acs.m.taobao.com, heic.alicdn.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com
-(?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.fliggy\.crm\.screen\.(?:allresource|predict) url reject-dict
+(?i)^https:\/\/(?:gw|heic)\.alicdn\.com\/imgextra\/i\d\/\d*\/?[\w!]+-\d-(?:octopus|tps)-(?:1080|1125)-\d{4}\.(?:jpg|png)_(?:1\d{3}|9\d{2})x(?:\d|1\d{3}|9\d{2})q[59]0 url reject-dict
 (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alibaba\.advertisementservice\.getadv url reject-dict
 (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alimama\.etao\.config\.query\/.+?etao_advertise url reject-dict
 (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alimusic\.common\.mobileservice\.startinit url reject-dict
 (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.etao\.noah\.query\/.+tao_splash url reject-dict
 (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopadvertiseapi\.queryadvertise url reject-dict
+(?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.fliggy\.crm\.screen\.(?:allresource|predict) url reject-dict
 (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.o2o\.ad\.gateway\.get url reject-dict
 (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.trip\.activity\.querytmsresources url reject-dict
 (?i)^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.cainiao\.adx\.flyad\.getad url reject-dict
 (?i)^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.relationrecommend\.pailitaorecommend\.recommend url reject-dict
 (?i)^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(?:volvo\.secondfloor\.getconfig|shot\.resources\.load|wireless\.home\.(newface|splash)\.awesome\.get) url reject-dict
-(?i)^https:\/\/(?:gw|heic)\.alicdn\.com\/imgextra\/i\d\/\d*\/?[\w!]+-\d-(?:octopus|tps)-(?:1080|1125)-\d{4}\.(?:jpg|png)_(?:1\d{3}|9\d{2})x(?:\d|1\d{3}|9\d{2})q[59]0 url reject-dict
 
 {# 百度云 //pan.baidu.com #} (?i)^https:\/\/pan\.baidu\.com\/(?:act\/|aipic\/|aisearch\/|api\/getsyscfg\?|buy\/adx?\/|rest\/) url reject-dict
 
 # 昌原云充 五代十路 //www.washpayer.com
-(?i)^http:\/\/ad\.5tao5ai\.com\/common\/getReceipt\? url jsonjq-response-body 'del(.payload.adInfo)'
 (?i)^https:\/\/www\.washpayer\.com\/(?:ad\/getBannerAd|ad\/user-adword|user\/getBannerList) url reject-dict
+(?i)^http:\/\/ad\.5tao5ai\.com\/common\/getReceipt\? url jsonjq-response-body 'del(.payload.adInfo)'
 (?i)^https:\/\/www\.washpayer\.com\/common\/getReceipt url jsonjq-response-body 'del(.payload.adInfo)'
 
 {# 东风日产 //oneapph5.dongfeng-nissan.com.cn #} (?i)^https:\/\/oneapph5\.dongfeng-nissan\.com\.cn\/mb-gw\/(?:dndc-gateway\/nissan\/platform\/api\/advertisement\/app\/ad-content|ly-mp-iov-forwarding-service\/iov\/login\/advertapp\/listByCarSeries) url reject-dict
 
 # 豆瓣 //api.douban.com, img3.doubanio.com, qnmob3.doubanio.com
-(?i)^https:\/\/api\.douban\.com\/v2\/app_ads\/splash\w+ url reject-dict
 (?i)^https:\/\/(?:img|qnmob)3\.doubanio\.com\/view\/dale-online\/dale_ad\/public\/\w+ url reject-dict
+(?i)^https:\/\/api\.douban\.com\/v2\/app_ads\/splash\w+ url reject-dict
 
 # 工商银行 //image.mybank.icbc.com.cn
 
@@ -390,12 +390,12 @@ host, switch.cup.com.cn, reject
 {# 酷安 //api.coolapk.com #} (?i)^https:\/\/api\.coolapk\.com\/v6\/search\?.*type=hotSearch url reject-dict
 
 # 猫眼 //p0.pipi.cn
-(?i)^https:\/\/p0\.pipi\.cn\/(?:adAdmin|mediaplus\/maoyantong_ads_fe)\/\w+\.jpe?g\?imageMogr2\/quality\/ url reject-dict
 (?i)^https:\/\/p0\.pipi\.cn\/(?:adAdmin|mediaplus\/maoyantong_ads_fe)\/\w+\.(?:jpe?g|png)\?imageMogr2\/thumbnail\/(?:860x0|880x0|!165x165|!1049x1169) url reject-dict
+(?i)^https:\/\/p0\.pipi\.cn\/(?:adAdmin|mediaplus\/maoyantong_ads_fe)\/\w+\.jpe?g\?imageMogr2\/quality\/ url reject-dict
 
 # 墨迹天气 //mme.api.moji.com, sns.api.moji.com
-(?i)^https:\/\/mme\.api\.moji\.com\/json\/entrance\/list$ url jsonjq-response-body 'del(.entrance_region_res_list[] | select(.region_name == "皇冠区域" or .region_name == "banner区")) | .entrance_region_res_list[].entrance_res_list |= if . then map(select(.entrance_name | . != "墨迹钱包" and . != "墨圈")) else . end'
 (?i)^https:\/\/sns\.api\.moji\.com\/(?:forum|user\/dynamic_v[89]\/json)\/ url reject-dict
+(?i)^https:\/\/mme\.api\.moji\.com\/json\/entrance\/list$ url jsonjq-response-body 'del(.entrance_region_res_list[] | select(.region_name == "皇冠区域" or .region_name == "banner区")) | .entrance_region_res_list[].entrance_res_list |= if . then map(select(.entrance_name | . != "墨迹钱包" and . != "墨圈")) else . end'
 
 {# 每日万年历 #} (?i)^http:\/\/app-cdn\.2q10\.com\/app\/ical\/honored\? url reject-dict
 
@@ -424,15 +424,19 @@ host, switch.cup.com.cn, reject
 {# 小米音箱 //marketing-aibox.v.mitvos.com #} (?i)^https:\/\/marketing-aibox\.v\.mitvos\.com\/(?:advertise|payGuide\/halfScreenMulti)\/ url reject-dict
 
 # 小米商城 //api.m.mi.com, shop-api.retail.mi.com, xiaomishop.retail.mi.com
-(?i)^https:\/\/api\.m\.mi\.com\/v1\/order\/expressView url jsonjq-response-body 'del(.data.bottom.ad_info)'
 (?i)^https:\/\/api\.m\.mi\.com\/(?:v1\/(?:app\/popup_info|home\/page_feed|home\/recommendBlank|misearch\/search_input|product\/recommendv2)|v2\/search\/search_default) url reject-dict
-(?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/act\/mishopSearch\/mainSearch url jsonjq-response-body 'setpath(["data","recProductList"]; [])'
-(?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/mf\/home\/v1\/index url jsonjq-response-body 'reduce [["data","floors",0,"data","left_icon_config"],["data","floors",0,"data","right_icon_config"]][] as $p (.; delpaths([$p]))'
-(?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/mf\/usercenter\/personalHome url jsonjq-response-body 'del(.data.carouselAD)'
 (?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/mf\/(?:cart|home|personal)\/recommend url reject-dict
-(?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/(?:act\/mishopSearch\/searchInput|mf\/home\/v1\/feed) url reject-dict
+(?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/mf\/home\/v1\/feed url reject-dict
 (?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/navi\/(?:rec\/merge\/|skywheel\/(?:homePage\/bottomFloatLayer|mishop\/splash|shop\/resourceAms|ucenter\/pendant|ucenter\/popup)) url reject-dict
 (?i)^https:\/\/xiaomishop\.retail\.mi\.com\/mtop\/xiaomishop\/product\/compose url reject-dict
+(?i)^https:\/\/api\.m\.mi\.com\/v1\/order\/expressView url jsonjq-response-body 'del(.data.bottom.ad_info)'
+(?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/act\/mishopSearch\/(?:discovery|getBeforePageBanners) url jsonjq-response-body '.data = []'
+(?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/act\/mishopSearch\/getHotSearchRank url jsonjq-response-body '.data.tabs = []'
+(?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/act\/mishopSearch\/getSearchBeforePageConfig url jsonjq-response-body '.data = {aiSearchNewStyle: false, aiSearchTabEnable: false}'
+(?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/act\/mishopSearch\/mainSearch url jsonjq-response-body '.data.recProductList = []'
+(?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/act\/mishopSearch\/searchInput url jsonjq-response-body '.data = [{jumpType: 5, width: 0, cornerMarker: "", params: {shadingWordId: "0"}, searchTitle: "", jumpUrl: "", height: 0}]'
+(?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/mf\/home\/v1\/index url jsonjq-response-body 'reduce [["data","floors",0,"data","left_icon_config"],["data","floors",0,"data","right_icon_config"]][] as $p (.; delpaths([$p]))'
+(?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/mf\/usercenter\/personalHome url jsonjq-response-body 'del(.data.carouselAD)'
 (?i)^https:\/\/xiaomishop\.retail\.mi\.com\/mtop\/xiaomishop\/product\/info url jsonjq-response-body 'del(.data.carouselAdInfo, .data.product.floatWindow)'
 
 # 星星充电 //gateway.sccncdn.com, gateway.starcharge.com

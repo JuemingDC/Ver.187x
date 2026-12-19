@@ -648,7 +648,7 @@ const __rtApplyApis=(0,function (config, host, run) {
     const nativeStore = host.store;
     const storageKey = key => {
         if (key === undefined) {
-            const name = "UnblockURLinWeChat.js";
+            const name = "UnblockURLinWeChat-\u89E3\u9664\u5FAE\u4FE1\u94FE\u63A5\u9650\u5236";
             if (!name)
                 return fail('source storage default key needs source script name');
             return name;

@@ -1,0 +1,22 @@
+# Name: 🐻 哔哩哔哩漫画 [签到]
+# Category: Ver.187x
+# Module group: 定时签到
+# Converted by: chance
+# Author: NobyDa
+
+# Source: https://raw.githubusercontent.com/NobyDa/Script/master/QuantumultX/Snippet/BiliComicCookie.snippet
+# 该 QuantumultX 远程重写配置片段用于获取"哔哩哔哩漫画签到"账号Cookie
+# 配置脚本后打开哔哩哔哩漫画(AppStore中国区)，点击"我的"可完成获取
+# https://raw.githubusercontent.com/NobyDa/Script/master/QuantumultX/Snippet/BiliComicCookie.snippet
+
+
+# [rewrite_local]
+^https:\/\/app\.bilibili\.com\/x\/v2\/account\/myinfo url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/NobyDa/bilicomicsdailybonus/Manga.js
+
+# [mitm]
+hostname = app.bilibili.com
+
+# Source: https://raw.githubusercontent.com/NobyDa/Script/master/NobyDa_BoxJs.json
+# [task_local]
+10 8 * * * https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/NobyDa/bilicomicsdailybonus/Manga.js, tag=哔哩漫画签到, img-url=https://raw.githubusercontent.com/NobyDa/mini/master/Color/manga.png
+# Conversion time: 2026-12-19 16:40:38 +08:00

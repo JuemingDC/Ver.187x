@@ -1,11 +1,11 @@
 # Name: cn
-# Updated: 2026-12-19 04:05:06 UTC
+# Updated: 2026-12-19 08:39:42 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, DH-Teams, Loyalsoldier, MetaCubeX, Sukka, V2Fly, gaoyifan
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaIP.list ; https://raw.githubusercontent.com/DH-Teams/DH-Geo_AS_IP_CN/main/Geo_AS_IP_CN_All_Surge.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/direct.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/cn.json ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china6.txt ; https://ruleset.skk.moe/List/non_ip/domestic.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 121793
+# Rules: 121796
 # Managed by: Ver.187x Rule Aggregator
 
 host,c.android.clients.google.com,direct
@@ -34452,6 +34452,7 @@ host-suffix,flaredup.com,direct
 host-suffix,flash8.net,direct
 host-suffix,flash8f.com,direct
 host-suffix,flashcat.cloud,direct
+host-suffix,flashduty.com,direct
 host-suffix,flashgame163.com,direct
 host-suffix,flashgene.com,direct
 host-suffix,flashkrypton.com,direct
@@ -110660,6 +110661,7 @@ ip-cidr,101.96.16.0/20,direct
 ip-cidr,101.96.8.0/22,direct
 ip-cidr,101.99.96.0/19,direct
 ip-cidr,102.141.200.0/24,direct
+ip-cidr,102.220.89.0/24,direct
 ip-cidr,102.220.90.0/24,direct
 ip-cidr,102.38.229.0/24,direct
 ip-cidr,103.1.168.0/22,direct
@@ -121758,6 +121760,7 @@ ip6-cidr,2a12:49c4:f400::/39,direct
 ip6-cidr,2a12:49c4:f600::/40,direct
 ip6-cidr,2a12:6f40:800::/37,direct
 ip6-cidr,2a12:cb41:1200::/44,direct
+ip6-cidr,2a12:cb41:1300::/44,direct
 ip6-cidr,2a12:cb41:13f0::/44,direct
 ip6-cidr,2a12:dd47:db2c::/48,direct
 ip6-cidr,2a13:1800::/29,direct

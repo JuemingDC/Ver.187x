@@ -3,7 +3,7 @@
 # Description: 集美们都在这里当女菩萨。
 # Author: RuCu6[https://github.com/RuCu6], fmz200[https://github.com/fmz200]
 # Icon: https://rucu6.pages.dev/Icons/app/xiaohongshu.png
-# Updated: 2026-09-14 11:00
+# Updated: 2026-12-19 15:43
 
 # Source: https://rucu6.pages.dev/Plugins/xiaohongshu.lpx
 
@@ -25,10 +25,10 @@ host, t-ads.xiaohongshu.com, reject
 (?i)^https:\/\/www\.xiaohongshu\.com\/api\/sns\/(?:v1\/ads\/resource|v2\/hey\/\w+\/hey_gallery) url reject-dict
 
 # 搜索页
-(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/banner_list$ url jsonjq-response-body 'setpath(["data"]; {})'
-(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/hot_list$ url jsonjq-response-body 'setpath(["data","items"]; [])'
-(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/search\/hint url jsonjq-response-body 'setpath(["data","hint_words"]; [])'
-(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/search\/trending\? url jsonjq-response-body 'setpath(["data","queries"]; []) | setpath(["data","hint_word"]; {})'
+(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/banner_list$ url jsonjq-response-body '.data = {}'
+(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/hot_list$ url jsonjq-response-body '.data.items = []'
+(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/search\/hint url jsonjq-response-body '.data.hint_words = []'
+(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/search\/trending\? url jsonjq-response-body '.data.queries = [] | .data.hint_word = {}'
 # 移除图片和实况照片水印
 (?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/note\/(?:imagefeed|live_photo\/save) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/XiaoHongShu/xiaohongshu.js
 # 移除整体配置 ui

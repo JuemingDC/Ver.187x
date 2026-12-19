@@ -1,11 +1,11 @@
 # Name: ai
-# Updated: 2026-12-18 05:26:36 UTC
+# Updated: 2026-12-19 08:39:42 UTC
 # Converted by: chance
 # Source Authors: ACL4SSR, Centralmatrix3, QuixoticHeart, Sukka, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Claude.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Gemini.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/GlobalMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/OpenAI.list ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/apple-proxy.list ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/microsoft.list ; https://ruleset.skk.moe/List/ip/ai.conf ; https://ruleset.skk.moe/List/non_ip/ai.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 1108
+# Rules: 1116
 # Managed by: Ver.187x Rule Aggregator
 
 host,anthropic.com.cdn.cloudflare.net,ssid
@@ -113,6 +113,7 @@ host-suffix,anythingllm.com,ssid
 host-suffix,arena.ai,ssid
 host-suffix,artificialanalysis.ai,ssid
 host-suffix,auth0.com,ssid
+host-suffix,bolt.new,ssid
 host-suffix,cerebras.ai,ssid
 host-suffix,chat.com,ssid
 host-suffix,chatbotclaude.com,ssid
@@ -202,6 +203,9 @@ host-suffix,langchain.com,ssid
 host-suffix,liveperson.net,ssid
 host-suffix,llama.com,ssid
 host-suffix,lmstudio.ai,ssid
+host-suffix,lovable.app,ssid
+host-suffix,lovable.dev,ssid
+host-suffix,lovableproject.com,ssid
 host-suffix,lovart.ai,ssid
 host-suffix,lpsnmedia.net,ssid
 host-suffix,magnific.com,ssid
@@ -247,6 +251,8 @@ host-suffix,sider.ai,ssid
 host-suffix,sora.com,ssid
 host-suffix,spicywriter.com,ssid
 host-suffix,stripe.com,ssid
+host-suffix,suno.ai,ssid
+host-suffix,suno.com,ssid
 host-suffix,syntx.ai,ssid
 host-suffix,tabbit.ai,ssid
 host-suffix,talkai.info,ssid
@@ -256,6 +262,8 @@ host-suffix,trae.ai,ssid
 host-suffix,tripo3d.ai,ssid
 host-suffix,typesafe.ai,ssid
 host-suffix,undetectable.ai,ssid
+host-suffix,v0.app,ssid
+host-suffix,v0.dev,ssid
 host-suffix,vibes.ai,ssid
 host-suffix,windsurf.build,ssid
 host-suffix,windsurf.com,ssid
