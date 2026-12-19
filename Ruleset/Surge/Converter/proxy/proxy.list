@@ -1,11 +1,11 @@
 # Name: proxy
-# Updated: 2026-12-18 05:26:36 UTC
+# Updated: 2026-12-19 04:05:06 UTC
 # Converted by: chance
 # Source Authors: MetaCubeX
 # Category: Ver.187x
 # Sources: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/gfw.json
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 3791
+# Rules: 3794
 # Managed by: Ver.187x Rule Aggregator
 
 DOMAIN-SUFFIX,library.usc.cuhk.edu.hk
@@ -1303,6 +1303,7 @@ DOMAIN-SUFFIX,eesti.ee
 DOMAIN-SUFFIX,eevpn.com
 DOMAIN-SUFFIX,efksoft.com
 DOMAIN-SUFFIX,efukt.com
+DOMAIN-SUFFIX,ehgt.org
 DOMAIN-SUFFIX,eic-av.com
 DOMAIN-SUFFIX,eireinikotaerukai.com
 DOMAIN-SUFFIX,eksisozluk.com
@@ -1942,6 +1943,7 @@ DOMAIN-SUFFIX,italiatibet.org
 DOMAIN-SUFFIX,itch.io
 DOMAIN-SUFFIX,itemfix.com
 DOMAIN-SUFFIX,itiger.com
+DOMAIN-SUFFIX,itsacg.com
 DOMAIN-SUFFIX,itshidden.com
 DOMAIN-SUFFIX,itweet.net
 DOMAIN-SUFFIX,iuhrdf.org
@@ -2387,6 +2389,7 @@ DOMAIN-SUFFIX,nfsc.press
 DOMAIN-SUFFIX,nfscofficial.com
 DOMAIN-SUFFIX,nftstorage.link
 DOMAIN-SUFFIX,nga.mil
+DOMAIN-SUFFIX,nhentai.com
 DOMAIN-SUFFIX,nhentai.net
 DOMAIN-SUFFIX,nic.gov
 DOMAIN-SUFFIX,nightswatch.top

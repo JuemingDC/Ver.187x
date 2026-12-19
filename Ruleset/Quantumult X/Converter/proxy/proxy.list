@@ -1,11 +1,11 @@
 # Name: proxy
-# Updated: 2026-12-18 05:26:36 UTC
+# Updated: 2026-12-19 04:05:06 UTC
 # Converted by: chance
 # Source Authors: MetaCubeX
 # Category: Ver.187x
 # Sources: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/gfw.json
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 3791
+# Rules: 3794
 # Managed by: Ver.187x Rule Aggregator
 
 host-suffix,library.usc.cuhk.edu.hk,ssid
@@ -1303,6 +1303,7 @@ host-suffix,eesti.ee,ssid
 host-suffix,eevpn.com,ssid
 host-suffix,efksoft.com,ssid
 host-suffix,efukt.com,ssid
+host-suffix,ehgt.org,ssid
 host-suffix,eic-av.com,ssid
 host-suffix,eireinikotaerukai.com,ssid
 host-suffix,eksisozluk.com,ssid
@@ -1942,6 +1943,7 @@ host-suffix,italiatibet.org,ssid
 host-suffix,itch.io,ssid
 host-suffix,itemfix.com,ssid
 host-suffix,itiger.com,ssid
+host-suffix,itsacg.com,ssid
 host-suffix,itshidden.com,ssid
 host-suffix,itweet.net,ssid
 host-suffix,iuhrdf.org,ssid
@@ -2387,6 +2389,7 @@ host-suffix,nfsc.press,ssid
 host-suffix,nfscofficial.com,ssid
 host-suffix,nftstorage.link,ssid
 host-suffix,nga.mil,ssid
+host-suffix,nhentai.com,ssid
 host-suffix,nhentai.net,ssid
 host-suffix,nic.gov,ssid
 host-suffix,nightswatch.top,ssid

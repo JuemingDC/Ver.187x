@@ -1,0 +1,17 @@
+# Name: 希尔顿荣誉客会去广告
+# Category: Ver.187x
+# Author: xingjiu29
+
+# Source: https://raw.githubusercontent.com/xingjiu29/Hilton/main/Hilton.snippet
+# Upstream name = 希尔顿荣誉客会去广告
+# Upstream desc = 移除开屏广告、弹窗广告、悬浮广告 精简首页/我的页/搜索页
+# Upstream author = 杏九
+# Upstream homepage=https://github.com/xingjiu29/Hilton
+# Upstream tag = 去广告
+
+# [rewrite_local]
+^https:\/\/digital\.hilton\.com\.cn\/app-middleware\/graphql\?.*type=(splashAd|promotionSlots|homeLayoutConfig|queryNewHotels|MemberZone|getPopularCities|hotel)(&|$) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/hilton/Hilton.js
+^https:\/\/sdk\.iad-05\.braze\.com\/api\/v3\/(data|template|content_cards\/sync)(\?.*)?$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/hilton/Hilton.js
+
+# [mitm]
+hostname = digital.hilton.com.cn, sdk.iad-05.braze.com
