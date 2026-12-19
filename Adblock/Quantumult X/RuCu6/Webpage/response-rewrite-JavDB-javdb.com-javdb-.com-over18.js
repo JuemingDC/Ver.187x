@@ -1,11 +1,11 @@
 // Converted by: chance
-// Converted: 2026-12-18 22:25:34 +08:00
+// Converted: 2026-12-19 18:18:37 +08:00
 // Category: 去广告
 // Source Loon: response if ${url} ~= /^https:\/\/javdb\.com\/(?!over18\?)/i && ${response.status} == 200 then script("https://rucu6.pages.dev/Scripts/webpage/myblockads.js") with tag="javdb_web_ads", requires_body=true, binary_body_mode=false
 if (typeof $response === 'undefined' || (typeof $task !== 'undefined' && typeof $task?.fetch === 'function' ? $response?.statusCode : $response?.status) !== 200) { $done({}); } else {
 /* SPDX-License-Identifier: GPL-3.0-only */
 (function(){
-const __rtClient=typeof $loon==='string'?'loon':typeof $task!=='undefined'&&typeof $task.fetch==='function'?'qx':typeof $environment!=='undefined'&&$environment['surge-version']?'surge':null;
+const __rtClient=typeof $loon==='string'?'loon':typeof $task!=='undefined'&&typeof $task?.fetch==='function'?'qx':typeof $environment!=='undefined'&&$environment?.['surge-version']?'surge':null;
 if(__rtClient!=='qx'&&__rtClient!=='surge')throw new Error('Unregistered HTTP source/target declaration');
 if((typeof $response==='undefined')!==false)throw new Error('Unregistered HTTP source/target declaration');
 function __rtRunSource($request,$response,$done){

@@ -1,33 +1,22 @@
 # Name: 知乎去广告
 # Category: Ver.187x
-# Description: 去除知乎开屏/横幅/信息流/搜索/回答广告 支持插件开关及 App 内「侧边栏-Zhihu」控制隐藏/恢复54项细分开关
-# Author: 杏九
-# Tags: 去广告
-# Icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/07/14/06/0714065f-9380-dc39-6978-f8f12e9b6c63/AppIcon-0-0-1x_U007emarketing-0-7-0-sRGB-85-220.png/512x512bb.jpg
-# Conversion time: 2026-12-19 17:59:10 +08:00
-# Source: https://raw.githubusercontent.com/xingjiu29/Zhihu/main/Zhihu.plugin
+# Author: xingjiu29
+# Source: https://raw.githubusercontent.com/xingjiu29/Zhihu/main/Zhihu.snippet
+# Upstream name = 知乎去广告
+# Upstream desc = 移除开屏/首页Banner/信息流/搜索/回答等全场景广告 支持App内「首页/我的页-侧边栏-Zhihu」控制隐藏/恢复54项细分开关
+# Upstream author = 杏九
+# Upstream homepage = https://github.com/xingjiu29/Zhihu
+# Upstream tag = 去广告
 
 # [rewrite_local]
-# 知乎-开关面板
-# Quantumult X saved arguments: wayx.arguments.df19c7e5d5a46c08 (JSON object); saved values override defaults; remove this key to reset.
-^https:\/\/www\.zhihu\.com\/zhihu-clean-settings url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/zhihu/Zhihu.js#_rt_argument=%7B%22value%22%3A%7B%22homeClub%22%3Atrue%2C%22homeFollow%22%3Afalse%2C%22homeHot%22%3Atrue%2C%22homeAudio%22%3Atrue%2C%22sPreset%22%3Atrue%2C%22sGuess%22%3Atrue%2C%22sHot%22%3Atrue%2C%22sAI%22%3Atrue%2C%22sVoiceHold%22%3Atrue%2C%22sVoiceBar%22%3Atrue%2C%22sRelSearch%22%3Atrue%2C%22sAlsoSearch%22%3Atrue%2C%22sRelAnswer%22%3Atrue%2C%22flContact%22%3Atrue%2C%22flRecFollow%22%3Atrue%2C%22flRecFeed%22%3Atrue%2C%22ansClub%22%3Atrue%2C%22ansSearch%22%3Atrue%2C%22ansFloatSearch%22%3Atrue%2C%22ansGift%22%3Atrue%2C%22ansCol%22%3Atrue%2C%22ansHotCmt%22%3Atrue%2C%22ansAudio%22%3Atrue%2C%22ansAISummary%22%3Atrue%2C%22ansNext%22%3Atrue%2C%22cmtDiscuss%22%3Atrue%2C%22cmtAuthor%22%3Atrue%2C%22cmtSurvey%22%3Atrue%2C%22mcSvip%22%3Atrue%2C%22mcKvip%22%3Atrue%2C%22mcRecent%22%3Atrue%2C%22mcBookshelf%22%3Atrue%2C%22mcGalaxy%22%3Atrue%2C%22mcRing%22%3Atrue%2C%22mineInsp%22%3Atrue%2C%22mineCreate%22%3Afalse%2C%22mineComment%22%3Afalse%2C%22mineVote%22%3Afalse%2C%22mineFav%22%3Afalse%2C%22mineFollow%22%3Afalse%2C%22sbChallenge%22%3Atrue%2C%22sbCreator%22%3Atrue%2C%22sbShelf%22%3Atrue%2C%22sbWallet%22%3Atrue%2C%22sbCourse%22%3Atrue%2C%22sbYanxuan%22%3Atrue%2C%22sbCoupon%22%3Atrue%2C%22sbMall%22%3Atrue%2C%22sbVipGift%22%3Atrue%2C%22sbConsult%22%3Atrue%2C%22sbAIWorks%22%3Atrue%2C%22sbYearly%22%3Atrue%2C%22sbCoin%22%3Atrue%2C%22sbCloud%22%3Atrue%7D%2C%22storeKey%22%3A%22wayx.arguments.df19c7e5d5a46c08%22%7D
-# 知乎-侧边栏极速响应
-# Quantumult X saved arguments: wayx.arguments.df19c7e5d5a46c08 (JSON object); saved values override defaults; remove this key to reset.
-^https:\/\/api\.zhihu\.com\/people\/sidebar_card(\?|$) url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/zhihu/Zhihu.js#_rt_argument=%7B%22value%22%3A%7B%22sbChallenge%22%3Atrue%2C%22sbCreator%22%3Atrue%2C%22sbShelf%22%3Atrue%2C%22sbWallet%22%3Atrue%2C%22sbCourse%22%3Atrue%2C%22sbYanxuan%22%3Atrue%2C%22sbCoupon%22%3Atrue%2C%22sbMall%22%3Atrue%2C%22sbVipGift%22%3Atrue%2C%22sbConsult%22%3Atrue%2C%22sbAIWorks%22%3Atrue%2C%22sbYearly%22%3Atrue%2C%22sbCoin%22%3Atrue%2C%22sbCloud%22%3Atrue%7D%2C%22storeKey%22%3A%22wayx.arguments.df19c7e5d5a46c08%22%7D
-# 知乎-首页侧边栏
+^https:\/\/www\.zhihu\.com\/zhihu-clean-settings url script-analyze-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/zhihu/Zhihu.js
+^https:\/\/api\.zhihu\.com\/people\/sidebar_card(\?|$) url script-analyze-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/zhihu/Zhihu.js
+^https:\/\/(api|page-info)\.zhihu\.com\/(commercial_api\/(launch_v2|real_time_launch_v2|real_time_second_floor_v2|real_time_pull_refresh_v2|app_float_layer|search_eggs|banners_v3\/(app_topstory_banner|app_float_corner)|(answer|article)\/\d+\/bottom-v2)|ad-style-service\/request|me\/guides|guide_center\/strategy|slytherin\/(plus_panel_v2|scene\/coupon_countdown|scenes\/material)|event-center\/recommend\/window|content-promotion\/super-coupon\/remind|members\/[^\/]+\/medal_windows)(\?|$) url script-analyze-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/zhihu/Zhihu.js
 ^https:\/\/api\.zhihu\.com\/unify-consumption\/convenient_entrance_panel(\?|$) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/zhihu/Zhihu.js
-# 知乎-实验配置
-# Quantumult X saved arguments: wayx.arguments.df19c7e5d5a46c08 (JSON object); saved values override defaults; remove this key to reset.
-^https:\/\/api\.zhihu\.com\/lab\/api\/config(\?|$) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/zhihu/Zhihu.js#_rt_argument=%7B%22value%22%3A%7B%22sAI%22%3Atrue%2C%22sVoiceHold%22%3Atrue%2C%22sVoiceBar%22%3Atrue%2C%22flRecFeed%22%3Atrue%2C%22ansAISummary%22%3Atrue%7D%2C%22storeKey%22%3A%22wayx.arguments.df19c7e5d5a46c08%22%7D
-# 知乎-云端配置
-# Quantumult X saved arguments: wayx.arguments.df19c7e5d5a46c08 (JSON object); saved values override defaults; remove this key to reset.
-^https:\/\/m-cloud\.zhihu\.com\/api\/cloud\/zhihu\/config\/all(\?|$) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/zhihu/Zhihu.js#_rt_argument=%7B%22value%22%3A%7B%22homeAudio%22%3Atrue%2C%22sPreset%22%3Atrue%2C%22sGuess%22%3Atrue%2C%22sHot%22%3Atrue%2C%22sAI%22%3Atrue%2C%22sVoiceBar%22%3Atrue%2C%22ansGift%22%3Atrue%2C%22ansHotCmt%22%3Atrue%2C%22ansAISummary%22%3Atrue%7D%2C%22storeKey%22%3A%22wayx.arguments.df19c7e5d5a46c08%22%7D
-# 知乎-我的页面
-# Quantumult X saved arguments: wayx.arguments.df19c7e5d5a46c08 (JSON object); saved values override defaults; remove this key to reset.
-^https:\/\/api\.zhihu\.com\/(unlimited\/go\/my_card\/all|people\/[^\/]+\/profile(\/tab)?)(\?|$) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/zhihu/Zhihu.js#_rt_argument=%7B%22value%22%3A%7B%22mcSvip%22%3Atrue%2C%22mcKvip%22%3Atrue%2C%22mcRecent%22%3Atrue%2C%22mcBookshelf%22%3Atrue%2C%22mcGalaxy%22%3Atrue%2C%22mcRing%22%3Atrue%2C%22mineInsp%22%3Atrue%2C%22mineCreate%22%3Afalse%2C%22mineComment%22%3Afalse%2C%22mineVote%22%3Afalse%2C%22mineFav%22%3Afalse%2C%22mineFollow%22%3Afalse%7D%2C%22storeKey%22%3A%22wayx.arguments.df19c7e5d5a46c08%22%7D
-# 知乎-内容净化
-# Quantumult X saved arguments: wayx.arguments.df19c7e5d5a46c08 (JSON object); saved values override defaults; remove this key to reset.
-^https:\/\/(api|page-info|www)\.zhihu\.com\/(commercial_api\/(launch_v2|real_time_launch_v2|real_time_second_floor_v2|real_time_pull_refresh_v2|app_float_layer|search_eggs|banners_v3\/(app_topstory_banner|app_float_corner)|(answer|article)\/\d+\/bottom-v2)|ad-style-service\/request|topstory\/recommend|root\/tab\/v2|search\/(preset_words|recommend_query\/v2|hot_search|tabs)|api\/v4\/search\/clicked_recommendation|search_v3|moments\/contacts|moments_v3|me\/guides|guide_center\/strategy|slytherin\/(plus_panel_v2|scene\/coupon_countdown)|event-center\/recommend\/window|content-promotion\/super-coupon\/remind|members\/[^\/]+\/medal_windows|(answers|articles)\/v2\/\d+|next-(content-)?render|comment_v5\/[^\/]+\/\d+\/(list-headers|root_comment))(\?|$) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/zhihu/Zhihu.js#_rt_argument=%7B%22value%22%3A%7B%22homeClub%22%3Atrue%2C%22homeFollow%22%3Afalse%2C%22homeHot%22%3Atrue%2C%22sPreset%22%3Atrue%2C%22sGuess%22%3Atrue%2C%22sHot%22%3Atrue%2C%22sAI%22%3Atrue%2C%22sRelSearch%22%3Atrue%2C%22sAlsoSearch%22%3Atrue%2C%22sRelAnswer%22%3Atrue%2C%22flContact%22%3Atrue%2C%22flRecFollow%22%3Atrue%2C%22flRecFeed%22%3Atrue%2C%22ansClub%22%3Atrue%2C%22ansSearch%22%3Atrue%2C%22ansFloatSearch%22%3Atrue%2C%22ansGift%22%3Atrue%2C%22ansCol%22%3Atrue%2C%22ansHotCmt%22%3Atrue%2C%22ansAudio%22%3Atrue%2C%22ansAISummary%22%3Atrue%2C%22ansNext%22%3Atrue%2C%22cmtDiscuss%22%3Atrue%2C%22cmtAuthor%22%3Atrue%2C%22cmtSurvey%22%3Atrue%7D%2C%22storeKey%22%3A%22wayx.arguments.df19c7e5d5a46c08%22%7D
+^https:\/\/api\.zhihu\.com\/lab\/api\/config(\?|$) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/zhihu/Zhihu.js
+^https:\/\/m-cloud\.zhihu\.com\/api\/cloud\/zhihu\/config\/all(\?|$) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/zhihu/Zhihu.js
+^https:\/\/api\.zhihu\.com\/(unlimited\/go\/my_card\/all|people\/[^\/]+\/profile(\/tab)?)(\?|$) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/zhihu/Zhihu.js
+^https:\/\/(api|page-info|www)\.zhihu\.com\/(topstory\/recommend|root\/tab\/v2|search\/(preset_words|recommend_query\/v2(\/tabs)?|hot_search|tabs)|api\/v4\/search\/clicked_recommendation|search_v3|moments\/contacts|moments_v3|(answers|articles)\/v2\/\d+|next-(content-)?render|comment_v5\/[^\/]+\/\d+\/(list-headers|root_comment))(\?|$) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/zhihu/Zhihu.js
 
 # [mitm]
 hostname = api.zhihu.com, page-info.zhihu.com, m-cloud.zhihu.com, www.zhihu.com
