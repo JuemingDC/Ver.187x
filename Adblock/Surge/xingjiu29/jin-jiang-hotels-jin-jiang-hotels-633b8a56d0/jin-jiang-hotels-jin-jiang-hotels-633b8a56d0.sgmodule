@@ -7,6 +7,7 @@
 # Upstream homepage=https://github.com/xingjiu29/Jin-Jiang-Hotels
 # Upstream category=去广告
 # Upstream icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/89/ec/59/89ec59ea-6cfc-c6ba-8853-900e04130f1f/AppIcon-1x_U007emarketing-0-7-0-85-220-0.png/512x512bb.jpg
+# Source: https://raw.githubusercontent.com/xingjiu29/Jin-Jiang-Hotels/main/Jin%20Jiang%20Hotels.sgmodule
 
 [Script]
 JinJiangGapi = type=http-response, pattern=^https:\/\/hwy-gapi\.bestwehotel\.com\/(message\/adLabel\/v2\/getAdList|message\/alert|cli\/app\/frame\/v1\/(flist|fdetail))(\?.*)?$, requires-body=true, max-size=0, timeout=10, script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/jin-jiang-hotels-jin-jiang-hotels-633b8a56d0/Jin_20Jiang_20Hotels.js, argument=homeTopBanner={{{homeTopBanner}}}&aiAssistant={{{aiAssistant}}}&homeMemberDay={{{homeMemberDay}}}&homeMemberCards={{{homeMemberCards}}}&homeHighlights={{{homeHighlights}}}&minePlusCard={{{minePlusCard}}}
@@ -17,5 +18,3 @@ JinJiangNearby = type=http-request, pattern=^https:\/\/booking\.bestwehotel\.com
 
 [MITM]
 hostname = %APPEND% hwy-gapi.bestwehotel.com, booking.bestwehotel.com, sensors-ma.bestwehotel.com, agents.bestwehotel.com
-
-# Source: https://raw.githubusercontent.com/xingjiu29/Jin-Jiang-Hotels/main/Jin%20Jiang%20Hotels.sgmodule

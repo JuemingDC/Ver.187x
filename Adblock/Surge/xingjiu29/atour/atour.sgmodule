@@ -7,6 +7,7 @@
 #homepage=https://github.com/xingjiu29/Atour
 # Upstream category=去广告
 # Upstream icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/58/78/a0/5878a08c-7029-db0b-12f6-b578c6562680/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/512x512bb.jpg
+# Source: https://raw.githubusercontent.com/xingjiu29/Atour/main/Atour.sgmodule
 
 [Script]
 AtourCleanApi2 = type=http-response, pattern=^https:\/\/api2\.yaduo\.com\/atourlife\/(activity\/appLaunch|material\/listMaterials|home\/homeUserDataV2|member\/queryMarketingDataV2)(\?.*)?$, requires-body=true, max-size=0, timeout=10, script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/atour/Atour.js, argument=newUserGift={{{newUserGift}}}&memberTask={{{memberTask}}}&memberRights={{{memberRights}}}&memberPointHotel={{{memberPointHotel}}}&memberPointMall={{{memberPointMall}}}
@@ -14,5 +15,3 @@ AtourCleanGateway = type=http-response, pattern=^https:\/\/user-gateway\.yaduo\.
 
 [MITM]
 hostname = %APPEND% api2.yaduo.com, user-gateway.yaduo.com
-
-# Source: https://raw.githubusercontent.com/xingjiu29/Atour/main/Atour.sgmodule

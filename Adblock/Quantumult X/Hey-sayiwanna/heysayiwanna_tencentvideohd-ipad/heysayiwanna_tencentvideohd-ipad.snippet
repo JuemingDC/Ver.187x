@@ -6,12 +6,10 @@
 # Platform: iPadOS
 # Updated: 2026-12-18
 # Tags: 去广告
-
 # Source: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideoHD-iPad.plugin
 
 # [filter_local]
 # 阻断需解密接口的 QUIC（防止 HTTP/3 绕过 MitM，同时显式豁免 fairplay.l.qq.com 会员视频 DRM 授权）
-
 # 腾讯私有 HTTPDNS（119.29.29.98）与私有旁路调度 / 超时黑洞域名拦截
 ip-cidr, 119.29.29.98/32, reject
 host, iacc.stgw.qq.com, reject
@@ -28,7 +26,6 @@ host, pgdt.ugdtimg.com, reject
 host, adsmind.gdtimg.com, reject
 host, adsmind.ugdtimg.com, reject
 host, qzs.gdtimg.com, reject
-
 # 腾讯视频核心接口、鉴权起播与流媒体 CDN 直连快速通道
 host, i.video.qq.com, direct
 host, iacc.qq.com, direct
@@ -68,4 +65,3 @@ host, galileotelemetry.tencent.com, direct
 
 # [mitm]
 hostname = i.video.qq.com, iacc.qq.com, bypass.video.qq.com, *.l.qq.com, -fairplay.l.qq.com
-

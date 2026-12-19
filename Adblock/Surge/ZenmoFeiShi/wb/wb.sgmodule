@@ -3,8 +3,6 @@
 # Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/weibo.png
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: 微博净化Qx版
 # Author: 怎么肥事
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/WB.snippet
@@ -12,6 +10,8 @@
 # Upstream author = 怎么肥事
 # Upstream update = 2026-1-22
 #开屏广告参考neishe321
+
+[Rule]
 DOMAIN,bootpreload.uve.weibo.com,REJECT
 DOMAIN,wbapp.uve.weibo.com,REJECT
 DOMAIN,sdkapp.uve.weibo.com,REJECT

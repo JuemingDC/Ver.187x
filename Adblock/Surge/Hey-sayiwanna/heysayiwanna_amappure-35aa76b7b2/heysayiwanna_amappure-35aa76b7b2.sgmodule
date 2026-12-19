@@ -7,6 +7,7 @@
 # Upstream category=Surge去广告
 # Upstream date=2026-12-13
 # Upstream version=4
+# Source: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.sgmodule
 
 [Rule]
 # 启动提速：阿里内网地址（3D 小模型），外网永远连不上，每次启动挂两次、每次干等 10 秒 → 立刻拒绝
@@ -17,7 +18,6 @@ DOMAIN,amdc.m.taobao.com,REJECT-NO-DROP,pre-matching
 [Map Local]
 # 开屏广告：固定回「没有开屏」（和没投放时服务器回的一模一样）
 ^https?:\/\/m5\.amap\.com\/ws\/valueadded\/alimama\/splash_screen data-type=text data="{\"result\":\"false\",\"code\":\"7\",\"message\":\"Not found.\",\"version\":\"1.0\",\"data\":{}}" status-code=200 header="Content-Type:application/json"
-
 # v4：订单详情 / 搜索 / 导航路线页的纯推广接口，本地回空（接口名参考树先生 ishowshu/qx 的高德重写）
 # 实时开屏广告
 ^https?:\/\/amap-aos-info-nogw\.amap\.com\/ws\/aos\/alimama\/splash_screen_rt data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -36,5 +36,3 @@ AmapPure-Core = type=http-response,pattern=^https?:\/\/m5(?:-zb)?\.amap\.com\/ws
 
 [MITM]
 hostname = %APPEND% ai.amap.com, m5.amap.com, m5-zb.amap.com, amap-aos-info-nogw.amap.com
-
-# Source: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.sgmodule

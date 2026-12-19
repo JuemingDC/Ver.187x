@@ -8,6 +8,7 @@
 # Upstream category=Surge去广告
 # Upstream date=2026-12-17
 # Upstream version=19
+# Source: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDDPure.sgmodule
 
 [Rule]
 # 阻断 QUIC 与 Titan 私有长连接 / WebSocket 隧道（含裸 IP /ngrtt/ 升级），强制个人中心、聊天页与首页接口回退标准 HTTPS
@@ -35,7 +36,6 @@ DOMAIN,xg.pinduoduo.com,REJECT-NO-DROP,extended-matching
 DOMAIN,xg.yangkeduo.com,REJECT-NO-DROP,extended-matching
 URL-REGEX,^http:\/\/(?:[0-9]+\.){3}[0-9]+(?::[0-9]+)?\/ngrtt\/,REJECT-NO-DROP
 URL-REGEX,^http:\/\/\[[0-9a-fA-F:]+\](?::[0-9]+)?\/ngrtt\/,REJECT-NO-DROP
-
 # 拼多多私有 HTTPDNS 与裸 IP 加密调度通道（POST http://IP/d5，服务器 titan-gslb）0ms 秒拒
 IP-CIDR,114.110.96.0/23,REJECT-NO-DROP,no-resolve,pre-matching
 IP-CIDR,101.35.204.35/32,REJECT-NO-DROP,no-resolve,pre-matching
@@ -47,7 +47,6 @@ AND,((URL-REGEX,^http:\/\/(?:[0-9]+\.){3}[0-9]+(?:\/v?\d+)?\/d\d?\?,extended-mat
 AND,((URL-REGEX,^http:\/\/\[[0-9a-fA-F:]+\](?:\/v?\d+)?\/d\d?\?,extended-matching),(USER-AGENT,*pinduoduo*)),REJECT-NO-DROP
 URL-REGEX,^http:\/\/(?:[0-9]+\.){3}[0-9]+(?::[0-9]+)?\/d[0-9]+(?:\?|$),REJECT-NO-DROP
 URL-REGEX,^http:\/\/\[[0-9a-fA-F:]+\](?::[0-9]+)?\/d[0-9]+(?:\?|$),REJECT-NO-DROP
-
 # 拦截老用户本地缓存的裸 IP Titan 私有协议（裸 TCP 头部 000a0065，无 TLS SNI 域名，也不是 HTTP/HTTPS）
 # 显式豁免携带 .com / .net / .cn SNI 的正常未解密 TLS 连接（兼容 Egern 将未 MITM 的 443 连接识别为 TLS 而非 HTTPS 的行为，保护 meta.pinduoduo.com 组件网关与跳转入口）
 AND,((IP-CIDR,36.152.46.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching)))),REJECT-NO-DROP
@@ -81,7 +80,6 @@ AND,((IP-CIDR,116.128.184.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443)))
 AND,((IP-CIDR,220.196.137.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching)))),REJECT-NO-DROP
 AND,((IP-CIDR,223.167.252.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching)))),REJECT-NO-DROP
 AND,((IP-CIDR,58.240.182.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching)))),REJECT-NO-DROP
-
 # 埋点与 APM 性能日志秒断（不拦截 cdl-1 / cdl-p2 等 Volantis 动态页面组件包 CDN，防止 Wi-Fi 下商品页/下单页动态模板更新失败）
 DOMAIN,th.pinduoduo.com,REJECT-NO-DROP,pre-matching
 DOMAIN,th-a.pinduoduo.com,REJECT-NO-DROP,pre-matching
@@ -93,7 +91,6 @@ DOMAIN,ta.yangkeduo.com,REJECT-NO-DROP,pre-matching
 DOMAIN,abtk.pinduoduo.com,REJECT-NO-DROP,pre-matching
 DOMAIN,apm.pinduoduo.com,REJECT-NO-DROP,pre-matching
 DOMAIN,apm-a.pinduoduo.com,REJECT-NO-DROP,pre-matching
-
 # 核心接口与静态资源直连快速通道（跳过末尾 GEOIP CN 同步 DNS 解析锁）
 DOMAIN-SUFFIX,pinduoduo.com,DIRECT
 DOMAIN-SUFFIX,pinduoduo.net,DIRECT
@@ -108,7 +105,6 @@ DOMAIN-SUFFIX,pddugc.com,DIRECT
 ^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/api\/light\/live_tab\/query\/live_red_dot(?:\?|$) data-type=text data="{\"success\":true,\"error_code\":1000000,\"result\":{\"red_dot_result_list\":[]}}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/api\/(?:aquarius|flow)\/hungary\/(?:window\/)?global\/ data-type=text data="{\"result\":{\"list\":[]},\"list\":[]}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/m\.pinduoduo\.net\/(?:vlayer_tab_popup\.html|mhu_lucky_prefetch\.json) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-
 # 搜索热词推广、聊天页商品推荐、个人中心/订单/收藏底部商品推荐瀑布流、商品页弹窗横幅与评价催促弹窗 0ms 秒空
 ^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:search_hotquery|api\/(?:zaire_biz\/chat\/resource\/get_list_data|caterham\/v\d+\/query\/(?:new_chat_group|personal|my_order_group|order_detail_group|likes)(?:_elder)?|aristotle\/(?:unrated_order_for_unreceived_tab|query_order_list_tabs_element)|engels\/(?:reviews\/require\/append|wait\/receive\/review)|brand-olay\/goods_detail\/bybt_guide|oak\/integration\/render\/banner_popup|goods_detail_lego_pages\/get_config\/banner_popup|buffon\/nasus\/recommend|alexa\/goods\/back_up|phantom\/gbdbpdv\/extra|manufacturer\/cross\/shortcut\/list|tyrion\/arec_list|dunkirk\/liveactivity\/push\/create\/url\/report))(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
@@ -120,5 +116,3 @@ PDDPure-Core = type=http-response,pattern=^https?:\/\/(?:(?:api\.(?:pinduoduo|ya
 
 [MITM]
 hostname = %APPEND% api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, m.pinduoduo.net
-
-# Source: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDDPure.sgmodule

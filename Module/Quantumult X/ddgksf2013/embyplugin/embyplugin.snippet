@@ -1,7 +1,6 @@
 # Name: Emby增强[墨鱼整理版]
 # Category: Ver.187x
 # Author: renzhipeng
-
 # Source: https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/Function/EmbyPlugin.conf
 // ==UserScript==
 // @ScriptName        Emby增强[墨鱼整理版]
@@ -16,12 +15,10 @@
 // @ScriptURL         https://raw.githubusercontent.com/ddgksf2013/Rewrite/refs/heads/master/Function/EmbyPlugin.conf
 // ==/UserScript==
 
-
-
 # [mitm]
 hostname = mb3admin.com, *.emby.wtf, *.plusmedia.site
-  
 # > 播放解锁
+
 # [rewrite_local]
 ^https?:\/\/mb3admin.com\/admin\/service\/registration\/validateDevice url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ddgksf2013/embyplugin/unlock.js
 # > 添加外部播放器连接

@@ -2,15 +2,12 @@
 #!category=Ver.187x
 #!desc=Native QX conversion · 1 declarations require review
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: Session
 # Author: Caster
 # Source: https://ddgksf2013.top/scripts/session.vip.js
 # *********************************
 # Session Pro
 # https://t.me/ddgksf2021
-# *********************************
 
 [URL Rewrite]
 (^https:\/\/api\.stayinsession\.com\/\?token=.*?&)(is_setapp\=false) $1is_setapp=true 302
@@ -20,3 +17,4 @@ ddgksf2013_session-vip_1 = type=http-response,pattern=^https:\/\/api\.stayinsess
 
 [MITM]
 hostname = %APPEND% api.stayinsession.com
+# *********************************

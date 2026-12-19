@@ -3,32 +3,30 @@
 # Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/Youtube.png
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: Youtube
 # Author: 树先生
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/youtube.snippet
 # Upstream name = Youtube
 # Upstream author = Maasea
 # Upstream desc = 移除广告
-#^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch) url script-response-body https://github.com/Maasea/sgmodule/raw/refs/heads/master/Script/Youtube/youtube.response.js
-//  信息流
-//  搜索页结果
-//  首页顶部导航菜单、软件dock菜单栏，(导航会误杀
-#^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/guide url script-response-body https://github.com/Maasea/sgmodule/raw/refs/heads/master/Script/Youtube/youtube.response.js
-//  获取配置
-//  播放页
-//  短视频
 
 [Map Local]
 ^https:\/\/rr[\w-]+\.googlevideo\.com\/initplayback\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
+#^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch) url script-response-body https://github.com/Maasea/sgmodule/raw/refs/heads/master/Script/Youtube/youtube.response.js
+//  信息流
 ishowshu_youtube_1 = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/browse,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ishowshu/youtube/youtube.response.js,requires-body=true
+//  搜索页结果
 ishowshu_youtube_2 = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/search,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ishowshu/youtube/youtube.response.js,requires-body=true
+//  首页顶部导航菜单、软件dock菜单栏，(导航会误杀
+#^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/guide url script-response-body https://github.com/Maasea/sgmodule/raw/refs/heads/master/Script/Youtube/youtube.response.js
+//  获取配置
 ishowshu_youtube_3 = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/account\/get_setting,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ishowshu/youtube/youtube.response.js,requires-body=true
+//  播放页
 ishowshu_youtube_4 = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/get_watch,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ishowshu/youtube/youtube.response.js,requires-body=true
 ishowshu_youtube_5 = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/next,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ishowshu/youtube/youtube.response.js,requires-body=true
+//  短视频
 ishowshu_youtube_6 = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player\?,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ishowshu/youtube/youtube.response.js,requires-body=true
 ishowshu_youtube_7 = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/reel\/reel_watch_sequence,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ishowshu/youtube/youtube.response.js,requires-body=true
 

@@ -2,8 +2,6 @@
 #!category=Ver.187x
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: 吉祥航空
 # Author: 树先生
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/jx.snippet

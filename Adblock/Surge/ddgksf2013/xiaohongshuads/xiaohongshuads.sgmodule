@@ -2,8 +2,6 @@
 #!category=Ver.187x
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: 小红书净化+功能增强[墨鱼版]
 # Author: ddgksf2013
 # Source: https://ddgksf2013.top/rewrite/XiaoHongShuAds.conf
@@ -20,7 +18,6 @@
 // @Attention         如需引用请注明出处，谢谢合作！
 // @ScriptURL         https://ddgksf2013.top/rewrite/XiaoHongShuAds.conf
 // ==/UserScript==
-;^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/sns\/v\d+\/note\/comment\/list url script-response-body https://ddgksf2013.top/scripts/redbook.ads.js
 
 [Map Local]
 ^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/sns\/v\d+\/search\/notes\/recommend_info\? data-type=text data="" status-code=200
@@ -53,3 +50,4 @@ ddgksf2013_xiaohongshuads_16 = type=http-response,pattern=^https?:\/\/[a-z]+\.xi
 
 [MITM]
 hostname = %APPEND% *.xiaohongshu.com
+;^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/sns\/v\d+\/note\/comment\/list url script-response-body https://ddgksf2013.top/scripts/redbook.ads.js

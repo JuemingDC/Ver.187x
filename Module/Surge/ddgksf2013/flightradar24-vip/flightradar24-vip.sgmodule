@@ -3,8 +3,6 @@
 # Icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Flightradar24.png
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: Flightradar24
 # Author: ddgksf2013
 # Source: https://ddgksf2013.top/scripts/flightradar24.vip.js
@@ -12,10 +10,10 @@
 # flightradar24 Pro
 # 2025.12.07V1.0.6
 # https://t.me/ddgksf2021
-# *********************************
 
 [Script]
 ddgksf2013_flightradar24-vip_1 = type=http-request,pattern=^https?:\/\/mobile\.flightradar24\.com\/mobile\/(user-session|\w{9}),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ddgksf2013/flightradar24-vip/flightradar24.vip.js,requires-body=false
 
 [MITM]
 hostname = %APPEND% mobile.flightradar24.com
+# *********************************

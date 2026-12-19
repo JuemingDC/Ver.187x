@@ -3,8 +3,6 @@
 # Icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/SubStore.png
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: SubStore
 # Author: Peng-YM
 # Source: https://raw.githubusercontent.com/sub-store-org/Sub-Store/master/config/QX.snippet

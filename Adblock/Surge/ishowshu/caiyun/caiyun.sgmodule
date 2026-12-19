@@ -3,19 +3,19 @@
 # Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/caiyuntianqi.png
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: 彩云天气Pro
 # Author: 树先生
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/caiyun.snippet
 # Upstream name = 彩云天气Pro
 # Upstream desc = 简单屏蔽一些广告
 # Upstream author = 树先生
+
+[Rule]
 DOMAIN,abyss.cyapi.cn,REJECT
 DOMAIN,ad.cyapi.cn,REJECT
-# 移除彩云广告
 
 [Map Local]
+# 移除彩云广告
 ^https:\/\/starplucker\.cyapi\.cn\/v3\/operation\/features data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https:\/\/starplucker\.cyapi\.cn\/v3\/(config\/cypage\/\w+\/conditions|notification\/message_center|operation\/homefeatures) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 

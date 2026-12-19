@@ -2,8 +2,6 @@
 #!category=Ver.187x
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: 一言
 # Author: ddgksf2013
 # Source: https://ddgksf2013.top/scripts/yiyan.vip.js
@@ -11,10 +9,10 @@
 # 一言 Pro
 # 2025.12.12V1.0.6
 # https://t.me/ddgksf2021
-# *********************************
 
 [Script]
 ddgksf2013_yiyan-vip_1 = type=http-response,pattern=^https:\/\/app\.yiyan\.art\/yiyan\/,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ddgksf2013/yiyan-vip/yiyan.vip.js,requires-body=true
 
 [MITM]
 hostname = %APPEND% app.yiyan.art
+# *********************************

@@ -6,7 +6,6 @@
 # Icon: https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/IMG_1502.png
 # Arguments: hide_home_icon_bar:true,tab_hide_shangou:true,tab_hide_guobu:true,tab_hide_double12:true,tab_hide_fliggy:true,tab_hide_chuanda:true,tab_hide_jujia:true,tab_hide_meishi:true,tab_hide_shuma:true,tab_hide_xinpin:true,tab_hide_yundong:true,tab_hide_meizhuang:true,tab_hide_huwai:true,tab_hide_muying:true,tab_hide_qiche:true,tab_hide_yuanchandi:true,mine_hide_coupon_card:true
 # Arguments Desc: 默认全部开启(true) 恢复某项改成 false
-
 # Conversion time: 2026-12-12 19:11:46 +08:00
 # Source: https://raw.githubusercontent.com/xingjiu29/Taobao/main/Taobao.sgmodule
 
@@ -23,7 +22,6 @@ host, mtl.alibaba-inc.com, reject
 
 # [rewrite_local]
 ^https?:\/\/(?:amdc\.(?:m|wapa)\.taobao\.com|\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?)\/amdc\/mobileDispatch\?.*appkey=21380790 url reject
-
 ^https?:\/\/(?:(?:guide-acs|trade-acs)\.m\.taobao\.com|waimai-guide\.ele\.me)\/gw\/ url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/taobao/xingjiu29_taobao-request-rewrite-guide-acs-trade-acs-.m-.taobao-.com-waimai-guide-.ele-.me-gw-9c90251e68.js
 ^https?:\/\/(?:(?:guide-acs|trade-acs)\.m\.taobao\.com|waimai-guide\.ele\.me)\/gw\/ url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/taobao/xingjiu29_taobao-request-rewrite-guide-acs-trade-acs-.m-.taobao-.com-waimai-guide-.ele-.me-gw-7e19f20d6d.js
 ^https?:\/\/(?:(?:guide-acs|trade-acs)\.m\.taobao\.com|waimai-guide\.ele\.me)\/gw\/ url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/taobao/xingjiu29_taobao-request-rewrite-guide-acs-trade-acs-.m-.taobao-.com-waimai-guide-.ele-.me-gw-d647e738c8.js
@@ -34,7 +32,6 @@ host, mtl.alibaba-inc.com, reject
 ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.(?:taobao\.(?!idle)|(?:tmall|alibaba|relationrecommend|trade|cainiao|cnmd|cnt|com\.cainiao|alsc|guge)\.) url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/taobao/xingjiu29_taobao-request-rewrite-acs-.m-.taobao-.com-gw-mtop-.-taobao-.-idle-tmall-alibaba-relationrecommend-trade-cainiao-cnmd-cnt-com-.cainiao-alsc-guge-.-8a7b5660ab.js
 ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.(?:taobao\.(?!idle)|(?:tmall|alibaba|relationrecommend|trade|cainiao|cnmd|cnt|com\.cainiao|alsc|guge)\.) url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/taobao/xingjiu29_taobao-request-rewrite-acs-.m-.taobao-.com-gw-mtop-.-taobao-.-idle-tmall-alibaba-relationrecommend-trade-cainiao-cnmd-cnt-com-.cainiao-alsc-guge-..js
 ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.(?:taobao\.(?!idle)|(?:tmall|alibaba|relationrecommend|trade|cainiao|cnmd|cnt|com\.cainiao|alsc|guge)\.) url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/taobao/request-rewrite-acs-.m-.taobao-.com-gw-mtop-.-taobao-.-idle-tmall-alibaba-relationrecommend-trade-cainiao-cnmd-cnt-com-.cainiao-alsc-guge-..js
-
 ^https?:\/\/poplayer\.template\.alibaba\.com\/ url reject-dict
 ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.taobao\.wireless\.home\.splash\.awesome\.get\/ url reject-dict
 ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.taobao\.homepage\.miniapp\.secondfloor\.getconfig\/ url reject-dict
@@ -63,4 +60,3 @@ host, mtl.alibaba-inc.com, reject
 
 # [mitm]
 hostname = acs.m.taobao.com, guide-acs.m.taobao.com, trade-acs.m.taobao.com, waimai-guide.ele.me, poplayer.template.alibaba.com
-

@@ -3,8 +3,6 @@
 # Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/github.png
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: Github
 # Author: 树先生
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/github.snippet

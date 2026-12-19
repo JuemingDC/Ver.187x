@@ -3,12 +3,12 @@
 # Author: 怎么肥事
 # Module group: 定时任务
 # Converted by: chance
-# Conversion time: 2026-12-19 17:08:35 +08:00
-
+# Conversion time: 2026-12-19 17:44:06 +08:00
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/nodeseek.snippet
 # Upstream name = NS论坛 签到
 # Upstream author = 怎么肥事
 # Upstream update = 2026-04-08
+# Source: https://zenmofeishi.github.io/Qx/#rule/nodeseek
 
 # [rewrite_local]
 ^https:\/\/www\.nodeseek\.com\/api\/account\/getInfo\/\d+\?readme=1$ url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/nodeseek/Nodeseek_NsCheckin.js
@@ -16,7 +16,5 @@
 # [mitm]
 hostname = www.nodeseek.com
 
-
-# Source: https://zenmofeishi.github.io/Qx/#rule/nodeseek
 # [task_local]
 1 0 * * * https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/nodeseek/Nodeseek_NsCheckin.js, tag=NS🍗签到, img-url=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/author/ZenMoFeiShi.png, enabled=true

@@ -3,11 +3,15 @@
 # Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/pinduoduo.png
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: 拼多多
 # Author: 树先生
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/filter/pdd.snippet
+# Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/pdd.snippet
+# Upstream name = 拼多多
+# Upstream desc = 移除广告，沉浸购物
+# Upstream author = 树先生
+
+[Rule]
 IP-CIDR,27.36.119.41/32,REJECT,no-resolve
 IP-CIDR,27.37.204.80/32,REJECT,no-resolve
 IP-CIDR,36.136.99.143/32,REJECT,no-resolve
@@ -101,45 +105,41 @@ DOMAIN,th.pinduoduo.com,REJECT
 DOMAIN,th-a.pinduoduo.com,REJECT
 DOMAIN,th-b.pinduoduo.com,REJECT
 DOMAIN,titan.pinduoduo.com,REJECT
-# Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/pdd.snippet
-# Upstream name = 拼多多
-# Upstream desc = 移除广告，沉浸购物
-# Upstream author = 树先生
-# 开屏广告
-# 拼多多首页搜索框关键词
-# 拼多多聊天页和我的页商品推荐
-# 拼多多我的页底部商品推荐
-# 拼多多待收货页商品推荐
-# 拼多多我的页面商品收藏推荐
-# 拼多多店铺收藏页推荐
-# 红包优惠弹窗
-# 聊天页顶部0元下单推广入口
-# 订单页面顶部优惠券横幅推广及倒计时
-# 拼多多我的页面顶部红包入口、省钱卡、横幅广告（personal_banner:中间的横幅广告,monthly_card_entrance:省钱月卡,.personal_center_style_v2_vo.third_personal_icons_v2:现金大转盘等菜单,
-# 首页底部优惠券推荐横条
-# 物流页面横幅广告
-# 拼多多首页简化(底部菜单、顶部分类)
 
 [Map Local]
+# 开屏广告
 ^https:\/\/api\.pinduoduo\.com\/api\/cappuccino\/splash data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 拼多多首页搜索框关键词
 ^https:\/\/api\.pinduoduo\.com\/search_hotquery data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 拼多多聊天页和我的页商品推荐
 ^https:\/\/api\.pinduoduo\.com\/api\/alexa\/goods\/back_up data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https:\/\/api\.pinduoduo\.com\/api\/caterham\/v3\/query\/new_chat_group data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 拼多多我的页底部商品推荐
 ^https:\/\/api\.pinduoduo\.com\/api\/caterham\/v3\/query\/personal data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 拼多多待收货页商品推荐
 ^https:\/\/api\.pinduoduo\.com\/api\/caterham\/v3\/query\/my_order_group data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 拼多多我的页面商品收藏推荐
 ^https:\/\/api\.pinduoduo\.com\/api\/caterham\/v3\/query\/likes data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 拼多多店铺收藏页推荐
 ^https:\/\/api\.pinduoduo\.com\/api\/social\/mall\/follow\/hot\/recommend data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 红包优惠弹窗
 ^https:\/\/api\.pinduoduo\.com\/api\/leporis\/notification\/clear_tab_red_dot data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https:\/\/api\.pinduoduo\.com\/api\/aquarius\/hungary\/global\/homepage\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 聊天页顶部0元下单推广入口
 ^https:\/\/api\.pinduoduo\.com\/api\/zaire_biz\/chat\/resource\/get_list_data data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 订单页面顶部优惠券横幅推广及倒计时
 ^https:\/\/api\.pinduoduo\.com\/api\/aristotle\/query_order_list_tabs_element data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Body Rewrite]
+# 拼多多我的页面顶部红包入口、省钱卡、横幅广告（personal_banner:中间的横幅广告,monthly_card_entrance:省钱月卡,.personal_center_style_v2_vo.third_personal_icons_v2:现金大转盘等菜单,
 http-response-jq ^https:\/\/api\.pinduoduo\.com\/api\/philo\/personal\/hub 'del(.personal_banner, .personal_center_style_v2_vo.third_personal_icons_v2) | .monthly_card_entrance.display = false'
+# 首页底部优惠券推荐横条
 http-response-jq ^https:\/\/api\.pinduoduo\.com\/api\/growth\/nagato\/app\/index\/gather 'del(.newer_index_banner.data)'
+# 物流页面横幅广告
 http-response-jq ^https:\/\/api\.pinduoduo\.com\/order\/\d+-\d+\/shipping 'del(.shipping.banner_above_recommend)'
 
 [Script]
+# 拼多多首页简化(底部菜单、顶部分类)
 ishowshu_pdd_1 = type=http-response,pattern=^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ishowshu/pdd/pdd.js,requires-body=true
 
 [MITM]

@@ -2,8 +2,6 @@
 #!category=Ver.187x
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: 快看漫画净化[墨鱼版]
 # Author: ddgksf2013
 # Source: https://ddgksf2013.top/rewrite/KuaiKanComicsAds.conf
@@ -23,43 +21,43 @@
 // @Version           V1.0.4
 // @ScriptURL         https://ddgksf2013.top/rewrite/KuaiKanComicsAds.conf
 // ==/UserScript==
-# > 青少年
-# > 搜索填词
-# > 搜索下方
-# > 图标右上推广
-# > 会员弹窗
-# > 我页面推广
-# > 推广弹窗
-# > 我的页面
-# > 右下活动
-# > 主页右上
-# > 通用广告
-# > 帖子页面
-# > 下一话推荐
-# > 话之间评论
-# > 浮标
-# > 顶部浮窗
-# > 广告显示
 
 [Map Local]
+# > 青少年
 ^https?:\/\/.*kkmh\.com\/v\d\/app\/young_config\/get data-type=text data="" status-code=200
+# > 会员弹窗
 ^https?:\/\/.*kkmh\.com\/v\d\/vip\/nameplate\/list_all\? data-type=text data="" status-code=200
+# > 右下活动
 ^https?:\/\/.*kkmh\.com\/v\d\/business\/activities\/get data-type=text data="" status-code=200
+# > 通用广告
 ^https?:\/\/.*kkmh\.com\/v\d\/(ad|advertisement)\/ data-type=text data="" status-code=200
+# > 下一话推荐
 ^https?:\/\/.*kkmh\.com\/v\d\/ironman\/comic\/recommend\? data-type=text data="" status-code=200
+# > 顶部浮窗
 ^https?:\/\/.*kkmh\.com\/v\d\/business\/fake_push\/info data-type=text data="" status-code=200
 
 [Body Rewrite]
+# > 搜索填词
 http-response-jq ^https?:\/\/.*kkmh\.com\/search\/app\/shading_word\/v\d\/list\? '.data.shading_words=[]'
+# > 搜索下方
 http-response-jq ^https?:\/\/.*kkmh\.com\/v\d\/search\/show '.data.info=[]'
+# > 图标右上推广
 http-response-jq ^https?:\/\/.*kkmh\.com\/v\d\/kb\/wallet\? '.data.activity={}'
+# > 我页面推广
 http-response-jq ^https?:\/\/.*kkmh\.com\/v\d\/vip\/(charge_tip_list|banner_tip_list)\? '.data.list=[]'
+# > 推广弹窗
 http-response-jq ^https?:\/\/.*kkmh\.com\/v\d\/vip\/platform_base\/popups_display '.data.popup_list=[]'
+# > 我的页面
 http-response-jq ^https?:\/\/.*kkmh\.com\/v\d\/business\/mine\/business_config\? '.data.module_config=[]'
+# > 主页右上
 http-response-jq ^https?:\/\/.*kkmh\.com\/v\d/ironman/discovery_v2/tab_list_v3\?gender=0&location=7 '.data.list=[]'
+# > 帖子页面
 http-response-jq ^https?:\/\/.*kkmh\.com\/v\d\/ironman\/topic_detail\/tabs\? '.data={}'
+# > 话之间评论
 http-response-jq ^https?:\/\/.*kkmh\.com\/v\d\/comments\/cruel\/hot_floor_list '.data={}'
+# > 浮标
 http-response-jq ^https?:\/\/.*kkmh\.com\/v\d\/checkin\/task_center\/checkin_list_for_home_page_pop '.data={}'
+# > 广告显示
 http-response ^https?:\/\/.*kkmh\.com\/v\d\/topic\/discovery_v2\/list "ad_show\":1" "ad_show\":0"
 
 [MITM]

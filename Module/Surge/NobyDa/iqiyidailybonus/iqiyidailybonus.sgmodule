@@ -6,13 +6,12 @@
 # Module group: 定时任务
 # Converted by: chance
 # Upstream category=🐻 NobyDa
+# Source: https://raw.githubusercontent.com/NobyDa/Script/master/Surge/Module/iQIYIDailyBonus.sgmodule
+# Conversion time: 2026-12-19 17:44:34 +08:00
 
 [Script]
 爱奇艺[会员签到] = type=cron,cronexp="{{{cron}}}",wake-system=1,script-update-interval=0,timeout=60,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/NobyDa/iqiyidailybonus/iQIYI.js
-
 {{{sessionScript}}} = type=http-request,pattern=^https:\/\/passport\.iqiyi\.com\/apis\/user\/,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/NobyDa/iqiyidailybonus/iQIYI.js
 
 [MITM]
 {{{mitmHost}}} = %APPEND% passport.iqiyi.com
-# Source: https://raw.githubusercontent.com/NobyDa/Script/master/Surge/Module/iQIYIDailyBonus.sgmodule
-# Conversion time: 2026-12-19 17:08:59 +08:00

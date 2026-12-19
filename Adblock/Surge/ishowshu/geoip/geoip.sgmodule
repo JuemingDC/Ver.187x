@@ -2,9 +2,9 @@
 #!category=Ver.187x
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: 国内 IP
 # Author: 树先生
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/filter/geoip.snippet
+
+[Rule]
 GEOIP,cn,DIRECT,no-resolve

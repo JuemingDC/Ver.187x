@@ -2,12 +2,10 @@
 #!category=Ver.187x
 #!desc=精简首页、精简我的页面
 #!requirement=CORE_VERSION>=20
-
 # Original: 规则参考 zirawell/Ad-Cleaner
 # Author: 杏九
 # Icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/da/75/f6/da75f662-e6f4-20db-777b-a047ca7dd497/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/512x512bb.jpg
 # Tags: 去广告
-
 # Conversion time: 2026-12-12 19:11:47 +08:00
 # Source: https://raw.githubusercontent.com/xingjiu29/Umetrip/main/umetrip.plugin
 
@@ -26,4 +24,3 @@ xingjiu29_umetrip_01 = type=http-response,pattern=(?i)^https?:\/\/(bkclient|umer
 
 [MITM]
 hostname = %APPEND% umerp.umetrip.com, umerp.umetrip.com.cn, home.umetrip.com, bkclient.umetrip.com.cn, discardrp.umetrip.com, startup.umetrip.com, oss.umetrip.com, umehome.umetrip.com, sns.umetrip.com, appmsg.umetrip.com
-

@@ -2,8 +2,6 @@
 #!category=Ver.187x
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: 酷我音乐
 # Author: ddgksf2013
 # Source: https://ddgksf2013.top/scripts/kkmusic.vip.js
@@ -11,14 +9,13 @@
 # 酷我音乐 Pro
 # 2025.12.12V1.0.6
 # https://t.me/ddgksf2021
-#^https?:\/\/.*kuwo.cn/commercia url reject-200
-#^https?:\/\/.*kuwo\.cn\/apps\/earning-sign url reject-200
-#^https?:\/\/.*kuwo\.cn\/api\/v\d\/online\/sign\/new\/todayStatus url reject-200^https?:\/\/.*kuwo\.cn\/api\/v\d\/online\/sign\/new\/todayStatus url reject-2000s?:\/\/.*kuwo\.cn\/openapi\/v\d\/user\/freeMode\/text url reject-200
-# *********************************
 
 [Map Local]
+#^https?:\/\/.*kuwo.cn/commercia url reject-200
 ^https?:\/\/.*kuwo\.cn\/star\/upload\/95\/25\/1764662243747_\.png data-type=text data="" status-code=200
 ^https?:\/\/.*kuwo\.cn\/star\/upload\/25\/9\/1763524573099_\.png data-type=text data="" status-code=200
+#^https?:\/\/.*kuwo\.cn\/apps\/earning-sign url reject-200
+#^https?:\/\/.*kuwo\.cn\/api\/v\d\/online\/sign\/new\/todayStatus url reject-200^https?:\/\/.*kuwo\.cn\/api\/v\d\/online\/sign\/new\/todayStatus url reject-2000s?:\/\/.*kuwo\.cn\/openapi\/v\d\/user\/freeMode\/text url reject-200
 ^https?:\/\/.*kuwo\.cn\/openapi\/v\d\/operate\/text data-type=text data="" status-code=200
 ^https?:\/\/.*kuwo\.cn\/openapi\/v\d\/operate\/downTab\/info data-type=text data="" status-code=200
 ^https?:\/\/.*kuwo\.cn\/apps\/global-free-popup data-type=text data="" status-code=200
@@ -52,3 +49,4 @@ ddgksf2013_kkmusic-vip_14 = type=http-response,pattern=^https?:\/\/[a-z0-9A-Z]+\
 
 [MITM]
 hostname = %APPEND% *.kuwo.cn, *.lrts.me, mc.tencentmusic.com, h5s.kuwo.cn
+# *********************************

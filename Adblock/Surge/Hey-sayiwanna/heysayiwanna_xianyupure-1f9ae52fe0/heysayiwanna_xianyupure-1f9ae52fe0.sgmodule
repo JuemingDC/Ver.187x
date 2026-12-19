@@ -7,6 +7,7 @@
 # Upstream category=Surge去广告
 # Upstream date=2026-12-18
 # Upstream version=5
+# Source: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.sgmodule
 
 [Rule]
 DOMAIN,adashx.m.taobao.com,REJECT-NO-DROP,pre-matching
@@ -26,5 +27,3 @@ XianyuPure-Core = type=http-response,pattern=^https?:\/\/(?:g-)?acs\.m\.goofish\
 
 [MITM]
 hostname = %APPEND% acs.m.goofish.com, g-acs.m.goofish.com, h5.m.goofish.com
-
-# Source: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.sgmodule

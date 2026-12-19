@@ -7,6 +7,7 @@
 # Upstream homepage=https://github.com/xingjiu29/Hilton
 # Upstream icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/7c/73/cb/7c73cb68-9028-2963-5f06-25ac115dce24/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg
 # Upstream category=去广告
+# Source: https://raw.githubusercontent.com/xingjiu29/Hilton/main/Hilton.sgmodule
 
 [Script]
 HiltonGraphQL = type=http-response, pattern=^https:\/\/digital\.hilton\.com\.cn\/app-middleware\/graphql\?.*type=(splashAd|promotionSlots|homeLayoutConfig|queryNewHotels|MemberZone|getPopularCities|hotel)(&|$), requires-body=true, max-size=0, timeout=10, script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/hilton/Hilton.js, argument=homeTopBanner={{{homeTopBanner}}}&homeSelected={{{homeSelected}}}&homePopularDest={{{homePopularDest}}}&homeNewHotels={{{homeNewHotels}}}&searchHotCities={{{searchHotCities}}}&accountBenefits={{{accountBenefits}}}&accountPoints={{{accountPoints}}}
@@ -14,5 +15,3 @@ HiltonBraze = type=http-response, pattern=^https:\/\/sdk\.iad-05\.braze\.com\/ap
 
 [MITM]
 hostname = %APPEND% digital.hilton.com.cn, sdk.iad-05.braze.com
-
-# Source: https://raw.githubusercontent.com/xingjiu29/Hilton/main/Hilton.sgmodule

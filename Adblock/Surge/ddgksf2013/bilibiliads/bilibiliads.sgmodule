@@ -2,8 +2,6 @@
 #!category=Ver.187x
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: 哔哩哔哩广告净化[墨鱼版]
 # Author: ddgksf2013
 # Source: https://ddgksf2013.top/rewrite/BiliBiliAds.conf
@@ -97,80 +95,80 @@
 //2025-03-09 69、若你在使用新版B站遇到闪退[QX下]，请将grpc.biliapi.net添加屏蔽；将bilibili_protobuf脚本由@BiliUniverse换至@kokoryh
 //2025-03-31 71、修复粉色B站首页番剧TAB一直显示海外番剧的BUG，新增去除白色B站搜索框默认填词
 //2025-07-18 72、替换Proto脚本地址
+
+[URL Rewrite]
+# ======= BiliProto 处理 ======= #
+# ～ BiliBili_哔哩哔哩_屏蔽DefaultWord@ddgksf2013
+^https?:\/\/(app\.bilibili\.com|grpc\.biliapi\.net)\/bilibili\.app\.interface\.v1\.Search\/Default _ reject
+
+[Map Local]
 # ======= BiliJson 播放页处理 ======= #
 # > BiliBili_哔哩哔哩_Version
+^https?:\/\/bilibili\.2025\.04\.02/c136 data-type=text data="" status-code=200
 # > BiliBili_哔哩哔哩_屏蔽广告浮窗@ddgksf2013
+^https?:\/\/api\.bilibili\.com\/pgc\/activity\/deliver\/material\/receive data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 # > BiliBili_哔哩哔哩_Material_Ad@ddgksf2013
+^https?:\/\/api\.bilibili\.com\/x\/vip\/ads\/material\/report data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 # > BiliBili_哔哩哔哩_小卡片广告@ddgksf2013
-# > BiliBili_哔哩哔哩_视频播放下方商品推广@ddgksf2013
+^https://api\.bilibili\.com/pgc/season/player/cards data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 # > BiliBili_哔哩哔哩_点击追番Card@ddgksf2013
-# ======= BiliJson 直播间处理 ======= #
-# > BiliBili_哔哩哔哩_屏蔽直播间商品广告浮窗[还有一个域名]@ddgksf2013
-# > BiliBili_哔哩哔哩_直播去广告@bm7
+^https?:\/\/api\.bilibili\.com\/pgc\/season\/player\/ogv\/cards data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 # ======= BiliJson 开屏及隐私 ======= #
 # > BiliBili_哔哩哔哩_应用开屏去广告@bm7
+^https://app\.bilibili\.com/x/v2/splash/show data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > BiliBili_哔哩哔哩_漫画去广告@ddgksf2013
+^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/(Flash|ListFlash|GetActivityTab) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > BiliBili_哔哩哔哩_填词@ddgksf2013
+^https?:\/\/app\.bilibili\.com\/x\/v\d\/search\/defaultwords data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > BiliBili_哔哩哔哩_屏蔽DefaultWord@ddgksf2013
+^https?:\/\/(app\.bilibili\.com|grpc\.biliapi\.net)\/bilibili\.app\.interface\.v1\.Search\/Default data-type=text data="" status-code=200
+
+[Script]
+# > BiliBili_哔哩哔哩_视频播放下方商品推广@ddgksf2013
+ddgksf2013_bilibiliads_1 = type=http-response,pattern=^https?:\/\/api\.bili(api|bili)\.(net|com)\/pgc\/season\/app\/related\/recommend\?,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/bilibiliads/bilibili.ads.js,requires-body=true
+# ======= BiliJson 直播间处理 ======= #
+# > BiliBili_哔哩哔哩_屏蔽直播间商品广告浮窗[还有一个域名]@ddgksf2013
+ddgksf2013_bilibiliads_2 = type=http-response,pattern=^https?:\/\/api\.live\.bilibili\.com\/xlive\/e-commerce-interface\/v\d\/ecommerce-user\/get_shopping_info\?,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/bilibiliads/bilibili.ads.js,requires-body=true
+# > BiliBili_哔哩哔哩_直播去广告@bm7
+ddgksf2013_bilibiliads_3 = type=http-response,pattern=^https?:\/\/api\.live\.bilibili\.com\/xlive\/app-room\/v1\/index\/getInfoByRoom,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/bilibiliads/bilibili.ads.js,requires-body=true
 # > BiliBili_哔哩哔哩_应用开屏广告预加载@yjqiang
+ddgksf2013_bilibiliads_4 = type=http-response,pattern=^https:\/\/app\.bilibili\.com\/x\/v2\/splash\/list,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/bilibiliads/bilibili.ads.js,requires-body=true
 # ======= BiliJson 高码率仅粉色旧版[V7.65] ======= #
 # > BiliBili_哔哩哔哩_1080P高码率+4K画质[番剧和影视除外]@ddgksf2013
 #^https?:\/\/app\.bilibili\.com\/x\/v2\/account\/myinfo\? url script-response-body https://ddgksf2013.top/scripts/bilibili.ads.js
 # ======= BiliJson Tab页处理 ======= #
 # > BiliBili_哔哩哔哩_屏蔽直播页顶部轮播图@ddgksf2013
-# > BiliBili_哔哩哔哩_漫画去广告@ddgksf2013
+ddgksf2013_bilibiliads_5 = type=http-response,pattern=^https?:\/\/api\.live\.bilibili\.com\/xlive\/app-interface\/v2\/index\/feed,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/bilibiliads/bilibili.ads.js,requires-body=true
 # > BiliBili_哔哩哔哩_推荐去广告@ddgksf2013
+ddgksf2013_bilibiliads_6 = type=http-response,pattern=^https?:\/\/app\.bilibili\.com\/x\/v2\/feed\/index,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/bilibiliads/bilibili.ads.js,requires-body=true
 # > BiliBili_哔哩哔哩_追番去广告@ddgksf2013
+ddgksf2013_bilibiliads_7 = type=http-response,pattern=^https?:\/\/api\.(bilibili|biliapi)\.(com|net)\/pgc\/page\/bangumi,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/bilibiliads/bilibili.ads.js,requires-body=true
 # > BiliBili_哔哩哔哩_观影页面去广告@ddgksf2013
+ddgksf2013_bilibiliads_8 = type=http-response,pattern=^https?:\/\/api\.(bilibili|biliapi)\.(com|net)\/pgc\/page\/cinema\/tab\?,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/bilibiliads/bilibili.ads.js,requires-body=true
 # ======= BiliJson 外观处理 ======= #
 # > BiliBili_哔哩哔哩_标签页处理@ddgksf2013
+ddgksf2013_bilibiliads_9 = type=http-response,pattern=^https?:\/\/app\.bilibili\.com\/x\/resource\/show\/tab,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/bilibiliads/bilibili.ads.js,requires-body=true
 # > BiliBili_哔哩哔哩_我的页面处理@ddgksf2013
+ddgksf2013_bilibiliads_10 = type=http-response,pattern=^https?:\/\/app\.bilibili\.com\/x\/v2\/account\/mine,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/bilibiliads/bilibili.ads.js,requires-body=true
 # > BiliBili_哔哩哔哩_屏蔽首页右上活动@ddgksf2013
+ddgksf2013_bilibiliads_11 = type=http-response,pattern=^https?:\/\/app\.bilibili\.com\/x\/resource\/top\/activity,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/bilibiliads/bilibili.ads.js,requires-body=true
 # > BiliBili_哔哩哔哩_热搜发现@ddgksf2013
-# > BiliBili_哔哩哔哩_填词@ddgksf2013
-# > BiliBili_哔哩哔哩_屏蔽DefaultWord@ddgksf2013
-# ======= BiliProto 处理 ======= #
-# ～ BiliBili_哔哩哔哩_屏蔽DefaultWord@ddgksf2013
+ddgksf2013_bilibiliads_12 = type=http-response,pattern=^https://app\.bilibili\.com/x/v2/search/square,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/bilibiliads/bilibili.ads.js,requires-body=true
 # ～ BiliBili_哔哩哔哩_搜索去广告@BiliUniverse
+ddgksf2013_bilibiliads_13 = type=http-response,pattern=^https?:\/\/(grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.polymer\.app\.search\.v1\.Search\/SearchAll$,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ddgksf2013/bilibiliads/response.bundle.js,requires-body=true,binary-body-mode=true
 # ～ BiliBili_哔哩哔哩_交互点赞投票弹幕及会员弹幕@BiliUniverse
+ddgksf2013_bilibiliads_14 = type=http-response,pattern=^https?:\/\/(app\.bilibili\.com|grpc\.biliapi\.net)\/bilibili\.community\.service\.dm\.v1\.DM\/(DmView|DmSegMobile),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ddgksf2013/bilibiliads/response.bundle.js,requires-body=true,binary-body-mode=true
 # ～ BiliBili_哔哩哔哩_青少年弹窗@BiliUniverse
+ddgksf2013_bilibiliads_15 = type=http-response,pattern=^https:\/\/(grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.app\.interface\.v1\.Teenagers\/ModeStatus,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ddgksf2013/bilibiliads/response.bundle.js,requires-body=true,binary-body-mode=true
 # ～ BiliBili_哔哩哔哩_UP主推荐广告[适配ipad端]@BiliUniverse
+ddgksf2013_bilibiliads_16 = type=http-response,pattern=^https?:\/\/(app\.bilibili\.com|grpc\.biliapi\.net)\/bilibili\.app\.(view|viewunite)\.v1\.View\/(View|TFInfo)$,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ddgksf2013/bilibiliads/response.bundle.js,requires-body=true,binary-body-mode=true
 # ～ BiliBili_哔哩哔哩_动态综合页及视频页去广告@BiliUniverse
+ddgksf2013_bilibiliads_17 = type=http-response,pattern=^https?:\/\/(app\.bilibili\.com|grpc\.biliapi\.net)\/bilibili\.app\.dynamic\.v2\.Dynamic\/Dyn(All|Video)$,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ddgksf2013/bilibiliads/response.bundle.js,requires-body=true,binary-body-mode=true
+
+[MITM]
+hostname = %APPEND% -broadcast.chat.bilibili.com, -cm.bilibili.com, -*cdn*.biliapi.net, -*tracker*.biliapi.net, app.bilibili.com, api.live.bilibili.com, *.bilibili.com, *.bili*.*, *.bilibili.*, grpc.biliapi.net,*biliapi.net
 # ======= BiliNotAdded ======= #
 # > BiliBili_哔哩哔哩_繁体CC字幕转中文简体[自行启用hostname=aisubtitle.hdslb.com,i0.hdslb.com]@ddgksf2013
 ;^https?:\/\/.*\.hdslb\.com\/bfs\/subtitle\/.+\.json url script-response-body https://ddgksf2013.top/scripts/bilibili.ads.js
 # > BiliBili_哔哩哔哩_去除统一设置的皮肤[注释留存]@ddgksf2013
 ;^https?:\/\/app\.bilibili\.com\/x\/resource\/show\/skin\? url script-response-body https://ddgksf2013.top/scripts/bilibili.ads.js
-
-[URL Rewrite]
-^https?:\/\/(app\.bilibili\.com|grpc\.biliapi\.net)\/bilibili\.app\.interface\.v1\.Search\/Default _ reject
-
-[Map Local]
-^https?:\/\/bilibili\.2025\.04\.02/c136 data-type=text data="" status-code=200
-^https?:\/\/api\.bilibili\.com\/pgc\/activity\/deliver\/material\/receive data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/api\.bilibili\.com\/x\/vip\/ads\/material\/report data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https://api\.bilibili\.com/pgc/season/player/cards data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/api\.bilibili\.com\/pgc\/season\/player\/ogv\/cards data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https://app\.bilibili\.com/x/v2/splash/show data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/(Flash|ListFlash|GetActivityTab) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/app\.bilibili\.com\/x\/v\d\/search\/defaultwords data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/(app\.bilibili\.com|grpc\.biliapi\.net)\/bilibili\.app\.interface\.v1\.Search\/Default data-type=text data="" status-code=200
-
-[Script]
-ddgksf2013_bilibiliads_1 = type=http-response,pattern=^https?:\/\/api\.bili(api|bili)\.(net|com)\/pgc\/season\/app\/related\/recommend\?,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/bilibiliads/bilibili.ads.js,requires-body=true
-ddgksf2013_bilibiliads_2 = type=http-response,pattern=^https?:\/\/api\.live\.bilibili\.com\/xlive\/e-commerce-interface\/v\d\/ecommerce-user\/get_shopping_info\?,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/bilibiliads/bilibili.ads.js,requires-body=true
-ddgksf2013_bilibiliads_3 = type=http-response,pattern=^https?:\/\/api\.live\.bilibili\.com\/xlive\/app-room\/v1\/index\/getInfoByRoom,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/bilibiliads/bilibili.ads.js,requires-body=true
-ddgksf2013_bilibiliads_4 = type=http-response,pattern=^https:\/\/app\.bilibili\.com\/x\/v2\/splash\/list,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/bilibiliads/bilibili.ads.js,requires-body=true
-ddgksf2013_bilibiliads_5 = type=http-response,pattern=^https?:\/\/api\.live\.bilibili\.com\/xlive\/app-interface\/v2\/index\/feed,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/bilibiliads/bilibili.ads.js,requires-body=true
-ddgksf2013_bilibiliads_6 = type=http-response,pattern=^https?:\/\/app\.bilibili\.com\/x\/v2\/feed\/index,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/bilibiliads/bilibili.ads.js,requires-body=true
-ddgksf2013_bilibiliads_7 = type=http-response,pattern=^https?:\/\/api\.(bilibili|biliapi)\.(com|net)\/pgc\/page\/bangumi,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/bilibiliads/bilibili.ads.js,requires-body=true
-ddgksf2013_bilibiliads_8 = type=http-response,pattern=^https?:\/\/api\.(bilibili|biliapi)\.(com|net)\/pgc\/page\/cinema\/tab\?,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/bilibiliads/bilibili.ads.js,requires-body=true
-ddgksf2013_bilibiliads_9 = type=http-response,pattern=^https?:\/\/app\.bilibili\.com\/x\/resource\/show\/tab,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/bilibiliads/bilibili.ads.js,requires-body=true
-ddgksf2013_bilibiliads_10 = type=http-response,pattern=^https?:\/\/app\.bilibili\.com\/x\/v2\/account\/mine,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/bilibiliads/bilibili.ads.js,requires-body=true
-ddgksf2013_bilibiliads_11 = type=http-response,pattern=^https?:\/\/app\.bilibili\.com\/x\/resource\/top\/activity,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/bilibiliads/bilibili.ads.js,requires-body=true
-ddgksf2013_bilibiliads_12 = type=http-response,pattern=^https://app\.bilibili\.com/x/v2/search/square,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/bilibiliads/bilibili.ads.js,requires-body=true
-ddgksf2013_bilibiliads_13 = type=http-response,pattern=^https?:\/\/(grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.polymer\.app\.search\.v1\.Search\/SearchAll$,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ddgksf2013/bilibiliads/response.bundle.js,requires-body=true,binary-body-mode=true
-ddgksf2013_bilibiliads_14 = type=http-response,pattern=^https?:\/\/(app\.bilibili\.com|grpc\.biliapi\.net)\/bilibili\.community\.service\.dm\.v1\.DM\/(DmView|DmSegMobile),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ddgksf2013/bilibiliads/response.bundle.js,requires-body=true,binary-body-mode=true
-ddgksf2013_bilibiliads_15 = type=http-response,pattern=^https:\/\/(grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.app\.interface\.v1\.Teenagers\/ModeStatus,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ddgksf2013/bilibiliads/response.bundle.js,requires-body=true,binary-body-mode=true
-ddgksf2013_bilibiliads_16 = type=http-response,pattern=^https?:\/\/(app\.bilibili\.com|grpc\.biliapi\.net)\/bilibili\.app\.(view|viewunite)\.v1\.View\/(View|TFInfo)$,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ddgksf2013/bilibiliads/response.bundle.js,requires-body=true,binary-body-mode=true
-ddgksf2013_bilibiliads_17 = type=http-response,pattern=^https?:\/\/(app\.bilibili\.com|grpc\.biliapi\.net)\/bilibili\.app\.dynamic\.v2\.Dynamic\/Dyn(All|Video)$,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ddgksf2013/bilibiliads/response.bundle.js,requires-body=true,binary-body-mode=true
-
-[MITM]
-hostname = %APPEND% -broadcast.chat.bilibili.com, -cm.bilibili.com, -*cdn*.biliapi.net, -*tracker*.biliapi.net, app.bilibili.com, api.live.bilibili.com, *.bilibili.com, *.bili*.*, *.bilibili.*, grpc.biliapi.net,*biliapi.net

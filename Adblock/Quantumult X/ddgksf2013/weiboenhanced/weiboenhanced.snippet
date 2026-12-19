@@ -1,7 +1,6 @@
 # Name: 微博净化[墨鱼版]
 # Category: Ver.187x
 # Author: ddgksf2013
-
 # Source: https://ddgksf2013.top/rewrite/WeiboEnhanced.conf
 // ==UserScript==
 // @ScriptName        微博净化[墨鱼版]
@@ -18,11 +17,8 @@
 // @ScriptURL         https://ddgksf2013.top/rewrite/WeiboEnhanced.conf
 // ==/UserScript==
 
-
-
 # [mitm]
 hostname = api.weibo.cn, bootpreload.uve.weibo.com, bootrealtime.uve.weibo.com, wbapp.uve.weibo.com
-
 
 # [rewrite_local]
 ^https://api\.weibo\.cn/__qx_weibo_settings__/(?:api/config)?(?=[?#]|$) url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/weiboenhanced/weibo_json.js

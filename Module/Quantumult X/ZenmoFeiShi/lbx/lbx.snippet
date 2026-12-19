@@ -3,12 +3,12 @@
 # Author: 怎么肥事
 # Module group: 定时任务
 # Converted by: chance
-# Conversion time: 2026-12-19 17:08:35 +08:00
-
+# Conversion time: 2026-12-19 17:44:06 +08:00
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/lbx.snippet
 # Upstream name = 老百姓大药房 签到
 # Upstream author = 怎么肥事
 # Upstream update = 2025-07-26
+# Source: https://zenmofeishi.github.io/Qx/#rule/lbx
 
 # [rewrite_local]
 ^https:\/\/mall\.lbxcn\.com\/mall\/scc-point-member\/crm-api\/bonus\/sign-in url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/lbx/LKXDYF.js
@@ -16,7 +16,5 @@
 # [mitm]
 hostname = mall.lbxcn.com
 
-
-# Source: https://zenmofeishi.github.io/Qx/#rule/lbx
 # [task_local]
 1 0 * * * https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/lbx/LKXDYF.js, tag=老百姓大药房签到, enabled=true

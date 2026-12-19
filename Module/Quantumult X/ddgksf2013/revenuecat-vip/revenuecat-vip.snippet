@@ -1,10 +1,8 @@
 # Name: RevenueCat
 # Category: Ver.187x
 # Author: ddgksf2013
-
 # Source: https://ddgksf2013.top/scripts/revenuecat.vip.js
 # *********************************
-
 # > ScriptName        𝐑𝐞𝐯𝐞𝐧𝐮𝐞𝐂𝐚𝐭多合一脚本[墨鱼版]
 # > Author            @ddgksf2013
 # > ForHelp           若有屏蔽广告的需求，可公众号后台回复APP名称
@@ -17,19 +15,14 @@
 # > Attention         📣个别失效的APP请相关需求者自行降级、或寻找替代品、或购买支持
 # > Attention         如需引用请注明出处，谢谢合作！
 # > ScriptURL         https://ddgksf2013.top/scripts/revenuecat.vip.js
-
-
 # ========解锁列表======== #
 # https://appraven.net/collection/77299969
 
 # [rewrite_local]
-
 # ～ RevenueCat@ddgksf2013
 ^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts$|subscribers\/[^/]+$) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ddgksf2013/revenuecat-vip/revenuecat.vip.js
 ^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts|subscribers) url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ddgksf2013/revenuecat-vip/deleteHeader.js
 
 # [mitm]
-
 hostname=api.revenuecat.com, api.rc-backup.com
-
 # *********************************

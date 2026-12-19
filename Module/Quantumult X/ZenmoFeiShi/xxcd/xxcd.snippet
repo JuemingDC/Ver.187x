@@ -3,12 +3,12 @@
 # Author: 怎么肥事
 # Module group: 定时任务
 # Converted by: chance
-# Conversion time: 2026-12-19 17:08:35 +08:00
-
+# Conversion time: 2026-12-19 17:44:06 +08:00
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/xxcd.snippet
 # Upstream name = 星星充电 签到与任务
 # Upstream author = TG@ZenMoFiShi
 # Upstream update = 2026-12-16
+# Source: https://zenmofeishi.github.io/Qx/#rule/xxcd
 
 # [rewrite_local]
 ^https:\/\/gateway\.(sccncdn\.com|starcharge\.com)\/apph5\/.* url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/xxcd/XXCD.js
@@ -16,7 +16,5 @@
 # [mitm]
 hostname = gateway.starcharge.com, gateway.sccncdn.com
 
-
-# Source: https://zenmofeishi.github.io/Qx/#rule/xxcd
 # [task_local]
 50 8 * * * https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/xxcd/XXCD.js, tag=星星充电签到与任务, enabled=true

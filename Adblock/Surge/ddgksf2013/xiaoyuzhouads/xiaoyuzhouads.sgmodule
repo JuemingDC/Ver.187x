@@ -2,8 +2,6 @@
 #!category=Ver.187x
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: 小宇宙FM去广告[墨鱼版]
 # Author: ddgksf2013
 # Source: https://raw.githubusercontent.com/ddgksf2013/Rewrite/refs/heads/master/AdBlock/XiaoYuZhouAds.conf
@@ -21,19 +19,19 @@
 // @Version           V1.0.3
 // @ScriptURL         https://raw.githubusercontent.com/ddgksf2013/Rewrite/refs/heads/master/AdBlock/XiaoYuZhouAds.conf
 // ==/UserScript==
-# > 搜索推广@ddgksf2013
-# > 搜索填词@ddgksf2013
-# > 搜索建议@ddgksf2013
-# > 开屏广告@ddgksf2013
-# > 首页信息流推广@ddgksf2013
 
 [Map Local]
+# > 搜索推广@ddgksf2013
 ^https?:\/\/api\.xiaoyuzhoufm\.com\/v\d\/search\/get-express data-type=text data="" status-code=200
+# > 搜索填词@ddgksf2013
 ^https?:\/\/api\.xiaoyuzhoufm\.com\/v\d\/search\/get-preset data-type=text data="" status-code=200
+# > 搜索建议@ddgksf2013
 ^https?:\/\/api\.xiaoyuzhoufm\.com\/v\d\/category\/list-daily-suggestion data-type=text data="" status-code=200
+# > 开屏广告@ddgksf2013
 ^https?:\/\/api\.xiaoyuzhoufm\.com\/v\d\/flash-screen\/list data-type=text data="" status-code=200
 
 [Body Rewrite]
+# > 首页信息流推广@ddgksf2013
 http-response-jq ^https?:\/\/api\.xiaoyuzhoufm\.com\/v\d\/discovery-feed\/list '.data |= map(select(.type != "DISCOVERY_BANNER"))'
 
 [MITM]

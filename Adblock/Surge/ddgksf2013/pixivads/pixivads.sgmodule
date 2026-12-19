@@ -3,8 +3,6 @@
 # Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/pixiv.png
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: Pixiv
 # Author: ddgksf2013
 # Source: https://raw.githubusercontent.com/ddgksf2013/Scripts/master/pixivAds.js
@@ -23,11 +21,11 @@
 # > 特别说明：⚠️⚠️⚠️
 #           本脚本仅供学习交流使用，禁止转载、售卖
 #           ⚠️⚠️⚠️
-# ～ Pixiv去除广告（2022-12-03）@ddgksf2013
-# *********************************
 
 [Script]
+# ～ Pixiv去除广告（2022-12-03）@ddgksf2013
 ddgksf2013_pixivads_1 = type=http-response,pattern=^https?:\/\/oauth\.secure\.pixiv\.net\/(auth\/token),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ddgksf2013/pixivads/pixivAds.js,requires-body=true
 
 [MITM]
 hostname = %APPEND% oauth.secure.pixiv.net
+# *********************************

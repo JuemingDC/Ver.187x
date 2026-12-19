@@ -2,8 +2,6 @@
 #!category=Ver.187x
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: Pornhub网页
 # Author: ddgksf2013
 # Source: https://ddgksf2013.top/scripts/pornhub.ads.js
@@ -11,7 +9,6 @@
 # pornhub 去广告
 # 2025.12.21V1.0.6
 # https://t.me/ddgksf2021
-# *********************************
 
 [Map Local]
 ^https?:\/\/(cn|www)\.pornhub\.com\/_xa\/ads data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -21,3 +18,4 @@ ddgksf2013_pornhub-ads_1 = type=http-response,pattern=^https?:/\/(cn|www)\.pornh
 
 [MITM]
 hostname = %APPEND% cn.pornhub.com, www.pornhub.com
+# *********************************

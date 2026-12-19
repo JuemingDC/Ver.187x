@@ -3,8 +3,6 @@
 # Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/soul.png
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: Soul净化
 # Author: 怎么肥事
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Soul.snippet
@@ -12,18 +10,6 @@
 # Upstream author = 怎么肥事  感谢@可莉对去除开屏广告提供的帮助
 # Upstream update = 2026-4-14
 // 广告 & 聊天菜单
-// 礼物列表 - 清空数据
-// 热门排行 - 清空数据
-// 版本更新 - 清空数据
-// 聊天限制 - 解除限制
-// 首页引导卡片 - 清空数据
-// 位置内容 - 清空数据
-// 青少年模式 - 清空数据
-// DNS劫持 - 清空数据
-// 官方场景模块 - 清空数据
-// 聊天室列表 - 清空房间
-// 星球配置 - 移除指定游戏/功能入口 + 样式修正
-// 推荐广场Tab - 只保留指定类型
 
 [Map Local]
 ^https:\/\/ssp\.soulapp\.cn\/api\/q data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -34,17 +20,29 @@
 ^https:\/\/chat-live\.soulapp\.cn\/live\/planet\/recListV2 data-type=text data="" status-code=200
 
 [Body Rewrite]
+// 礼物列表 - 清空数据
 http-response-jq ^https:\/\/api-a\.soulapp\.cn\/v2\/post\/gift\/list '.data = null'
+// 热门排行 - 清空数据
 http-response-jq ^https:\/\/post\.soulapp\.cn\/hot\/soul\/rank '.data = null'
+// 版本更新 - 清空数据
 http-response-jq ^https:\/\/gateway-mobile-gray\.soulapp\.cn\/mobile\/app\/version\/queryIos '.data = null'
+// 聊天限制 - 解除限制
 http-response-jq ^https:\/\/api-chat\.soulapp\.cn\/chat\/limitInfo '.data.limit = false'
+// 首页引导卡片 - 清空数据
 http-response-jq ^https:\/\/post\.soulapp\.cn\/v\d\/post\/homepage\/guide\/card '.data = null'
+// 位置内容 - 清空数据
 http-response-jq ^https:\/\/api-user\.soulapp\.cn\/furion\/position\/content '.data = null'
+// 青少年模式 - 清空数据
 http-response-jq ^https:\/\/api-account\.soulapp\.cn\/teenager\/config '.data = null'
+// DNS劫持 - 清空数据
 http-response-jq ^https:\/\/47\.110\.187\.87\/winterfell\/(?:v2\/)?getIpByDomain '.data = null'
+// 官方场景模块 - 清空数据
 http-response-jq ^https:\/\/api-a\.soulapp\.cn\/official\/scene\/module '.data = null'
+// 聊天室列表 - 清空房间
 http-response-jq ^https:\/\/chat-live\.soulapp\.cn\/chatroom\/chatClassifyRoomList '.data.roomList = []'
+// 星球配置 - 移除指定游戏/功能入口 + 样式修正
 http-response-jq ^https:\/\/api-user\.soulapp\.cn\/v6\/planet\/config '.data.gameInfo.gameCards |= map(select(.title != "异世界回响" and .title != "狼人魅影" and .title != "梦想海岛王" and .title != "幻想星球" and .title != "爆弹喵" and .title != "星球实验室" and .title != "兴趣群组" and .title != "群聊派对")) | .data.coreCards |= map(select(.title != "异世界回响" and .title != "狼人魅影" and .title != "梦想海岛王" and .title != "幻想星球" and .title != "爆弹喵" and .title != "星球实验室" and .title != "兴趣群组" and .title != "群聊派对") | if .secondCards then .secondCards |= map(select(.title != "异世界回响" and .title != "狼人魅影" and .title != "梦想海岛王" and .title != "幻想星球" and .title != "爆弹喵" and .title != "星球实验室" and .title != "兴趣群组" and .title != "群聊派对")) else . end | if .style == 2 then .style = 1 else . end)'
+// 推荐广场Tab - 只保留指定类型
 http-response-jq ^https:\/\/post\.soulapp\.cn\/v2\/post\/recSquare\/subTabs '.data |= map(select(.tabType == 7 or .tabType == 6 or .tabType == 2))'
 
 [MITM]

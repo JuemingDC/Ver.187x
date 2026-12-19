@@ -2,8 +2,6 @@
 #!category=Ver.187x
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: 🍿️ DualSubs: ▶️ YouTube
 # Author: DualSubs
 # Source: https://github.com/DualSubs/YouTube/releases/latest/download/DualSubs.YouTube.snippet
@@ -16,40 +14,38 @@
 # Upstream category = 🍿️ DualSubs
 # Upstream date = 2026-12-12 09:30:01
 # Upstream version = 1.6.1
-#[rewrite_local]
-#[Script]
-# YouTube
-# 🍿️ DualSubs.YouTube.Player.request.json
-# 🍿️ DualSubs.YouTube.Player.response.json
-# 🍿️ DualSubs.YouTube.Player.request.proto
-# 🍿️ DualSubs.YouTube.Player.response.proto
-# 🍿️ DualSubs.YouTube.GetWatch.response.proto
-# 🍿️ DualSubs.YouTube.TimedText.request
-# 🍿️ DualSubs.YouTube.Composite.TimedText.response
-# 🍿️ DualSubs.YouTube.Translate.TimedText.response
-# YouTube Music
-# 🍿️ DualSubs.YouTubeMusic.Browse.request.json
-# 🍿️ DualSubs.YouTube.Browse.request.proto
-# 🍿️ DualSubs.YouTubeMusic.Translate.Lyrics.response.json
-# 🍿️ DualSubs.YouTubeMusic.Translate.Lyrics.response.proto
-#[MITM]
 
 [Map Local]
 ^https?:\/\/([\w-]+)\.googlevideo\.com\/initplayback(\?.*oad=.+)$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
 ddgksf2013_dualsubs-youtube_1 = type=http-request,pattern=^https:\/\/dualsubs\.github\.io\/api\/(?:get|set|delete)(?:\?.*)?$,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ddgksf2013/dualsubs-youtube/api.js,requires-body=true
+#[Script]
+# YouTube
+# 🍿️ DualSubs.YouTube.Player.request.json
 ddgksf2013_dualsubs-youtube_2 = type=http-request,pattern=^https?:\/\/(www|m|tv)\.youtube\.com\/youtubei\/v1\/player(\?.+)?$,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ddgksf2013/dualsubs-youtube/request.bundle.js,requires-body=true,binary-body-mode=true
+# 🍿️ DualSubs.YouTube.Player.response.json
 ddgksf2013_dualsubs-youtube_3 = type=http-response,pattern=^https?:\/\/(www|m|tv)\.youtube\.com\/youtubei\/v1\/player(\?.+)?$,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ddgksf2013/dualsubs-youtube/response.bundle.js,requires-body=true,binary-body-mode=true
+# 🍿️ DualSubs.YouTube.Player.request.proto
 ddgksf2013_dualsubs-youtube_4 = type=http-request,pattern=^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player(\?.+)?$,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ddgksf2013/dualsubs-youtube/request.bundle.js,requires-body=true,binary-body-mode=true
+# 🍿️ DualSubs.YouTube.Player.response.proto
 ddgksf2013_dualsubs-youtube_5 = type=http-response,pattern=^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player(\?.+)?$,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ddgksf2013/dualsubs-youtube/response.bundle.js,requires-body=true,binary-body-mode=true
+# 🍿️ DualSubs.YouTube.GetWatch.response.proto
 ddgksf2013_dualsubs-youtube_6 = type=http-response,pattern=^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/get_watch(\?.+)?$,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ddgksf2013/dualsubs-youtube/response.bundle.js,requires-body=true,binary-body-mode=true
+# 🍿️ DualSubs.YouTube.TimedText.request
 ddgksf2013_dualsubs-youtube_7 = type=http-request,pattern=^https?:\/\/(www|m)\.youtube\.com\/api\/timedtext,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ddgksf2013/dualsubs-youtube/request.bundle.js,requires-body=false,binary-body-mode=true
+# 🍿️ DualSubs.YouTube.Composite.TimedText.response
 ddgksf2013_dualsubs-youtube_8 = type=http-response,pattern=^https?:\/\/(www|m)\.youtube\.com\/api\/timedtext\?(.*)subtype=(Official|External),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ddgksf2013/dualsubs-youtube/Composite.Subtitles.response.bundle.js,requires-body=true
+# 🍿️ DualSubs.YouTube.Translate.TimedText.response
 ddgksf2013_dualsubs-youtube_9 = type=http-response,pattern=^https?:\/\/(www|m)\.youtube\.com\/api\/timedtext\?(.*)subtype=Translate,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ddgksf2013/dualsubs-youtube/Translate.response.bundle.js,requires-body=true,binary-body-mode=true
+# YouTube Music
+# 🍿️ DualSubs.YouTubeMusic.Browse.request.json
 ddgksf2013_dualsubs-youtube_10 = type=http-request,pattern=^https?:\/\/music\.youtube\.com\/youtubei\/v1\/browse(\?.+)?$,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ddgksf2013/dualsubs-youtube/request.bundle.js,requires-body=true,binary-body-mode=true
+# 🍿️ DualSubs.YouTube.Browse.request.proto
 ddgksf2013_dualsubs-youtube_11 = type=http-request,pattern=^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/browse(\?.+)?$,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ddgksf2013/dualsubs-youtube/request.bundle.js,requires-body=true,binary-body-mode=true
+# 🍿️ DualSubs.YouTubeMusic.Translate.Lyrics.response.json
 ddgksf2013_dualsubs-youtube_12 = type=http-response,pattern=^https?:\/\/music\.youtube\.com\/youtubei\/v1\/browse\?(.*)subtype=Translate,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ddgksf2013/dualsubs-youtube/Translate.response.bundle.js,requires-body=true,binary-body-mode=true
+# 🍿️ DualSubs.YouTubeMusic.Translate.Lyrics.response.proto
 ddgksf2013_dualsubs-youtube_13 = type=http-response,pattern=^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/browse\?(.*)subtype=Translate,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ddgksf2013/dualsubs-youtube/Translate.response.bundle.js,requires-body=true,binary-body-mode=true
 
 [MITM]

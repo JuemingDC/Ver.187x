@@ -2,8 +2,6 @@
 #!category=Ver.187x
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: Goodbility
 # Author: ddgksf2013
 # Source: https://ddgksf2013.top/scripts/goodbility.vip.js
@@ -11,7 +9,6 @@
 # 解锁GoodNotes、Notability内购会员
 # https://t.me/ddgksf2021
 # Source section: [Script]
-# ***********************
 
 [Script]
 ddgksf2013_goodbility-vip_1 = type=http-response,pattern=^https:\/\/isi\.csan\.[a-z.]+\/.+\/(receipts$|subscribers\/[^/]+$),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ddgksf2013/goodbility-vip/goodbility.vip.js,requires-body=true
@@ -20,3 +17,4 @@ ddgksf2013_goodbility-vip_3 = type=http-response,pattern=^https?:\/\/notability\
 
 [MITM]
 hostname = %APPEND% isi.csan.*, notability.com
+# ***********************

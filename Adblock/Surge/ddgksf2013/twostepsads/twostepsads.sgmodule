@@ -2,8 +2,6 @@
 #!category=Ver.187x
 #!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-
-[Rule]
 # Name: 两步路净化[墨鱼版]
 # Author: ddgksf2013
 # Source: https://ddgksf2013.top/rewrite/TwoStepsAds.conf
@@ -22,6 +20,8 @@
 // @Version           V1.0.3
 // @ScriptURL         https://ddgksf2013.top/rewrite/TwoStepsAds.conf
 // ==/UserScript==
+
+[Rule]
 # ===== 腾讯广告 / 优量汇 =====
 DOMAIN,mi.gdt.qq.com,REJECT
 # ===== 百度联盟 / BaiduMobAdSDK 官方二进制 =====
@@ -110,25 +110,25 @@ DOMAIN,sdk.tianmu.mobi,REJECT
 # ===== Mintegral / 汇量科技 =====
 DOMAIN,cdn-adn-https-new.mtgglobals.com,REJECT
 DOMAIN,d1tru86qrby720.cloudfront.net,REJECT
+
+[Body Rewrite]
 # > 原生开屏广告
+http-response-jq ^https:\/\/helper\.2bulu\.com\/getSplash '.infos = []'
 # > 通用广告位
+http-response-jq ^https:\/\/helper\.2bulu\.com\/v\d+(?:\.\d+)*\/advert\/getUniversalAd '.data = []'
 # > SDK 广告配置
+http-response-jq ^https:\/\/helper\.2bulu\.com\/adConfig\/get '.data = {}'
 # > 应用入口广告配置
+http-response-jq ^https:\/\/helper\.2bulu\.com\/getAppEntranceConfig 'if (.configData? | type) == "string" then .configData |= (fromjson | del(.adPlatform, .adsConfig, .adIntertitialShowType, .adIntertitialDisplayedLimit, .adIntertitialDayDisplayedMaxCount, .adSplashShowTypeWhenHotStart, .showMeBaiHeAdView, .od_adsType) | tojson) else . end'
 # > 我的页会员营销
 #^https:\/\/helper\.2bulu\.com\/vip\/message url jsonjq-response-body '.data = null'
 # > 我的页“我的小程序”推广组
-# > 首页顶部入口
-# > 有赞商城独立会员广告
-# > 有赞商城弹窗配置
-
-[Body Rewrite]
-http-response-jq ^https:\/\/helper\.2bulu\.com\/getSplash '.infos = []'
-http-response-jq ^https:\/\/helper\.2bulu\.com\/v\d+(?:\.\d+)*\/advert\/getUniversalAd '.data = []'
-http-response-jq ^https:\/\/helper\.2bulu\.com\/adConfig\/get '.data = {}'
-http-response-jq ^https:\/\/helper\.2bulu\.com\/getAppEntranceConfig 'if (.configData? | type) == "string" then .configData |= (fromjson | del(.adPlatform, .adsConfig, .adIntertitialShowType, .adIntertitialDisplayedLimit, .adIntertitialDayDisplayedMaxCount, .adSplashShowTypeWhenHotStart, .showMeBaiHeAdView, .od_adsType) | tojson) else . end'
 http-response-jq ^https:\/\/helper\.2bulu\.com\/promote\/getAppUserModule 'if (.data? | type) == "array" then .data |= map(select((.sort? != 2) and (.name? != "我的小程序"))) else . end'
+# > 首页顶部入口
 http-response-jq ^https:\/\/helper\.2bulu\.com\/v\d+(?:\.\d+)*\/home\/getNavigationBar 'if (.data.columns? | type) == "array" then .data.columns |= map(select((.pageType? != 6) and (.pageType? != 7))) else . end'
+# > 有赞商城独立会员广告
 http-response-jq ^https:\/\/shop45920354\.youzan\.com\/wscshop\/shopad\/current-ad\.json '.data = null'
+# > 有赞商城弹窗配置
 http-response-jq ^https:\/\/shop45920354\.m\.youzan\.com\/wscshop\/shopad\/pop-config-with-keys\.json 'if (.data? | type) == "array" then .data |= map(select(.popType? != "pop_ad")) else . end'
 
 [MITM]
