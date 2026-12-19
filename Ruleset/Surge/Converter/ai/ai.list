@@ -1,11 +1,11 @@
 # Name: ai
-# Updated: 2026-12-18 05:26:36 UTC
+# Updated: 2026-12-19 08:39:42 UTC
 # Converted by: chance
 # Source Authors: ACL4SSR, Centralmatrix3, QuixoticHeart, Sukka, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Claude.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Gemini.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/GlobalMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/OpenAI.list ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/apple-proxy.list ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/microsoft.list ; https://ruleset.skk.moe/List/ip/ai.conf ; https://ruleset.skk.moe/List/non_ip/ai.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 1108
+# Rules: 1116
 # Managed by: Ver.187x Rule Aggregator
 
 DOMAIN,anthropic.com.cdn.cloudflare.net
@@ -113,6 +113,7 @@ DOMAIN-SUFFIX,anythingllm.com
 DOMAIN-SUFFIX,arena.ai
 DOMAIN-SUFFIX,artificialanalysis.ai
 DOMAIN-SUFFIX,auth0.com
+DOMAIN-SUFFIX,bolt.new
 DOMAIN-SUFFIX,cerebras.ai
 DOMAIN-SUFFIX,chat.com
 DOMAIN-SUFFIX,chatbotclaude.com
@@ -202,6 +203,9 @@ DOMAIN-SUFFIX,langchain.com
 DOMAIN-SUFFIX,liveperson.net
 DOMAIN-SUFFIX,llama.com
 DOMAIN-SUFFIX,lmstudio.ai
+DOMAIN-SUFFIX,lovable.app
+DOMAIN-SUFFIX,lovable.dev
+DOMAIN-SUFFIX,lovableproject.com
 DOMAIN-SUFFIX,lovart.ai
 DOMAIN-SUFFIX,lpsnmedia.net
 DOMAIN-SUFFIX,magnific.com
@@ -247,6 +251,8 @@ DOMAIN-SUFFIX,sider.ai
 DOMAIN-SUFFIX,sora.com
 DOMAIN-SUFFIX,spicywriter.com
 DOMAIN-SUFFIX,stripe.com
+DOMAIN-SUFFIX,suno.ai
+DOMAIN-SUFFIX,suno.com
 DOMAIN-SUFFIX,syntx.ai
 DOMAIN-SUFFIX,tabbit.ai
 DOMAIN-SUFFIX,talkai.info
@@ -256,6 +262,8 @@ DOMAIN-SUFFIX,trae.ai
 DOMAIN-SUFFIX,tripo3d.ai
 DOMAIN-SUFFIX,typesafe.ai
 DOMAIN-SUFFIX,undetectable.ai
+DOMAIN-SUFFIX,v0.app
+DOMAIN-SUFFIX,v0.dev
 DOMAIN-SUFFIX,vibes.ai
 DOMAIN-SUFFIX,windsurf.build
 DOMAIN-SUFFIX,windsurf.com

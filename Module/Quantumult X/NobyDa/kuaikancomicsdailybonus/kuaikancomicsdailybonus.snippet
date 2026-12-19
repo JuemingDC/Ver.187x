@@ -1,0 +1,22 @@
+# Name: 🐻 快看漫画 [签到]
+# Category: Ver.187x
+# Module group: 定时签到
+# Converted by: chance
+# Author: NobyDa
+
+# Source: https://raw.githubusercontent.com/NobyDa/Script/master/QuantumultX/Snippet/KuaiKanCookie.snippet
+# 该 QuantumultX 远程重写配置片段用于获取"快看漫画签到"账号Cookie
+# 配置脚本后打开快看漫画(AppStore中国区)，点击"我的"可完成获取
+# https://raw.githubusercontent.com/NobyDa/Script/master/QuantumultX/Snippet/KuaiKanCookie.snippet
+
+
+# [rewrite_local]
+^https:\/\/api\.kkmh\.com\/v\d\/passport\/user url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/NobyDa/kuaikancomicsdailybonus/KKMH.js
+
+# [mitm]
+hostname = api.kkmh.com
+
+# Source: https://raw.githubusercontent.com/NobyDa/Script/master/NobyDa_BoxJs.json
+# [task_local]
+25 8 * * * https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/NobyDa/kuaikancomicsdailybonus/KKMH.js, tag=快看漫画签到, img-url=https://raw.githubusercontent.com/NobyDa/mini/master/Color/KuaiKan.png
+# Conversion time: 2026-12-19 16:40:38 +08:00

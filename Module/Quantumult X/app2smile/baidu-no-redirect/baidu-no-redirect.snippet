@@ -1,0 +1,19 @@
+# Name: 百度网页搜索防跳转 App Store
+# Category: Ver.187x
+# Module group: 功能解锁
+# Converted by: chance
+
+# 使用网页版百度搜索,在搜索结果中点击关键词时防跳转AppStore
+
+# Source: https://raw.githubusercontent.com/app2smile/rules/master/plugin/baidu-no-redirect.plugin
+
+# [filter_local]
+
+# [rewrite_local]
+# 百度防跳转
+^https:\/\/boxer\.baidu\.com\/scheme\?scheme url script-response-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/app2smile/baidu-no-redirect/baidu-no-redirect.js
+
+# [mitm]
+hostname = boxer.baidu.com
+
+# Conversion time: 2026-12-19 16:40:39 +08:00

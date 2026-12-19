@@ -1,0 +1,22 @@
+# Name: 🐻 爱奇艺 [会员签到]
+# Category: Ver.187x
+# Module group: 定时签到
+# Converted by: chance
+# Author: NobyDa
+
+# Source: https://raw.githubusercontent.com/NobyDa/Script/master/QuantumultX/Snippet/iQiYiCookie.snippet
+# 该 QuantumultX 远程重写配置片段用于获取"爱奇艺签到"账号Cookie
+# 配置脚本后 Safari 浏览器打开 https://m.iqiyi.com/user.html 使用密码登录可完成获取
+# https://raw.githubusercontent.com/NobyDa/Script/master/QuantumultX/Snippet/iQiYiCookie.snippet
+
+
+# [rewrite_local]
+^https:\/\/passport\.iqiyi\.com\/apis\/user\/ url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/NobyDa/iqiyidailybonus/iQIYI.js
+
+# [mitm]
+hostname = passport.iqiyi.com
+
+# Source: https://raw.githubusercontent.com/NobyDa/Script/master/NobyDa_BoxJs.json
+# [task_local]
+5 8 * * * https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/NobyDa/iqiyidailybonus/iQIYI.js, tag=爱奇艺签到, img-url=https://raw.githubusercontent.com/NobyDa/mini/master/Color/iQIYI.png
+# Conversion time: 2026-12-19 16:40:38 +08:00

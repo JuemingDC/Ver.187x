@@ -1,0 +1,22 @@
+# Name: 🐻 携程旅行 [签到]
+# Category: Ver.187x
+# Module group: 定时签到
+# Converted by: chance
+# Author: NobyDa
+
+# Source: https://raw.githubusercontent.com/NobyDa/Script/master/QuantumultX/Snippet/CtripAuth.snippet
+# 该 QuantumultX 远程重写配置片段用于获取"携程签到"账号授权
+# 配置脚本后登陆"携程旅行"微信小程序或"携程网页版"(https://m.ctrip.com/)即可完成获取
+# https://raw.githubusercontent.com/NobyDa/Script/master/QuantumultX/Snippet/CtripAuth.snippet
+
+
+# [rewrite_local]
+^https:\/\/m\.ctrip\.com\/restapi\/soa2\/\d+\/[a-zA-Z]+Login(?:$|\?) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/NobyDa/ctripdailybonus/Ctrip.js
+
+# [mitm]
+hostname = m.ctrip.com
+
+# Source: https://raw.githubusercontent.com/NobyDa/Script/master/NobyDa_BoxJs.json
+# [task_local]
+30 8 * * * https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/NobyDa/ctripdailybonus/Ctrip.js, tag=携程旅行签到, img-url=https://raw.githubusercontent.com/NobyDa/mini/master/Color/ctrip.png
+# Conversion time: 2026-12-19 16:40:38 +08:00

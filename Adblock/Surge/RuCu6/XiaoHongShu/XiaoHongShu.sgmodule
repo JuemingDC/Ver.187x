@@ -5,7 +5,7 @@
 
 # Author: RuCu6[https://github.com/RuCu6], fmz200[https://github.com/fmz200]
 # Icon: https://rucu6.pages.dev/Icons/app/xiaohongshu.png
-# Updated: 2026-09-14 11:00
+# Updated: 2026-12-19 15:43
 
 # Source: https://rucu6.pages.dev/Plugins/xiaohongshu.lpx
 
@@ -19,10 +19,10 @@ DOMAIN,t-ads.xiaohongshu.com,REJECT,extended-matching,pre-matching
 [Body Rewrite]
 
 # 搜索页
-http-response-jq (?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/banner_list$ 'setpath(["data"]; {})'
-http-response-jq (?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/hot_list$ 'setpath(["data","items"]; [])'
-http-response-jq (?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/search\/hint 'setpath(["data","hint_words"]; [])'
-http-response-jq (?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/search\/trending\? 'setpath(["data","queries"]; []) | setpath(["data","hint_word"]; {})'
+http-response-jq (?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/banner_list$ '.data = {}'
+http-response-jq (?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/hot_list$ '.data.items = []'
+http-response-jq (?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/search\/hint '.data.hint_words = []'
+http-response-jq (?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/search\/trending\? '.data.queries = [] | .data.hint_word = {}'
 
 [Map Local]
 # 小红书水印
