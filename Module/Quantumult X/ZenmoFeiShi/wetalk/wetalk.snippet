@@ -1,0 +1,23 @@
+# Name: WeTalk 签到与视频奖励
+# Category: Ver.187x
+# Author: 怎么肥事
+# Module group: 定时任务
+# Converted by: chance
+# Conversion time: 2026-12-19 17:08:35 +08:00
+
+# Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/wetalk.snippet
+# Upstream name = WeTalk 签到与视频奖励
+# Upstream author = TG@ZenMoFiShi
+# Upstream update = 2026-12-17
+
+# [rewrite_local]
+^https:\/\/api\.wetalkapp\.com\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo) url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/wetalk/wetalk.js
+^https:\/\/api\.wetalkapp\.com\/app\/getInviteCode url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/wetalk/wetalk.js
+
+# [mitm]
+hostname = api.wetalkapp.com
+
+
+# Source: https://zenmofeishi.github.io/Qx/#rule/wetalk
+# [task_local]
+55 8 * * * https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/wetalk/wetalk.js, tag=WeTalk签到与5次视频, enabled=true

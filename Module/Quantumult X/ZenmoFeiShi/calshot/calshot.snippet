@@ -1,0 +1,22 @@
+# Name: CalShot 每日打卡
+# Category: Ver.187x
+# Author: 怎么肥事
+# Module group: 定时任务
+# Converted by: chance
+# Conversion time: 2026-12-19 17:08:35 +08:00
+
+# Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/calshot.snippet
+# Upstream name = CalShot 每日打卡
+# Upstream author = 怎么肥事
+# Upstream update = 2026-07-04
+
+# [rewrite_local]
+^https:\/\/calshotapi\.sdtsdt\.net\/api\/v1\/(check-ins\/statistics|co-builder\/profile) url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/calshot/CalShot.js
+
+# [mitm]
+hostname = calshotapi.sdtsdt.net
+
+
+# Source: https://zenmofeishi.github.io/Qx/#rule/calshot
+# [task_local]
+1 8 * * * https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/calshot/CalShot.js, tag=CalShot每日打卡, enabled=true

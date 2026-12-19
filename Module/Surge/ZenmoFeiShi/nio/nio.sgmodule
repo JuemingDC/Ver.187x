@@ -1,0 +1,24 @@
+#!name=蔚来 签到与惊喜商城
+#!category=Ver.187x
+#!desc=Native QX conversion
+#!requirement=CORE_VERSION>=20
+
+[Rule]
+# Name: 蔚来 签到与惊喜商城
+# Author: 怎么肥事
+# Module group: 定时任务
+# Converted by: chance
+# Conversion time: 2026-12-19 17:08:35 +08:00
+# Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/nio.snippet
+# Upstream name = 蔚来 签到与惊喜商城
+# Upstream author = TG@ZenMoFiShi
+# Upstream update = 2026-12-14
+# Source: https://zenmofeishi.github.io/Qx/#rule/nio
+
+[Script]
+zenmofeishi_nio_1 = type=http-request,pattern=^https:\/\/gateway-front-external\.nio\.com\/moat\/2001244\/n\/c\/csd-config\/config,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/nio/NIO.js,requires-body=false
+zenmofeishi_nio_2 = type=http-request,pattern=^https:\/\/app\.nio\.com\/n\/c\/award\/v2\/checkin,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/nio/NIO.js,requires-body=false
+zenmofeishi_nio_3 = type=cron,cronexp="40 8 * * *",script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/nio/NIO.js
+
+[MITM]
+hostname = %APPEND% app.nio.com, gateway-front-external.nio.com

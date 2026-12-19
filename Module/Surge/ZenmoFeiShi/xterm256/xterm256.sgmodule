@@ -1,0 +1,23 @@
+#!name=xterm256
+#!category=Ver.187x
+# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/xTerm256.png
+#!desc=Native QX conversion
+#!requirement=CORE_VERSION>=20
+
+[Rule]
+# Name: xterm256
+# Author: 怎么肥事
+# Module group: 解锁会员
+# Converted by: chance
+# Conversion time: 2026-12-19 17:08:35 +08:00
+# Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/xTerm256.snippet
+//2025/10/18
+#Name：xTerm256调试解锁🔓会员
+#Author：怎么肥事
+#使用方法：打开重写进软件恢复购买
+
+[Body Rewrite]
+http-response-jq ^https:\/\/buy\.itunes\.apple\.com\/verifyReceipt '.receipt.in_app[].expires_date_ms = "4092599349000" | .latest_receipt_info[].expires_date_ms = "4092599349000" | .pending_renewal_info[].auto_renew_status = "1"'
+
+[MITM]
+hostname = %APPEND% buy.itunes.apple.com

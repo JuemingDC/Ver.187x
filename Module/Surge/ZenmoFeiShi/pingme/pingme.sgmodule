@@ -1,0 +1,25 @@
+#!name=PingMe 签到+视频奖励
+#!category=Ver.187x
+# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/pingme.png
+#!desc=Native QX conversion
+#!requirement=CORE_VERSION>=20
+
+[Rule]
+# Name: PingMe 签到+视频奖励
+# Author: 怎么肥事
+# Module group: 定时任务
+# Converted by: chance
+# Conversion time: 2026-12-19 17:08:35 +08:00
+# Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/pingme.snippet
+# Upstream name = PingMe 签到+视频奖励
+# Upstream author = TG@ZenMoFiShi
+# Upstream update = 2026-12-17
+# Source: https://zenmofeishi.github.io/Qx/#rule/pingme
+
+[Script]
+zenmofeishi_pingme_1 = type=http-request,pattern=^https:\/\/api\.pingmeapp\.net\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/pingme/pingme.js,requires-body=false
+zenmofeishi_pingme_2 = type=http-response,pattern=^https:\/\/api\.pingmeapp\.net\/app\/getInviteCode,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/pingme/pingme.js,requires-body=true
+zenmofeishi_pingme_3 = type=cron,cronexp="25 8 * * *",script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/pingme/pingme.js
+
+[MITM]
+hostname = %APPEND% api.pingmeapp.net

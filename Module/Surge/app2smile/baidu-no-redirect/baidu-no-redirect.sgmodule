@@ -1,7 +1,7 @@
 #!name=百度网页搜索防跳转 App Store
 #!category=Ver.187x
 #!desc=app2smile_baidu-no-redirect
-# Module group: 功能解锁
+# Module group: 功能增强
 # Converted by: chance
 
 # 使用网页版百度搜索,在搜索结果中点击关键词时防跳转AppStore
@@ -14,4 +14,4 @@
 [MITM]
 hostname = %APPEND% boxer.baidu.com
 
-# Conversion time: 2026-12-19 16:40:39 +08:00
+# Conversion time: 2026-12-19 17:09:00 +08:00

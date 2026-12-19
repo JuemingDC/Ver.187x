@@ -1,0 +1,22 @@
+# Name: 洪泽论坛 签到（多账号）
+# Category: Ver.187x
+# Author: 怎么肥事
+# Module group: 定时任务
+# Converted by: chance
+# Conversion time: 2026-12-19 17:08:35 +08:00
+
+# Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/hongze.snippet
+# Upstream name = 洪泽论坛 签到（多账号）
+# Upstream author = 怎么肥事
+# Upstream update = 2026-07-06
+
+# [rewrite_local]
+^https:\/\/app\.hongze\.net\/mag\/user\/v1\/User\/getUserInfo url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/hongze/hongze.js
+
+# [mitm]
+hostname = app.hongze.net
+
+
+# Source: https://zenmofeishi.github.io/Qx/#rule/hongze
+# [task_local]
+8 1 * * * https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/hongze/hongze.js, tag=洪泽论坛签到, enabled=true

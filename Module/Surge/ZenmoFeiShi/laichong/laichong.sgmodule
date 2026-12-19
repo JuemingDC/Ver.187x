@@ -1,0 +1,24 @@
+#!name=莱充 签到与视频任务
+#!category=Ver.187x
+# Icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/LaiChong.png
+#!desc=Native QX conversion
+#!requirement=CORE_VERSION>=20
+
+[Rule]
+# Name: 莱充 签到与视频任务
+# Author: 怎么肥事
+# Module group: 定时任务
+# Converted by: chance
+# Conversion time: 2026-12-19 17:08:35 +08:00
+# Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/laichong.snippet
+# Upstream name = 莱充 签到与视频任务
+# Upstream author = TG@ZenMoFiShi
+# Upstream update = 2026-12-15
+# Source: https://zenmofeishi.github.io/Qx/#rule/laichong
+
+[Script]
+zenmofeishi_laichong_1 = type=http-request,pattern=^https:\/\/saas\.laichon\.com\/api\/app\/.*,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/laichong/LaiChong.js,requires-body=false
+zenmofeishi_laichong_2 = type=cron,cronexp="45 8 * * *",script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/laichong/LaiChong.js
+
+[MITM]
+hostname = %APPEND% saas.laichon.com
