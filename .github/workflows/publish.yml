@@ -81,6 +81,8 @@ jobs:
           function resourceCell(file, name, kind) {
             if (!file) return '—';
             const url = raw(file);
+            if (kind === 'Module' && file.endsWith('.snippet') && /^#\s*\[task_local\]/m.test(fs.readFileSync(file, 'utf8')))
+              return link('查看任务配置', url);
             let install;
             if (file.endsWith('.snippet') || (kind === 'Ruleset' && file.startsWith('Ruleset/Quantumult X/'))) {
               const key = kind === 'Ruleset' ? 'filter_remote' : 'rewrite_remote';
@@ -174,7 +176,23 @@ jobs:
             const rows = resources.get(kind);
             if (!rows.length) throw Error('Empty public index: ' + kind);
             lines.push('## ' + kind, '');
-            if (kind === 'Adblock' || kind === 'Module') {
+            if (kind === 'Module') {
+              const groups = new Map(['功能增强', '解锁会员', '定时任务'].map(label => [label, []]));
+              for (const row of rows) {
+                const text = [row.qx, row.surge].filter(Boolean).map(file => fs.readFileSync(file, 'utf8')).join('\n');
+                const task = /^# Module group: 定时任务$|^[^#;\s][^=]*=\s*type=cron\b|^#\s*\[task_local\]/m.test(text);
+                const vip = /^# Module group: 解锁会员$/m.test(text) || /-vip$/i.test(row.app);
+                groups.get(task ? '定时任务' : vip ? '解锁会员' : '功能增强').push(row);
+              }
+              lines.push('<details>', '<summary><strong>Module</strong> · ' + rows.length + ' 项</summary>', '');
+              for (const [label, items] of groups) {
+                if (!items.length) continue;
+                lines.push('<details>', '<summary><strong>' + label + '</strong> · ' + items.length + ' 项</summary>', '');
+                if (label === '定时任务') lines.push('Quantumult X 请将定时行加入 `[task_local]`，按需配置重写与 MITM。仅导入重写不会启动定时任务。', '');
+                lines.push(...renderTable(items, kind), '', '</details>', '');
+              }
+              lines.push('</details>', '');
+            } else if (kind === 'Adblock') {
               const groups = new Map();
               for (const row of rows) {
                 if (!groups.has(row.source)) groups.set(row.source, []);
@@ -196,8 +214,9 @@ jobs:
                 lines.push('</details>', '');
               }
             } else if (kind === 'Ruleset') {
-              lines.push('同时包含代理和直连策略的 Quantumult X 合集列在 Proxy。Surge 规则链接可用于手动订阅。', '',
-                ...renderRuleLayers((entries) => renderTable(entries, kind)));
+              lines.push('<details>', '<summary><strong>Ruleset</strong> · ' + rows.length + ' 项</summary>', '',
+                '同时包含代理和直连策略的 Quantumult X 合集列在 Proxy。Surge 规则链接可用于手动订阅。', '',
+                ...renderRuleLayers((entries) => renderTable(entries, kind)), '</details>', '');
             } else {
               lines.push(...renderTable(rows, kind), '');
             }
@@ -224,7 +243,7 @@ jobs:
               .join(' · ') || '—';
           }
           lines.push(
-            '## Ruleset 来源明细', '',
+            '## Ruleset 来源明细', '', '<details>', '<summary>查看各规则集来源</summary>', '',
             '根据发布文件中注明的上游来源生成。具体源文件地址见各规则集的文件头。', '',
             ...renderRuleLayers((rows) => [
               '| 规则集 | Quantumult X 来源 | Surge 来源 |',
@@ -237,6 +256,7 @@ jobs:
               }),
             ]),
           );
+          lines.push('</details>', '');
           const readme = lines.join('\n');
           if (Buffer.byteLength(readme) >= 500 * 1024) console.warn('GitHub may display only the beginning of the README');
           fs.writeFileSync('README.md', readme);
