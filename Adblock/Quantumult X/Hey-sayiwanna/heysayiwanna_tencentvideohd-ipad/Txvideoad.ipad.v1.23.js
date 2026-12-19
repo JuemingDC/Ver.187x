@@ -1,3 +1,15 @@
+/* SPDX-License-Identifier: GPL-3.0-only; ScriptHub derivative. */
+/* Adapter: GPL-3.0-only; derived from ScriptHub b943361f11be5795b3eb10f9cc4e5497642922fc. See vendor/script-hub/NOTICE.md. */
+(function(){
+
+const __rtHost={request:typeof $request==='undefined'?undefined:$request,response:typeof $response==='undefined'?undefined:$response,done:$done,prefs:typeof $prefs==='undefined'?undefined:$prefs,environment:typeof $environment==='undefined'?undefined:$environment,global:globalThis};
+if((__rtHost.response===undefined?'request':'response')!=="response")throw new Error('Unregistered HTTP source/target declaration');
+const __rtConfig={"apiPlan":{"target":{"responseStatus":"statusCode","responseTrailers":null,"scriptStartTime":"absent","binaryField":"bodyBytes","store":{"style":"prefs","read":"valueForKey","write":"setValueForKey","remove":"removeValueForKey","undefinedDeletes":false},"http":{"responseTrailers":null,"style":"promise","root":"$task.fetch","optionsRoot":"opts","redirect":"redirection","cookie":"auto-cookie","tls":"skip-cert-verify","policy":"policy","timeoutMs":null,"directPolicy":"direct","defaults":{"redirect":true,"cookie":false,"tls":false}},"notification":{"root":"$notify","open":"open-url","media":"media-url","action":null,"openAction":null,"stringLink":false,"delay":false},"completion":{"statusEncoding":"line","synthetic":"flat"},"argument":"absent"}},"argumentSchema":{"kind":"object","enumValues":{},"fields":{"drop_more":"boolean"}}};
+
+
+const __rtRunSource=(0,function(__rtScope){return(function($done,$argument,$persistentStore,$request,$response,$task){
+/* WayX: author source */
+/* Txvideoad.ipad.v1.23.js（v1.23：修复 splashPreloadTimeout=0 阻断本地旧开屏缓存自动清空的问题，并新增拦截随心看激励广告挂件） */
 /* Txvideoad.ipad.v1.22.js（v1.22：新增拦截 iacc.qq.com 内嵌 0x09 0x30 tRPC 新版实时开屏与预下载排期，彻底关闭 splashAdClose 并清零冷启动等待）
  * 原 v1.21（v1.21：删除顶部频道栏里被强推的新剧 / 活动专题标签；原位兼容 Loon 插件对象参数与二进制 Uint8Array 响应，Surge 下行为完全不变） */
 (() => {
@@ -55,6 +67,12 @@ const _host = (_url.split("/")[2] || "").split(":")[0];
 if (_host === "i.video.qq.com") {
 if (_b0[0] === 0x09 && _b0[1] === 0x30) {
 const _hsP = 16 + ((_b0[8] << 8) | _b0[9]);
+if (_b0.length > 200 && (_hasAscii(_b0, _hsP, _b0.length, "follow-heart/center.html") || _hasAscii(_b0, _hsP, _b0.length, "pendant_animation_frequency_exposure"))) {
+let _rfh = null;
+try { _rfh = ownSplashEmpty(_b0, _hsP); } catch (err) { _rfh = null; }
+if (!_rfh) { _done({}); return; }
+_done(typeof $task !== "undefined" ? { bodyBytes: toBuf(_rfh) } : { body: _rfh }); return;
+}
 if (_b0.length > 300 && _hasAscii(_b0, _hsP, Math.min(_b0.length, _hsP + 6000), "ad_report_params") && (_hasAscii(_b0, _hsP, _b0.length, "#aid:") || _hasAscii(_b0, _hsP, _b0.length, "0-1440"))) {
 let _rp = null;
 try { _rp = onSplashPreload(_b0); } catch (err) { _rp = null; }
@@ -914,10 +932,13 @@ sp.enableParallelSelectLocalCPM = false;
 sp.isRealTimeLocalOptimizing = false;
 sp.isRealtimeBestOrderEnable = false;
 sp.hotSplashRealtimePollTimeout = 0;
-sp.splashPreloadTimeout = 0;
+sp.splashPreloadTimeout = 15;
+sp.splashPreloadDelay = 0;
+sp.splashPreloadInterval = 0;
 sp.splashCpmMaxRetrytimes = 0;
 sp.splashRealtimePollMaxRetryTimes = 0;
 sp.splashPreloadRetryTimes = 0;
+if (!_own) { sp.enableLocalSelectionOptimize = false; sp.isLocalOptimizing = false; sp.videoDownloadStrategy = 0; }
 sp.enableHotLaunchSplashAd = false;
 sp.isLandscapeHotStartSplashOpen = false;
 sp.enableNoCacheOnlineSelect = false;
@@ -1032,4 +1053,338 @@ _done(typeof $task !== "undefined" ? { bodyBytes: toBuf(r) } : { body: r });
 } catch (e) {
 _done({});
 }
+})();
+
+/* WayX: end author source */
+}).call(this,Object.prototype.hasOwnProperty.call(__rtScope,"$done")?__rtScope["$done"]:(typeof $done==='undefined'?undefined:$done),Object.prototype.hasOwnProperty.call(__rtScope,"$argument")?__rtScope["$argument"]:(typeof $argument==='undefined'?undefined:$argument),Object.prototype.hasOwnProperty.call(__rtScope,"$persistentStore")?__rtScope["$persistentStore"]:(typeof $persistentStore==='undefined'?undefined:$persistentStore),Object.prototype.hasOwnProperty.call(__rtScope,"$request")?__rtScope["$request"]:(typeof $request==='undefined'?undefined:$request),Object.prototype.hasOwnProperty.call(__rtScope,"$response")?__rtScope["$response"]:(typeof $response==='undefined'?undefined:$response),Object.prototype.hasOwnProperty.call(__rtScope,"$task")?__rtScope["$task"]:(typeof $task==='undefined'?undefined:$task));});
+
+/* WayX: API adapter */
+const __rtApplyApis=(0,function (config, host, run) {
+    const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+    const fail = message => { throw new TypeError('Converter API: ' + message); };
+    const target = config.apiPlan.target;
+    const headers = (function (headers) {
+        if (headers === undefined || headers === null)
+            return headers;
+        if (typeof headers !== 'object' || Array.isArray(headers))
+            throw new TypeError('Header dictionary required');
+        const lowerCaseHeaders = Object.fromEntries(Object.entries(headers).map(([k, v]) => [k.toLowerCase(), v]));
+        const key = prop => typeof prop === 'string' ? prop.toLowerCase() : prop;
+        return new Proxy(lowerCaseHeaders, {
+            get: (target, prop, receiver) => {
+                if (prop === 'hasOwnProperty')
+                    return name => Object.prototype.hasOwnProperty.call(target, key(name));
+                if (prop === 'propertyIsEnumerable')
+                    return name => Object.prototype.propertyIsEnumerable.call(target, key(name));
+                if (typeof prop === 'string' && !Object.prototype.hasOwnProperty.call(target, key(prop)) && ['toString', 'toLocaleString', 'valueOf', 'constructor'].includes(prop))
+                    return Reflect.get(target, prop, receiver);
+                return Reflect.get(target, key(prop), receiver);
+            },
+            set: (target, prop, value) => Reflect.defineProperty(target, key(prop), { value, writable: true, enumerable: true, configurable: true }),
+            deleteProperty: (target, prop) => Reflect.deleteProperty(target, key(prop)),
+            has: (target, prop) => Reflect.has(target, key(prop)),
+            defineProperty: (target, prop, descriptor) => {
+                if (key(prop) !== prop && !descriptor.configurable)
+                    throw new TypeError('Case-insensitive Header descriptors must be configurable');
+                return Reflect.defineProperty(target, key(prop), descriptor);
+            },
+            getOwnPropertyDescriptor: (target, prop) => { const d = Reflect.getOwnPropertyDescriptor(target, key(prop)); return d && key(prop) !== prop ? Object.assign({}, d, { configurable: true }) : d; },
+        });
+    });
+    const abLength = Object.getOwnPropertyDescriptor(ArrayBuffer.prototype, 'byteLength').get;
+    const typed = Object.getPrototypeOf(Uint8Array.prototype);
+    const get = name => Object.getOwnPropertyDescriptor(typed, name).get;
+    const tag = Object.getOwnPropertyDescriptor(typed, Symbol.toStringTag).get;
+    const bytes = value => {
+        let length;
+        try {
+            length = abLength.call(value);
+        }
+        catch { }
+        if (length !== undefined)
+            return new Uint8Array(value, 0, length);
+        if (ArrayBuffer.isView(value)) {
+            const isTyped = tag.call(value) !== undefined, getter = name => isTyped ? get(name).call(value) : Object.getOwnPropertyDescriptor(DataView.prototype, name).get.call(value);
+            return new Uint8Array(getter('buffer'), getter('byteOffset'), getter('byteLength'));
+        }
+        return fail('binary body requires BufferSource');
+    };
+    const binary = value => {
+        if (ArrayBuffer.isView(value))
+            return true;
+        try {
+            abLength.call(value);
+            return true;
+        }
+        catch {
+            return false;
+        }
+    };
+    const buffer = value => { const b = bytes(value); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); };
+    const binaryBody = value => { const field = "bodyBytes", alternate = field === 'body' ? 'bodyBytes' : 'body'; return binary(value[field]) ? value[field] : binary(value[alternate]) ? value[alternate] : undefined; };
+    const status = value => {
+        if (typeof value === 'number' && Number.isInteger(value) && value >= 100 && value <= 599)
+            return value;
+        const m = typeof value === 'string' && /^HTTP\/[\d.]+\s+(\d{3})(?:\s.*)?$/.exec(value);
+        if (m)
+            return status(Number(m[1]));
+        return fail('invalid HTTP status');
+    };
+    const statusLine = value => { const code = status(value); return typeof value === 'string' && /^HTTP\/[\d.]+\s+\d{3}\s+\S/.test(value) ? value : 'HTTP/1.1 ' + code + ' ' + ({ 100: 'Continue', 101: 'Switching Protocols', 102: 'Processing', 103: 'Early Hints', 200: 'OK', 201: 'Created', 202: 'Accepted', 203: 'Non-Authoritative Information', 204: 'No Content', 205: 'Reset Content', 206: 'Partial Content', 207: 'Multi-Status', 208: 'Already Reported', 226: 'IM Used', 300: 'Multiple Choices', 301: 'Moved Permanently', 302: 'Found', 303: 'See Other', 304: 'Not Modified', 307: 'Temporary Redirect', 308: 'Permanent Redirect', 400: 'Bad Request', 401: 'Unauthorized', 402: 'Payment Required', 403: 'Forbidden', 404: 'Not Found', 405: 'Method Not Allowed', 406: 'Not Acceptable', 407: 'Proxy Authentication Required', 408: 'Request Timeout', 409: 'Conflict', 410: 'Gone', 411: 'Length Required', 412: 'Precondition Failed', 413: 'Content Too Large', 414: 'URI Too Long', 415: 'Unsupported Media Type', 416: 'Range Not Satisfiable', 417: 'Expectation Failed', 418: "I'm a teapot", 421: 'Misdirected Request', 422: 'Unprocessable Entity', 423: 'Locked', 424: 'Failed Dependency', 425: 'Too Early', 426: 'Upgrade Required', 428: 'Precondition Required', 429: 'Too Many Requests', 431: 'Request Header Fields Too Large', 451: 'Unavailable For Legal Reasons', 500: 'Internal Server Error', 501: 'Not Implemented', 502: 'Bad Gateway', 503: 'Service Unavailable', 504: 'Gateway Timeout', 505: 'HTTP Version Not Supported', 506: 'Variant Also Negotiates', 507: 'Insufficient Storage', 508: 'Loop Detected', 510: 'Not Extended', 511: 'Network Authentication Required' }[code] || 'Status'); };
+    function trailers(value) {
+        if (Array.isArray(value))
+            return value.map(row => {
+                if (!row || typeof row !== 'object')
+                    return fail('trailer array requires field/value strings');
+                const field = row.field, entry = row.value;
+                if (typeof field !== 'string' || typeof entry !== 'string')
+                    return fail('trailer array requires field/value strings');
+                return { field, value: entry };
+            });
+        if (!value || typeof value !== 'object')
+            return fail('trailers require a dictionary or field/value array');
+        return Object.assign({}, headers(value));
+    }
+    const headerView = value => headers(value);
+    function trailerView(result, sourceField, targetField, available) {
+        if (targetField && sourceField !== targetField) {
+            const present = own(result, targetField), value = result[targetField];
+            delete result[targetField];
+            if (available && sourceField && present && value !== undefined) {
+                const fields = trailers(value);
+                result[sourceField] = headers(Array.isArray(fields) ? Object.fromEntries(fields.map(row => [row.field, row.value])) : fields);
+            }
+        }
+        return result;
+    }
+    const requestParts = value => typeof value === 'string' ? /^(https?):\/\/([^/?#]+)([^#]*)/i.exec(value) : null;
+    const originalRequest = requestParts(host.request && host.request.url);
+    const rawPath = parts => parts[3] ? (parts[3][0] === '?' ? '/' : '') + parts[3] : '/';
+    function view(value, requestRole = false) {
+        if (value === undefined)
+            return undefined;
+        const result = Object.assign({}, value);
+        if (requestRole && false && originalRequest) {
+            if (!own(result, 'scheme'))
+                result.scheme = originalRequest[1].toLowerCase();
+            if (!own(result, 'path'))
+                result.path = rawPath(originalRequest);
+        }
+        ;
+        if (requestRole && false && true && !own(result, 'id') && host.request && typeof host.request.sessionIndex === 'string') {
+            result.id = host.request.sessionIndex;
+        }
+        const nativeHeaders = value.headers;
+        if (nativeHeaders !== undefined)
+            result.headers = headerView(nativeHeaders);
+        if (!requestRole)
+            trailerView(result, "h2_trailers", null, true);
+        if (own(value, "statusCode")) {
+            result["status"] = status(value["statusCode"]);
+            delete result["statusCode"];
+        }
+        const data = binaryBody(value);
+        {
+            if (data !== undefined && (true)) {
+                const body = bytes(data);
+                result.body =
+                    body;
+            }
+            delete result.bodyBytes;
+        }
+        return result;
+    }
+    const request = view(host.request, true);
+    const response = view(host.response);
+    let completed = false;
+    const finish = value => { completed = true; return host.done(value); };
+    function message(value, synthetic) {
+        if (!value || typeof value !== 'object' || Array.isArray(value))
+            return fail('completion requires an object');
+        const out = Object.assign({}, value);
+        if (!synthetic && false && false && own(out, 'path')) {
+            if (typeof out.path !== 'string' || !out.path.startsWith('/') || /[\r\n]/.test(out.path))
+                fail('QX request path must be an absolute request path');
+            ;
+        }
+        if (own(out, 'statusCode') && !own(out, 'status'))
+            out.status = out.statusCode;
+        delete out.statusCode;
+        if (own(out, 'status'))
+            out.status = statusLine(out.status);
+        if (own(out, 'headers')) {
+            if (!out.headers || typeof out.headers !== 'object' || Array.isArray(out.headers))
+                fail('completion headers require a dictionary');
+            out.headers = Object.assign({}, headers(out.headers));
+        }
+        if (own(out, 'bodyBytes')) {
+            out.body = bytes(out.bodyBytes);
+            delete out.bodyBytes;
+        }
+        if (binary(out.body)) {
+            {
+                out.bodyBytes = buffer(out.body);
+                delete out.body;
+            }
+        }
+        ;
+        for (const key of Object.keys(out))
+            if (!['url', 'headers', 'body', 'bodyBytes', 'status', 'abort', ...([]), ...([]), ...([])].includes(key)) {
+                delete out[key];
+            }
+        delete out.abort;
+        if (!synthetic && true && own(out, 'headers') && !own(out, 'body') && !own(out, 'bodyBytes') && true) {
+            const original = host.response;
+            const data = original && binaryBody(original);
+            if (data !== undefined && data !== null)
+                out.bodyBytes = buffer(data);
+            else if (typeof original?.body === 'string')
+                out.body = original.body;
+            else
+                delete out.headers;
+        }
+        return out;
+    }
+    function done(value) {
+        if (completed)
+            return;
+        if (['task', 'network', 'generic'].includes("response"))
+            return finish(value ?? {});
+        if (value === undefined || value === null)
+            return finish({});
+        if (value === response || value === request) {
+            const out = {};
+            for (const k of ['url', 'headers', 'body', 'bodyBytes', 'h2_trailers', ...(["h2_trailers"]), ...([]), "status"])
+                if (own(value, k))
+                    out[k] = value[k];
+            value = out;
+        }
+        if (typeof value === 'string')
+            value = { body: value };
+        let synthetic = false, payload = value;
+        if (value && typeof value === 'object' && own(value, 'response')) {
+            synthetic = true;
+            payload = value.response;
+        }
+        else
+            ;
+        const out = message(payload, synthetic);
+        if (synthetic) {
+            {
+                fail('QX synthetic response requires an echo declaration');
+                return finish(out);
+            }
+            return finish({ response: out });
+        }
+        return finish(out);
+    }
+    const nativeStore = host.prefs;
+    const storageKey = key => {
+        if (key === undefined) {
+            const name = "\u817E\u8BAF\u89C6\u9891HD\u4E8C\u8FDB\u5236\u53BB\u5E7F\u544A";
+            if (!name)
+                return fail('source storage default key needs source script name');
+            return name;
+        }
+        if (typeof key !== 'string')
+            return fail('storage key must be String');
+        return key;
+    };
+    const store = { read: key => nativeStore["valueForKey"](storageKey(key)), write: (value, key) => {
+            key = storageKey(key);
+            if (value === null || (value === undefined && true))
+                return nativeStore["removeValueForKey"](key);
+            if (typeof value !== 'string')
+                return fail('storage value must be String or deletion marker');
+            return nativeStore["setValueForKey"](value, key);
+        } };
+    store.remove = () => {
+        ;
+        {
+            host.prefs.removeAllValues();
+            return;
+        }
+        return;
+    };
+    ;
+    ;
+    let argument = undefined;
+    const env = host.environment || {}, variables = env.variables;
+    let payload = variables && own(variables, '_rt_argument') ? variables._rt_argument : undefined;
+    if (payload === undefined && typeof env.sourcePath === 'string') {
+        const fragment = env.sourcePath.indexOf('#');
+        if (fragment >= 0)
+            for (const part of env.sourcePath.slice(fragment + 1).split('&')) {
+                const eq = part.indexOf('=');
+                if (eq >= 0 && part.slice(0, eq) === '_rt_argument') {
+                    payload = decodeURIComponent(part.slice(eq + 1));
+                    break;
+                }
+            }
+    }
+    if (payload !== undefined) {
+        const text = String(payload);
+        const envelope = JSON.parse(text.startsWith('{') ? text : decodeURIComponent(text));
+        if (!envelope || typeof envelope !== 'object' || !own(envelope, 'value'))
+            fail('invalid Quantumult X argument payload');
+        argument = envelope.value;
+        if (typeof envelope.storeKey === 'string' && envelope.storeKey.startsWith('wayx.arguments.') && host.prefs) {
+            try {
+                const saved = host.prefs.valueForKey(envelope.storeKey);
+                if (saved !== undefined && saved !== null) {
+                    const value = JSON.parse(saved);
+                    if (typeof argument === 'string') {
+                        if (typeof value !== 'string')
+                            throw Error('expected a JSON string');
+                        argument = value;
+                    }
+                    else {
+                        if (!value || typeof value !== 'object' || Array.isArray(value))
+                            throw Error('expected a JSON object');
+                        const merged = Object.assign({}, argument);
+                        for (const key of Object.keys(value)) {
+                            if (!own(merged, key) || typeof merged[key] !== typeof value[key])
+                                throw Error('unknown argument or incompatible type: ' + key);
+                            merged[key] = value[key];
+                        }
+                        argument = merged;
+                    }
+                }
+            }
+            catch (error) {
+                console.log('WayX ignored invalid saved arguments for ' + envelope.storeKey + ': ' + error.message);
+            }
+        }
+    }
+    if (config.argumentSchema && true && typeof argument === 'string')
+        argument = JSON.parse(argument);
+    const overlay = {
+        $request: request, $response: response, $done: done,
+        $task: undefined,
+        $persistentStore: store,
+        $argument: argument
+    };
+    return run.call(host.global, overlay);
+});
+return (function(nativeDone,run){
+  let attempted=false,nativeFailed=false,nativeError;
+  const done=(value,map)=>{
+    if(attempted)return;
+    if(map)value=map(value);
+    attempted=true;
+    try{return nativeDone(value);}catch(error){nativeFailed=true;nativeError=error;throw error;}
+  };
+  const recover=error=>{
+    if(nativeFailed&&error===nativeError)throw error;
+    try{if(typeof console!=='undefined'&&typeof console.log==='function')console.log('[CONV] HTTP script failed; '+(attempted?'completion already submitted':'passing through unchanged'),error);}catch{}
+    if(!attempted)return done({});
+  };
+  try{
+    const result=run(done);
+    return result&&typeof result.then==='function'?Promise.resolve(result).catch(recover):result;
+  }catch(error){return recover(error);}
+})(__rtHost.done,__rtGuardDone=>{
+  __rtHost.done=__rtGuardDone;
+  return __rtApplyApis(__rtConfig,__rtHost,__rtRunSource);
+});
 })();

@@ -37,7 +37,7 @@ DOMAIN,static.shunchangzhixing.com,REJECT,pre-matching,extended-matching
 DOMAIN,analytics.oceanengine.com,REJECT,pre-matching,extended-matching
 
 [Script]
-XiaoCanAdCleanup = type=http-response, pattern=^https:\/\/gw\.xiaocantech\.com(?::443)?\/rpc(?:\?|$), requires-body=true, max-size=1048576, timeout=5, script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/JuemingDC/XiaoCan/xiaocan.js
+XiaoCanAdCleanup = type=http-response, pattern=^https:\/\/gw\.xiaocantech\.com(?::443)?\/rpc(?:\?|$), requires-body=true, max-size=1048576, timeout=5, script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/JuemingDC/XiaoCan/xiaocan.js
 
 [MITM]
 hostname = %APPEND% gw.xiaocantech.com

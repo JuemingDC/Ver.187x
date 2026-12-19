@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-only; ScriptHub derivative. */
 /* Adapter: GPL-3.0-only; derived from ScriptHub b943361f11be5795b3eb10f9cc4e5497642922fc. See vendor/script-hub/NOTICE.md. */
 (function(){
-const __rtTarget=typeof $loon==='string'?'loon':typeof $task!=='undefined'&&typeof $task.fetch==='function'?'qx':typeof $environment!=='undefined'&&$environment['surge-version']?'surge':null;
+const __rtTarget=typeof $loon==='string'?'loon':typeof $task!=='undefined'&&typeof $task?.fetch==='function'?'qx':typeof $environment!=='undefined'&&$environment?.['surge-version']?'surge':null;
 const __rtHost={request:typeof $request==='undefined'?undefined:$request,codecs:(function(legacy,native={}){
   let legacyProvider;
   const text=value=>{if(typeof value==='symbol')throw new TypeError('Cannot convert a Symbol to a string');return String(value);};
@@ -74,7 +74,7 @@ const __rtHost={request:typeof $request==='undefined'?undefined:$request,codecs:
   function atob(value){if(!arguments.length)throw new TypeError('One argument required');let s=text(value).replace(/[\t\n\f\r ]/g,'');if(s.length%4===0)s=s.replace(/==?$/,'');if(s.length%4===1||/[^A-Za-z0-9+/]/.test(s))invalid();let bits=0,buffer=0,out='';for(let i=0;i<s.length;i++){buffer=(buffer<<6)|alphabet.indexOf(s[i]);bits+=6;if(bits>=8){bits-=8;out+=String.fromCharCode((buffer>>bits)&255);}}return out;}
   function btoa(value){if(!arguments.length)throw new TypeError('One argument required');const s=text(value);let out='';for(let i=0;i<s.length;i+=3){const a=s.charCodeAt(i),b=s.charCodeAt(i+1),c=s.charCodeAt(i+2);if(a>255||b>255||c>255)invalid();const word=(a<<16)|((b||0)<<8)|(c||0);out+=alphabet[(word>>>18)&63]+alphabet[(word>>>12)&63]+(i+1<s.length?alphabet[(word>>>6)&63]:'=')+(i+2<s.length?alphabet[word&63]:'=');}return out;}
   return {TextEncoder,TextDecoder,atob,btoa};
-})((undefined),{TextDecoder:typeof TextDecoder==='undefined'?undefined:TextDecoder}),response:typeof $response==='undefined'?undefined:$response,done:$done,task:typeof $task==='undefined'?undefined:$task,http:typeof $httpClient==='undefined'?undefined:$httpClient,prefs:typeof $prefs==='undefined'?undefined:$prefs,store:typeof $persistentStore==='undefined'?undefined:$persistentStore,notifyQx:typeof $notify==='undefined'?undefined:$notify,notify:typeof $notification==='undefined'?undefined:$notification,argument:typeof $argument==='undefined'?undefined:$argument,environment:typeof $environment==='undefined'?undefined:$environment,script:typeof $script==='undefined'?undefined:$script,loon:typeof $loon==='undefined'?undefined:$loon,utils:typeof $utils==='undefined'?undefined:$utils,compression:(function(){/*
+})((undefined),{TextDecoder:typeof TextDecoder==='undefined'?undefined:TextDecoder}),response:typeof $response==='undefined'?undefined:$response,done:$done,http:typeof $httpClient==='undefined'?undefined:$httpClient,task:typeof $task==='undefined'?undefined:$task,prefs:typeof $prefs==='undefined'?undefined:$prefs,store:typeof $persistentStore==='undefined'?undefined:$persistentStore,notifyQx:typeof $notify==='undefined'?undefined:$notify,notify:typeof $notification==='undefined'?undefined:$notification,argument:typeof $argument==='undefined'?undefined:$argument,environment:typeof $environment==='undefined'?undefined:$environment,script:typeof $script==='undefined'?undefined:$script,loon:typeof $loon==='undefined'?undefined:$loon,utils:typeof $utils==='undefined'?undefined:$utils,compression:(function(){/*
 (The MIT License)
 
 Copyright (C) 2014-2017 by Vitaly Puzrin and Andrei Tuputcyn
@@ -2450,7 +2450,7 @@ const __rtApplyApis=(0,function (config, host, run) {
             return status(Number(m[1]));
         return fail('invalid HTTP status');
     };
-    const statusLine = value => { const code = status(value); return typeof value === 'string' && /^HTTP\/[\d.]+\s+\d{3}\s+\S/.test(value) ? value : 'HTTP/1.1 ' + code + ' ' + ({ 200: 'OK', 201: 'Created', 202: 'Accepted', 204: 'No Content', 206: 'Partial Content', 301: 'Moved Permanently', 302: 'Found', 303: 'See Other', 304: 'Not Modified', 307: 'Temporary Redirect', 308: 'Permanent Redirect', 400: 'Bad Request', 401: 'Unauthorized', 403: 'Forbidden', 404: 'Not Found', 405: 'Method Not Allowed', 408: 'Request Timeout', 409: 'Conflict', 410: 'Gone', 415: 'Unsupported Media Type', 422: 'Unprocessable Entity', 429: 'Too Many Requests', 500: 'Internal Server Error', 502: 'Bad Gateway', 503: 'Service Unavailable', 504: 'Gateway Timeout' }[code] || 'Status'); };
+    const statusLine = value => { const code = status(value); return typeof value === 'string' && /^HTTP\/[\d.]+\s+\d{3}\s+\S/.test(value) ? value : 'HTTP/1.1 ' + code + ' ' + ({ 100: 'Continue', 101: 'Switching Protocols', 102: 'Processing', 103: 'Early Hints', 200: 'OK', 201: 'Created', 202: 'Accepted', 203: 'Non-Authoritative Information', 204: 'No Content', 205: 'Reset Content', 206: 'Partial Content', 207: 'Multi-Status', 208: 'Already Reported', 226: 'IM Used', 300: 'Multiple Choices', 301: 'Moved Permanently', 302: 'Found', 303: 'See Other', 304: 'Not Modified', 307: 'Temporary Redirect', 308: 'Permanent Redirect', 400: 'Bad Request', 401: 'Unauthorized', 402: 'Payment Required', 403: 'Forbidden', 404: 'Not Found', 405: 'Method Not Allowed', 406: 'Not Acceptable', 407: 'Proxy Authentication Required', 408: 'Request Timeout', 409: 'Conflict', 410: 'Gone', 411: 'Length Required', 412: 'Precondition Failed', 413: 'Content Too Large', 414: 'URI Too Long', 415: 'Unsupported Media Type', 416: 'Range Not Satisfiable', 417: 'Expectation Failed', 418: "I'm a teapot", 421: 'Misdirected Request', 422: 'Unprocessable Entity', 423: 'Locked', 424: 'Failed Dependency', 425: 'Too Early', 426: 'Upgrade Required', 428: 'Precondition Required', 429: 'Too Many Requests', 431: 'Request Header Fields Too Large', 451: 'Unavailable For Legal Reasons', 500: 'Internal Server Error', 501: 'Not Implemented', 502: 'Bad Gateway', 503: 'Service Unavailable', 504: 'Gateway Timeout', 505: 'HTTP Version Not Supported', 506: 'Variant Also Negotiates', 507: 'Insufficient Storage', 508: 'Loop Detected', 510: 'Not Extended', 511: 'Network Authentication Required' }[code] || 'Status'); };
     function trailers(value) {
         if (Array.isArray(value))
             return value.map(row => {
@@ -2695,87 +2695,6 @@ const __rtApplyApis=(0,function (config, host, run) {
             req['binary-mode'] = true;
         return { req, verb };
     }
-    function taskFetch(input) {
-        return new Promise((resolve, reject) => {
-            let plan;
-            try {
-                plan = transport(input, 'promise');
-            }
-            catch (error) {
-                reject(error);
-                return;
-            }
-            const normalize = (native, data) => {
-                if (!native)
-                    return reject({ error: 'HTTP transport returned no response' });
-                const out = { statusCode: status(native[target.responseStatus]), headers: headerView(native.headers || {}) };
-                if (binary(data)) {
-                    out.bodyBytes = buffer(data);
-                    if (target.http.style === 'promise' && typeof native.body === 'string')
-                        out.body = native.body;
-                    else {
-                        const type = out.headers['content-type'] || '', match = typeof type === 'string' && /charset\s*=\s*["']?([^;\s"']+)/i.exec(type);
-                        const encoding = match ? match[1] : 'utf-8', Decoder = host.codecs.TextDecoder;
-                        try {
-                            out.body = new Decoder(encoding).decode(bytes(data));
-                        }
-                        catch (cause) {
-                            const error = new Error('HTTP response charset unavailable: ' + encoding);
-                            error.code = 'UNSUPPORTED_RESPONSE_CHARSET';
-                            error.encoding = encoding;
-                            error.cause = cause;
-                            throw error;
-                        }
-                    }
-                }
-                else
-                    out.body = data;
-                resolve(out);
-            };
-            if (target.http.style === 'promise') {
-                let promise;
-                try {
-                    promise = host.task.fetch(plan.req);
-                }
-                catch (error) {
-                    reject(error);
-                    return;
-                }
-                Promise.resolve(promise).then(r => {
-                    try {
-                        normalize(r, r && (own(r, 'bodyBytes') ? r.bodyBytes : r.body));
-                    }
-                    catch (error) {
-                        reject(error);
-                    }
-                }, reject);
-            }
-            else {
-                const fn = host.http && host.http[plan.verb];
-                if (typeof fn !== 'function') {
-                    reject(new TypeError('Native HTTP method unavailable'));
-                    return;
-                }
-                try {
-                    fn.call(host.http, plan.req, (error, r, data) => {
-                        if (error) {
-                            reject({ error });
-                            return;
-                        }
-                        try {
-                            normalize(r, data);
-                        }
-                        catch (e) {
-                            reject(e);
-                        }
-                    });
-                }
-                catch (error) {
-                    reject(error);
-                }
-            }
-        });
-    }
     const http = {};
     for (const method of config.apiPlan.methods)
         http[method] = (input, callback) => {
@@ -2832,13 +2751,6 @@ const __rtApplyApis=(0,function (config, host, run) {
         }
         return;
     };
-    const prefKey = key => typeof key === 'string' ? key : fail('QX storage requires an explicit String key');
-    const prefs = { valueForKey: key => store.read(prefKey(key)), setValueForKey: (value, key) => {
-            key = prefKey(key);
-            if (typeof value !== 'string')
-                return fail('QX storage value must be String');
-            return store.write(value, key);
-        }, removeValueForKey: key => target.store.remove ? nativeStore[target.store.remove](prefKey(key)) : nativeStore[target.store.write](null, prefKey(key)) };
     ;
     ;
     function notify(title = '', subtitle = '', body = '', option, delay) {
@@ -2947,9 +2859,9 @@ const __rtApplyApis=(0,function (config, host, run) {
     const environment = Object.assign({}, host.environment);
     const overlay = {
         $request: request, $response: response, $done: done, $script: script,
-        $task: config.to === 'qx' || false ? { fetch: taskFetch } : undefined, $httpClient: http,
-        $prefs: config.to === 'qx' || false ? prefs : undefined, $persistentStore: store,
-        $notify: config.to === 'qx' || false ? notify : undefined, $notification: { post: notify },
+        $task: undefined, $httpClient: http,
+        $prefs: undefined, $persistentStore: store,
+        $notify: undefined, $notification: { post: notify },
         $argument: argument, $environment: environment, $loon: config.to === 'loon' ? host.loon : undefined
     };
     overlay.$utils = (function (host, config) {
@@ -3105,7 +3017,7 @@ const __rtApplyApis=(0,function (config, host, run) {
         if (typeof host.global[name] === 'undefined')
             overlay[name] = host.codecs[name];
     const scope = new Proxy(overlay, { has: (t, key) => own(t, key), get: (t, key) => key === Symbol.unscopables ? undefined : Reflect.get(t, key), set: (t, key, value) => Reflect.set(t, key, value) });
-    const global = new Proxy(host.global, { get: (t, key) => own(overlay, key) ? overlay[key] : Reflect.get(t, key), set: (t, key, value) => own(overlay, key) ? Reflect.set(overlay, key, value) : Reflect.set(t, key, value), has: (t, key) => own(overlay, key) || Reflect.has(t, key) });
+    const global = new Proxy(host.global, { get: (t, key) => own(overlay, key) ? overlay[key] : Reflect.get(t, key), set: (t, key, value) => own(overlay, key) ? Reflect.set(overlay, key, value) : Reflect.set(t, key, value), has: (t, key) => { const d = Object.getOwnPropertyDescriptor(overlay, key); return d ? Boolean(d.get || d.value !== undefined || Reflect.getOwnPropertyDescriptor(t, key)?.configurable === false) : Reflect.has(t, key); } });
     overlay.globalThis = global;
     overlay.window = global;
     overlay.global = global;

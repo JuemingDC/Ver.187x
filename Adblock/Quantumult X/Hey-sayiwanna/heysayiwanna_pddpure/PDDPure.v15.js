@@ -74,8 +74,8 @@ const __rtHost={request:typeof $request==='undefined'?undefined:$request,codecs:
   function atob(value){if(!arguments.length)throw new TypeError('One argument required');let s=text(value).replace(/[\t\n\f\r ]/g,'');if(s.length%4===0)s=s.replace(/==?$/,'');if(s.length%4===1||/[^A-Za-z0-9+/]/.test(s))invalid();let bits=0,buffer=0,out='';for(let i=0;i<s.length;i++){buffer=(buffer<<6)|alphabet.indexOf(s[i]);bits+=6;if(bits>=8){bits-=8;out+=String.fromCharCode((buffer>>bits)&255);}}return out;}
   function btoa(value){if(!arguments.length)throw new TypeError('One argument required');const s=text(value);let out='';for(let i=0;i<s.length;i+=3){const a=s.charCodeAt(i),b=s.charCodeAt(i+1),c=s.charCodeAt(i+2);if(a>255||b>255||c>255)invalid();const word=(a<<16)|((b||0)<<8)|(c||0);out+=alphabet[(word>>>18)&63]+alphabet[(word>>>12)&63]+(i+1<s.length?alphabet[(word>>>6)&63]:'=')+(i+2<s.length?alphabet[word&63]:'=');}return out;}
   return {TextEncoder,TextDecoder,atob,btoa};
-})((undefined),{TextDecoder:typeof TextDecoder==='undefined'?undefined:TextDecoder}),response:typeof $response==='undefined'?undefined:$response,done:$done,task:typeof $task==='undefined'?undefined:$task,prefs:typeof $prefs==='undefined'?undefined:$prefs,environment:typeof $environment==='undefined'?undefined:$environment,global:globalThis};
-const __rtContexts={"request":{"qx":{"apiPlan":{"source":{"responseStatus":"status","responseTrailers":"h2_trailers","scriptStartTime":"date","binaryField":"body","store":{"style":"store","read":"read","write":"write","remove":null,"undefinedDeletes":true},"http":{"responseTrailers":"h2_trailers","style":"callback","root":"$httpClient","optionsRoot":null,"redirect":"auto-redirect","cookie":"auto-cookie","tls":"insecure","policy":"node","timeoutMs":1,"directPolicy":"DIRECT","defaults":{"redirect":true,"cookie":true,"tls":true}},"notification":{"root":"$notification.post","open":"openUrl","media":"mediaUrl","action":null,"openAction":null,"stringLink":true,"delay":true},"completion":{"statusEncoding":"number","synthetic":"response"},"argument":"typed"},"target":{"responseStatus":"statusCode","responseTrailers":null,"scriptStartTime":"absent","binaryField":"bodyBytes","store":{"style":"prefs","read":"valueForKey","write":"setValueForKey","remove":"removeValueForKey","undefinedDeletes":false},"http":{"responseTrailers":null,"style":"promise","root":"$task.fetch","optionsRoot":"opts","redirect":"redirection","cookie":"auto-cookie","tls":"skip-cert-verify","policy":"policy","timeoutMs":null,"directPolicy":"direct","defaults":{"redirect":true,"cookie":false,"tls":false}},"notification":{"root":"$notify","open":"open-url","media":"media-url","action":null,"openAction":null,"stringLink":false,"delay":false},"completion":{"statusEncoding":"line","synthetic":"flat"},"argument":"absent"},"qxHttp":{"responseTrailers":null,"style":"promise","root":"$task.fetch","optionsRoot":"opts","redirect":"redirection","cookie":"auto-cookie","tls":"skip-cert-verify","policy":"policy","timeoutMs":null,"directPolicy":"direct","defaults":{"redirect":true,"cookie":false,"tls":false}},"methods":["get","post","put","delete","head","options","patch"]},"phase":"request","responseBody":false,"name":"PDDPure.v15.js"}},"response":{"qx":{"apiPlan":{"source":{"responseStatus":"status","responseTrailers":"h2_trailers","scriptStartTime":"date","binaryField":"body","store":{"style":"store","read":"read","write":"write","remove":null,"undefinedDeletes":true},"http":{"responseTrailers":"h2_trailers","style":"callback","root":"$httpClient","optionsRoot":null,"redirect":"auto-redirect","cookie":"auto-cookie","tls":"insecure","policy":"node","timeoutMs":1,"directPolicy":"DIRECT","defaults":{"redirect":true,"cookie":true,"tls":true}},"notification":{"root":"$notification.post","open":"openUrl","media":"mediaUrl","action":null,"openAction":null,"stringLink":true,"delay":true},"completion":{"statusEncoding":"number","synthetic":"response"},"argument":"typed"},"target":{"responseStatus":"statusCode","responseTrailers":null,"scriptStartTime":"absent","binaryField":"bodyBytes","store":{"style":"prefs","read":"valueForKey","write":"setValueForKey","remove":"removeValueForKey","undefinedDeletes":false},"http":{"responseTrailers":null,"style":"promise","root":"$task.fetch","optionsRoot":"opts","redirect":"redirection","cookie":"auto-cookie","tls":"skip-cert-verify","policy":"policy","timeoutMs":null,"directPolicy":"direct","defaults":{"redirect":true,"cookie":false,"tls":false}},"notification":{"root":"$notify","open":"open-url","media":"media-url","action":null,"openAction":null,"stringLink":false,"delay":false},"completion":{"statusEncoding":"line","synthetic":"flat"},"argument":"absent"},"qxHttp":{"responseTrailers":null,"style":"promise","root":"$task.fetch","optionsRoot":"opts","redirect":"redirection","cookie":"auto-cookie","tls":"skip-cert-verify","policy":"policy","timeoutMs":null,"directPolicy":"direct","defaults":{"redirect":true,"cookie":false,"tls":false}},"methods":["get","post","put","delete","head","options","patch"]},"phase":"response","responseBody":true,"name":"拼多多核心页面净化"}}},__rtConfig=__rtContexts[__rtHost.response===undefined?'request':'response']?.[__rtTarget];
+})((undefined),{TextDecoder:typeof TextDecoder==='undefined'?undefined:TextDecoder}),response:typeof $response==='undefined'?undefined:$response,done:$done,prefs:typeof $prefs==='undefined'?undefined:$prefs,environment:typeof $environment==='undefined'?undefined:$environment,global:globalThis};
+const __rtContexts={"request":{"qx":{"apiPlan":{"target":{"responseStatus":"statusCode","responseTrailers":null,"scriptStartTime":"absent","binaryField":"bodyBytes","store":{"style":"prefs","read":"valueForKey","write":"setValueForKey","remove":"removeValueForKey","undefinedDeletes":false},"http":{"responseTrailers":null,"style":"promise","root":"$task.fetch","optionsRoot":"opts","redirect":"redirection","cookie":"auto-cookie","tls":"skip-cert-verify","policy":"policy","timeoutMs":null,"directPolicy":"direct","defaults":{"redirect":true,"cookie":false,"tls":false}},"notification":{"root":"$notify","open":"open-url","media":"media-url","action":null,"openAction":null,"stringLink":false,"delay":false},"completion":{"statusEncoding":"line","synthetic":"flat"},"argument":"absent"}},"phase":"request","responseBody":false,"name":"PDDPure.v15.js"}},"response":{"qx":{"apiPlan":{"target":{"responseStatus":"statusCode","responseTrailers":null,"scriptStartTime":"absent","binaryField":"bodyBytes","store":{"style":"prefs","read":"valueForKey","write":"setValueForKey","remove":"removeValueForKey","undefinedDeletes":false},"http":{"responseTrailers":null,"style":"promise","root":"$task.fetch","optionsRoot":"opts","redirect":"redirection","cookie":"auto-cookie","tls":"skip-cert-verify","policy":"policy","timeoutMs":null,"directPolicy":"direct","defaults":{"redirect":true,"cookie":false,"tls":false}},"notification":{"root":"$notify","open":"open-url","media":"media-url","action":null,"openAction":null,"stringLink":false,"delay":false},"completion":{"statusEncoding":"line","synthetic":"flat"},"argument":"absent"}},"phase":"response","responseBody":true,"name":"拼多多核心页面净化"}}},__rtConfig=__rtContexts[__rtHost.response===undefined?'request':'response']?.[__rtTarget];
 if(!__rtConfig)throw new Error('Unregistered HTTP source/target declaration');
 
 
@@ -611,7 +611,6 @@ const __rtRunSource=(0,function(__rtScope){return(function($request,$task,$prefs
 const __rtApplyApis=(0,function (config, host, run) {
     const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
     const fail = message => { throw new TypeError('Converter API: ' + message); };
-    const source = config.apiPlan.source;
     const target = config.apiPlan.target;
     const headers = (function (headers) {
         if (headers === undefined || headers === null)
@@ -680,7 +679,7 @@ const __rtApplyApis=(0,function (config, host, run) {
             return status(Number(m[1]));
         return fail('invalid HTTP status');
     };
-    const statusLine = value => { const code = status(value); return typeof value === 'string' && /^HTTP\/[\d.]+\s+\d{3}\s+\S/.test(value) ? value : 'HTTP/1.1 ' + code + ' ' + ({ 200: 'OK', 201: 'Created', 202: 'Accepted', 204: 'No Content', 206: 'Partial Content', 301: 'Moved Permanently', 302: 'Found', 303: 'See Other', 304: 'Not Modified', 307: 'Temporary Redirect', 308: 'Permanent Redirect', 400: 'Bad Request', 401: 'Unauthorized', 403: 'Forbidden', 404: 'Not Found', 405: 'Method Not Allowed', 408: 'Request Timeout', 409: 'Conflict', 410: 'Gone', 415: 'Unsupported Media Type', 422: 'Unprocessable Entity', 429: 'Too Many Requests', 500: 'Internal Server Error', 502: 'Bad Gateway', 503: 'Service Unavailable', 504: 'Gateway Timeout' }[code] || 'Status'); };
+    const statusLine = value => { const code = status(value); return typeof value === 'string' && /^HTTP\/[\d.]+\s+\d{3}\s+\S/.test(value) ? value : 'HTTP/1.1 ' + code + ' ' + ({ 100: 'Continue', 101: 'Switching Protocols', 102: 'Processing', 103: 'Early Hints', 200: 'OK', 201: 'Created', 202: 'Accepted', 203: 'Non-Authoritative Information', 204: 'No Content', 205: 'Reset Content', 206: 'Partial Content', 207: 'Multi-Status', 208: 'Already Reported', 226: 'IM Used', 300: 'Multiple Choices', 301: 'Moved Permanently', 302: 'Found', 303: 'See Other', 304: 'Not Modified', 307: 'Temporary Redirect', 308: 'Permanent Redirect', 400: 'Bad Request', 401: 'Unauthorized', 402: 'Payment Required', 403: 'Forbidden', 404: 'Not Found', 405: 'Method Not Allowed', 406: 'Not Acceptable', 407: 'Proxy Authentication Required', 408: 'Request Timeout', 409: 'Conflict', 410: 'Gone', 411: 'Length Required', 412: 'Precondition Failed', 413: 'Content Too Large', 414: 'URI Too Long', 415: 'Unsupported Media Type', 416: 'Range Not Satisfiable', 417: 'Expectation Failed', 418: "I'm a teapot", 421: 'Misdirected Request', 422: 'Unprocessable Entity', 423: 'Locked', 424: 'Failed Dependency', 425: 'Too Early', 426: 'Upgrade Required', 428: 'Precondition Required', 429: 'Too Many Requests', 431: 'Request Header Fields Too Large', 451: 'Unavailable For Legal Reasons', 500: 'Internal Server Error', 501: 'Not Implemented', 502: 'Bad Gateway', 503: 'Service Unavailable', 504: 'Gateway Timeout', 505: 'HTTP Version Not Supported', 506: 'Variant Also Negotiates', 507: 'Insufficient Storage', 508: 'Loop Detected', 510: 'Not Extended', 511: 'Network Authentication Required' }[code] || 'Status'); };
     function trailers(value) {
         if (Array.isArray(value))
             return value.map(row => {
@@ -843,120 +842,6 @@ const __rtApplyApis=(0,function (config, host, run) {
         }
         return finish(out);
     }
-    function transport(input, style, method) {
-        if (typeof input === 'string')
-            input = { url: input };
-        if (!input || typeof input !== 'object' || typeof input.url !== 'string')
-            return fail('HTTP request requires url');
-        const http = style === 'promise' ? config.apiPlan.qxHttp : source.http;
-        const options = style === 'promise' ? (input.opts || {}) : input;
-        const verb = String(method || input.method || 'GET').toLowerCase();
-        if (!config.apiPlan.methods.includes(verb))
-            return fail('HTTP method unavailable: ' + verb);
-        const req = { url: input.url };
-        if (own(input, 'headers'))
-            req.headers = Object.assign({}, input.headers);
-        let requestBody = own(input, 'body') ? input.body : undefined;
-        if (requestBody === undefined && style === 'promise' && own(input, 'bodyBytes'))
-            requestBody = input.bodyBytes;
-        if (requestBody !== undefined) {
-            if (binary(requestBody))
-                req["bodyBytes"] = buffer(requestBody);
-            else
-                req.body = requestBody;
-        }
-        const mapped = {};
-        for (const semantic of ['redirect', 'cookie', 'tls'])
-            mapped[target.http[semantic]] = own(options, http[semantic]) ? options[http[semantic]] : http.defaults[semantic];
-        if (own(options, http.policy)) {
-            const policyValue = options[http.policy];
-            if (policyValue === http.directPolicy)
-                mapped["policy"] = "direct";
-            else
-                mapped["policy"] = policyValue;
-        }
-        if (style === 'callback' && input['body-base64'] && true) {
-            if (typeof input.body !== 'string')
-                fail('body-base64 requires a String body');
-            const raw = host.codecs.atob(input.body), data = new Uint8Array(raw.length);
-            for (let i = 0; i < raw.length; i++)
-                data[i] = raw.charCodeAt(i);
-            delete req.body;
-            req["bodyBytes"] = buffer(data);
-        }
-        {
-            req.method = verb.toUpperCase();
-            req.opts = mapped;
-            return { req, verb };
-        }
-        Object.assign(req, mapped);
-        if (http.timeoutMs !== null && false && own(input, 'timeout'))
-            req.timeout = input.timeout * http.timeoutMs / null;
-        for (const key of ['binary-mode', 'body-base64', 'alpn'])
-            if (style === 'callback' && own(input, key) && (key !== 'body-base64' || false) && (key !== 'alpn' || false))
-                req[key] = input[key];
-        if (style === 'promise')
-            req['binary-mode'] = true;
-        return { req, verb };
-    }
-    function taskFetch(input) {
-        return new Promise((resolve, reject) => {
-            let plan;
-            try {
-                plan = transport(input, 'promise');
-            }
-            catch (error) {
-                reject(error);
-                return;
-            }
-            const normalize = (native, data) => {
-                if (!native)
-                    return reject({ error: 'HTTP transport returned no response' });
-                const out = { statusCode: status(native["statusCode"]), headers: headerView(native.headers || {}) };
-                if (binary(data)) {
-                    out.bodyBytes = buffer(data);
-                    if (typeof native.body === 'string')
-                        out.body = native.body;
-                    else {
-                        const type = out.headers['content-type'] || '', match = typeof type === 'string' && /charset\s*=\s*["']?([^;\s"']+)/i.exec(type);
-                        const encoding = match ? match[1] : 'utf-8', Decoder = host.codecs.TextDecoder;
-                        try {
-                            out.body = new Decoder(encoding).decode(bytes(data));
-                        }
-                        catch (cause) {
-                            const error = new Error('HTTP response charset unavailable: ' + encoding);
-                            error.code = 'UNSUPPORTED_RESPONSE_CHARSET';
-                            error.encoding = encoding;
-                            error.cause = cause;
-                            throw error;
-                        }
-                    }
-                }
-                else
-                    out.body = data;
-                resolve(out);
-            };
-            {
-                let promise;
-                try {
-                    promise = host.task.fetch(plan.req);
-                }
-                catch (error) {
-                    reject(error);
-                    return;
-                }
-                Promise.resolve(promise).then(r => {
-                    try {
-                        normalize(r, r && (own(r, 'bodyBytes') ? r.bodyBytes : r.body));
-                    }
-                    catch (error) {
-                        reject(error);
-                    }
-                }, reject);
-            }
-        });
-    }
-    const http = {};
     const nativeStore = host.prefs;
     const storageKey = key => {
         if (key === undefined) {
@@ -985,13 +870,6 @@ const __rtApplyApis=(0,function (config, host, run) {
         }
         return;
     };
-    const prefKey = key => typeof key === 'string' ? key : fail('QX storage requires an explicit String key');
-    const prefs = { valueForKey: key => store.read(prefKey(key)), setValueForKey: (value, key) => {
-            key = prefKey(key);
-            if (typeof value !== 'string')
-                return fail('QX storage value must be String');
-            return store.write(value, key);
-        }, removeValueForKey: key => nativeStore["removeValueForKey"](prefKey(key)) };
     ;
     ;
     let argument = undefined;
@@ -1045,8 +923,8 @@ const __rtApplyApis=(0,function (config, host, run) {
     ;
     const overlay = {
         $request: request, $response: response, $done: done,
-        $task: { fetch: taskFetch },
-        $prefs: prefs, $persistentStore: store
+        $task: undefined,
+        $prefs: undefined, $persistentStore: store
     };
     return run.call(host.global, overlay);
 });
