@@ -64,6 +64,29 @@ jobs:
           const link = (label, url) => '[' + label + '](' + url + ')';
           const order = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
           
+          // Use ICU's pinyin index markers, not a guessed first Han character.
+          const pinyin = new Intl.Collator("zh-Hans-CN-u-co-pinyin", {numeric:true, sensitivity:"base"});
+          const initials = [..."ZYXWTSRQPONMLKJHGFEDCBA"];
+          function displayKey(name) {
+            return name.normalize("NFKC").replace(/^[^\p{L}\p{N}]+/u, "");
+          }
+          function displayInitial(name) {
+            const key = displayKey(name);
+            const first = Array.from(key)[0] ?? "";
+            if (/^[a-z]$/i.test(first)) return first.toUpperCase();
+            if (/^\p{N}$/u.test(first)) return "0–9";
+            if (!/^\p{Script=Han}$/u.test(first)) return "其他";
+            if (/^(重庆|重启|重新|重复|长沙|长春|长江|长城|长安|长途|长图|长视频)/.test(key)) return "C";
+            if (/^厦门/.test(key)) return "X";
+            return initials.find(letter => pinyin.compare(first, "\uFDD0" + letter) >= 0) ?? "其他";
+          }
+          function displayRank(name) {
+            const initial = displayInitial(name);
+            return initial === "0–9" ? 91 : initial === "其他" ? 92 : initial.charCodeAt(0);
+          }
+          function compareNames(a, b) {
+            return displayRank(a) - displayRank(b) || pinyin.compare(displayKey(a), displayKey(b));
+          }
           function walk(directory) {
             return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
               const file = directory + '/' + entry.name;
@@ -121,7 +144,7 @@ jobs:
               if (target === 'qx' || !row.qx) row.name = nameFor(file, stem);
               rows.set(key, row);
             }
-            return [...rows.values()].sort((a, b) => order.compare(a.app, b.app) || order.compare(a.name, b.name));
+            return [...rows.values()].sort((a, b) => compareNames(a.name, b.name) || order.compare(a.app, b.app));
           }
           function renderTable(rows, kind) {
             if (kind === 'Boxjs') return [
@@ -202,14 +225,13 @@ jobs:
                 const label = labels[source] ? labels[source] + ' · ' + source : source;
                 lines.push('<details>', '<summary><strong>' + safe(label) + '</strong> · ' + items.length + ' 项</summary>', '');
                 if (items.length > 65) {
-                  const ranges = new Map();
+                  const letters = new Map();
                   for (const item of items) {
-                    const initial = item.app[0].toUpperCase();
-                    const range = /^[A-F]$/.test(initial) ? 'A–F' : /^[G-L]$/.test(initial) ? 'G–L' : /^[M-R]$/.test(initial) ? 'M–R' : /^[S-Z]$/.test(initial) ? 'S–Z' : '数字与其他';
-                    if (!ranges.has(range)) ranges.set(range, []);
-                    ranges.get(range).push(item);
+                    const initial = displayInitial(item.name);
+                    if (!letters.has(initial)) letters.set(initial, []);
+                    letters.get(initial).push(item);
                   }
-                  for (const [range, entries] of ranges) lines.push('### ' + range, '', ...renderTable(entries, kind), '');
+                  for (const [letter, entries] of letters) lines.push('### ' + letter, '', ...renderTable(entries, kind), '');
                 } else lines.push(...renderTable(items, kind), '');
                 lines.push('</details>', '');
               }
