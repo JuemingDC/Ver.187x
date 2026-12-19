@@ -1,0 +1,22 @@
+# Name: 一点万象 签到
+# Category: Ver.187x
+# Author: 怎么肥事
+# Module group: 定时任务
+# Converted by: chance
+# Conversion time: 2026-12-19 17:08:35 +08:00
+
+# Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/mixc.snippet
+# Upstream name = 一点万象 签到
+# Upstream author = 怎么肥事
+# Upstream update = 2026-06-13
+
+# [rewrite_local]
+^https?:\/\/app\.mixcapp\.com\/mixc\/gateway url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/mixc/mixc_signin.js
+
+# [mitm]
+hostname = app.mixcapp.com
+
+
+# Source: https://zenmofeishi.github.io/Qx/#rule/mixc
+# [task_local]
+1 0 * * * https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/mixc/mixc_signin.js, tag=一点万象签到, enabled=true

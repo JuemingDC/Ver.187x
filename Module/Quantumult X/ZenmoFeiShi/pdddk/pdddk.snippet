@@ -1,0 +1,24 @@
+# Name: 拼多多打卡（自动获取 CK）
+# Category: Ver.187x
+# Author: 怎么肥事
+# Module group: 定时任务
+# Converted by: chance
+# Conversion time: 2026-12-19 17:08:35 +08:00
+
+# Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/pdddk.snippet
+# Upstream name = 拼多多打卡（自动获取 CK）
+# Upstream author = TG@ZenMoFiShi
+# Upstream update = 2026-12-19
+
+# [rewrite_local]
+^https:\/\/m\.pinduoduo\.net\/ url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/pdddk/pdddk.js
+^https:\/\/api\.pinduoduo\.com\/api\/ url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/pdddk/pdddk.js
+^https:\/\/mobile\.yangkeduo\.com\/ url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/pdddk/pdddk.js
+
+# [mitm]
+hostname = m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com
+
+
+# Source: https://zenmofeishi.github.io/Qx/#rule/pdddk
+# [task_local]
+18 8 * * * https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/pdddk/pdddk.js, tag=拼多多打卡, enabled=true

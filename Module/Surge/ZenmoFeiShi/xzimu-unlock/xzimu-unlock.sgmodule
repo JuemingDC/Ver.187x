@@ -1,0 +1,24 @@
+#!name=X字幕 (xzimu) 无限翻译次数
+#!category=Ver.187x
+#!desc=Native QX conversion
+#!requirement=CORE_VERSION>=20
+
+[Rule]
+# Name: X字幕 (xzimu) 无限翻译次数
+# Author: 怎么肥事
+# Module group: 解锁会员
+# Converted by: chance
+# Conversion time: 2026-12-19 17:08:35 +08:00
+# Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/xzimu-unlock.snippet
+# Upstream name = X字幕 (xzimu) 无限翻译次数
+# Upstream author = 怎么肥事
+# Upstream update = 2026-4-20
+
+[Script]
+zenmofeishi_xzimu-unlock_1 = type=http-response,pattern=^http:\/\/apps\.tltgame\.com\/api\/user\/updateStatus,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/xzimu-unlock/xzimu-unlock.js,requires-body=true
+zenmofeishi_xzimu-unlock_2 = type=http-request,pattern=^http:\/\/apps\.tltgame\.com\/api\/task\/offline\/post,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/xzimu-unlock/xzimu-unlock.js,requires-body=true
+zenmofeishi_xzimu-unlock_3 = type=http-response,pattern=^http:\/\/apps\.tltgame\.com\/api\/task\/offline\/post,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/xzimu-unlock/xzimu-unlock.js,requires-body=true
+zenmofeishi_xzimu-unlock_4 = type=http-request,pattern=^http:\/\/47\.251\.39\.178:18080\/task\/runSegment,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/xzimu-unlock/xzimu-unlock.js,requires-body=true
+
+[MITM]
+hostname = %APPEND% apps.tltgame.com,47.251.39.178

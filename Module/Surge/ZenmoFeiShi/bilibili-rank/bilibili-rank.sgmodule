@@ -1,0 +1,15 @@
+#!name=B站星榜热播通知
+#!category=Ver.187x
+#!desc=Native QX conversion
+#!requirement=CORE_VERSION>=20
+
+[Rule]
+# Name: B站星榜热播通知
+# Author: 怎么肥事
+# Module group: 定时任务
+# Converted by: chance
+# Conversion time: 2026-12-19 17:08:35 +08:00
+# Source: https://zenmofeishi.github.io/Qx/#rule/bilibili-rank
+
+[Script]
+zenmofeishi_bilibili-rank_1 = type=cron,cronexp="0 18 * * *",script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/bilibili-rank/TaskHotBiliVideo.js

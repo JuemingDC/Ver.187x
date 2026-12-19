@@ -1,0 +1,22 @@
+# Name: 锅圈食汇 签到与积分任务
+# Category: Ver.187x
+# Author: 怎么肥事
+# Module group: 定时任务
+# Converted by: chance
+# Conversion time: 2026-12-19 17:08:35 +08:00
+
+# Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/guoquan.snippet
+# Upstream name = 锅圈食汇 签到与积分任务
+# Upstream author = TG@ZenMoFiShi
+# Upstream update = 2026-12-17
+
+# [rewrite_local]
+^https:\/\/apigw\.zzgqsh\.com\/mapp\/req\/customer\.(signInList|taskGroup) url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/guoquan/GQSH.js
+
+# [mitm]
+hostname = apigw.zzgqsh.com
+
+
+# Source: https://zenmofeishi.github.io/Qx/#rule/guoquan
+# [task_local]
+20 8 * * * https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/guoquan/GQSH.js, tag=锅圈签到与积分任务, enabled=true

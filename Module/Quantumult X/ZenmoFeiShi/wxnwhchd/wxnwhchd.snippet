@@ -1,0 +1,23 @@
+# Name: 皖小能/芜湖充换电 签到
+# Category: Ver.187x
+# Author: 怎么肥事
+# Module group: 定时任务
+# Converted by: chance
+# Conversion time: 2026-12-19 17:08:35 +08:00
+
+# Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/wxnwhchd.snippet
+# Upstream name = 皖小能/芜湖充换电 签到
+# Upstream author = TG@ZenMoFiShi
+# Upstream update = 2026-12-18
+
+# [rewrite_local]
+^https:\/\/(?:ahzhyy|ahzhyy-xcx)\.ahcce\.com\/(?:api\/+)?recharge-(mini-program\/mt|mobile\/app)\/auth\/(appletLogin|token|appAuth) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/wxnwhchd/wxnwhchd.js
+^https:\/\/(?:ahzhyy|ahzhyy-xcx)\.ahcce\.com\/(?:api\/+)?recharge-(mini-program\/mt|mobile\/app)\/ url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/wxnwhchd/wxnwhchd.js
+
+# [mitm]
+hostname = ahzhyy-xcx.ahcce.com, ahzhyy.ahcce.com
+
+
+# Source: https://zenmofeishi.github.io/Qx/#rule/wxnwhchd
+# [task_local]
+35 8 * * * https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/wxnwhchd/wxnwhchd.js, tag=皖小能与芜湖充换电每日签到, enabled=true

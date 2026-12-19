@@ -1,0 +1,24 @@
+#!name=老娘舅中式快餐 签到与积分商城
+#!category=Ver.187x
+#!desc=Native QX conversion
+#!requirement=CORE_VERSION>=20
+
+[Rule]
+# Name: 老娘舅中式快餐 签到与积分商城
+# Author: 怎么肥事
+# Module group: 定时任务
+# Converted by: chance
+# Conversion time: 2026-12-19 17:08:35 +08:00
+# Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/laoniangjiu.snippet
+# Upstream name = 老娘舅中式快餐 签到与积分商城
+# Upstream author = TG@ZenMoFiShi
+# Upstream update = 2026-12-17
+# Source: https://zenmofeishi.github.io/Qx/#rule/laoniangjiu
+
+[Script]
+zenmofeishi_laoniangjiu_1 = type=http-request,pattern=^https?:\/\/(?:webapi|qmwebapi)\.qmai\.cn\/web\/.*,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/laoniangjiu/laoniangjiu.js,requires-body=false
+zenmofeishi_laoniangjiu_2 = type=http-response,pattern=^https?:\/\/(?:webapi|qmwebapi)\.qmai\.cn\/web\/account-center\/oauth\/mini-app-login,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/laoniangjiu/laoniangjiu.js,requires-body=true
+zenmofeishi_laoniangjiu_3 = type=cron,cronexp="10 0,2,4,6,8,10,12,14,16,18,20,22 * * *",script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/laoniangjiu/laoniangjiu.js
+
+[MITM]
+hostname = %APPEND% webapi.qmai.cn, qmwebapi.qmai.cn
