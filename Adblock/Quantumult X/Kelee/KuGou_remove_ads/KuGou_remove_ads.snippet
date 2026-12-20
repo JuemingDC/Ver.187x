@@ -24,7 +24,7 @@ host, splashimgretrybssdl.cloud.kugou.com, reject
 
 # [rewrite_local]
 
-^http:\/\/log\.stat\.kugou\.com\/mobile\/ad\.html url reject
+^http:\/\/log\.stat\.kugou\.com\/mobile\/ad\.html url reject-200
 (?i)^https:\/\/fx\.service\.kugou\.com\/mfx-kugoulive\/ad\/ url reject-dict
 (?i)^https:\/\/gateway(retry)?\.kugou\.com\/adp\/ad\/ url reject-dict
 (?i)^https:\/\/gateway(retry)?\.kugou\.com\/ads\.gateway\/ url reject-dict

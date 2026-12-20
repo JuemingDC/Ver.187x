@@ -13,7 +13,7 @@
 # [filter_local]
 
 # [rewrite_local]
-^https:\/\/(ask|cgate)\.zhaopin\.com\/operation\/ad\/ url reject
+^https:\/\/(ask|cgate)\.zhaopin\.com\/operation\/ad\/ url reject-200
 (?i)^https:\/\/ask\.zhaopin\.com\/plat-zqa-server\/home\/\d\.\d\.\d\/getHomeContents\? url jsonjq-response-body 'delpaths([["data","templates",0,"data","banner"]])'
 
 (?i)^https:\/\/cgate\.zhaopin\.com\/resumeapi\/resumeCheck\/positionDetailBottomTipCheck$ url reject-dict

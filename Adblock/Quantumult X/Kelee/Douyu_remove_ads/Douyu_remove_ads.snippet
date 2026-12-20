@@ -16,7 +16,7 @@ host, stun1.douyucdn.cn, reject
 host, stun1.qvb.qcloud.com, reject
 
 # [rewrite_local]
-^http:\/\/linkmicschedule\.douyucdn\.cn\/im_schedule\/im_gate_list url reject
+^http:\/\/linkmicschedule\.douyucdn\.cn\/im_schedule\/im_gate_list url reject-200
 
 ^(http:\/\/)((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\/(hlsh5p1\.douyucdn2\.cn)(.*) url 307 $1$5$6
 (?i)^https:\/\/rtbapi\.douyucdn\.cn\/japi\/sign\/app\/getinfo url reject-dict
