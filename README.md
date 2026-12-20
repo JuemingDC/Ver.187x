@@ -3,18 +3,14 @@
 
 # Ver.187x
 
-Quantumult X · Surge · BoxJs
+Quantumult X · Surge　/　维护 **Magdalena**
 
-维护：**Magdalena**
+| [去广告](#adblock) · 437 | [分流规则](#ruleset) · 30 |
+| :---: | :---: |
+| [功能模块](#module) · 84 | [定时任务 ↗](#tasks) |
+| [BoxJs 订阅](#boxjs) | [规则来源](#ruleset-来源明细) |
 
-| 资源 | 用途 | 条目 |
-| :--- | :--- | ---: |
-| [Adblock](#adblock) | 去广告 | 437 |
-| [Ruleset](#ruleset) | 分流规则 | 30 |
-| [Module](#module) | 功能模块 | 84 |
-| [Boxjs](#boxjs) | 订阅 | 1 |
-
-选对应客户端的「导入」或「安装」。手动添加时可打开 Raw 复制地址。
+**快速添加**　选客户端下的「导入」或「安装」。手动订阅用 Raw，定时任务先看配置。
 
 ## Adblock
 
@@ -838,8 +834,7 @@ Quantumult X · Surge · BoxJs
 
 ## Module
 
-<details>
-<summary><strong>Module</strong> · 84 项</summary>
+按用途展开下方分类。
 
 <details>
 <summary><strong>功能增强</strong> · 32 项</summary>
@@ -915,18 +910,27 @@ Quantumult X · Surge · BoxJs
 
 </details>
 
+<a id="tasks"></a>
+
 <details>
 <summary><strong>定时任务</strong> · 26 项</summary>
 
-Quantumult X 请将定时行加入 `[task_local]`，按需配置重写与 MITM。仅导入重写不会启动定时任务。
+**首次使用**　开启捕获 → 在原应用完成登录或签到 → 确认成功后关闭捕获，保留定时。
+
+| 客户端 | 捕获 | 定时 |
+| :-- | :-- | :-- |
+| Surge | 模块参数 `Capture` | 模块参数 `Schedule` |
+| Quantumult X | 单独启停对应重写 | 将任务行加入 `[task_local]`，切换 `enabled` |
+
+`true` 开启 · `false` 关闭。纯定时任务跳过捕获。凭证失效时重新捕获。
 
 | 资源 | Quantumult X | Surge |
 | :--- | :--- | :--- |
 | 🐻 爱奇艺 &#91;会员签到&#93; | [查看任务配置](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/NobyDa/iqiyidailybonus/iqiyidailybonus.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FNobyDa%2Fiqiyidailybonus%2Fiqiyidailybonus.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/NobyDa/iqiyidailybonus/iqiyidailybonus.sgmodule) |
-| 🐻 巴哈姆特 &#91;签到&#93; | [查看任务配置](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/NobyDa/bahamutdailybonus/bahamutdailybonus.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FNobyDa%2Fbahamutdailybonus%2Fbahamutdailybonus.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/NobyDa/bahamutdailybonus/bahamutdailybonus.sgmodule) |
+| 🐻 巴哈姆特 &#91;签到&#93; · 仅定时 | [查看任务配置](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/NobyDa/bahamutdailybonus/bahamutdailybonus.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FNobyDa%2Fbahamutdailybonus%2Fbahamutdailybonus.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/NobyDa/bahamutdailybonus/bahamutdailybonus.sgmodule) |
 | 🐻 百度贴吧 &#91;签到&#93; | [查看任务配置](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/NobyDa/tiebadailybonus/tiebadailybonus.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FNobyDa%2Ftiebadailybonus%2Ftiebadailybonus.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/NobyDa/tiebadailybonus/tiebadailybonus.sgmodule) |
 | 🐻 哔哩哔哩漫画 &#91;签到&#93; | [查看任务配置](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/NobyDa/bilicomicsdailybonus/bilicomicsdailybonus.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FNobyDa%2Fbilicomicsdailybonus%2Fbilicomicsdailybonus.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/NobyDa/bilicomicsdailybonus/bilicomicsdailybonus.sgmodule) |
-| B站星榜热播通知 | [查看任务配置](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/bilibili-rank/bilibili-rank.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FZenmoFeiShi%2Fbilibili-rank%2Fbilibili-rank.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/bilibili-rank/bilibili-rank.sgmodule) |
+| B站星榜热播通知 · 仅定时 | [查看任务配置](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/bilibili-rank/bilibili-rank.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FZenmoFeiShi%2Fbilibili-rank%2Fbilibili-rank.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/bilibili-rank/bilibili-rank.sgmodule) |
 | CalShot 每日打卡 | [查看任务配置](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/calshot/calshot.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FZenmoFeiShi%2Fcalshot%2Fcalshot.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/calshot/calshot.sgmodule) |
 | 锅圈食汇 签到与积分任务 | [查看任务配置](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/guoquan/guoquan.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FZenmoFeiShi%2Fguoquan%2Fguoquan.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/guoquan/guoquan.sgmodule) |
 | 洪泽论坛 签到（多账号） | [查看任务配置](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/hongze/hongze.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FZenmoFeiShi%2Fhongze%2Fhongze.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/hongze/hongze.sgmodule) |
@@ -948,8 +952,6 @@ Quantumult X 请将定时行加入 `[task_local]`，按需配置重写与 MITM�
 | 🐻 携程旅行 &#91;签到&#93; | [查看任务配置](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/NobyDa/ctripdailybonus/ctripdailybonus.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FNobyDa%2Fctripdailybonus%2Fctripdailybonus.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/NobyDa/ctripdailybonus/ctripdailybonus.sgmodule) |
 | 星星充电 签到与任务 | [查看任务配置](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/xxcd/xxcd.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FZenmoFeiShi%2Fxxcd%2Fxxcd.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/xxcd/xxcd.sgmodule) |
 | 一点万象 签到 | [查看任务配置](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/mixc/mixc.snippet) | [安装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FZenmoFeiShi%2Fmixc%2Fmixc.sgmodule) · [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/mixc/mixc.sgmodule) |
-
-</details>
 
 </details>
 
