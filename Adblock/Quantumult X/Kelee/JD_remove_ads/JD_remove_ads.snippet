@@ -13,7 +13,7 @@
 # [filter_local]
 
 # [rewrite_local]
-^http:\/\/\w{32}\.jddebug\.com\/diagnose\? url reject
+^http:\/\/\w{32}\.jddebug\.com\/diagnose\? url reject-200
 (?i)^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(searchBoxWord|stationPullService|uniformRecommend[06]) url reject-dict
 
 (?i)^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=basicConfig url jsonjq-response-body 'setpath(["data","JDMessage","socketmonitor","isSocketEstablishedAhead"]; 0) | setpath(["data","JDMessage","socketmonitor","isSocketReport"]; 0) | setpath(["data","JDHttpToolKit","httpdns","httpdns"]; 0)'
