@@ -1,0 +1,23 @@
+# Name: 美的服务签到
+# Category: Ver.187x
+# Author: 怎么肥事
+# Module group: 定时任务
+# Converted by: chance
+# Conversion time: 2026-12-20 10:16:36 +08:00
+# Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/midea.snippet
+# Upstream name = 美的服务签到
+# Upstream author = TG@ZenMoFiShi
+# Upstream update = 2026-12-20
+# 定时开关：将任务行加入 [task_local]，用 enabled=true/false 控制。 捕获开关：单独启停本任务的重写。
+# Source: https://zenmofeishi.github.io/Qx/#rule/midea
+
+# [rewrite_local]
+^https:\/\/mcsp\.midea\.com\/api\/cms_bff\/mcsp-uc-mvip-bff\/app\/login\/wx\/mini\/getLoginInfo\.do url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/midea/midea.js
+^https:\/\/mcsp\.midea\.com\/api\/ url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/midea/midea.js
+^https:\/\/mcsp-api\.midea\.com\/api\/ url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/midea/midea.js
+
+# [mitm]
+hostname = mcsp.midea.com, mcsp-api.midea.com
+
+# [task_local]
+10 9 * * * https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/midea/midea.js, tag=美的服务签到, enabled=true

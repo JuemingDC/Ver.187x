@@ -5,7 +5,7 @@
 #!arguments-desc=mine_hide_member_card: 我的页隐藏「会员卡」 — true/false — 默认移除我的页会员相关卡片，关闭后恢复显示\nmine_hide_toolbar: 我的页隐藏「工具栏」 — true/false — 默认移除客服小蜜/发票中心等，关闭后恢复显示
 # Tags: 去广告
 # Icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/62/87/c5/6287c516-8cb9-0605-796c-f33f1fb8acaf/AppIcon-0-1x_U007emarketing-0-8-0-sRGB-85-220-0.png/512x512bb.jpg
-# Conversion time: 2026-12-19 18:32:07 +08:00
+# Conversion time: 2026-12-20 10:16:54 +08:00
 # Source: https://raw.githubusercontent.com/xingjiu29/Freshippo/main/Freshippo.plugin
 
 [Rule]

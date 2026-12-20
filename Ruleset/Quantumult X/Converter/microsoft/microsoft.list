@@ -1,11 +1,11 @@
 # Name: microsoft
-# Updated: 2026-12-18 05:26:36 UTC
+# Updated: 2026-12-20 02:16:05 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, MetaCubeX, QuixoticHeart, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/OneDrive.list ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/azure@cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/bing@cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/microsoft@cn.json ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/microsoft-cn.list ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/microsoft.list
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 643
+# Rules: 642
 # Managed by: Ver.187x Rule Aggregator
 
 host,b.c2r.ts.cdn.office.net,direct
@@ -523,7 +523,6 @@ host-suffix,msturing.org,ssid
 host-suffix,msudalosti.com,ssid
 host-suffix,msunlimitedcloudsummit.com,ssid
 host-suffix,mymicrosoft.com,ssid
-host-suffix,nelreports.net,ssid
 host-suffix,nextechafrica.net,ssid
 host-suffix,nuget.org,ssid
 host-suffix,nugettest.org,ssid

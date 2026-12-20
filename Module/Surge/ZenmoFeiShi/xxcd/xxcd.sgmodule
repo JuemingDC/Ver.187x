@@ -1,12 +1,14 @@
 #!name=星星充电 签到与任务
 #!category=Ver.187x
 #!desc=Native QX conversion
-#!requirement=CORE_VERSION>=20
+#!arguments=Capture:true,Schedule:true
+#!arguments-desc=Capture 捕获 · Schedule 定时。true 开启，false 关闭。
+#!requirement=CORE_VERSION>=22
 # Name: 星星充电 签到与任务
 # Author: 怎么肥事
 # Module group: 定时任务
 # Converted by: chance
-# Conversion time: 2026-12-19 18:31:52 +08:00
+# Conversion time: 2026-12-20 10:16:36 +08:00
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/xxcd.snippet
 # Upstream name = 星星充电 签到与任务
 # Upstream author = TG@ZenMoFiShi
@@ -14,8 +16,8 @@
 # Source: https://zenmofeishi.github.io/Qx/#rule/xxcd
 
 [Script]
-zenmofeishi_xxcd_1 = type=http-request,pattern=^https:\/\/gateway\.(sccncdn\.com|starcharge\.com)\/apph5\/.*,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/xxcd/XXCD.js,requires-body=false
-zenmofeishi_xxcd_2 = type=cron,cronexp="50 8 * * *",script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/xxcd/XXCD.js
+#!REQUIREMENT "'{{{Capture}}}'=='true'" zenmofeishi_xxcd_1 = type=http-request,pattern=^https:\/\/gateway\.(sccncdn\.com|starcharge\.com)\/apph5\/.*,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/xxcd/XXCD.js,requires-body=false
+#!REQUIREMENT "'{{{Schedule}}}'=='true'" zenmofeishi_xxcd_2 = type=cron,cronexp="50 8 * * *",script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/xxcd/XXCD.js
 
 [MITM]
-hostname = %APPEND% gateway.starcharge.com, gateway.sccncdn.com
+#!REQUIREMENT "'{{{Capture}}}'=='true'" hostname = %APPEND% gateway.starcharge.com, gateway.sccncdn.com

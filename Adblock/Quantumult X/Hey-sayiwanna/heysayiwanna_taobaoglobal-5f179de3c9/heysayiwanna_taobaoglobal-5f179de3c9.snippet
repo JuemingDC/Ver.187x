@@ -1,6 +1,6 @@
 # Name: Hey淘宝Global！
 # Category: Ver.187x
-# Description: v13：支持淘宝 10.69.16，使用前必须在淘宝「我的淘宝 → 设置 → 国家与地区/语言/货币」把地区改成「全球」。修复：Wi-Fi 下直连阿里国内网关裸 IP 走私有协议绕开脚本导致去广告失效。自定义：「我的淘宝」订单下方「去广告设置」或「设置」最上方。
+# Description: v14：支持淘宝 10.69.16，使用前必须在淘宝「我的淘宝 → 设置 → 国家与地区/语言/货币」把地区改成「全球」。优化：撤除国内大网段拦截，并将全球版图片裸 IP CDN（155.102/163.181）与 tao.co 直连防绕行代理慢节点，仅保留关键单点裸 IP 与 AMDC 调度拦截。自定义：「我的淘宝」订单下方「去广告设置」或「设置」最上方。
 # Author: Hey-sayiwanna
 # Homepage: https://github.com/Hey-sayiwanna/Surge-Modules
 # Platform: iOS,iPadOS
@@ -9,32 +9,35 @@
 # Source: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoGlobal/TaobaoGlobal.plugin
 
 # [filter_local]
-# 1. 核心 MTOP 域名置顶短路阻断 QUIC 与 443 非 HTTPS 私有协议（其他 App 0ms 跳过不查 DNS）
-# 2. 阿里调度中心（AMDC）与 HTTPDNS 拦截（URL-REGEX 按 Loon 规范加双引号，覆盖 IPv4/IPv6）
+# 1. 核心 MTOP 域名置顶阻断 QUIC 与 443 非 HTTPS 私有协议（不碰图片 CDN）
+# 2. 阿里调度中心（AMDC）、HTTPDNS 与广告打点拦截
 host, amdc.m.taobao.com, reject
-host, amdc.m.goofish.com, reject
 host, amdc.alibabachengdun.com, reject
 host, httpdns.alicdn.com, reject
+host, ifs.tanx.com, reject
 ip-cidr, 47.246.103.9/32, reject
 ip-cidr, 47.246.103.10/32, reject
 ip-cidr, 59.82.113.10/32, reject
 ip-cidr, 59.82.113.219/32, reject
 ip-cidr, 59.82.14.161/32, reject
 ip-cidr, 59.82.34.147/32, reject
-# 3. 阻断无域名的裸 IP 私有协议连接（Loon 顶层 IP-CIDR + no-resolve 仅匹配纯裸 IP 目标，0ms 跳过一切带域名的正常 HTTPS 连接且绝不触发其他 App 的 DNS 解析卡顿）
-ip-cidr, 106.11.0.0/16, reject
-ip-cidr, 140.205.0.0/16, reject
-ip-cidr, 59.82.0.0/16, reject
-ip-cidr, 203.119.128.0/17, reject
+# 3. 仅拦实测通用网关 4 个单点 /32 裸 IP 与海外网关段（不碰国内大网段，不加个人省网 IP）
+ip-cidr, 106.11.232.233/32, reject
+ip-cidr, 59.82.9.210/32, reject
+ip-cidr, 203.119.204.182/32, reject
+ip-cidr, 59.82.121.181/32, reject
 ip-cidr, 47.246.0.0/16, reject
 ip-cidr, 47.251.0.0/16, reject
-ip-cidr, 223.242.32.0/24, reject
-ip-cidr, 221.231.83.0/24, reject
+# 4. 淘宝全球版商品图裸 IP CDN（Loon no-resolve 仅匹配无域名的纯裸 IP 图片连接）与 tao.co 直连加速
+host-suffix, tao.co, direct
+host-suffix, unifycarbon.com, direct
+ip-cidr, 155.102.0.0/16, direct
+ip-cidr, 163.181.0.0/16, direct
 
 # [rewrite_local]
 ^https?:\/\/(?:[0-9]+\.){3}[0-9]+(?::[0-9]+)?\/amdc\/mobileDispatch url reject
 ^https?:\/\/\[[0-9a-fA-F:]+\](?::[0-9]+)?\/amdc\/mobileDispatch url reject
-^https?:\/\/amdc\.m\.(?:taobao|goofish)\.com(?::[0-9]+)?\/amdc\/mobileDispatch url reject
+^https?:\/\/amdc\.m\.taobao\.com(?::[0-9]+)?\/amdc\/mobileDispatch url reject
 # 淘宝Global去广告设置
 ^https?:\/\/guide-acs\.m\.taobao\.com\/heyglobal\/ url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_taobaoglobal-5f179de3c9/TaobaoGlobal.v9.js
 # 淘宝Global商品推荐与闪购红包条

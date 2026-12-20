@@ -1,11 +1,11 @@
 # Name: microsoft_proxy
-# Updated: 2026-12-18 05:26:36 UTC
+# Updated: 2026-12-20 02:16:05 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, QuixoticHeart, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/OneDrive.list ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/microsoft.list
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 446
+# Rules: 445
 # Managed by: Ver.187x Rule Aggregator
 
 DOMAIN,aurora-customization-usw2.lithium.com
@@ -326,7 +326,6 @@ DOMAIN-SUFFIX,msturing.org
 DOMAIN-SUFFIX,msudalosti.com
 DOMAIN-SUFFIX,msunlimitedcloudsummit.com
 DOMAIN-SUFFIX,mymicrosoft.com
-DOMAIN-SUFFIX,nelreports.net
 DOMAIN-SUFFIX,nextechafrica.net
 DOMAIN-SUFFIX,nuget.org
 DOMAIN-SUFFIX,nugettest.org

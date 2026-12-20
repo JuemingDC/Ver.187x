@@ -1,12 +1,14 @@
 #!name=一点万象 签到
 #!category=Ver.187x
 #!desc=Native QX conversion
-#!requirement=CORE_VERSION>=20
+#!arguments=Capture:true,Schedule:true
+#!arguments-desc=Capture 捕获 · Schedule 定时。true 开启，false 关闭。
+#!requirement=CORE_VERSION>=22
 # Name: 一点万象 签到
 # Author: 怎么肥事
 # Module group: 定时任务
 # Converted by: chance
-# Conversion time: 2026-12-19 18:31:52 +08:00
+# Conversion time: 2026-12-20 10:16:36 +08:00
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/mixc.snippet
 # Upstream name = 一点万象 签到
 # Upstream author = 怎么肥事
@@ -14,8 +16,8 @@
 # Source: https://zenmofeishi.github.io/Qx/#rule/mixc
 
 [Script]
-zenmofeishi_mixc_1 = type=http-request,pattern=^https?:\/\/app\.mixcapp\.com\/mixc\/gateway,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/mixc/mixc_signin.js,requires-body=true
-zenmofeishi_mixc_2 = type=cron,cronexp="1 0 * * *",script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/mixc/mixc_signin.js
+#!REQUIREMENT "'{{{Capture}}}'=='true'" zenmofeishi_mixc_1 = type=http-request,pattern=^https?:\/\/app\.mixcapp\.com\/mixc\/gateway,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/mixc/mixc_signin.js,requires-body=true
+#!REQUIREMENT "'{{{Schedule}}}'=='true'" zenmofeishi_mixc_2 = type=cron,cronexp="1 0 * * *",script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/mixc/mixc_signin.js
 
 [MITM]
-hostname = %APPEND% app.mixcapp.com
+#!REQUIREMENT "'{{{Capture}}}'=='true'" hostname = %APPEND% app.mixcapp.com

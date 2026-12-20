@@ -1,12 +1,14 @@
 #!name=洪泽论坛 签到（多账号）
 #!category=Ver.187x
 #!desc=Native QX conversion
-#!requirement=CORE_VERSION>=20
+#!arguments=Capture:true,Schedule:true
+#!arguments-desc=Capture 捕获 · Schedule 定时。true 开启，false 关闭。
+#!requirement=CORE_VERSION>=22
 # Name: 洪泽论坛 签到（多账号）
 # Author: 怎么肥事
 # Module group: 定时任务
 # Converted by: chance
-# Conversion time: 2026-12-19 18:31:52 +08:00
+# Conversion time: 2026-12-20 10:16:36 +08:00
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/hongze.snippet
 # Upstream name = 洪泽论坛 签到（多账号）
 # Upstream author = 怎么肥事
@@ -14,8 +16,8 @@
 # Source: https://zenmofeishi.github.io/Qx/#rule/hongze
 
 [Script]
-zenmofeishi_hongze_1 = type=http-request,pattern=^https:\/\/app\.hongze\.net\/mag\/user\/v1\/User\/getUserInfo,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/hongze/hongze.js,requires-body=false
-zenmofeishi_hongze_2 = type=cron,cronexp="8 1 * * *",script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/hongze/hongze.js
+#!REQUIREMENT "'{{{Capture}}}'=='true'" zenmofeishi_hongze_1 = type=http-request,pattern=^https:\/\/app\.hongze\.net\/mag\/user\/v1\/User\/getUserInfo,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/hongze/hongze.js,requires-body=false
+#!REQUIREMENT "'{{{Schedule}}}'=='true'" zenmofeishi_hongze_2 = type=cron,cronexp="8 1 * * *",script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/hongze/hongze.js
 
 [MITM]
-hostname = %APPEND% app.hongze.net
+#!REQUIREMENT "'{{{Capture}}}'=='true'" hostname = %APPEND% app.hongze.net

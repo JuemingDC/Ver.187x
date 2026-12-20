@@ -1,12 +1,14 @@
 #!name=老百姓大药房 签到
 #!category=Ver.187x
 #!desc=Native QX conversion
-#!requirement=CORE_VERSION>=20
+#!arguments=Capture:true,Schedule:true
+#!arguments-desc=Capture 捕获 · Schedule 定时。true 开启，false 关闭。
+#!requirement=CORE_VERSION>=22
 # Name: 老百姓大药房 签到
 # Author: 怎么肥事
 # Module group: 定时任务
 # Converted by: chance
-# Conversion time: 2026-12-19 18:31:52 +08:00
+# Conversion time: 2026-12-20 10:16:36 +08:00
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/lbx.snippet
 # Upstream name = 老百姓大药房 签到
 # Upstream author = 怎么肥事
@@ -14,8 +16,8 @@
 # Source: https://zenmofeishi.github.io/Qx/#rule/lbx
 
 [Script]
-zenmofeishi_lbx_1 = type=http-request,pattern=^https:\/\/mall\.lbxcn\.com\/mall\/scc-point-member\/crm-api\/bonus\/sign-in,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/lbx/LKXDYF.js,requires-body=true
-zenmofeishi_lbx_2 = type=cron,cronexp="1 0 * * *",script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/lbx/LKXDYF.js
+#!REQUIREMENT "'{{{Capture}}}'=='true'" zenmofeishi_lbx_1 = type=http-request,pattern=^https:\/\/mall\.lbxcn\.com\/mall\/scc-point-member\/crm-api\/bonus\/sign-in,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/lbx/LKXDYF.js,requires-body=true
+#!REQUIREMENT "'{{{Schedule}}}'=='true'" zenmofeishi_lbx_2 = type=cron,cronexp="1 0 * * *",script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/lbx/LKXDYF.js
 
 [MITM]
-hostname = %APPEND% mall.lbxcn.com
+#!REQUIREMENT "'{{{Capture}}}'=='true'" hostname = %APPEND% mall.lbxcn.com

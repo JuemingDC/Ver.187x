@@ -1,13 +1,15 @@
 #!name=QQ音乐 签到与金币领奖
 #!category=Ver.187x
-# Icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/QQMusic.png
 #!desc=Native QX conversion
-#!requirement=CORE_VERSION>=20
+#!arguments=Capture:true,Schedule:true
+#!arguments-desc=Capture 捕获 · Schedule 定时。true 开启，false 关闭。
+#!requirement=CORE_VERSION>=22
+# Icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/QQMusic.png
 # Name: QQ音乐 签到与金币领奖
 # Author: 怎么肥事
 # Module group: 定时任务
 # Converted by: chance
-# Conversion time: 2026-12-19 18:31:52 +08:00
+# Conversion time: 2026-12-20 10:16:36 +08:00
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/qqmusic.snippet
 # Upstream name = QQ音乐 签到与金币领奖
 # Upstream author = TG@ZenMoFiShi
@@ -15,8 +17,8 @@
 # Source: https://zenmofeishi.github.io/Qx/#rule/qqmusic
 
 [Script]
-zenmofeishi_qqmusic_1 = type=http-request,pattern=^https:\/\/u6\.y\.qq\.com\/cgi-bin\/musics\.fcg\?(?:[^&]*&)*_webcgikey=GetSignInSummary(?:_[A-Za-z0-9_]+)?(?:&|$),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/qqmusic/qqmusic.js,requires-body=true
-zenmofeishi_qqmusic_2 = type=cron,cronexp="0,5,10,15,20,25,30,35,40,45,50,55 * * * *",script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/qqmusic/qqmusic.js
+#!REQUIREMENT "'{{{Capture}}}'=='true'" zenmofeishi_qqmusic_1 = type=http-request,pattern=^https:\/\/u6\.y\.qq\.com\/cgi-bin\/musics\.fcg\?(?:[^&]*&)*_webcgikey=GetSignInSummary(?:_[A-Za-z0-9_]+)?(?:&|$),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/qqmusic/qqmusic.js,requires-body=true
+#!REQUIREMENT "'{{{Schedule}}}'=='true'" zenmofeishi_qqmusic_2 = type=cron,cronexp="0,5,10,15,20,25,30,35,40,45,50,55 * * * *",script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/qqmusic/qqmusic.js
 
 [MITM]
-hostname = %APPEND% u6.y.qq.com
+#!REQUIREMENT "'{{{Capture}}}'=='true'" hostname = %APPEND% u6.y.qq.com

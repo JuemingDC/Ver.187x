@@ -1,12 +1,14 @@
 #!name=随乐游 签到
 #!category=Ver.187x
 #!desc=Native QX conversion
-#!requirement=CORE_VERSION>=20
+#!arguments=Capture:true,Schedule:true
+#!arguments-desc=Capture 捕获 · Schedule 定时。true 开启，false 关闭。
+#!requirement=CORE_VERSION>=22
 # Name: 随乐游 签到
 # Author: 怎么肥事
 # Module group: 定时任务
 # Converted by: chance
-# Conversion time: 2026-12-19 18:31:52 +08:00
+# Conversion time: 2026-12-20 10:16:36 +08:00
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/suileyoo.snippet
 # Upstream name = 随乐游 签到
 # Upstream author = TG@ZenMoFiShi
@@ -14,8 +16,8 @@
 # Source: https://zenmofeishi.github.io/Qx/#rule/suileyoo
 
 [Script]
-zenmofeishi_suileyoo_1 = type=http-request,pattern=^https:\/\/m\.suileyoo\.com\/api\/user\/profile,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/suileyoo/SLY.js,requires-body=false
-zenmofeishi_suileyoo_2 = type=cron,cronexp="1 0 * * *",script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/suileyoo/SLY.js
+#!REQUIREMENT "'{{{Capture}}}'=='true'" zenmofeishi_suileyoo_1 = type=http-request,pattern=^https:\/\/m\.suileyoo\.com\/api\/user\/profile,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/suileyoo/SLY.js,requires-body=false
+#!REQUIREMENT "'{{{Schedule}}}'=='true'" zenmofeishi_suileyoo_2 = type=cron,cronexp="1 0 * * *",script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/suileyoo/SLY.js
 
 [MITM]
-hostname = %APPEND% m.suileyoo.com
+#!REQUIREMENT "'{{{Capture}}}'=='true'" hostname = %APPEND% m.suileyoo.com

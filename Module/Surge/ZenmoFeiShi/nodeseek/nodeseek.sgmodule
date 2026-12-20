@@ -1,13 +1,15 @@
 #!name=NS论坛 签到
 #!category=Ver.187x
-# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/nodeseek.png
 #!desc=Native QX conversion
-#!requirement=CORE_VERSION>=20
+#!arguments=Capture:true,Schedule:true
+#!arguments-desc=Capture 捕获 · Schedule 定时。true 开启，false 关闭。
+#!requirement=CORE_VERSION>=22
+# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/nodeseek.png
 # Name: NS论坛 签到
 # Author: 怎么肥事
 # Module group: 定时任务
 # Converted by: chance
-# Conversion time: 2026-12-19 18:31:52 +08:00
+# Conversion time: 2026-12-20 10:16:36 +08:00
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/nodeseek.snippet
 # Upstream name = NS论坛 签到
 # Upstream author = 怎么肥事
@@ -15,8 +17,8 @@
 # Source: https://zenmofeishi.github.io/Qx/#rule/nodeseek
 
 [Script]
-zenmofeishi_nodeseek_1 = type=http-request,pattern=^https:\/\/www\.nodeseek\.com\/api\/account\/getInfo\/\d+\?readme=1$,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/nodeseek/Nodeseek_NsCheckin.js,requires-body=false
-zenmofeishi_nodeseek_2 = type=cron,cronexp="1 0 * * *",script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/nodeseek/Nodeseek_NsCheckin.js
+#!REQUIREMENT "'{{{Capture}}}'=='true'" zenmofeishi_nodeseek_1 = type=http-request,pattern=^https:\/\/www\.nodeseek\.com\/api\/account\/getInfo\/\d+\?readme=1$,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/nodeseek/Nodeseek_NsCheckin.js,requires-body=false
+#!REQUIREMENT "'{{{Schedule}}}'=='true'" zenmofeishi_nodeseek_2 = type=cron,cronexp="1 0 * * *",script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/nodeseek/Nodeseek_NsCheckin.js
 
 [MITM]
-hostname = %APPEND% www.nodeseek.com
+#!REQUIREMENT "'{{{Capture}}}'=='true'" hostname = %APPEND% www.nodeseek.com

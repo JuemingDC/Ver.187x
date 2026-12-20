@@ -1,12 +1,14 @@
 #!name=CalShot 每日打卡
 #!category=Ver.187x
 #!desc=Native QX conversion
-#!requirement=CORE_VERSION>=20
+#!arguments=Capture:true,Schedule:true
+#!arguments-desc=Capture 捕获 · Schedule 定时。true 开启，false 关闭。
+#!requirement=CORE_VERSION>=22
 # Name: CalShot 每日打卡
 # Author: 怎么肥事
 # Module group: 定时任务
 # Converted by: chance
-# Conversion time: 2026-12-19 18:31:52 +08:00
+# Conversion time: 2026-12-20 10:16:36 +08:00
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/calshot.snippet
 # Upstream name = CalShot 每日打卡
 # Upstream author = 怎么肥事
@@ -14,8 +16,8 @@
 # Source: https://zenmofeishi.github.io/Qx/#rule/calshot
 
 [Script]
-zenmofeishi_calshot_1 = type=http-request,pattern=^https:\/\/calshotapi\.sdtsdt\.net\/api\/v1\/(check-ins\/statistics|co-builder\/profile),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/calshot/CalShot.js,requires-body=false
-zenmofeishi_calshot_2 = type=cron,cronexp="1 8 * * *",script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/calshot/CalShot.js
+#!REQUIREMENT "'{{{Capture}}}'=='true'" zenmofeishi_calshot_1 = type=http-request,pattern=^https:\/\/calshotapi\.sdtsdt\.net\/api\/v1\/(check-ins\/statistics|co-builder\/profile),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/calshot/CalShot.js,requires-body=false
+#!REQUIREMENT "'{{{Schedule}}}'=='true'" zenmofeishi_calshot_2 = type=cron,cronexp="1 8 * * *",script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/calshot/CalShot.js
 
 [MITM]
-hostname = %APPEND% calshotapi.sdtsdt.net
+#!REQUIREMENT "'{{{Capture}}}'=='true'" hostname = %APPEND% calshotapi.sdtsdt.net
