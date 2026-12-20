@@ -1,7 +1,9 @@
 #!name=B站星榜热播通知
 #!category=Ver.187x
 #!desc=Native QX conversion
-#!requirement=CORE_VERSION>=20
+#!arguments=Schedule:true
+#!arguments-desc=Schedule 定时。true 开启，false 关闭。
+#!requirement=CORE_VERSION>=22
 # Name: B站星榜热播通知
 # Author: 怎么肥事
 # Module group: 定时任务
@@ -10,4 +12,4 @@
 # Source: https://zenmofeishi.github.io/Qx/#rule/bilibili-rank
 
 [Script]
-zenmofeishi_bilibili-rank_1 = type=cron,cronexp="0 18 * * *",script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/bilibili-rank/TaskHotBiliVideo.js
+#!REQUIREMENT "'{{{Schedule}}}'=='true'" zenmofeishi_bilibili-rank_1 = type=cron,cronexp="0 18 * * *",script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/bilibili-rank/TaskHotBiliVideo.js

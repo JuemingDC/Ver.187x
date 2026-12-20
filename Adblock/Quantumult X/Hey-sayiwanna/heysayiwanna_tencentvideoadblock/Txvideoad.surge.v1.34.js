@@ -75,13 +75,13 @@ const __rtHost={request:typeof $request==='undefined'?undefined:$request,codecs:
   function btoa(value){if(!arguments.length)throw new TypeError('One argument required');const s=text(value);let out='';for(let i=0;i<s.length;i+=3){const a=s.charCodeAt(i),b=s.charCodeAt(i+1),c=s.charCodeAt(i+2);if(a>255||b>255||c>255)invalid();const word=(a<<16)|((b||0)<<8)|(c||0);out+=alphabet[(word>>>18)&63]+alphabet[(word>>>12)&63]+(i+1<s.length?alphabet[(word>>>6)&63]:'=')+(i+2<s.length?alphabet[word&63]:'=');}return out;}
   return {TextEncoder,TextDecoder,atob,btoa};
 })((undefined),{TextDecoder:typeof TextDecoder==='undefined'?undefined:TextDecoder}),response:typeof $response==='undefined'?undefined:$response,done:$done,prefs:typeof $prefs==='undefined'?undefined:$prefs,environment:typeof $environment==='undefined'?undefined:$environment,global:globalThis};
-const __rtContexts={"request":{"qx":{"apiPlan":{"target":{"responseStatus":"statusCode","responseTrailers":null,"scriptStartTime":"absent","binaryField":"bodyBytes","store":{"style":"prefs","read":"valueForKey","write":"setValueForKey","remove":"removeValueForKey","undefinedDeletes":false},"http":{"responseTrailers":null,"style":"promise","root":"$task.fetch","optionsRoot":"opts","redirect":"redirection","cookie":"auto-cookie","tls":"skip-cert-verify","policy":"policy","timeoutMs":null,"directPolicy":"direct","defaults":{"redirect":true,"cookie":false,"tls":false}},"notification":{"root":"$notify","open":"open-url","media":"media-url","action":null,"openAction":null,"stringLink":false,"delay":false},"completion":{"statusEncoding":"line","synthetic":"flat"},"argument":"absent"}},"phase":"request","binary":true,"binaryKnown":true,"name":"腾讯视频请求去广告"}},"response":{"qx":{"apiPlan":{"target":{"responseStatus":"statusCode","responseTrailers":null,"scriptStartTime":"absent","binaryField":"bodyBytes","store":{"style":"prefs","read":"valueForKey","write":"setValueForKey","remove":"removeValueForKey","undefinedDeletes":false},"http":{"responseTrailers":null,"style":"promise","root":"$task.fetch","optionsRoot":"opts","redirect":"redirection","cookie":"auto-cookie","tls":"skip-cert-verify","policy":"policy","timeoutMs":null,"directPolicy":"direct","defaults":{"redirect":true,"cookie":false,"tls":false}},"notification":{"root":"$notify","open":"open-url","media":"media-url","action":null,"openAction":null,"stringLink":false,"delay":false},"completion":{"statusEncoding":"line","synthetic":"flat"},"argument":"absent"}},"phase":"response","binary":false,"binaryKnown":false,"name":"Txvideoad.surge.v1.33.js"}}},__rtConfig=__rtContexts[__rtHost.response===undefined?'request':'response']?.[__rtTarget];
+const __rtContexts={"request":{"qx":{"apiPlan":{"target":{"responseStatus":"statusCode","responseTrailers":null,"scriptStartTime":"absent","binaryField":"bodyBytes","store":{"style":"prefs","read":"valueForKey","write":"setValueForKey","remove":"removeValueForKey","undefinedDeletes":false},"http":{"responseTrailers":null,"style":"promise","root":"$task.fetch","optionsRoot":"opts","redirect":"redirection","cookie":"auto-cookie","tls":"skip-cert-verify","policy":"policy","timeoutMs":null,"directPolicy":"direct","defaults":{"redirect":true,"cookie":false,"tls":false}},"notification":{"root":"$notify","open":"open-url","media":"media-url","action":null,"openAction":null,"stringLink":false,"delay":false},"completion":{"statusEncoding":"line","synthetic":"flat"},"argument":"absent"}},"phase":"request","binary":true,"binaryKnown":true,"name":"腾讯视频请求去广告"}},"response":{"qx":{"apiPlan":{"target":{"responseStatus":"statusCode","responseTrailers":null,"scriptStartTime":"absent","binaryField":"bodyBytes","store":{"style":"prefs","read":"valueForKey","write":"setValueForKey","remove":"removeValueForKey","undefinedDeletes":false},"http":{"responseTrailers":null,"style":"promise","root":"$task.fetch","optionsRoot":"opts","redirect":"redirection","cookie":"auto-cookie","tls":"skip-cert-verify","policy":"policy","timeoutMs":null,"directPolicy":"direct","defaults":{"redirect":true,"cookie":false,"tls":false}},"notification":{"root":"$notify","open":"open-url","media":"media-url","action":null,"openAction":null,"stringLink":false,"delay":false},"completion":{"statusEncoding":"line","synthetic":"flat"},"argument":"absent"}},"phase":"response","binary":false,"binaryKnown":false,"name":"Txvideoad.surge.v1.34.js"}}},__rtConfig=__rtContexts[__rtHost.response===undefined?'request':'response']?.[__rtTarget];
 if(!__rtConfig)throw new Error('Unregistered HTTP source/target declaration');
 
 
 const __rtRunSource=(0,function(__rtScope){return(function($argument,$request,$persistentStore,$prefs,$done,$task,$response){
 /* WayX: author source */
-/* Txvideoad.surge.v1.33.js — 修复 splashPreloadTimeout=0 阻断本地旧开屏缓存自动清空的问题，并新增拦截 9.05.06 随心看激励广告挂件 */
+/* Txvideoad.surge.v1.34.js — 修复 splashPreloadTimeout=0 阻断本地旧开屏缓存自动清空的问题，并新增拦截 9.05.06 随心看激励广告挂件 */
 /* Txvideoad.surge.v1.32.js — 修复新版 iacc.qq.com 嵌套 tRPC 开屏广告与预下载排期 (0x01626c) 及 0x01f9e9 开屏总控关闭，Loon 与 Surge 同脚本 */
 /*
  * Txvideoad.surge.v1.31.js（Hey腾讯视频！v1.30 的第二版脚本：设置入口只叫「界面功能设置」；模块里响应脚本改用 jsc 引擎、拦截规则改 REJECT-NO-DROP 提速，脚本逻辑不变）
@@ -1084,7 +1084,10 @@ const __rtRunSource=(0,function(__rtScope){return(function($argument,$request,$p
     sp.hotSplashRealtimePollTimeout = 0;
     sp.splashPreloadTimeout = 15;
     sp.splashPreloadDelay = 0;
-    sp.splashPreloadInterval = 0;
+    sp.splashPreloadInterval = 15;
+    sp.splashShakeFactorX = "999";
+    sp.splashShakeFactorY = "999";
+    sp.splashShakeFactorZ = "999";
     sp.splashCpmMaxRetrytimes = 0;
     sp.splashRealtimePollMaxRetryTimes = 0;
     sp.splashPreloadRetryTimes = 0;
@@ -1118,6 +1121,7 @@ const __rtRunSource=(0,function(__rtScope){return(function($argument,$request,$p
       o.insideVideoAdConfig.maxRewardAdCacheCount = 0;
     }
     if (o.wvpConfig && typeof o.wvpConfig === "object") o.wvpConfig.enableLandingPagePreload = false;
+    if (o.templateConfig && typeof o.templateConfig === "object") o.templateConfig.enableSplashTemplate = false;
     const edits = new Map();
     edits.set(jf, jStrEnc(1, utf8(JSON.stringify(o))));
     return jRebuild(b, s, e, fs, edits);
@@ -1162,9 +1166,38 @@ const __rtRunSource=(0,function(__rtScope){return(function($argument,$request,$p
     }
 
     if (isPreload) {
-      // Strip sub-field 6 (all daily preload schedules & orders) so App overwrites local splash cache with empty list
-      if (!l2.some(x => x.f === 6 && x.e > x.vs)) return null;
-      const kept = l2.filter(x => x.f !== 6).map(x => u8.subarray(x.s, x.e));
+      // Keep every daily schedule date string (l3.f=1 -> l4.f=1 YYYY-MM-DD) with 0 slots & 0 orders, and strip cached order IDs (l2.f=4), forcing QAdSDK to overwrite local disk cache
+      const f6 = l2.find(x => x.f === 6 && x.w === 2);
+      const dayParts = [];
+      const seenDates = new Set();
+      if (f6 && f6.e > f6.vs) {
+        const l3 = parse(u8, f6.vs, f6.e);
+        if (l3) {
+          for (const d of l3) {
+            if (d.f !== 1 || d.w !== 2) continue;
+            const l4 = parse(u8, d.vs, d.e);
+            const dt = l4 && l4.find(z => z.f === 1 && z.w === 2);
+            if (dt && dt.e > dt.vs) {
+              const ds = ascii(u8, dt.vs, dt.e);
+              if (ds && !seenDates.has(ds)) {
+                seenDates.add(ds);
+                dayParts.push(lenField(1, u8.subarray(dt.s, dt.e)));
+              }
+            }
+          }
+        }
+      }
+      const baseMs = Date.now() + 8 * 3600 * 1000;
+      for (let off = -1; off <= 5; off++) {
+        const iso = new Date(baseMs + off * 86400000).toISOString().slice(0, 10);
+        if (!seenDates.has(iso)) {
+          seenDates.add(iso);
+          dayParts.push(lenField(1, lenField(1, utf8(iso))));
+        }
+      }
+      const emptySchedule = lenField(6, concat(dayParts));
+      const kept = l2.filter(x => x.f !== 4 && x.f !== 6).map(x => u8.subarray(x.s, x.e));
+      kept.push(emptySchedule);
       const edits = new Map();
       edits.set(f2, lenField(2, concat(kept)));
       const body = rebuild(u8, he, total, top, edits);

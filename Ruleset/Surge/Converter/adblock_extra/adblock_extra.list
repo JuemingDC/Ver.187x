@@ -1,11 +1,11 @@
 # Name: adblock_extra
-# Updated: 2026-12-19 08:39:42 UTC
+# Updated: 2026-12-20 02:16:05 UTC
 # Converted by: chance
 # Source Authors: Sukka
 # Category: Ver.187x
 # Sources: https://ruleset.skk.moe/List/domainset/reject.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 2259
+# Rules: 2290
 # Managed by: Ver.187x Rule Aggregator
 
 DOMAIN,vali.cp31.ott.cibntv.net.302.myalicdn.com
@@ -1102,11 +1102,14 @@ DOMAIN-SUFFIX,4c07842f05.8aef6f3c8b.com
 DOMAIN-SUFFIX,4nm.k1nm7c66rh4fgh.cfd
 DOMAIN-SUFFIX,5.f8gei4t89vvo84g3hu6toe.cfd
 DOMAIN-SUFFIX,59f692e02d.a929b2a873.com
+DOMAIN-SUFFIX,5gi9.xr6urwu85226qn4623ru.cfd
+DOMAIN-SUFFIX,5hovk7e3e6.p2c8gbckn32qw5.cfd
 DOMAIN-SUFFIX,5p2ie.tk9n49lolbtu1hlp7wgxz.cfd
 DOMAIN-SUFFIX,5p8kv.kk38h95rfcm7479cnp92u.cfd
 DOMAIN-SUFFIX,6.jyhwlxpir7tevqxeuyh3vyfwptv2bjk.cfd
 DOMAIN-SUFFIX,60ce03308e.40eb87c767.com
 DOMAIN-SUFFIX,60ed21317e.4a75c45821.com
+DOMAIN-SUFFIX,68q4rh2yqp4iex.xywz8jb7tymhnv98wxuwlnyj.cfd
 DOMAIN-SUFFIX,6fliiiw.k2ifzh3j73x238n1vneitmxm.cfd
 DOMAIN-SUFFIX,6on7.6n5uxtcq1l2ncvr19w44iwhnitu525.cfd
 DOMAIN-SUFFIX,7084c5468f.d595452bdd.com
@@ -1125,6 +1128,7 @@ DOMAIN-SUFFIX,9e56cf205d.3a3df91b05.com
 DOMAIN-SUFFIX,9i7ekl4o37l.xcz8w7fyk83nbk5obv1.cfd
 DOMAIN-SUFFIX,a.ambres.xyz
 DOMAIN-SUFFIX,a.babres.xyz
+DOMAIN-SUFFIX,a.cebres.xyz
 DOMAIN-SUFFIX,a.inetoe.xyz
 DOMAIN-SUFFIX,a.juntol.xyz
 DOMAIN-SUFFIX,a.opmnstr.com
@@ -1379,9 +1383,11 @@ DOMAIN-SUFFIX,irs.iperceptions.com
 DOMAIN-SUFFIX,itouch.marketone.com
 DOMAIN-SUFFIX,janz.viatrisconnect.com
 DOMAIN-SUFFIX,jeu.heliades.fr
+DOMAIN-SUFFIX,jg33.2ppz5u2mn57k2jc8.cfd
 DOMAIN-SUFFIX,jh1u.49m2mwpb84qfctyk.cfd
 DOMAIN-SUFFIX,jjpp.lmtjapi.com
 DOMAIN-SUFFIX,js96110.com.cn
+DOMAIN-SUFFIX,jssdk.donuheridimylo.com
 DOMAIN-SUFFIX,k61b8v6.erjw7px373983fgovelfjpnnnu6.cfd
 DOMAIN-SUFFIX,kingdata.ksyun.com
 DOMAIN-SUFFIX,klf623hqfwn1.pne8jpfkywx1hewo6.cfd
@@ -1426,6 +1432,7 @@ DOMAIN-SUFFIX,mbox6.offermatica.com
 DOMAIN-SUFFIX,mbox9.offermatica.com
 DOMAIN-SUFFIX,mbox9e.offermatica.com
 DOMAIN-SUFFIX,mc.webvisor.com
+DOMAIN-SUFFIX,mc.webvisor.org
 DOMAIN-SUFFIX,measure.office.com
 DOMAIN-SUFFIX,measurement.mypopsockets.us
 DOMAIN-SUFFIX,measurement.popsockets.com
@@ -1591,10 +1598,9 @@ DOMAIN-SUFFIX,tcp.whoer.net
 DOMAIN-SUFFIX,telemetry-coverage.mozilla.org
 DOMAIN-SUFFIX,temp.swtest.ru
 DOMAIN-SUFFIX,testandtarget.omniture.com
+DOMAIN-SUFFIX,ti6.qcinj6zhut5j93fzztmo275hgj37rg19gxvrw.cfd
 DOMAIN-SUFFIX,tl.tradetracker.net
 DOMAIN-SUFFIX,tm.tradetracker.net
-DOMAIN-SUFFIX,tnc16-alisg.isnssdk.com
-DOMAIN-SUFFIX,tnc16-useast1a.isnssdk.com
 DOMAIN-SUFFIX,tok.vaicore.xyz
 DOMAIN-SUFFIX,toolbar.baidu.co
 DOMAIN-SUFFIX,tr.acobt.tech
@@ -1660,6 +1666,7 @@ DOMAIN-SUFFIX,xitong.xiaomi.com
 DOMAIN-SUFFIX,yingxiao.ximalaya.com
 DOMAIN-SUFFIX,ynuf.aliapp.org
 DOMAIN-SUFFIX,z.opmnstr.com
+DOMAIN-SUFFIX,zgpfu.ltbockl9zivumiikjm3nq4r7geuqcvk.cfd
 DOMAIN-SUFFIX,1-b.net
 DOMAIN-SUFFIX,1000yjs.skin
 DOMAIN-SUFFIX,110.nz
@@ -1725,9 +1732,11 @@ DOMAIN-SUFFIX,aldarcommunications.com
 DOMAIN-SUFFIX,allergodil.ua
 DOMAIN-SUFFIX,almirallhcp.com
 DOMAIN-SUFFIX,amazeadx.com
+DOMAIN-SUFFIX,amycticdaurigog.cyou
 DOMAIN-SUFFIX,api.bz
 DOMAIN-SUFFIX,appsad.cn
 DOMAIN-SUFFIX,appstorrent.org
+DOMAIN-SUFFIX,argalleve.cyou
 DOMAIN-SUFFIX,as1131.online
 DOMAIN-SUFFIX,asdk2.com
 DOMAIN-SUFFIX,askwai.com
@@ -1738,6 +1747,8 @@ DOMAIN-SUFFIX,awicksin.com
 DOMAIN-SUFFIX,axiombid.com
 DOMAIN-SUFFIX,azuimeh.top
 DOMAIN-SUFFIX,b2bmktg.com
+DOMAIN-SUFFIX,b2mfnihikmoz55.rest
+DOMAIN-SUFFIX,babboolalmond.cyou
 DOMAIN-SUFFIX,baizhi.cloud
 DOMAIN-SUFFIX,bdustatic.com
 DOMAIN-SUFFIX,beamanalytics.io
@@ -1772,6 +1783,7 @@ DOMAIN-SUFFIX,buzzfeed.de
 DOMAIN-SUFFIX,bytedauce.com
 DOMAIN-SUFFIX,cappumedia.com
 DOMAIN-SUFFIX,capterra.com
+DOMAIN-SUFFIX,carrierdawpate.cfd
 DOMAIN-SUFFIX,caseads.com
 DOMAIN-SUFFIX,cashlelo.com
 DOMAIN-SUFFIX,castarsdk.com
@@ -1842,14 +1854,17 @@ DOMAIN-SUFFIX,empowermychild.com
 DOMAIN-SUFFIX,endpo.in
 DOMAIN-SUFFIX,ept-tw.com
 DOMAIN-SUFFIX,esgltc.com
+DOMAIN-SUFFIX,estuantstanze.rest
 DOMAIN-SUFFIX,eucov.com
 DOMAIN-SUFFIX,eulerian.cloud
 DOMAIN-SUFFIX,euleriantechnologies.fr
+DOMAIN-SUFFIX,evictstechnic.cfd
 DOMAIN-SUFFIX,eyecarebeautytips.com
 DOMAIN-SUFFIX,ez123dating.xyz
 DOMAIN-SUFFIX,fallcoin-deck.info
 DOMAIN-SUFFIX,fallice-desk.info
 DOMAIN-SUFFIX,fanglinad.com
+DOMAIN-SUFFIX,fcyjacktar.cyou
 DOMAIN-SUFFIX,feixian.asia
 DOMAIN-SUFFIX,fengkongcloud.com
 DOMAIN-SUFFIX,financialfreedomsolutions.us
@@ -1869,6 +1884,7 @@ DOMAIN-SUFFIX,fstsrv19.com
 DOMAIN-SUFFIX,fstsrv20.com
 DOMAIN-SUFFIX,fstsrv21.com
 DOMAIN-SUFFIX,funnull.com
+DOMAIN-SUFFIX,furalburn.cfd
 DOMAIN-SUFFIX,futureofcoffee.com
 DOMAIN-SUFFIX,gclick.cn
 DOMAIN-SUFFIX,gdzskj.tech
@@ -1883,10 +1899,12 @@ DOMAIN-SUFFIX,gop.com
 DOMAIN-SUFFIX,goufanli100.com
 DOMAIN-SUFFIX,greedland.net
 DOMAIN-SUFFIX,groc.press
+DOMAIN-SUFFIX,groutpwuxu631tx4hr.rest
 DOMAIN-SUFFIX,growwithsafeco.com
 DOMAIN-SUFFIX,h-vpn.org
 DOMAIN-SUFFIX,h2g.pl
 DOMAIN-SUFFIX,hartnessintl.com
+DOMAIN-SUFFIX,hermaisachems.cfd
 DOMAIN-SUFFIX,hexsdk.com
 DOMAIN-SUFFIX,hicam.net
 DOMAIN-SUFFIX,hnzkclouds.com
@@ -1908,6 +1926,7 @@ DOMAIN-SUFFIX,iberostar.com
 DOMAIN-SUFFIX,iforcircles-1.online
 DOMAIN-SUFFIX,ignite.technology
 DOMAIN-SUFFIX,iiillililllillillilillililililllliiiillllliilili.com
+DOMAIN-SUFFIX,ilkamaint.cyou
 DOMAIN-SUFFIX,indexmob.com
 DOMAIN-SUFFIX,innovatedating.com
 DOMAIN-SUFFIX,intellectscoop.com
@@ -1956,9 +1975,11 @@ DOMAIN-SUFFIX,lgch.mp
 DOMAIN-SUFFIX,lgtvcommon.com
 DOMAIN-SUFFIX,liandaomobi.com
 DOMAIN-SUFFIX,liftmyads.com
+DOMAIN-SUFFIX,limitybalagannod.cfd
 DOMAIN-SUFFIX,linkmink.com
 DOMAIN-SUFFIX,linkomo.fr
 DOMAIN-SUFFIX,linkpc.net
+DOMAIN-SUFFIX,loessalledgierveskit.cfd
 DOMAIN-SUFFIX,logicalmind.online
 DOMAIN-SUFFIX,lootynews.com
 DOMAIN-SUFFIX,ltheanine.cn
@@ -2019,6 +2040,7 @@ DOMAIN-SUFFIX,mobiw.com
 DOMAIN-SUFFIX,mobmore.com
 DOMAIN-SUFFIX,mobuppsx.site
 DOMAIN-SUFFIX,moebgp.com
+DOMAIN-SUFFIX,molieskulah.cyou
 DOMAIN-SUFFIX,morethaninvesting.com
 DOMAIN-SUFFIX,moseasia.com
 DOMAIN-SUFFIX,motifco.com
@@ -2082,11 +2104,11 @@ DOMAIN-SUFFIX,prbcdn.ru
 DOMAIN-SUFFIX,prime-9a73.online
 DOMAIN-SUFFIX,printondemandmerchandise.com
 DOMAIN-SUFFIX,proenergy-engenharia.com
+DOMAIN-SUFFIX,profnaivelyepulo.cfd
 DOMAIN-SUFFIX,proxy-review.com
 DOMAIN-SUFFIX,proxyway.com
 DOMAIN-SUFFIX,pttptt.cc
 DOMAIN-SUFFIX,pyadx.com
-DOMAIN-SUFFIX,qobbt.top
 DOMAIN-SUFFIX,qqcywzh.buzz
 DOMAIN-SUFFIX,qualfonteam.com
 DOMAIN-SUFFIX,quantum1020.online
@@ -2094,6 +2116,8 @@ DOMAIN-SUFFIX,quixdtrk.com
 DOMAIN-SUFFIX,r1lca.com
 DOMAIN-SUFFIX,rapidhypercart.pro
 DOMAIN-SUFFIX,raptorengineering.com
+DOMAIN-SUFFIX,rbprk91645.ru
+DOMAIN-SUFFIX,reconsframeae.cyou
 DOMAIN-SUFFIX,regalrisemedia.com
 DOMAIN-SUFFIX,reher.cn
 DOMAIN-SUFFIX,reporanker.com
@@ -2110,9 +2134,11 @@ DOMAIN-SUFFIX,ruranews.com
 DOMAIN-SUFFIX,ry51w.cn
 DOMAIN-SUFFIX,sagewwll1.online
 DOMAIN-SUFFIX,sagewwll4.online
+DOMAIN-SUFFIX,sambaldrawlsakron.cyou
 DOMAIN-SUFFIX,samsungelectronics.com
 DOMAIN-SUFFIX,samsungotn.net
 DOMAIN-SUFFIX,samsungrm.net
+DOMAIN-SUFFIX,scornymatapandu.cyou
 DOMAIN-SUFFIX,screenstudio.vip
 DOMAIN-SUFFIX,search-house.co
 DOMAIN-SUFFIX,securetrackingnode.com
@@ -2146,6 +2172,7 @@ DOMAIN-SUFFIX,spamscanner.net
 DOMAIN-SUFFIX,springtides.xyz
 DOMAIN-SUFFIX,square.site
 DOMAIN-SUFFIX,srqck1.com
+DOMAIN-SUFFIX,srvglc.com
 DOMAIN-SUFFIX,srvqck10.com
 DOMAIN-SUFFIX,srvqck12.com
 DOMAIN-SUFFIX,srvqck13.com
@@ -2170,12 +2197,15 @@ DOMAIN-SUFFIX,taio.app
 DOMAIN-SUFFIX,tango-deg.com
 DOMAIN-SUFFIX,tasticlinkportal.com
 DOMAIN-SUFFIX,tcp4.me
+DOMAIN-SUFFIX,tcq8w7nlwrjwrnji88b8lie7i686m2m.rest
 DOMAIN-SUFFIX,tdsgps.com
 DOMAIN-SUFFIX,tdsip.com
+DOMAIN-SUFFIX,teaboyrunneljoy.cfd
 DOMAIN-SUFFIX,techdoor.com
 DOMAIN-SUFFIX,tegronews.com
 DOMAIN-SUFFIX,tenxads.com
 DOMAIN-SUFFIX,teo-rum.com
+DOMAIN-SUFFIX,tergalogreishburiti.cfd
 DOMAIN-SUFFIX,testplus.cn
 DOMAIN-SUFFIX,text2heat.com
 DOMAIN-SUFFIX,tggame.xyz
@@ -2229,6 +2259,7 @@ DOMAIN-SUFFIX,webcindario.com
 DOMAIN-SUFFIX,webfindi.com
 DOMAIN-SUFFIX,webhop.net
 DOMAIN-SUFFIX,webspecmail.com
+DOMAIN-SUFFIX,wedrillock.cyou
 DOMAIN-SUFFIX,weeblysite.com
 DOMAIN-SUFFIX,whatisaweekend.com
 DOMAIN-SUFFIX,whatismyippro.com

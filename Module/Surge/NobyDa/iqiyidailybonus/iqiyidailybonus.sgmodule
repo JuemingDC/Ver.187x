@@ -1,17 +1,18 @@
 #!name=🐻 爱奇艺 [会员签到]
 #!category=Ver.187x
 #!desc=每日定时签到，模块参数可调整签到时间。\n登陆爱奇艺网页版 https://m.ctrip.com/ 使用密码登录可获取签到Cookie.
-#!arguments=cron:10 9 * * *,sessionScript:爱奇艺[Cookie],mitmHost:hostname
-#!arguments-desc=定时签到：Cron表达式，默认每天早上 09:10 执行。\n\n禁用脚本：禁用获取Cookie脚本，输入 # 表示禁用。\n\n禁用MITM：禁用MITM主机名，输入 # 表示禁用。
+#!requirement=CORE_VERSION>=22
+#!arguments=cron:10 9 * * *,sessionScript:爱奇艺[Cookie],mitmHost:hostname,Capture:true,Schedule:true
+#!arguments-desc=Capture 捕获 · Schedule 定时。true 开启，false 关闭。\n定时签到：Cron表达式，默认每天早上 09:10 执行。\n\n禁用脚本：禁用获取Cookie脚本，输入 # 表示禁用。\n\n禁用MITM：禁用MITM主机名，输入 # 表示禁用。
 # Module group: 定时任务
 # Converted by: chance
 # Upstream category=🐻 NobyDa
 # Source: https://raw.githubusercontent.com/NobyDa/Script/master/Surge/Module/iQIYIDailyBonus.sgmodule
-# Conversion time: 2026-12-19 18:32:17 +08:00
+# Conversion time: 2026-12-20 10:17:04 +08:00
 
 [Script]
-爱奇艺[会员签到] = type=cron,cronexp="{{{cron}}}",wake-system=1,script-update-interval=0,timeout=60,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/NobyDa/iqiyidailybonus/iQIYI.js
-{{{sessionScript}}} = type=http-request,pattern=^https:\/\/passport\.iqiyi\.com\/apis\/user\/,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/NobyDa/iqiyidailybonus/iQIYI.js
+#!REQUIREMENT "'{{{Schedule}}}'=='true'" 爱奇艺[会员签到] = type=cron,cronexp="{{{cron}}}",wake-system=1,script-update-interval=0,timeout=60,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/NobyDa/iqiyidailybonus/iQIYI.js
+#!REQUIREMENT "'{{{Capture}}}'=='true'" {{{sessionScript}}} = type=http-request,pattern=^https:\/\/passport\.iqiyi\.com\/apis\/user\/,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/NobyDa/iqiyidailybonus/iQIYI.js
 
 [MITM]
-{{{mitmHost}}} = %APPEND% passport.iqiyi.com
+#!REQUIREMENT "'{{{Capture}}}'=='true'" {{{mitmHost}}} = %APPEND% passport.iqiyi.com

@@ -1,6 +1,6 @@
 # Name: Hey腾讯视频HD！
 # Category: Ver.187x
-# Description: v1.23：支持腾讯视频 HD（iPad）9.04.90，基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：开屏预下载超时为 0 导致本地旧开屏缓存未自动覆盖清空、随心看激励广告挂件漏拦。自定义：插件参数里可隐藏个人中心「更多功能」。
+# Description: v1.24：支持腾讯视频 HD（iPad）9.04.90，基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：开屏排期置空后未写入空日期表覆盖本地旧缓存、阿里 Tanx 第三方 DSP 互动开屏广告漏拦。自定义：插件参数里可隐藏个人中心「更多功能」。
 # Author: Hey-sayiwanna
 # Homepage: https://github.com/Hey-sayiwanna/Surge-Modules
 # Platform: iPadOS
@@ -27,6 +27,8 @@ host, adsmind.gdtimg.com, reject
 host, adsmind.ugdtimg.com, reject
 host, qzs.gdtimg.com, reject
 host-suffix, reachmax.cn, reject
+host, wa.gtimg.com, reject
+host-suffix, tanx.com, reject
 host-suffix, miaozhen.com, reject
 # 腾讯视频核心接口、鉴权起播与流媒体 CDN 直连快速通道
 host, i.video.qq.com, direct
@@ -61,9 +63,11 @@ host, galileotelemetry.tencent.com, direct
 # 明文 HTTPDNS 直接断开连接；暂停/贴片广告 HTTP 兜底域名本地 0ms 返回空 JSON（严格豁免 fairplay.l.qq.com）
 ^http:\/\/119\.29\.29\.98(?::[0-9]+)?\/ url reject
 ^https?:\/\/(?!fairplay\.)[^\/]+\.l\.qq\.com\/ url reject-dict
+^https?:\/\/ossgw\.alicdn\.com\/creatives-assets\/ url reject
+^https?:\/\/video-mobile-tech-1258344701\.shiply-cdn\.qq\.com\/reshub\/qqvideo\/app_cold_launch_home_splash_ url reject
 # 腾讯视频HD二进制去广告
-# Quantumult X saved arguments: wayx.arguments.ef45fb8ccb7583e4 (JSON object); saved values override defaults; remove this key to reset.
-^https?:\/\/(?:i\.video\.qq\.com\/|iacc\.qq\.com\/|bypass\.video\.qq\.com\/[^?]*)(?:\?.*)?$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_tencentvideohd-ipad/Txvideoad.ipad.v1.23.js#_rt_argument=%7B%22value%22%3A%7B%22drop_more%22%3Atrue%7D%2C%22storeKey%22%3A%22wayx.arguments.ef45fb8ccb7583e4%22%7D
+# Quantumult X saved arguments: wayx.arguments.90c2a0d4171d9a54 (JSON object); saved values override defaults; remove this key to reset.
+^https?:\/\/(?:i\.video\.qq\.com\/|iacc\.qq\.com\/|bypass\.video\.qq\.com\/[^?]*)(?:\?.*)?$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_tencentvideohd-ipad/Txvideoad.ipad.v1.24.js#_rt_argument=%7B%22value%22%3A%7B%22drop_more%22%3Atrue%7D%2C%22storeKey%22%3A%22wayx.arguments.90c2a0d4171d9a54%22%7D
 
 # [mitm]
-hostname = i.video.qq.com, iacc.qq.com, bypass.video.qq.com, *.l.qq.com, -fairplay.l.qq.com
+hostname = i.video.qq.com, iacc.qq.com, bypass.video.qq.com, *.l.qq.com, -fairplay.l.qq.com, ossgw.alicdn.com, video-mobile-tech-1258344701.shiply-cdn.qq.com

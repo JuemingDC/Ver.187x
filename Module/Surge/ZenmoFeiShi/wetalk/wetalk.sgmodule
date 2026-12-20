@@ -1,13 +1,15 @@
 #!name=WeTalk 签到与视频奖励
 #!category=Ver.187x
-# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/wetalk.png
 #!desc=Native QX conversion
-#!requirement=CORE_VERSION>=20
+#!arguments=Capture:true,Schedule:true
+#!arguments-desc=Capture 捕获 · Schedule 定时。true 开启，false 关闭。
+#!requirement=CORE_VERSION>=22
+# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/wetalk.png
 # Name: WeTalk 签到与视频奖励
 # Author: 怎么肥事
 # Module group: 定时任务
 # Converted by: chance
-# Conversion time: 2026-12-19 18:31:52 +08:00
+# Conversion time: 2026-12-20 10:16:36 +08:00
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/wetalk.snippet
 # Upstream name = WeTalk 签到与视频奖励
 # Upstream author = TG@ZenMoFiShi
@@ -15,9 +17,9 @@
 # Source: https://zenmofeishi.github.io/Qx/#rule/wetalk
 
 [Script]
-zenmofeishi_wetalk_1 = type=http-request,pattern=^https:\/\/api\.wetalkapp\.com\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/wetalk/wetalk.js,requires-body=false
-zenmofeishi_wetalk_2 = type=http-response,pattern=^https:\/\/api\.wetalkapp\.com\/app\/getInviteCode,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/wetalk/wetalk.js,requires-body=true
-zenmofeishi_wetalk_3 = type=cron,cronexp="55 8 * * *",script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/wetalk/wetalk.js
+#!REQUIREMENT "'{{{Capture}}}'=='true'" zenmofeishi_wetalk_1 = type=http-request,pattern=^https:\/\/api\.wetalkapp\.com\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/wetalk/wetalk.js,requires-body=false
+#!REQUIREMENT "'{{{Capture}}}'=='true'" zenmofeishi_wetalk_2 = type=http-response,pattern=^https:\/\/api\.wetalkapp\.com\/app\/getInviteCode,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/wetalk/wetalk.js,requires-body=true
+#!REQUIREMENT "'{{{Schedule}}}'=='true'" zenmofeishi_wetalk_3 = type=cron,cronexp="55 8 * * *",script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/wetalk/wetalk.js
 
 [MITM]
-hostname = %APPEND% api.wetalkapp.com
+#!REQUIREMENT "'{{{Capture}}}'=='true'" hostname = %APPEND% api.wetalkapp.com
