@@ -155,7 +155,7 @@ jobs:
             return [
               '| 资源 | Quantumult X | Surge |',
               '| :--- | :--- | :--- |',
-              ...rows.map((row) => '| ' + safe(row.name) + ' | ' + resourceCell(row.qx, row.name, kind) + ' | ' + resourceCell(row.surge, row.name, kind) + ' |'),
+              ...rows.map((row) => '| ' + safe(row.name) + (row.onlyTimer ? ' · 仅定时' : '') + ' | ' + resourceCell(row.qx, row.name, kind) + ' | ' + resourceCell(row.surge, row.name, kind) + ' |'),
             ];
           }
           const resources = new Map(sections.map(([kind]) => [kind, collect(kind)]));
@@ -184,15 +184,14 @@ jobs:
             '',
             '# Ver.187x',
             '',
-            'Quantumult X · Surge · BoxJs',
+            'Quantumult X · Surge　/　维护 **Magdalena**',
             '',
-            '维护：**Magdalena**',
+            '| [去广告](#adblock) · ' + resources.get('Adblock').length + ' | [分流规则](#ruleset) · ' + resources.get('Ruleset').length + ' |',
+            '| :---: | :---: |',
+            '| [功能模块](#module) · ' + resources.get('Module').length + ' | [定时任务 ↗](#tasks) |',
+            '| [BoxJs 订阅](#boxjs) | [规则来源](#ruleset-来源明细) |',
             '',
-            '| 资源 | 用途 | 条目 |',
-            '| :--- | :--- | ---: |',
-            ...sections.map(([kind, purpose]) => '| ' + link(kind, '#' + kind.toLowerCase()) + ' | ' + purpose + ' | ' + resources.get(kind).length + ' |'),
-            '',
-            '选对应客户端的「导入」或「安装」。手动添加时可打开 Raw 复制地址。',
+            '**快速添加**　选客户端下的「导入」或「安装」。手动订阅用 Raw，定时任务先看配置。',
             '',
           ];
           for (const [kind] of sections) {
@@ -203,18 +202,19 @@ jobs:
               const groups = new Map(['功能增强', '解锁会员', '定时任务'].map(label => [label, []]));
               for (const row of rows) {
                 const text = [row.qx, row.surge].filter(Boolean).map(file => fs.readFileSync(file, 'utf8')).join('\n');
-                const task = /^# Module group: 定时任务$|^[^#;\s][^=]*=\s*type=cron\b|^#\s*\[task_local\]/m.test(text);
+                const task = /^#!REQUIREMENT\s+.*=\s*type=cron\b|^# Module group: 定时任务$|^[^#;\s][^=]*=\s*type=cron\b|^#\s*\[task_local\]/m.test(text);
                 const vip = /^# Module group: 解锁会员$/m.test(text) || /-vip$/i.test(row.app);
+                row.onlyTimer = task && !/^#\s*\[rewrite_local\]$|type=http-(request|response)/im.test(text);
                 groups.get(task ? '定时任务' : vip ? '解锁会员' : '功能增强').push(row);
               }
-              lines.push('<details>', '<summary><strong>Module</strong> · ' + rows.length + ' 项</summary>', '');
+              lines.push('按用途展开下方分类。', '');
               for (const [label, items] of groups) {
                 if (!items.length) continue;
+                if (label === '定时任务') lines.push('<a id="tasks"></a>', '');
                 lines.push('<details>', '<summary><strong>' + label + '</strong> · ' + items.length + ' 项</summary>', '');
-                if (label === '定时任务') lines.push('Quantumult X 请将定时行加入 `[task_local]`，按需配置重写与 MITM。仅导入重写不会启动定时任务。', '');
+                if (label === '定时任务') lines.push('**首次使用**　开启捕获 → 在原应用完成登录或签到 → 确认成功后关闭捕获，保留定时。\n\n| 客户端 | 捕获 | 定时 |\n| :-- | :-- | :-- |\n| Surge | 模块参数 `Capture` | 模块参数 `Schedule` |\n| Quantumult X | 单独启停对应重写 | 将任务行加入 `[task_local]`，切换 `enabled` |\n\n`true` 开启 · `false` 关闭。纯定时任务跳过捕获。凭证失效时重新捕获。', '');
                 lines.push(...renderTable(items, kind), '', '</details>', '');
               }
-              lines.push('</details>', '');
             } else if (kind === 'Adblock') {
               const groups = new Map();
               for (const row of rows) {
