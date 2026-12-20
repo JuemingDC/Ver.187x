@@ -101,23 +101,25 @@ jobs:
             }
             return text.match(/^#(?:[ \t]*Name[ \t]*:|!name[ \t]*=)[ \t]*([^\r\n]+)$/im)?.[1].trim() || fallback;
           }
+          // Keep both characters of an action together, and keep Raw on the same line.
+          const action = (label, url) => link([...label].join('\u2060'), url);
           function resourceCell(file, name, kind) {
             if (!file) return '—';
             const url = raw(file);
             if (kind === 'Module' && file.endsWith('.snippet') && /^#\s*\[task_local\]/m.test(fs.readFileSync(file, 'utf8')))
-              return link('查看任务配置', url);
+              return action('配置', url);
             let install;
             if (file.endsWith('.snippet') || (kind === 'Ruleset' && file.startsWith('Ruleset/Quantumult X/'))) {
               const key = kind === 'Ruleset' ? 'filter_remote' : 'rewrite_remote';
               const tag = name.replace(/[,=|]/g, ' ').trim() || path.parse(file).name;
               const descriptor = url + ', tag=' + tag + ', update-interval=86400, enabled=true';
-              install = link('导入', 'https://quantumult.app/x/open-app/add-resource?remote-resource=' + encode(JSON.stringify({ [key]: [descriptor] })));
+              install = action('导入', 'https://quantumult.app/x/open-app/add-resource?remote-resource=' + encode(JSON.stringify({ [key]: [descriptor] })));
             } else if (file.endsWith('.sgmodule')) {
-              install = link('安装', 'https://surge.app/install-module?url=' + encode(url));
+              install = action('安装', 'https://surge.app/install-module?url=' + encode(url));
             } else if (kind === 'Boxjs') {
-              install = link('订阅', 'https://boxjs.com/#/sub/add/' + encode(url));
+              install = action('订阅', 'https://boxjs.com/#/sub/add/' + encode(url));
             }
-            return [install, link('Raw', url)].filter(Boolean).join(' · ');
+            return [install, link('Raw', url)].filter(Boolean).join('\u00a0');
           }
           const sourceName = (source) => /^(?:chance|juemingdc|magdalena)$/i.test(source) ? 'Magdalena' : source;
           function collect(kind) {
@@ -146,17 +148,25 @@ jobs:
             }
             return [...rows.values()].sort((a, b) => compareNames(a.name, b.name) || order.compare(a.app, b.app));
           }
-          function renderTable(rows, kind) {
+          function renderTable(rows, kind, alphabet = false) {
             if (kind === 'Boxjs') return [
               '| 资源 | BoxJs |',
-              '| :--- | :--- |',
+              '| :--- | :---: |',
               ...rows.map((row) => '| ' + safe(row.name) + ' | ' + resourceCell(row.boxjs, row.name, kind) + ' |'),
             ];
-            return [
-              '| 资源 | Quantumult X | Surge |',
-              '| :--- | :--- | :--- |',
-              ...rows.map((row) => '| ' + safe(row.name) + (row.onlyTimer ? ' · 仅定时' : '') + ' | ' + resourceCell(row.qx, row.name, kind) + ' | ' + resourceCell(row.surge, row.name, kind) + ' |'),
-            ];
+            // Use one column grid per author, including all initial dividers.
+            const table = ['| 资源 | QX | Surge |', '| :--- | :---: | :---: |'];
+            let previous;
+            for (const row of rows) {
+              if (alphabet) {
+                const letter = displayInitial(row.name);
+                if (letter !== previous) table.push('| **' + letter + '** | | |');
+                previous = letter;
+              }
+              const name = safe(row.name) + (row.onlyTimer ? ' · 仅定时' : '');
+              table.push('| ' + name + ' | ' + resourceCell(row.qx, row.name, kind) + ' | ' + resourceCell(row.surge, row.name, kind) + ' |');
+            }
+            return table;
           }
           const resources = new Map(sections.map(([kind]) => [kind, collect(kind)]));
           // Modified: 2026-12-08 (chance). Group both README tables by routing policy.
@@ -179,20 +189,15 @@ jobs:
               rows.length ? ['### ' + layer, '', ...render(rows), ''] : []);
           }
           const lines = [
-            '> [!IMPORTANT]',
-            '> 仅自用内容，来源自网络，感谢原作者的付出。禁止传播。',
-            '',
-            '# Ver.187x',
-            '',
-            'Quantumult X · Surge　/　维护 **Magdalena**',
-            '',
-            '| [去广告](#adblock) · ' + resources.get('Adblock').length + ' | [分流规则](#ruleset) · ' + resources.get('Ruleset').length + ' |',
-            '| :---: | :---: |',
-            '| [功能模块](#module) · ' + resources.get('Module').length + ' | [定时任务 ↗](#tasks) |',
-            '| [BoxJs 订阅](#boxjs) | [规则来源](#ruleset-来源明细) |',
-            '',
-            '**快速添加**　选客户端下的「导入」或「安装」。手动订阅用 Raw，定时任务先看配置。',
-            '',
+            '<div align="center">', '',
+            '# Ver.187x', '',
+            'Quantumult X · Surge · **Magdalena**', '',
+            '[去除广告](#adblock)　[分流规则](#ruleset)　[功能模块](#module)<br>',
+            '[定时任务](#tasks)　[订阅管理](#boxjs)　[规则来源](#ruleset-来源明细)', '',
+            '</div>', '',
+            '**QX** 点「导入」，**Surge** 点「安装」。<br>',
+            'Raw 查看原文，「配置」查看定时任务。', '',
+            '> 仅自用内容，来源自网络，感谢原作者的付出。禁止传播。', '',
           ];
           for (const [kind] of sections) {
             const rows = resources.get(kind);
@@ -207,16 +212,21 @@ jobs:
                 row.onlyTimer = task && !/^#\s*\[rewrite_local\]$|type=http-(request|response)/im.test(text);
                 groups.get(task ? '定时任务' : vip ? '解锁会员' : '功能增强').push(row);
               }
-              lines.push('按用途展开下方分类。', '');
+              lines.push('共 ' + rows.length + ' 项，按用途展开。', '');
               for (const [label, items] of groups) {
                 if (!items.length) continue;
                 if (label === '定时任务') lines.push('<a id="tasks"></a>', '');
                 lines.push('<details>', '<summary><strong>' + label + '</strong> · ' + items.length + ' 项</summary>', '');
-                if (label === '定时任务') lines.push('**首次使用**　开启捕获 → 在原应用完成登录或签到 → 确认成功后关闭捕获，保留定时。\n\n| 客户端 | 捕获 | 定时 |\n| :-- | :-- | :-- |\n| Surge | 模块参数 `Capture` | 模块参数 `Schedule` |\n| Quantumult X | 单独启停对应重写 | 将任务行加入 `[task_local]`，切换 `enabled` |\n\n`true` 开启 · `false` 关闭。纯定时任务跳过捕获。凭证失效时重新捕获。', '');
+                if (label === '定时任务') lines.push(
+                  '**首次使用**　开启捕获，在应用内登录或签到。成功后关闭捕获，保留定时。仅定时的任务可跳过捕获。', '',
+                  '- **QX**　单独启停捕获重写。将任务行加入 `[task_local]`，用 `enabled` 控制定时。',
+                  '- **Surge**　`Capture` 控制捕获，`Schedule` 控制定时。', '',
+                  '`true` 开启 · `false` 关闭。凭证失效时重新捕获。', '');
                 lines.push(...renderTable(items, kind), '', '</details>', '');
               }
             } else if (kind === 'Adblock') {
               const groups = new Map();
+              lines.push('共 ' + rows.length + ' 项，按作者展开。', '');
               for (const row of rows) {
                 if (!groups.has(row.source)) groups.set(row.source, []);
                 groups.get(row.source).push(row);
@@ -224,15 +234,7 @@ jobs:
               for (const [source, items] of [...groups].sort(([a], [b]) => order.compare(a, b))) {
                 const label = labels[source] ? labels[source] + ' · ' + source : source;
                 lines.push('<details>', '<summary><strong>' + safe(label) + '</strong> · ' + items.length + ' 项</summary>', '');
-                if (items.length > 65) {
-                  const letters = new Map();
-                  for (const item of items) {
-                    const initial = displayInitial(item.name);
-                    if (!letters.has(initial)) letters.set(initial, []);
-                    letters.get(initial).push(item);
-                  }
-                  for (const [letter, entries] of letters) lines.push('### ' + letter, '', ...renderTable(entries, kind), '');
-                } else lines.push(...renderTable(items, kind), '');
+                lines.push(...renderTable(items, kind, items.length > 65), '');
                 lines.push('</details>', '');
               }
             } else if (kind === 'Ruleset') {
@@ -268,13 +270,13 @@ jobs:
             '## Ruleset 来源明细', '', '<details>', '<summary>查看各规则集来源</summary>', '',
             '根据发布文件中注明的上游来源生成。具体源文件地址见各规则集的文件头。', '',
             ...renderRuleLayers((rows) => [
-              '| 规则集 | Quantumult X 来源 | Surge 来源 |',
+              '| 规则集 | QX 来源 | Surge 来源 |',
               '| :--- | :--- | :--- |',
               ...rows.map(({ name, qx, surge }) => {
                 const qxSources = qx && sourceLinks(qx);
                 const surgeSources = surge && sourceLinks(surge);
                 const shared = qxSources && qxSources !== '—' && qxSources === surgeSources;
-                return '| ' + safe(name) + ' | ' + (qxSources || '—') + ' | ' + (shared ? '同 Quantumult X' : surgeSources || '—') + ' |';
+                return '| ' + safe(name) + ' | ' + (qxSources || '—') + ' | ' + (shared ? '同 QX' : surgeSources || '—') + ' |';
               }),
             ]),
           );
