@@ -16,16 +16,13 @@ host, heiliao.com, PROXY
 {# 移花宫 #} host, yhg007.com, PROXY
 
 # [rewrite_local]
+{# Avple 跳转弹窗 //asserts.avple.tv #} (?i)^https:\/\/asserts\.avple\.tv\/file\/avple-images\/ad\.js url reject
+
+{# E-Hentai (https://e-hentai.org) //e-hentai.org, exhentai.org #} (?i)^https:\/\/exhentai\.org url 307 https://e-hentai.org
+
 # 解决 GitHub 速率限制返回429问题
 #request if ${url} ~= /^https:\/\/(?:avatars|gist|raw)\.githubusercontent\.com\//i then request.header.set("Accept-Language", "en-us")
 #request if ${url} ~= /^https:\/\/github\.com\//i then request.header.set("Accept-Language", "en-us")
-
-# 桌面端请使用 https://google.com/ncr
-# 谷歌服务重定向 //*.google.cn
-(?i)^https?:\/\/(www\.)?(?:g|google)\.cn url 302 https://www.google.com
-(?i)^https?:\/\/translate\.google\.cn url 302 https://translate.google.com
-
-{# Avple 跳转弹窗 //asserts.avple.tv #} (?i)^https:\/\/asserts\.avple\.tv\/file\/avple-images\/ad\.js url reject
 
 # 可莉仓库解除 UA 限制 //kelee.one
 (?i)https:\/\/(rule\.)?kelee\.one\/ url request-header (?m)^()(?i:user-agent):[^\r\n]*(?:\r?\n|$) request-header $1
@@ -34,14 +31,22 @@ host, heiliao.com, PROXY
 (?i)https:\/\/(rule\.)?kelee\.one\/ url response-header (?m)^()(?i:content-type):[^\r\n]*(?:\r?\n|$) response-header $1
 (?i)https:\/\/(rule\.)?kelee\.one\/ url response-header ^([^\r\n]+)(\r\n) response-header $1$2content-type: text/plain; charset=utf-8$2
 
-{# E-Hentai (https://e-hentai.org) //e-hentai.org, exhentai.org #} (?i)^https:\/\/exhentai\.org url 307 https://e-hentai.org
-
 # PornHub (https://cn.pornhub.com/) //*.pornhub.com
-(?i)^https:\/\/cn\.pornhub\.com\/\?utm url reject
-(?i)^https:\/\/cn\.pornhub\.com\/(?:interstitial|_xa\/ads) url reject-dict
 (?i)^(https:\/\/cn\.pornhub\.com\/view_video\.php\?viewkey=[^&]+)&.*$ url 302 $1
+(?i)^https:\/\/cn\.pornhub\.com\/(?:interstitial|_xa\/ads) url reject-dict
+(?i)^https:\/\/cn\.pornhub\.com\/\?utm url reject
 (?i)^https:\/\/www\.pornhub\.com\/\?utm url reject
 (?i)^https:\/\/www\.pornhub\.com\/ url 302 https://cn.pornhub.com/
+
+# 桌面端请使用 https://google.com/ncr
+# 谷歌服务重定向 //*.google.cn
+(?i)^https?:\/\/(www\.)?(?:g|google)\.cn url 302 https://www.google.com
+(?i)^https?:\/\/translate\.google\.cn url 302 https://translate.google.com
+# ======= ooxx ======= #
+# 123AV //123av.com, www.123av.com, sadie-shop.site, *.sadie-shop.site
+# 123av_web_ads
+(?i)^https:\/\/(?:(www\.)?123av\.com|([^\/]+\.)?sadie-shop\.site)\/(?!(favicon|css|js|img|images|api|cdn-cgi|robots\.txt|sitemap)) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/Webpage/response-rewrite-www-.-123av-.com-.-sadie-shop-.site-favicon-css-js-img-images-api-cdn-cgi-robots-.txt-sitemap.js
+
 # ======= 普通网页 ======= #
 # 百度 //boxer.baidu.com, m.baidu.com, www.baidu.com, zhidao.baidu.com
 # baidu_boxer
@@ -54,37 +59,17 @@ host, heiliao.com, PROXY
 # douban_web_ads
 {# 豆瓣 //m.douban.com #} (?i)^https:\/\/m\.douban\.com\/(?:movie|tv)\/subject\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/Webpage/myblockads.js
 
-# guanying_web_ads
-{# 观影 //www.hgeme.com, www.xn--wcv59z.com #} (?i)^https:\/\/www\.(?:hgeme|xn--wcv59z)\.com\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/Webpage/myblockads.js
-
-# 移花宫 //yhg007.com, *.111107?.xyz
-# yihuagong_hash_ad
-(?i)^https:\/\/(?:yhg007\.com|[a-z]{8}\.111107\d\.xyz)\/hash\/(?:[a-fA-F0-9]{40}|[A-Z2-7]{32})\.html url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/Webpage/myblockads.js
-# yihuagong_search_ads
-(?i)^https:\/\/(?:yhg007\.com|[a-z]{8}\.111107\d\.xyz)\/search-[^\/]+\.html url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/Webpage/myblockads.js
-
-# ======= ooxx ======= #
-# 123AV //123av.com, www.123av.com, sadie-shop.site, *.sadie-shop.site
-# 123av_web_ads
-(?i)^https:\/\/(?:(www\.)?123av\.com|([^\/]+\.)?sadie-shop\.site)\/(?!(favicon|css|js|img|images|api|cdn-cgi|robots\.txt|sitemap)) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/Webpage/response-rewrite-www-.-123av-.com-.-sadie-shop-.site-favicon-css-js-img-images-api-cdn-cgi-robots-.txt-sitemap.js
-
-# 18hlw_web_ads
-{# 黑料网 //18hlw.com, 8olbt.imsatcmn.cc #} (?i)^https:\/\/(?:18hlw\.com|8olbt\.imsatcmn\.cc|heiliao\.com)\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/Webpage/myblockads.js
-
-# javrk_web_ads
-{# 什么值得冲 //javranking.cc #} (?i)^https:\/\/javranking\.cc\/(?:zh-hans|en)\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/Webpage/myblockads.js
-
-# 52ywy_web_ads
-{# 夜未央 //miniapp2.52ywy.com #} (?i)^https:\/\/miniapp2\.52ywy\.com\/(?:ywyminiappbot\/(?:getLatest|getLatestAll|getCategoryVideos|getSearch|series|movies|tv|av|getbloger)|player\/getPlayer)(\?|$) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/Webpage/52ywy.js
-
-# zmq_web_ads
-{# 字母圈 //*.zimuquan*.top, *.zimuquan*.uk, *.zimuquan*.com #} (?i)^https?:\/\/[^\/]*zimuquan[^\/]*\/index\.php\/vod\/play\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/Webpage/zimuquan.js
-
 # ehentai_web_ads
 {# E-Hentai //e-hentai.org #} (?i)^https:\/\/e-hentai\.org\/g\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/Webpage/ehentai.js
 
+# guanying_web_ads
+{# 观影 //www.hgeme.com, www.xn--wcv59z.com #} (?i)^https:\/\/www\.(?:hgeme|xn--wcv59z)\.com\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/Webpage/myblockads.js
+
 # hanime_web_ads
 {# Hanime1 //hanime1.me #} (?i)^https:\/\/hanime1\.me\/(?!(favicon|css|js|cdn-cgi|load)) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/Webpage/hanime.js
+
+# 18hlw_web_ads
+{# 黑料网 //18hlw.com, 8olbt.imsatcmn.cc #} (?i)^https:\/\/(?:18hlw\.com|8olbt\.imsatcmn\.cc|heiliao\.com)\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/Webpage/myblockads.js
 
 # javdb_web_ads
 {# JavDB //javdb.com #} (?i)^https:\/\/javdb\.com\/(?!over18\?) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/Webpage/response-rewrite-JavDB-javdb.com-javdb-.com-over18.js
@@ -95,8 +80,23 @@ host, heiliao.com, PROXY
 # pornhub_web_ads
 {# PornHub //*.pornhub.com #} (?i)^https:\/\/cn\.pornhub\.com\/(?!api\/|front\/|get-allowed-cookies\?|manifest\.|svvt\/|user\/|utils\/) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/Webpage/pornhub.js
 
+# javrk_web_ads
+{# 什么值得冲 //javranking.cc #} (?i)^https:\/\/javranking\.cc\/(?:zh-hans|en)\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/Webpage/myblockads.js
+
 # wumaobi_web_ads
 {# wumaobi //wumaobi.com #} (?i)^https:\/\/(?:baihubi\.com|baihuse\.com|paipancon\.com|wumaob\.com|wumaobi\.com|wumaobi\.org)\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/Webpage/myblockads.js
 
+# 52ywy_web_ads
+{# 夜未央 //miniapp2.52ywy.com #} (?i)^https:\/\/miniapp2\.52ywy\.com\/(?:ywyminiappbot\/(?:getLatest|getLatestAll|getCategoryVideos|getSearch|series|movies|tv|av|getbloger)|player\/getPlayer)(\?|$) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/Webpage/52ywy.js
+
+# 移花宫 //yhg007.com, *.111107?.xyz
+# yihuagong_hash_ad
+(?i)^https:\/\/(?:yhg007\.com|[a-z]{8}\.111107\d\.xyz)\/hash\/(?:[a-fA-F0-9]{40}|[A-Z2-7]{32})\.html url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/Webpage/myblockads.js
+# yihuagong_search_ads
+(?i)^https:\/\/(?:yhg007\.com|[a-z]{8}\.111107\d\.xyz)\/search-[^\/]+\.html url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/Webpage/myblockads.js
+
+# zmq_web_ads
+{# 字母圈 //*.zimuquan*.top, *.zimuquan*.uk, *.zimuquan*.com #} (?i)^https?:\/\/[^\/]*zimuquan[^\/]*\/index\.php\/vod\/play\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/Webpage/zimuquan.js
+
 # [mitm]
-hostname = *.google.cn, asserts.avple.tv, kelee.one, rule.kelee.one, e-hentai.org, exhentai.org, *.pornhub.com, boxer.baidu.com, m.baidu.com, www.baidu.com, zhidao.baidu.com, m.douban.com, www.hgeme.com, www.xn--wcv59z.com, yhg007.com, *.111107?.xyz, 123av.com, www.123av.com, sadie-shop.site, *.sadie-shop.site, 18hlw.com, 8olbt.imsatcmn.cc, heiliao.com, javranking.cc, miniapp2.52ywy.com, *.zimuquan*.top, *.zimuquan*.uk, *.zimuquan*.com, hanime1.me, javdb.com, missav.ai, missav.fans, missav.ws, wumaobi.com, paipancon.com, baihuse.com, wumaob.com, wumaobi.org, baihubi.com
+hostname = 123av.com, www.123av.com, sadie-shop.site, *.sadie-shop.site, boxer.baidu.com, m.baidu.com, www.baidu.com, zhidao.baidu.com, m.douban.com, e-hentai.org, www.hgeme.com, www.xn--wcv59z.com, hanime1.me, 18hlw.com, 8olbt.imsatcmn.cc, javdb.com, missav.ai, missav.fans, missav.ws, *.pornhub.com, javranking.cc, wumaobi.com, miniapp2.52ywy.com, yhg007.com, *.111107?.xyz, *.zimuquan*.top, *.zimuquan*.uk, *.zimuquan*.com, *.google.cn, asserts.avple.tv, kelee.one, rule.kelee.one, exhentai.org, heiliao.com, paipancon.com, baihuse.com, wumaob.com, wumaobi.org, baihubi.com

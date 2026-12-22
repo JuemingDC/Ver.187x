@@ -1,0 +1,74 @@
+# Name: 优酷去广告
+# Category: Ver.187x
+# Description: 移除优酷全场景广告（开屏、前贴片、暂停、悬浮弹窗、搜索、我的页、播放页与讨论区广告） 内置 46 项精细独立开关 并在 App「我的 → 资产 · 服务 → Youku」内置开关面板 卸载重装后冷启动至少2次后生效
+# Author: 杏九
+# Homepage: https://github.com/xingjiu29/Youku
+# Icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/14/f1/87/14f187ba-ac46-bfea-5b8a-19c36a8ac072/AppIcon-0-0-1x_U007emarketing-0-9-0-85-220.png/512x512bb.jpg
+# Arguments: tabShortDrama:true,tabVip:true,tabFindMovie:true,homeStudyIcon:true,homeFloatBall:true,homePromo:true,sbCoin:true,sbBuy:true,sbGame:true,sPreset:true,sHomeAIIcon:true,sHomeAIBubble:true,sResultAI:true,sDiscover:true,sRankList:true,sFilterMovie:true,sShortVideoTab:true,sRelSearch:true,sRelWorks:false,sRelShortVideo:true,sMoreWorks:true,mineHot:true,minePromo:true,mineVipBenefit:true,mineActivity:true,mineWelfare:true,mineExclusiveRec:true,mineGuessLike:true,vipCoin:true,playFreeFlow:true,playVipBanner:true,playHighlightsTab:true,playDirectCard:true,playBookmark:true,playRoleWall:true,playCloudMerch:true,playMatchGame:true,playClub:true,playStarCard:true,playOtherTabs:true,playBehindScenes:true,playExtraClips:true,playRank:true,playRec:true,cmtNotice:true,cmtTopic:true
+# Arguments Desc: true=隐藏、false=恢复 与 App 内「Youku」开关面板双向同步（以最后修改的一端为准） 修改配置后请重启优酷 App 以确保全部生效
+# Conversion time: 2026-12-22 10:29:39 +08:00
+# Source: https://raw.githubusercontent.com/xingjiu29/Youku/main/Youku.sgmodule
+
+# [filter_local]
+host, amdc.m.youku.com, reject
+host, msgacs.youku.com, reject
+ip-cidr, 203.119.169.134/32, reject
+ip-cidr, 203.119.169.225/32, reject
+ip-cidr, 39.98.22.144/32, reject
+ip-cidr, 203.119.191.219/32, reject
+ip-cidr, 203.119.169.70/32, reject
+ip-cidr, 11.165.222.230/32, reject
+ip6-cidr, 2408:4001:f00::19e/128, reject
+ip6-cidr, 2408:4001:f10::1f2/128, reject
+ip6-cidr, 2408:4001:f10::c6/128, reject
+ip6-cidr, 2408:4001:f00::bc/128, reject
+ip6-cidr, 2408:4001:f10::fe/128, reject
+ip-cidr, 59.82.113.219/32, reject
+ip-cidr, 59.82.113.10/32, reject
+host, adx-core.youku.com, reject
+host, adx-open-service.youku.com, reject
+host, cad.youku.com, reject
+host, ykad-data.youku.com, reject
+host, youku-dsp-cdn.youku.com, reject
+host, youku-crm-product.youku.com, reject
+host-suffix, atm.youku.com, reject
+host-suffix, innoads.cn, reject
+host-suffix, yunxish.com, reject
+host, cpc-service-square.iggrowth.cn, reject
+host, cap-rta-toc.wldmarket.com, reject
+host, v2.reachmax.cn, reject
+host, tk2.vlion.cn, reject
+host, sdk.1rtb.net, reject
+host, sdk-log.partner.sm.cn, reject
+host, impdsp.meituan.com, reject
+host, clickdsp.meituan.com, reject
+host, t-dsp.pinduoduo.com, reject
+host, origin-api.vryfh.top, reject
+host, rcv.aiclk.com, reject
+host, yktd.m.cn.miaozhen.com, reject
+host, pyk.in-neo.cn, reject
+
+# [rewrite_local]
+# Quantumult X saved arguments: wayx.arguments.0efdf5a335c3b1f8 (JSON string); saved values override defaults; remove this key to reset.
+^https:\/\/activity\.youku\.com\/youku-clean-settings url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/youku/Youku.js#_rt_argument=%7B%22value%22%3A%22tabShortDrama%3Dtrue%26tabVip%3Dtrue%26tabFindMovie%3Dtrue%26homeStudyIcon%3Dtrue%26homeFloatBall%3Dtrue%26homePromo%3Dtrue%26sbCoin%3Dtrue%26sbBuy%3Dtrue%26sbGame%3Dtrue%26sPreset%3Dtrue%26sHomeAIIcon%3Dtrue%26sHomeAIBubble%3Dtrue%26sResultAI%3Dtrue%26sDiscover%3Dtrue%26sRankList%3Dtrue%26sFilterMovie%3Dtrue%26sShortVideoTab%3Dtrue%26sRelSearch%3Dtrue%26sRelWorks%3Dfalse%26sRelShortVideo%3Dtrue%26sMoreWorks%3Dtrue%26mineHot%3Dtrue%26minePromo%3Dtrue%26mineVipBenefit%3Dtrue%26mineActivity%3Dtrue%26mineWelfare%3Dtrue%26mineExclusiveRec%3Dtrue%26mineGuessLike%3Dtrue%26vipCoin%3Dtrue%26playFreeFlow%3Dtrue%26playVipBanner%3Dtrue%26playHighlightsTab%3Dtrue%26playDirectCard%3Dtrue%26playBookmark%3Dtrue%26playRoleWall%3Dtrue%26playCloudMerch%3Dtrue%26playMatchGame%3Dtrue%26playClub%3Dtrue%26playStarCard%3Dtrue%26playOtherTabs%3Dtrue%26playBehindScenes%3Dtrue%26playExtraClips%3Dtrue%26playRank%3Dtrue%26playRec%3Dtrue%26cmtNotice%3Dtrue%26cmtTopic%3Dtrue%22%2C%22storeKey%22%3A%22wayx.arguments.0efdf5a335c3b1f8%22%7D
+^https?:\/\/dorangesource\.alicdn\.com\/nsyk[a-z]+\.json(\?|$) url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/youku/Youku.js
+^https?:\/\/yk-ssp\.ad\.youku\.com\/(uts\/v1\/.+|unite|ui|rule|adcache|mhtmlv2|dot\/video|yk\/exp\.json)(\?|$) url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/youku/Youku.js
+^https?:\/\/(un-acs\.youku\.com|youku-acs\.m\.taobao\.com|acs\.youkuplay\.com|acs\.youku\.com|acs\.m\.taobao\.com)\/gw\/mtop\.youku\.(xspace\.poplayer\.position\.query|xspace\.system\.layer\.query|vip\.vserve\.dialog\.query)\/ url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/youku/Youku.js
+^https?:\/\/dorangesource\.alicdn\.com\/im[a-z0-9]+\.json(\?|$) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/youku/Youku.js
+^https?:\/\/ups\.youku\.com\/ups\/qget\.json(\?|$) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/youku/Youku.js
+^https?:\/\/(un-acs\.youku\.com|youku-acs\.m\.taobao\.com|acs\.youkuplay\.com|acs\.youku\.com|acs\.m\.taobao\.com)\/gw\/(mtop\.youku\.play\.ups\.appinfo\.get|mtop\.youku\.pisp\.scripts\.get)\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/youku/Youku.js
+# Quantumult X saved arguments: wayx.arguments.0efdf5a335c3b1f8 (JSON string); saved values override defaults; remove this key to reset.
+^https:\/\/(youku-acs\.m\.taobao\.com|acs\.youkuplay\.com|acs\.youku\.com|acs\.m\.taobao\.com)\/gw\/mtop\.youku\.haidai\.lantern\.appconfig\.get\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/youku/Youku.js#_rt_argument=%7B%22value%22%3A%22tabShortDrama%3Dtrue%26tabVip%3Dtrue%26tabFindMovie%3Dtrue%22%2C%22storeKey%22%3A%22wayx.arguments.0efdf5a335c3b1f8%22%7D
+# Quantumult X saved arguments: wayx.arguments.0efdf5a335c3b1f8 (JSON string); saved values override defaults; remove this key to reset.
+^https:\/\/(youku-acs\.m\.taobao\.com|acs\.youkuplay\.com|acs\.youku\.com|acs\.m\.taobao\.com)\/gw\/mtop\.youku\.columbus\.home\.(query|feed|module)\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/youku/Youku.js#_rt_argument=%7B%22value%22%3A%22homeStudyIcon%3Dtrue%26homeFloatBall%3Dtrue%26homePromo%3Dtrue%22%2C%22storeKey%22%3A%22wayx.arguments.0efdf5a335c3b1f8%22%7D
+# Quantumult X saved arguments: wayx.arguments.0efdf5a335c3b1f8 (JSON string); saved values override defaults; remove this key to reset.
+^https:\/\/(youku-acs\.m\.taobao\.com|acs\.youkuplay\.com|acs\.youku\.com|acs\.m\.taobao\.com)\/gw\/mtop\.youku\.columbus\.uc\.query\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/youku/Youku.js#_rt_argument=%7B%22value%22%3A%22sbCoin%3Dtrue%26sbBuy%3Dtrue%26sbGame%3Dtrue%26mineHot%3Dtrue%26minePromo%3Dtrue%26mineVipBenefit%3Dtrue%26mineActivity%3Dtrue%26mineWelfare%3Dtrue%26mineExclusiveRec%3Dtrue%26mineGuessLike%3Dtrue%22%2C%22storeKey%22%3A%22wayx.arguments.0efdf5a335c3b1f8%22%7D
+# Quantumult X saved arguments: wayx.arguments.0efdf5a335c3b1f8 (JSON string); saved values override defaults; remove this key to reset.
+^https:\/\/(youku-acs\.m\.taobao\.com|acs\.youkuplay\.com|acs\.youku\.com|acs\.m\.taobao\.com)\/gw\/(mtop\.youku\.soku\.yksearch|mtop\.youku\.soku\.common\.homeaientrance\.gethit|mtop\.relationrecommend\.wirelessrecommend\.recommend)\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/youku/Youku.js#_rt_argument=%7B%22value%22%3A%22sPreset%3Dtrue%26sHomeAIIcon%3Dtrue%26sHomeAIBubble%3Dtrue%26sResultAI%3Dtrue%26sDiscover%3Dtrue%26sRankList%3Dtrue%26sFilterMovie%3Dtrue%26sShortVideoTab%3Dtrue%26sRelSearch%3Dtrue%26sRelWorks%3Dfalse%26sRelShortVideo%3Dtrue%26sMoreWorks%3Dtrue%22%2C%22storeKey%22%3A%22wayx.arguments.0efdf5a335c3b1f8%22%7D
+# Quantumult X saved arguments: wayx.arguments.0efdf5a335c3b1f8 (JSON string); saved values override defaults; remove this key to reset.
+^https:\/\/(youku-acs\.m\.taobao\.com|acs\.youkuplay\.com|acs\.youku\.com|acs\.m\.taobao\.com)\/gw\/(mtop\.youku\.xspace\.play\.position\.preload\.query|mtop\.youku\.columbus\.gateway\.new\.execute)\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/youku/Youku.js#_rt_argument=%7B%22value%22%3A%22vipCoin%3Dtrue%26playFreeFlow%3Dtrue%26playVipBanner%3Dtrue%26playHighlightsTab%3Dtrue%26playDirectCard%3Dtrue%26playBookmark%3Dtrue%26playRoleWall%3Dtrue%26playCloudMerch%3Dtrue%26playMatchGame%3Dtrue%26playClub%3Dtrue%26playStarCard%3Dtrue%26playOtherTabs%3Dtrue%26playBehindScenes%3Dtrue%26playExtraClips%3Dtrue%26playRank%3Dtrue%26playRec%3Dtrue%22%2C%22storeKey%22%3A%22wayx.arguments.0efdf5a335c3b1f8%22%7D
+# Quantumult X saved arguments: wayx.arguments.0efdf5a335c3b1f8 (JSON string); saved values override defaults; remove this key to reset.
+^https:\/\/(youku-acs\.m\.taobao\.com|acs\.youkuplay\.com|acs\.youku\.com|acs\.m\.taobao\.com)\/gw\/mtop\.youku\.columbus\.ycp\.query\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/youku/Youku.js#_rt_argument=%7B%22value%22%3A%22cmtNotice%3Dtrue%26cmtTopic%3Dtrue%22%2C%22storeKey%22%3A%22wayx.arguments.0efdf5a335c3b1f8%22%7D
+
+# [mitm]
+hostname = yk-ssp.ad.youku.com, ups.youku.com, un-acs.youku.com, youku-acs.m.taobao.com, acs.youkuplay.com, acs.youku.com, acs.m.taobao.com, dorangesource.alicdn.com, activity.youku.com

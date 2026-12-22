@@ -121,7 +121,6 @@ DOMAIN-KEYWORD,pglstatp-toutiao,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,adintl.cn,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,ads.linkedin.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,ads.vungle.com,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,adservice.google.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,adukwai.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,adx.hubcloud.com.cn,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,anythinktech.com,REJECT,extended-matching,pre-matching
@@ -129,7 +128,6 @@ DOMAIN-SUFFIX,applovin.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,applvn.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,appsflyer.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,appsflyersdk.com,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,googleadservices.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,googleadsserving.cn,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,googlesyndication.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,googletagservices.com,REJECT,extended-matching,pre-matching
@@ -172,7 +170,6 @@ DOMAIN,open.e.kuaishou.cn,REJECT,extended-matching,pre-matching
 DOMAIN,open.e.kuaishou.com,REJECT,extended-matching,pre-matching
 DOMAIN,open.kuaishou.com,REJECT,extended-matching,pre-matching
 DOMAIN,pagead2.googlesyndication-cn.com,REJECT,extended-matching,pre-matching
-DOMAIN,pagead2.googlesyndication.com,REJECT,extended-matching,pre-matching
 #DOMAIN, s3.pstatp.com, REJECT
 DOMAIN,s3a.pstatp.com,REJECT,extended-matching,pre-matching
 DOMAIN,sdk.e.qq.com,REJECT,extended-matching,pre-matching
@@ -280,9 +277,7 @@ DOMAIN-SUFFIX,l.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,ugdtimg.com,REJECT,extended-matching,pre-matching
 DOMAIN,ad.tencentvideo.com,REJECT,extended-matching,pre-matching
 DOMAIN,adsmind.apdcdn.tc.qq.com,REJECT,extended-matching,pre-matching
-DOMAIN,adsmind.gdtimg.com,REJECT,extended-matching,pre-matching
 DOMAIN,adsmind.tc.qq.com,REJECT,extended-matching,pre-matching
-DOMAIN,adsmind.ugdtimg.com,REJECT,extended-matching,pre-matching
 DOMAIN,adstats.tencentvideo.com,REJECT,extended-matching,pre-matching
 DOMAIN,huatuocode.huatuo.qq.com,REJECT,extended-matching,pre-matching
 #DOMAIN, info4.video.qq.com, REJECT
@@ -293,9 +288,7 @@ DOMAIN,livep.l.t002.ottcn.com,REJECT,extended-matching,pre-matching
 DOMAIN,otheve.beacon.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,pgdt.gtimg.cn,REJECT,extended-matching,pre-matching
 DOMAIN,pgdt.gtimg.com,REJECT,extended-matching,pre-matching
-DOMAIN,pgdt.ugdtimg.com,REJECT,extended-matching,pre-matching
 DOMAIN,pro.bugly.qq.com,REJECT,extended-matching,pre-matching
-DOMAIN,qzs.gdtimg.com,REJECT,extended-matching,pre-matching
 DOMAIN,qzs.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,rmonitor.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,sdkconfig.video.qq.com,REJECT,extended-matching,pre-matching
@@ -312,7 +305,6 @@ IP-CIDR,47.110.187.87/32,REJECT,no-resolve,pre-matching
 DOMAIN,adserviceretry.kglink.cn,DIRECT,extended-matching
 DOMAIN,ad.tencentmusic.com,REJECT,extended-matching,pre-matching
 DOMAIN,ads.service.kugou.com,REJECT,extended-matching,pre-matching
-DOMAIN,adserviceretry.kugou.com,REJECT,extended-matching,pre-matching
 DOMAIN,adsfile.bssdlbig.kugou.com,REJECT,extended-matching,pre-matching
 DOMAIN,adsfilebssdlbig.tx.kugou.com,REJECT,extended-matching,pre-matching
 DOMAIN,adstats.tencentmusic.com,REJECT,extended-matching,pre-matching
@@ -389,10 +381,6 @@ http-response-jq (?i)^https:\/\/conf-m-ssl\.xunlei\.com\/external\/[0-9-a-z]+\? 
 
 [Map Local]
 
-# 阿里云盘 //*api.alipan.com, member.alipan.com
-(?i)^https:\/\/api\.alipan\.com\/adrive\/v1\/file\/getTopFolders data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-(?i)^https:\/\/member\.alipan\.com\/v2\/activity\/sign_in_luckyBottle data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-
 # 阿里巴巴 //acs.m.taobao.com, heic.alicdn.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com
 (?i)^https:\/\/(?:gw|heic)\.alicdn\.com\/imgextra\/i\d\/\d*\/?[\w!]+-\d-(?:octopus|tps)-(?:1080|1125)-\d{4}\.(?:jpg|png)_(?:1\d{3}|9\d{2})x(?:\d|1\d{3}|9\d{2})q[59]0 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alibaba\.advertisementservice\.getadv data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -406,6 +394,10 @@ http-response-jq (?i)^https:\/\/conf-m-ssl\.xunlei\.com\/external\/[0-9-a-z]+\? 
 (?i)^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.cainiao\.adx\.flyad\.getad data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.relationrecommend\.pailitaorecommend\.recommend data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(?:volvo\.secondfloor\.getconfig|shot\.resources\.load|wireless\.home\.(newface|splash)\.awesome\.get) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+# 阿里云盘 //*api.alipan.com, member.alipan.com
+(?i)^https:\/\/api\.alipan\.com\/adrive\/v1\/file\/getTopFolders data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/member\.alipan\.com\/v2\/activity\/sign_in_luckyBottle data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 # 百度云 //pan.baidu.com
 (?i)^https:\/\/pan\.baidu\.com\/(?:act\/|aipic\/|aisearch\/|api\/getsyscfg\?|buy\/adx?\/|rest\/) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -438,9 +430,6 @@ http-response-jq (?i)^https:\/\/conf-m-ssl\.xunlei\.com\/external\/[0-9-a-z]+\? 
 (?i)^https:\/\/p0\.pipi\.cn\/(?:adAdmin|mediaplus\/maoyantong_ads_fe)\/\w+\.(?:jpe?g|png)\?imageMogr2\/thumbnail\/(?:860x0|880x0|!165x165|!1049x1169) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/p0\.pipi\.cn\/(?:adAdmin|mediaplus\/maoyantong_ads_fe)\/\w+\.jpe?g\?imageMogr2\/quality\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
-# 墨迹天气 //mme.api.moji.com, sns.api.moji.com
-(?i)^https:\/\/sns\.api\.moji\.com\/(?:forum|user\/dynamic_v[89]\/json)\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-
 # 每日万年历
 (?i)^http:\/\/app-cdn\.2q10\.com\/app\/ical\/honored\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
@@ -455,20 +444,20 @@ http-response-jq (?i)^https:\/\/conf-m-ssl\.xunlei\.com\/external\/[0-9-a-z]+\? 
 # 米家 //home.mi.com
 (?i)^https:\/\/home\.mi\.com\/cgi-op\/api\/v1\/recommendation\/(?:banner|carousel\/banners|myTab|openingBanner) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 墨迹天气 //mme.api.moji.com, sns.api.moji.com
+(?i)^https:\/\/sns\.api\.moji\.com\/(?:forum|user\/dynamic_v[89]\/json)\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
 # 太平洋寿险 //a.cpiccdn.com
 (?i)^https:\/\/a\.cpiccdn\.com\/config-center\/api\/configfile\/images\/\d{8}\/\d{13}_(?:(?:630|945|1035)_\d{2,4}|123_48|136_136|207_210|408_408|750_750|1125_\d{4})\.(gif|jpg|png)$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 # 网上国网 //osg-service.sgcc.com.cn
 (?i)^https:\/\/osg-service\.sgcc\.com\.cn:18600\/emss-pfa-appset-front\/bootpageoutter\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
-# 下厨房 //api.xiachufang.com
-(?i)^https:\/\/api\.xiachufang\.com\/v2\/ad\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-
 # 微信 //mp.weixin.qq.com
 (?i)^https:\/\/mp\.weixin\.qq\.com\/mp\/(?:cps_product_info|getappmsgad|getbizbanner|jsmonitor|masonryfeed|relatedarticle|relatedsearchword) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
-# 小米音箱 //marketing-aibox.v.mitvos.com
-(?i)^https:\/\/marketing-aibox\.v\.mitvos\.com\/(?:advertise|payGuide\/halfScreenMulti)\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 下厨房 //api.xiachufang.com
+(?i)^https:\/\/api\.xiachufang\.com\/v2\/ad\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 # 小米商城 //api.m.mi.com, shop-api.retail.mi.com, xiaomishop.retail.mi.com
 (?i)^https:\/\/api\.m\.mi\.com\/(?:v1\/(?:app\/popup_info|home\/page_feed|home\/recommendBlank|misearch\/search_input|product\/recommendv2)|v2\/search\/search_default) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -476,6 +465,9 @@ http-response-jq (?i)^https:\/\/conf-m-ssl\.xunlei\.com\/external\/[0-9-a-z]+\? 
 (?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/mf\/home\/v1\/feed data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/navi\/(?:rec\/merge\/|skywheel\/(?:homePage\/bottomFloatLayer|mishop\/splash|shop\/resourceAms|ucenter\/pendant|ucenter\/popup)) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/xiaomishop\.retail\.mi\.com\/mtop\/xiaomishop\/product\/compose data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+# 小米音箱 //marketing-aibox.v.mitvos.com
+(?i)^https:\/\/marketing-aibox\.v\.mitvos\.com\/(?:advertise|payGuide\/halfScreenMulti)\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 # 星星充电 //gateway.sccncdn.com, gateway.starcharge.com
 (?i)^https:\/\/gateway\.sccncdn\.com\/app\/v2\/apiV2\/advertisement\/marke\/list\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -492,13 +484,13 @@ http-response-jq (?i)^https:\/\/conf-m-ssl\.xunlei\.com\/external\/[0-9-a-z]+\? 
 12306_splash = type=http-request,pattern=(?i)^https:\/\/ad\.12306\.cn\/ad\/ser\/getAdList$,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/RuCu6/MyBlockAds/12306.js,requires-body=true
 12306_ads = type=http-request,pattern=(?i)^https:\/\/mobile\.12306\.cn\/otsmobile\/app\/mgs\/mgw\.htm$,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/MyBlockAds/header.js
 
-# 阿里云盘 //*api.alipan.com, member.alipan.com
-aliyun_mine = type=http-response,pattern=(?i)^https:\/\/(biz)?api\.alipan\.com\/apps\/v\d\/users?\/home\/(?:news|widgets),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/MyBlockAds/adrive.js,requires-body=true
-aliyun_board = type=http-response,pattern=(?i)^https:\/\/member\.alipan\.com\/v1\/users\/onboard_list,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/MyBlockAds/adrive.js,requires-body=true
-
 # 阿里巴巴 //acs.m.taobao.com, heic.alicdn.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com
 taobao_1 = type=http-response,pattern=(?i)^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(?:cloudvideo\.video\.query|wireless\.home\.splash\.awesome\.get),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/MyBlockAds/myblockads.js,requires-body=true
 taobao_2 = type=http-response,pattern=(?i)^https:\/\/poplayer\.template\.alibaba\.com\/\w+\.json,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/MyBlockAds/myblockads.js,requires-body=true
+
+# 阿里云盘 //*api.alipan.com, member.alipan.com
+aliyun_mine = type=http-response,pattern=(?i)^https:\/\/(biz)?api\.alipan\.com\/apps\/v\d\/users?\/home\/(?:news|widgets),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/MyBlockAds/adrive.js,requires-body=true
+aliyun_board = type=http-response,pattern=(?i)^https:\/\/member\.alipan\.com\/v1\/users\/onboard_list,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/MyBlockAds/adrive.js,requires-body=true
 
 # 泊链停车缴费 //*.bolinkpay.com
 bolink_parking_ads = type=http-response,pattern=(?i)^https:\/\/[^\/]+\.bolinkpay\.com\/((nj\/|nw\/)?unionapi\/(index\.html|ad\/(getad|popUpBehavior))|capp\/api\/(information\/(getad|queryWxMotivate)|cappadinfo\/getADInfo))(\?|$),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/MyBlockAds/response-rewrite-%E6%B3%8A%E9%93%BE%E5%81%9C%E8%BD%A6%E7%BC%B4%E8%B4%B9-.bolinkpay.com-.bolinkpay-.com-nj-nw-unionapi-index-.html-ad-getad-popUpBehavior-capp-api-information-getad-queryWxMotivate-cappadinfo-getADInfo.js,requires-body=true
@@ -536,4 +528,4 @@ cloud139_1 = type=http-response,pattern=(?i)^https:\/\/ad\.mcloud\.139\.com\/adv
 cloud139_2 = type=http-response,pattern=(?i)^https:\/\/jzts\.cmpassport\.com\/personalized\/getPushContent,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/MyBlockAds/cloud139.js,requires-body=true
 
 [MITM]
-hostname = %APPEND% ad.12306.cn, mobile.12306.cn, list-app-m.i4.cn, *api.alipan.com, member.alipan.com, acs.m.taobao.com, gw.alicdn.com, heic.alicdn.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, *.bolinkpay.com, pan.baidu.com, 2023.redircdn.com, www.washpayer.com, oneapph5.dongfeng-nissan.com.cn, api.douban.com, img3.doubanio.com, qnmob3.doubanio.com, image.mybank.icbc.com.cn, hfapp-service.qweather.net, acs-m.freshippo.com, gab.122.gov.cn, api.coolapk.com, adserviceretry.kglink.cn, gateway.kugou.com, p0.pipi.cn, mme.api.moji.com, sns.api.moji.com, flowplus.meituan.net, img.meituan.net, s3plus.meituan.net, home.mi.com, gql.reddit.com, gql-fed.reddit.com, a.cpiccdn.com, osg-service.sgcc.com.cn, api.xiachufang.com, mp.weixin.qq.com, weixin110.qq.com, security.wechat.com, marketing-aibox.v.mitvos.com, api.m.mi.com, shop-api.retail.mi.com, xiaomishop.retail.mi.com, gateway.sccncdn.com, gateway.starcharge.com, api-gateway-pan.xunlei.com, api-shoulei-ssl.xunlei.com, conf-m-ssl.xunlei.com, login-service.mobile-bank.psbc.com, wallet.95516.com, mobilepaas.abchina.com.cn, client.app.coc.10086.cn, clientaccess.10086.cn, ad.mcloud.139.com, jzts.cmpassport.com
+hostname = %APPEND% ad.12306.cn, mobile.12306.cn, acs.m.taobao.com, heic.alicdn.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, *api.alipan.com, member.alipan.com, *.bolinkpay.com, 2023.redircdn.com, www.washpayer.com, api.coolapk.com, adserviceretry.kglink.cn, gateway.kugou.com, weixin110.qq.com, security.wechat.com, api.m.mi.com, shop-api.retail.mi.com, api-gateway-pan.xunlei.com, mobilepaas.abchina.com.cn, client.app.coc.10086.cn, clientaccess.10086.cn, ad.mcloud.139.com, jzts.cmpassport.com, list-app-m.i4.cn, gw.alicdn.com, pan.baidu.com, oneapph5.dongfeng-nissan.com.cn, api.douban.com, img3.doubanio.com, qnmob3.doubanio.com, image.mybank.icbc.com.cn, hfapp-service.qweather.net, acs-m.freshippo.com, gab.122.gov.cn, p0.pipi.cn, mme.api.moji.com, sns.api.moji.com, flowplus.meituan.net, img.meituan.net, s3plus.meituan.net, home.mi.com, gql.reddit.com, gql-fed.reddit.com, a.cpiccdn.com, osg-service.sgcc.com.cn, api.xiachufang.com, mp.weixin.qq.com, marketing-aibox.v.mitvos.com, xiaomishop.retail.mi.com, gateway.sccncdn.com, gateway.starcharge.com, api-shoulei-ssl.xunlei.com, conf-m-ssl.xunlei.com, login-service.mobile-bank.psbc.com, wallet.95516.com

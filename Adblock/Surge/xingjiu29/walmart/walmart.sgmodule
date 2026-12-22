@@ -1,12 +1,13 @@
 #!name=沃尔玛去广告
 #!category=Ver.187x
-#!desc=移除开屏广告、首页新人三单、搜索框填充词、搜索发现、购物车/我的页推荐瀑布流，我的页领购物卡营销行与体验调研横幅
+#!desc=移除开屏广告、首页新人三单、搜索框填充词、搜索发现、购物车/我的页推荐瀑布流 我的页领购物卡营销行与体验调研横幅
 #!arguments=walmart_hide_newcomer:true,walmart_hide_card_row:true
 #!arguments-desc=walmart_hide_newcomer: 首页隐藏「新人三单」 — true/false — 开启后移除首页新人3单活动模块，关闭即可恢复\nwalmart_hide_card_row: 我的页隐藏「领购物卡」营销行 — true/false — 开启后移除我的页领购物卡/简单报/免费领卡等营销图标行，关闭即可恢复
 # Author: 杏九
+# Homepage: https://t.me/XinG9102
 # Tags: 去广告
 # Icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d0/60/15/d06015f7-a134-6d33-9b58-96d5cb40778d/AppIconHolidays-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg
-# Conversion time: 2026-12-20 11:09:44 +08:00
+# Conversion time: 2026-12-22 10:29:38 +08:00
 # Source: https://raw.githubusercontent.com/xingjiu29/Walmart/main/Walmart.plugin
 
 [Rule]

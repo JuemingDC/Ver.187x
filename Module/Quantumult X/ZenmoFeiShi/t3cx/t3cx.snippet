@@ -1,0 +1,22 @@
+# Name: T3打车 签到与福气任务
+# Category: Ver.187x
+# Author: 怎么肥事
+# Module group: 定时任务
+# Converted by: chance
+# Conversion time: 2026-12-22 10:29:12 +08:00
+# Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/t3cx.snippet
+# Upstream name = T3打车 签到与福气任务
+# Upstream author = TG@ZenMoFiShi
+# Upstream update = 2026-12-22
+# 定时开关：将任务行加入 [task_local]，用 enabled=true/false 控制。 捕获开关：单独启停本任务的重写。
+# Source: https://zenmofeishi.github.io/Qx/#rule/t3cx
+
+# [rewrite_local]
+^https:\/\/passenger\.t3go\.cn\/ url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/t3cx/t3.js
+^https:\/\/passenger\.t3go\.cn\/cua-user-api-c\/api\/passenger\/v1\/wpn\/checkLogin url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/t3cx/t3.js
+
+# [mitm]
+hostname = passenger.t3go.cn
+
+# [task_local]
+18 9 * * * https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/t3cx/t3.js, tag=T3打车签到与福气任务, enabled=true

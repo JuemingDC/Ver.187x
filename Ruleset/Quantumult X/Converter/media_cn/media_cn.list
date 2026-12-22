@@ -1,11 +1,11 @@
 # Name: media_cn
-# Updated: 2026-12-18 05:26:36 UTC
+# Updated: 2026-12-22 02:19:54 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaMedia.list
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 1425
+# Rules: 1432
 # Managed by: Ver.187x Rule Aggregator
 
 host,aqqmusic.tc.qq.com,direct
@@ -58,6 +58,9 @@ host-suffix,kg.qq.com,direct
 host-suffix,linyaps.org.cn,direct
 host-suffix,maimai.wahlap.com,direct
 host-suffix,marscode.com.cn,direct
+host-suffix,marvis.qq.com,direct
+host-suffix,mimo.mi.com,direct
+host-suffix,mimo.xiaomi.com,direct
 host-suffix,music.163.com,direct
 host-suffix,music.qq.com,direct
 host-suffix,news.yxrb.net,direct
@@ -86,10 +89,10 @@ host-suffix,video.qq.com,direct
 host-suffix,vistopia.com.cn,direct
 host-suffix,wegame.com.cn,direct
 host-suffix,weibo.com.cn,direct
+host-suffix,wenxin.baidu.com,direct
 host-suffix,werepository.com.cn,direct
 host-suffix,xinghuo.xfyun.cn,direct
 host-suffix,y.qq.com,direct
-host-suffix,yiyan.baidu.com,direct
 host-suffix,yuanbao.tencent.com,direct
 host-suffix,yuanqi.tencent.com,direct
 host-suffix,yun.139.com,direct
@@ -657,6 +660,7 @@ host-suffix,hikunpeng.com,direct
 host-suffix,hikunpeng.net,direct
 host-suffix,hisilicon.com,direct
 host-suffix,hitv.com,direct
+host-suffix,hivoice.cn,direct
 host-suffix,hkgcloudcs.com,direct
 host-suffix,hkmanga.com,direct
 host-suffix,hnbntv.com,direct
@@ -1131,6 +1135,7 @@ host-suffix,soku.com,direct
 host-suffix,soulapp.cn,direct
 host-suffix,sq.cc,direct
 host-suffix,sqreader.com,direct
+host-suffix,stepfun.com,direct
 host-suffix,sunlogin.net,direct
 host-suffix,supercachenet.com,direct
 host-suffix,supercachenode.com,direct
@@ -1214,6 +1219,7 @@ host-suffix,uneed.com,direct
 host-suffix,uneedx.com,direct
 host-suffix,uniontech.cn,direct
 host-suffix,uniontech.com,direct
+host-suffix,unisound.com,direct
 host-suffix,unity.cn,direct
 host-suffix,unity3dcloud.cn,direct
 host-suffix,unitychina.cn,direct
@@ -1355,6 +1361,7 @@ host-suffix,ypppt.com,direct
 host-suffix,yuanshen.com,direct
 host-suffix,yuewen.com,direct
 host-suffix,yunpan.com,direct
+host-suffix,yunzhisheng.cn,direct
 host-suffix,yuque.com,direct
 host-suffix,yxdmgame.com,direct
 host-suffix,yxdown.com,direct

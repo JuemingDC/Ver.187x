@@ -1,11 +1,11 @@
 # Name: media_cn
-# Updated: 2026-12-18 05:26:36 UTC
+# Updated: 2026-12-22 02:19:54 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaMedia.list
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 1425
+# Rules: 1432
 # Managed by: Ver.187x Rule Aggregator
 
 DOMAIN,aqqmusic.tc.qq.com
@@ -58,6 +58,9 @@ DOMAIN-SUFFIX,kg.qq.com
 DOMAIN-SUFFIX,linyaps.org.cn
 DOMAIN-SUFFIX,maimai.wahlap.com
 DOMAIN-SUFFIX,marscode.com.cn
+DOMAIN-SUFFIX,marvis.qq.com
+DOMAIN-SUFFIX,mimo.mi.com
+DOMAIN-SUFFIX,mimo.xiaomi.com
 DOMAIN-SUFFIX,music.163.com
 DOMAIN-SUFFIX,music.qq.com
 DOMAIN-SUFFIX,news.yxrb.net
@@ -86,10 +89,10 @@ DOMAIN-SUFFIX,video.qq.com
 DOMAIN-SUFFIX,vistopia.com.cn
 DOMAIN-SUFFIX,wegame.com.cn
 DOMAIN-SUFFIX,weibo.com.cn
+DOMAIN-SUFFIX,wenxin.baidu.com
 DOMAIN-SUFFIX,werepository.com.cn
 DOMAIN-SUFFIX,xinghuo.xfyun.cn
 DOMAIN-SUFFIX,y.qq.com
-DOMAIN-SUFFIX,yiyan.baidu.com
 DOMAIN-SUFFIX,yuanbao.tencent.com
 DOMAIN-SUFFIX,yuanqi.tencent.com
 DOMAIN-SUFFIX,yun.139.com
@@ -657,6 +660,7 @@ DOMAIN-SUFFIX,hikunpeng.com
 DOMAIN-SUFFIX,hikunpeng.net
 DOMAIN-SUFFIX,hisilicon.com
 DOMAIN-SUFFIX,hitv.com
+DOMAIN-SUFFIX,hivoice.cn
 DOMAIN-SUFFIX,hkgcloudcs.com
 DOMAIN-SUFFIX,hkmanga.com
 DOMAIN-SUFFIX,hnbntv.com
@@ -1131,6 +1135,7 @@ DOMAIN-SUFFIX,soku.com
 DOMAIN-SUFFIX,soulapp.cn
 DOMAIN-SUFFIX,sq.cc
 DOMAIN-SUFFIX,sqreader.com
+DOMAIN-SUFFIX,stepfun.com
 DOMAIN-SUFFIX,sunlogin.net
 DOMAIN-SUFFIX,supercachenet.com
 DOMAIN-SUFFIX,supercachenode.com
@@ -1214,6 +1219,7 @@ DOMAIN-SUFFIX,uneed.com
 DOMAIN-SUFFIX,uneedx.com
 DOMAIN-SUFFIX,uniontech.cn
 DOMAIN-SUFFIX,uniontech.com
+DOMAIN-SUFFIX,unisound.com
 DOMAIN-SUFFIX,unity.cn
 DOMAIN-SUFFIX,unity3dcloud.cn
 DOMAIN-SUFFIX,unitychina.cn
@@ -1355,6 +1361,7 @@ DOMAIN-SUFFIX,ypppt.com
 DOMAIN-SUFFIX,yuanshen.com
 DOMAIN-SUFFIX,yuewen.com
 DOMAIN-SUFFIX,yunpan.com
+DOMAIN-SUFFIX,yunzhisheng.cn
 DOMAIN-SUFFIX,yuque.com
 DOMAIN-SUFFIX,yxdmgame.com
 DOMAIN-SUFFIX,yxdown.com

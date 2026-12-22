@@ -8,7 +8,7 @@
 # Converted by: chance
 # Upstream category=🐻 NobyDa
 # Source: https://raw.githubusercontent.com/NobyDa/Script/master/Surge/Module/TieBaDailyBonus.sgmodule
-# Conversion time: 2026-12-20 11:09:45 +08:00
+# Conversion time: 2026-12-22 10:29:40 +08:00
 
 [Script]
 #!REQUIREMENT "'{{{Schedule}}}'=='true'" 百度贴吧[签到] = type=cron,cronexp="{{{cron}}}",wake-system=1,script-update-interval=0,timeout=600,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/NobyDa/tiebadailybonus/TieBa.js

@@ -1,0 +1,24 @@
+#!name=Pixiv去广告
+#!category=Ver.187x
+#!desc=去除Pixiv应用内广告
+#!requirement=CORE_VERSION>=20
+
+# Open URL: https://apps.apple.com/app/id337248563
+# Homepage: https://github.com/chaoscard/proxyrules
+# Author: chaoscard[https://github.com/chaoscard]
+# Tags: 去广告
+# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/pixiv(1).png
+# Updated: 2026-11-04
+
+# Source: https://raw.githubusercontent.com/chaoscard/proxyrules/master/Pixiv.lpx
+
+[Rule]
+# 去除小说推荐页广告
+DOMAIN-SUFFIX,ads-pixiv.net,REJECT,extended-matching,pre-matching
+DOMAIN,pixiv.org,REJECT,extended-matching,pre-matching
+
+[Body Rewrite]
+http-response-jq ^https:\/\/oauth\.secure\.pixiv\.net\/auth\/token 'setpath(["response","user","is_premium"]; true) | setpath(["user","is_premium"]; true)'
+
+[MITM]
+hostname = %APPEND% oauth.secure.pixiv.net

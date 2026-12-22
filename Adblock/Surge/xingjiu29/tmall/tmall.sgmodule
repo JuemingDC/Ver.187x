@@ -5,9 +5,10 @@
 #!arguments=home_hide_cash_icon:true,home_hide_hot_words:true,home_hide_icon_bar:true,home_hide_promo_cards:true,tab_hide_alihealth:true,tab_hide_guobu:true,tab_hide_baibu:true,mine_hide_coupon_card:true,mine_hide_icon_bar:true
 #!arguments-desc=home_hide_cash_icon: 首页隐藏「领现金」 — true/false — 开启后移除首页右上角「领现金」图标\nhome_hide_hot_words: 首页隐藏搜索框下方热词 — true/false — 开启后移除首页搜索框下方热门搜索词条\nhome_hide_icon_bar: 首页隐藏金刚区图标栏 — true/false — 开启后移除首页「免单 / 淘宝秒杀 / 天猫超市 / 猫猫币 / 福气红包」图标栏\nhome_hide_promo_cards: 首页隐藏促销/直播红包卡片 — true/false — 开启后移除首页信息流中的消费券宫格、直播抢红包、活动 Banner 与推广广告卡\ntab_hide_alihealth: 隐藏顶栏「阿里健康」 — true/false — 开启后移除首页顶栏「阿里健康」频道\ntab_hide_guobu: 隐藏顶栏「国补」 — true/false — 开启后移除首页顶栏「国补」频道\ntab_hide_baibu: 隐藏顶栏「百补」 — true/false — 开启后移除首页顶栏「百补」频道\nmine_hide_coupon_card: 我的天猫隐藏领券与资产卡 — true/false — 开启后移除我的天猫「双12领券中心 / 红包优惠券借钱 / 无门槛金刚券」卡片\nmine_hide_icon_bar: 我的天猫隐藏功能图标栏 — true/false — 开启后移除我的天猫「猫猫币 / 免单 / 免费兑鸡蛋 / 多买多返」图标栏
 # Author: 杏九
+# Homepage: https://t.me/XinG9102
 # Tags: 去广告
 # Icon: https://raw.githubusercontent.com/xingjiu29/Tmall/main/Tmall.jpg
-# Conversion time: 2026-12-20 11:09:42 +08:00
+# Conversion time: 2026-12-22 10:29:37 +08:00
 # Source: https://raw.githubusercontent.com/xingjiu29/Tmall/main/Tmall.plugin
 
 [Rule]

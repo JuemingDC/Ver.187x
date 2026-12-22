@@ -8,11 +8,11 @@
 # Author: 怎么肥事
 # Module group: 定时任务
 # Converted by: chance
-# Conversion time: 2026-12-20 11:09:05 +08:00
+# Conversion time: 2026-12-22 10:29:12 +08:00
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/pdddk.snippet
 # Upstream name = 拼多多打卡（自动获取 CK）
 # Upstream author = TG@ZenMoFiShi
-# Upstream update = 2026-12-19
+# Upstream update = 2026-12-21
 # Source: https://zenmofeishi.github.io/Qx/#rule/pdddk
 
 [Script]

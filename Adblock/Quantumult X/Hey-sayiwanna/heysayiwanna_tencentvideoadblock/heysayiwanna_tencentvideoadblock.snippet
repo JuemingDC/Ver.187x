@@ -1,28 +1,43 @@
 # Name: Hey腾讯视频！
 # Category: Ver.187x
-# Description: v1.34：支持腾讯视频 9.05.06，基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：开屏排期置空后未写入空日期表覆盖本地旧缓存、第三次启动冒出阿里 Tanx 互动开屏广告。自定义：插件参数。
+# Description: v1.35：支持腾讯视频 9.05.06（兼容 9.04.66），基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：接管 GetTabToggle 关闭开屏裸 IP QUIC 旁路与 Mosaic 互动引擎，封堵 pbaccess 与单点裸 IP QUIC 漏出互动广告。自定义：插件参数。
 # Author: Hey-sayiwanna
 # Homepage: https://github.com/Hey-sayiwanna/Surge-Modules
 # Platform: iOS
-# Updated: 2026-12-19
+# Updated: 2026-12-20
 # Tags: 去广告
 # Source: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideoAdBlock.plugin
 
 # [filter_local]
 # 1. 阻断需解密接口的 QUIC，防止 HTTP/3 绕过 MitM（统一用 REJECT-NO-DROP 防高频降级干等）
-# 2. 腾讯 HTTPDNS、私有旁路调度、广点通 / 阿里 Tanx 开屏素材、互动手势浮层与第三方曝光监测秒断
+# 2. 核心解密域名显式走 DIRECT 进 MitM，随后用 no-resolve 0ms 秒断 HTTPDNS 与开屏单点裸 IP QUIC 旁路（不查 DNS，零全局影响）
+host, i.video.qq.com, direct
+host, iacc.qq.com, direct
+host, pbaccess.video.qq.com, direct
+host, tpbaccess.video.qq.com, direct
+host, config.ab.qq.com, direct
+host, rdelivery.qq.com, direct
 ip-cidr, 119.29.29.98/32, reject
+ip-cidr, 61.181.203.226/32, reject
+ip-cidr, 113.108.28.233/32, reject
+# 3. 私有旁路调度、广点通 / AMS 互动开屏图标 / 阿里 Tanx 开屏素材、互动手势浮层与第三方曝光监测秒断
 host, iacc.stgw.qq.com, reject
 host, tacc.video.qq.com, reject
 host, v6-accvideo.wns.qq.com, reject
 host, accvideo.wns.qq.com, reject
 host, disp-qryapi.3g.qq.com, reject
+host, iacc.rec.qq.com, reject
+host, dp3.qq.com, reject
+host-suffix, gdt.qq.com, reject
 host, pgdt.gtimg.cn, reject
 host, pgdt.ugdtimg.com, reject
 host, adsmind.gdtimg.com, reject
 host, adsmind.ugdtimg.com, reject
 host, qzs.gdtimg.com, reject
 host, wa.gtimg.com, reject
+host, ugd.gtimg.com, reject
+host, review.gdtimg.com, reject
+host, amsweb-cdn-gz-1258344696.file.myqcloud.com, reject
 host-suffix, tanx.com, reject
 host-suffix, reachmax.cn, reject
 host-suffix, miaozhen.com, reject
@@ -31,16 +46,16 @@ host-suffix, miaozhen.com, reject
 ^http:\/\/119\.29\.29\.98(?::[0-9]+)?\/ url reject
 ^https?:\/\/(?!fairplay\.)[^\/]+\.l\.qq\.com\/ url reject-dict
 ^https?:\/\/ossgw\.alicdn\.com\/creatives-assets\/ url reject
-^https?:\/\/video-mobile-tech-1258344701\.shiply-cdn\.qq\.com\/reshub\/qqvideo\/app_cold_launch_home_splash_ url reject
+^https?:\/\/video-(?:mobile-tech|public)-1258344701\.shiply-cdn\.qq\.com\/reshub\/qqvideo\/(?:app_cold_launch_home_splash_|ams_immediate_wns\/) url reject
 # 腾讯视频请求去广告
-# Quantumult X saved arguments: wayx.arguments.00a4b24be816561a (JSON object); saved values override defaults; remove this key to reset.
-^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$ url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_tencentvideoadblock/Txvideoad.surge.v1.34.js#_rt_argument=%7B%22value%22%3A%7B%22tabbar%22%3A%22%E8%87%AA%E5%8A%A8%22%7D%2C%22storeKey%22%3A%22wayx.arguments.00a4b24be816561a%22%7D
+# Quantumult X saved arguments: wayx.arguments.9549fac493384467 (JSON object); saved values override defaults; remove this key to reset.
+^https?:\/\/(?:i|t?pbaccess)\.video\.qq\.com\/(?:$|trpc\.[^?]*)(?:\?.*)?$ url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_tencentvideoadblock/Txvideoad.surge.v1.35.js#_rt_argument=%7B%22value%22%3A%7B%22tabbar%22%3A%22%E8%87%AA%E5%8A%A8%22%7D%2C%22storeKey%22%3A%22wayx.arguments.9549fac493384467%22%7D
 # 腾讯视频二进制去广告
-# Quantumult X saved arguments: wayx.arguments.00a4b24be816561a (JSON object); saved values override defaults; remove this key to reset.
-^https?:\/\/(?:i\.video\.qq\.com\/|iacc\.qq\.com\/|config\.ab\.qq\.com\/tab\/GetTabRemoteConfig)(?:\?.*)?$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_tencentvideoadblock/Txvideoad.surge.v1.34.js#_rt_argument=%7B%22value%22%3A%7B%22tabbar%22%3A%22%E8%87%AA%E5%8A%A8%22%7D%2C%22storeKey%22%3A%22wayx.arguments.00a4b24be816561a%22%7D
+# Quantumult X saved arguments: wayx.arguments.9549fac493384467 (JSON object); saved values override defaults; remove this key to reset.
+^https?:\/\/(?:i\.video\.qq\.com\/|(?:t?pbaccess)\.video\.qq\.com\/(?:$|trpc\.[^?]*)|iacc\.qq\.com\/|config\.ab\.qq\.com\/tab\/(?:GetTabRemoteConfig|GetTabToggle))(?:\?.*)?$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_tencentvideoadblock/Txvideoad.surge.v1.35.js#_rt_argument=%7B%22value%22%3A%7B%22tabbar%22%3A%22%E8%87%AA%E5%8A%A8%22%7D%2C%22storeKey%22%3A%22wayx.arguments.9549fac493384467%22%7D
 # 腾讯视频配置去广告
-# Quantumult X saved arguments: wayx.arguments.00a4b24be816561a (JSON object); saved values override defaults; remove this key to reset.
-^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_tencentvideoadblock/Txvideoad.surge.v1.34.js#_rt_argument=%7B%22value%22%3A%7B%22tabbar%22%3A%22%E8%87%AA%E5%8A%A8%22%7D%2C%22storeKey%22%3A%22wayx.arguments.00a4b24be816561a%22%7D
+# Quantumult X saved arguments: wayx.arguments.9549fac493384467 (JSON object); saved values override defaults; remove this key to reset.
+^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_tencentvideoadblock/Txvideoad.surge.v1.35.js#_rt_argument=%7B%22value%22%3A%7B%22tabbar%22%3A%22%E8%87%AA%E5%8A%A8%22%7D%2C%22storeKey%22%3A%22wayx.arguments.9549fac493384467%22%7D
 
 # [mitm]
-hostname = i.video.qq.com, iacc.qq.com, config.ab.qq.com, rdelivery.qq.com, *.l.qq.com, -fairplay.l.qq.com, ossgw.alicdn.com, video-mobile-tech-1258344701.shiply-cdn.qq.com
+hostname = i.video.qq.com, pbaccess.video.qq.com, tpbaccess.video.qq.com, iacc.qq.com, config.ab.qq.com, rdelivery.qq.com, *.l.qq.com, -fairplay.l.qq.com, ossgw.alicdn.com, video-mobile-tech-1258344701.shiply-cdn.qq.com, video-public-1258344701.shiply-cdn.qq.com

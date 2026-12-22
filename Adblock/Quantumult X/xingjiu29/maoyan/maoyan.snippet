@@ -1,0 +1,50 @@
+# Name: 猫眼去广告
+# Category: Ver.187x
+# Author: xingjiu29
+# Source: https://raw.githubusercontent.com/xingjiu29/Maoyan/main/Maoyan.snippet
+# Upstream name = 猫眼去广告
+# Upstream desc = 精简首页及各分页/演出页及各分页/搜索页/我的页
+# Upstream author = 杏九
+# Upstream homepage = https://t.me/XinG9102
+# Upstream tag = 去广告
+# Source: https://raw.githubusercontent.com/xingjiu29/Maoyan/main/Maoyan.list
+
+# [rewrite_local]
+^https?:\/\/ad\.maoyan\.com\/ url reject-dict
+^https?:\/\/ad\.meituan\.com\/ url reject-dict
+^https?:\/\/[^/]+\/api\/multi\/loadbalance url reject
+^https?:\/\/mapi\.dianping\.com\/mapi\/networktunnel\.bin url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/maoyan/Maoyan.js
+^https?:\/\/portal-portm\.meituan\.com\/horn_ios(\/mergeRequest)?(\?|$) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/maoyan/Maoyan.js
+^https?:\/\/api\.maoyan\.com\/(intelligent\/opening-popup\/query|operation\/(v[23]\/queryAd|reservation\/list)|asset\/integration\/user\/coupon\/queryUserAsset|media\/activity\/ad\/.+|avitrade\/gateway\/(tag\/popus\/cinemapoint|attractions\/homes\/sights|resk\/project\/list)|goods\/queryItemForHomePage|market\/user\/coupon\/couponReceive|mmdb\/support\/entrance\/(notification|boardSights)|sns\/user\/mine\/tip|sns\/common\/feed\/(channel\/(type|v3\/type|v3\/list|list|recommend)|overseas\/list)|mmdb\/core\/(movie\/hotWords(V2)?|hot\/search\/ranking)|mmdb\/search\/integrated\/(tabs(V2)?|keyword\/(v1\/)?list))\.json url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/maoyan/Maoyan.js
+^https?:\/\/api\.maoyan\.com\/(mmdb\/support\/hotTopic\/list|review\/topic\/hotList|review\/v2\/comments\/movie\/(commentsTopic|tagAndTopic)|sns\/news\/v3\/type\/\d+\/target\/\d+(\/top)?|mmdb\/movie\/(like\/list|v5\/\d+|\d+\/feature\/(v2\/list|related[^\/]*)))\.json url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/maoyan/Maoyan.js
+^https?:\/\/config\.maoyan\.com\/api\/(alert\/getUpdates|config\/getOperates)\.json url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/maoyan/Maoyan.js
+^https?:\/\/yanchu\.maoyan\.com\/(myshow\/ajax\/(ad\/detail|position\/detail|recommend\/(performances|groupPurchase\/list|brand\/query|algoBillBoard\/list)|tx\/yellowStrip\/query)|my\/ianvs\/(categoryChannel\/giantFloor|movie\/mustSeeShows\/v2)) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/maoyan/Maoyan.js
+
+# [mitm]
+hostname = api.maoyan.com, config.maoyan.com, yanchu.maoyan.com, ad.maoyan.com, ad.meituan.com, portal-portm.meituan.com, mapi.dianping.com
+
+# [filter_local]
+host, ad.maoyan.com, reject
+host, ad.meituan.com, reject
+host, shark-mt.meituan.com, reject
+host, shark-dp.meituan.com, reject
+host, shark-default.meituan.com, reject
+host, shark-ps.meituan.com, reject
+host, shark.dianping.com, reject
+host, shark-wm.sankuai.com, reject
+host, httpdns.meituan.com, reject
+host, httpdnsvip.meituan.com, reject
+ip-cidr, 101.50.8.64/32, reject
+ip-cidr, 103.63.160.64/32, reject
+ip-cidr, 203.76.217.243/32, reject
+ip-cidr, 203.76.217.241/32, reject
+ip-cidr, 119.29.48.215/32, reject
+ip-cidr, 103.37.155.77/32, reject
+ip-cidr, 103.63.160.69/32, reject
+ip-cidr, 103.202.146.30/32, reject
+ip-cidr, 203.76.217.51/32, reject
+ip-cidr, 42.193.128.160/32, reject
+ip-cidr, 103.37.155.60/32, reject
+ip6-cidr, 2405:1480:3000:303b::303b/128, reject
+ip6-cidr, 2405:1480:1000:3::1e/128, reject
+ip6-cidr, 2405:1480:2000:3::5/128, reject

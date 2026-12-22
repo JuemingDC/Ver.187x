@@ -1,0 +1,17 @@
+# Name: 瑞幸咖啡净化
+# Category: Ver.187x
+# Description: 内置瑞幸 AES-128-ECB 响应加解密引擎 移除开屏广告、首页顶部轮播广告、首页/菜单页弹窗、我的页促销双卡与横幅广告、菜单页分类间横幅广告、新人/AR营销弹窗、任务推送条、跑马灯及底栏「特惠」角标；支持自定义隐藏首页中部促销三卡片、AI Lucky 悬浮球、首页底部即享商品瀑布流、我的页小幸运与勋章墙、礼品卡及咖啡日历
+# Author: 杏九
+# Homepage: https://t.me/XinG9102
+# Tags: 去广告
+# Conversion time: 2026-12-22 10:29:32 +08:00
+# Source: https://raw.githubusercontent.com/xingjiu29/LuckinCoffee/main/LuckinCoffee.plugin
+
+# [rewrite_local]
+^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/ad\/deviceReport url reject
+# 瑞幸咖啡净化
+# Quantumult X saved arguments: wayx.arguments.2347647566fb4b78 (JSON object); saved values override defaults; remove this key to reset.
+^https?:\/\/capi\.lkcoffee\.com\/resource\/(m\/(sys\/(config\/value|app\/(adposNew|carousel)|(homePage|menu)\/contactor\/modules|(homePage\/)?common\/modules|visual\/effect\/modules|base\/(myLittleLuck|myMedalWallPreview))|aigc\/showAIButton|eorder\/product\/popHomepageFeedList|activity\/newDormantUser|promotion\/giftCard\/topPage|growUp\/calendarList)|core\/v3\/product\/menuAdditional|user\/task\/taskMenuPushBar|seckill\/ar\/campaignBaseInfo)(\?|$) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/luckincoffee/LuckinCoffee.js#_rt_argument=%7B%22value%22%3A%7B%22homePromoCards%22%3Atrue%2C%22homeMallFeed%22%3Atrue%2C%22aiLuckyFloat%22%3Atrue%2C%22mineMedalRow%22%3Atrue%2C%22mineGiftCard%22%3Atrue%2C%22mineCalendar%22%3Atrue%7D%2C%22storeKey%22%3A%22wayx.arguments.2347647566fb4b78%22%7D
+
+# [mitm]
+hostname = capi.lkcoffee.com
