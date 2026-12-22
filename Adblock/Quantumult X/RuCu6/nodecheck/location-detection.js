@@ -1,8 +1,8 @@
 /* SPDX-License-Identifier: GPL-3.0-only; ScriptHub derivative. */
 /* Adapter: GPL-3.0-only; derived from ScriptHub b943361f11be5795b3eb10f9cc4e5497642922fc. See vendor/script-hub/NOTICE.md. */
 (function(){
-
-const __rtHost={request:typeof $request==='undefined'?undefined:$request,response:typeof $response==='undefined'?undefined:$response,done:$done,codecs:(function(legacy,native={}){
+const __rtTarget=typeof $loon==='string'?'loon':typeof $task!=='undefined'&&typeof $task?.fetch==='function'?'qx':typeof $environment!=='undefined'&&$environment?.['surge-version']?'surge':null;
+const __rtHost={request:typeof $request==='undefined'?undefined:$request,codecs:(function(legacy,native={}){
   let legacyProvider;
   const text=value=>{if(typeof value==='symbol')throw new TypeError('Cannot convert a Symbol to a string');return String(value);};
   const dictionary=value=>{if(value===undefined||value===null)return {};if(typeof value!=='object'&&typeof value!=='function')throw new TypeError('Options must be an object');return value;};
@@ -74,9 +74,9 @@ const __rtHost={request:typeof $request==='undefined'?undefined:$request,respons
   function atob(value){if(!arguments.length)throw new TypeError('One argument required');let s=text(value).replace(/[\t\n\f\r ]/g,'');if(s.length%4===0)s=s.replace(/==?$/,'');if(s.length%4===1||/[^A-Za-z0-9+/]/.test(s))invalid();let bits=0,buffer=0,out='';for(let i=0;i<s.length;i++){buffer=(buffer<<6)|alphabet.indexOf(s[i]);bits+=6;if(bits>=8){bits-=8;out+=String.fromCharCode((buffer>>bits)&255);}}return out;}
   function btoa(value){if(!arguments.length)throw new TypeError('One argument required');const s=text(value);let out='';for(let i=0;i<s.length;i+=3){const a=s.charCodeAt(i),b=s.charCodeAt(i+1),c=s.charCodeAt(i+2);if(a>255||b>255||c>255)invalid();const word=(a<<16)|((b||0)<<8)|(c||0);out+=alphabet[(word>>>18)&63]+alphabet[(word>>>12)&63]+(i+1<s.length?alphabet[(word>>>6)&63]:'=')+(i+2<s.length?alphabet[word&63]:'=');}return out;}
   return {TextEncoder,TextDecoder,atob,btoa};
-})((undefined),{TextDecoder:typeof TextDecoder==='undefined'?undefined:TextDecoder}),http:typeof $httpClient==='undefined'?undefined:$httpClient,task:typeof $task==='undefined'?undefined:$task,environment:typeof $environment==='undefined'?undefined:$environment,global:globalThis};
-if((__rtHost.request===undefined&&__rtHost.response===undefined?'task':(__rtHost.response===undefined?'request':'response'))!=="task")throw new Error('Unregistered HTTP source/target declaration');
-const __rtConfig={"apiPlan":{"source":{"responseStatus":"status","responseTrailers":"h2_trailers","scriptStartTime":"date","binaryField":"body","store":{"style":"store","read":"read","write":"write","remove":null,"undefinedDeletes":true},"http":{"responseTrailers":"h2_trailers","style":"callback","root":"$httpClient","optionsRoot":null,"redirect":"auto-redirect","cookie":"auto-cookie","tls":"insecure","policy":"node","timeoutMs":1,"directPolicy":"DIRECT","defaults":{"redirect":true,"cookie":true,"tls":true}},"notification":{"root":"$notification.post","open":"openUrl","media":"mediaUrl","action":null,"openAction":null,"stringLink":true,"delay":true},"completion":{"statusEncoding":"number","synthetic":"response"},"argument":"typed"},"target":{"responseStatus":"status","responseTrailers":"trailers","scriptStartTime":"epoch-seconds","binaryField":"body","store":{"style":"store","read":"read","write":"write","remove":null,"undefinedDeletes":false},"http":{"responseTrailers":"trailers","style":"callback","root":"$httpClient","optionsRoot":null,"redirect":"auto-redirect","cookie":"auto-cookie","tls":"insecure","policy":"policy","timeoutMs":1000,"directPolicy":"DIRECT","defaults":{"redirect":true,"cookie":true,"tls":false}},"notification":{"root":"$notification.post","open":"url","media":"media-url","action":"action","openAction":"open-url","stringLink":false,"delay":false},"completion":{"statusEncoding":"number","synthetic":"response"},"argument":"string"},"qxHttp":{"responseTrailers":null,"style":"promise","root":"$task.fetch","optionsRoot":"opts","redirect":"redirection","cookie":"auto-cookie","tls":"skip-cert-verify","policy":"policy","timeoutMs":null,"directPolicy":"direct","defaults":{"redirect":true,"cookie":false,"tls":false}},"methods":["get","post","put","delete","head","options","patch"]}};
+})((undefined),{TextDecoder:typeof TextDecoder==='undefined'?undefined:TextDecoder}),response:typeof $response==='undefined'?undefined:$response,done:$done,http:typeof $httpClient==='undefined'?undefined:$httpClient,task:typeof $task==='undefined'?undefined:$task,environment:typeof $environment==='undefined'?undefined:$environment,global:globalThis};
+const __rtContexts={"task":{"qx":{"apiPlan":{"source":{"responseStatus":"status","responseTrailers":"h2_trailers","scriptStartTime":"date","binaryField":"body","store":{"style":"store","read":"read","write":"write","remove":null,"undefinedDeletes":true},"http":{"responseTrailers":"h2_trailers","style":"callback","root":"$httpClient","optionsRoot":null,"redirect":"auto-redirect","cookie":"auto-cookie","tls":"insecure","policy":"node","timeoutMs":1,"directPolicy":"DIRECT","defaults":{"redirect":true,"cookie":true,"tls":true}},"notification":{"root":"$notification.post","open":"openUrl","media":"mediaUrl","action":null,"openAction":null,"stringLink":true,"delay":true},"completion":{"statusEncoding":"number","synthetic":"response"},"argument":"typed"},"target":{"responseStatus":"statusCode","responseTrailers":null,"scriptStartTime":"absent","binaryField":"bodyBytes","store":{"style":"prefs","read":"valueForKey","write":"setValueForKey","remove":"removeValueForKey","undefinedDeletes":false},"http":{"responseTrailers":null,"style":"promise","root":"$task.fetch","optionsRoot":"opts","redirect":"redirection","cookie":"auto-cookie","tls":"skip-cert-verify","policy":"policy","timeoutMs":null,"directPolicy":"direct","defaults":{"redirect":true,"cookie":false,"tls":false}},"notification":{"root":"$notify","open":"open-url","media":"media-url","action":null,"openAction":null,"stringLink":false,"delay":false},"completion":{"statusEncoding":"line","synthetic":"flat"},"argument":"absent"},"qxHttp":{"responseTrailers":null,"style":"promise","root":"$task.fetch","optionsRoot":"opts","redirect":"redirection","cookie":"auto-cookie","tls":"skip-cert-verify","policy":"policy","timeoutMs":null,"directPolicy":"direct","defaults":{"redirect":true,"cookie":false,"tls":false}},"methods":["get","post","put","delete","head","options","patch"]},"to":"qx"},"surge":{"apiPlan":{"source":{"responseStatus":"status","responseTrailers":"h2_trailers","scriptStartTime":"date","binaryField":"body","store":{"style":"store","read":"read","write":"write","remove":null,"undefinedDeletes":true},"http":{"responseTrailers":"h2_trailers","style":"callback","root":"$httpClient","optionsRoot":null,"redirect":"auto-redirect","cookie":"auto-cookie","tls":"insecure","policy":"node","timeoutMs":1,"directPolicy":"DIRECT","defaults":{"redirect":true,"cookie":true,"tls":true}},"notification":{"root":"$notification.post","open":"openUrl","media":"mediaUrl","action":null,"openAction":null,"stringLink":true,"delay":true},"completion":{"statusEncoding":"number","synthetic":"response"},"argument":"typed"},"target":{"responseStatus":"status","responseTrailers":"trailers","scriptStartTime":"epoch-seconds","binaryField":"body","store":{"style":"store","read":"read","write":"write","remove":null,"undefinedDeletes":false},"http":{"responseTrailers":"trailers","style":"callback","root":"$httpClient","optionsRoot":null,"redirect":"auto-redirect","cookie":"auto-cookie","tls":"insecure","policy":"policy","timeoutMs":1000,"directPolicy":"DIRECT","defaults":{"redirect":true,"cookie":true,"tls":false}},"notification":{"root":"$notification.post","open":"url","media":"media-url","action":"action","openAction":"open-url","stringLink":false,"delay":false},"completion":{"statusEncoding":"number","synthetic":"response"},"argument":"string"},"qxHttp":{"responseTrailers":null,"style":"promise","root":"$task.fetch","optionsRoot":"opts","redirect":"redirection","cookie":"auto-cookie","tls":"skip-cert-verify","policy":"policy","timeoutMs":null,"directPolicy":"direct","defaults":{"redirect":true,"cookie":false,"tls":false}},"methods":["get","post","put","delete","head","options","patch"]},"to":"surge"}}},__rtConfig=__rtContexts[__rtHost.request===undefined&&__rtHost.response===undefined?'task':(__rtHost.response===undefined?'request':'response')]?.[__rtTarget];
+if(!__rtConfig)throw new Error('Unregistered HTTP source/target declaration');
 
 
 const __rtRunSource=(0,function(__rtScope){return(function($environment,$httpClient,$done){
@@ -348,7 +348,8 @@ const __rtApplyApis=(0,function (config, host, run) {
             return false;
         }
     };
-    const binaryBody = value => { const field = "body", alternate = field === 'body' ? 'bodyBytes' : 'body'; return binary(value[field]) ? value[field] : binary(value[alternate]) ? value[alternate] : undefined; };
+    const buffer = value => { const b = bytes(value); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); };
+    const binaryBody = value => { const field = target.binaryField, alternate = field === 'body' ? 'bodyBytes' : 'body'; return binary(value[field]) ? value[field] : binary(value[alternate]) ? value[alternate] : undefined; };
     const status = value => {
         if (typeof value === 'number' && Number.isInteger(value) && value >= 100 && value <= 599)
             return value;
@@ -357,6 +358,7 @@ const __rtApplyApis=(0,function (config, host, run) {
             return status(Number(m[1]));
         return fail('invalid HTTP status');
     };
+    const statusLine = value => { const code = status(value); return typeof value === 'string' && /^HTTP\/[\d.]+\s+\d{3}\s+\S/.test(value) ? value : 'HTTP/1.1 ' + code + ' ' + ({ 100: 'Continue', 101: 'Switching Protocols', 102: 'Processing', 103: 'Early Hints', 200: 'OK', 201: 'Created', 202: 'Accepted', 203: 'Non-Authoritative Information', 204: 'No Content', 205: 'Reset Content', 206: 'Partial Content', 207: 'Multi-Status', 208: 'Already Reported', 226: 'IM Used', 300: 'Multiple Choices', 301: 'Moved Permanently', 302: 'Found', 303: 'See Other', 304: 'Not Modified', 307: 'Temporary Redirect', 308: 'Permanent Redirect', 400: 'Bad Request', 401: 'Unauthorized', 402: 'Payment Required', 403: 'Forbidden', 404: 'Not Found', 405: 'Method Not Allowed', 406: 'Not Acceptable', 407: 'Proxy Authentication Required', 408: 'Request Timeout', 409: 'Conflict', 410: 'Gone', 411: 'Length Required', 412: 'Precondition Failed', 413: 'Content Too Large', 414: 'URI Too Long', 415: 'Unsupported Media Type', 416: 'Range Not Satisfiable', 417: 'Expectation Failed', 418: "I'm a teapot", 421: 'Misdirected Request', 422: 'Unprocessable Entity', 423: 'Locked', 424: 'Failed Dependency', 425: 'Too Early', 426: 'Upgrade Required', 428: 'Precondition Required', 429: 'Too Many Requests', 431: 'Request Header Fields Too Large', 451: 'Unavailable For Legal Reasons', 500: 'Internal Server Error', 501: 'Not Implemented', 502: 'Bad Gateway', 503: 'Service Unavailable', 504: 'Gateway Timeout', 505: 'HTTP Version Not Supported', 506: 'Variant Also Negotiates', 507: 'Insufficient Storage', 508: 'Loop Detected', 510: 'Not Extended', 511: 'Network Authentication Required' }[code] || 'Status'); };
     function trailers(value) {
         if (Array.isArray(value))
             return value.map(row => {
@@ -371,7 +373,7 @@ const __rtApplyApis=(0,function (config, host, run) {
             return fail('trailers require a dictionary or field/value array');
         return Object.assign({}, headers(value));
     }
-    const headerView = value => headers(Array.isArray(value) ? Object.fromEntries(trailers(value).map(row => [row.field, row.value])) : value);
+    const headerView = value => headers(config.to === 'surge' && Array.isArray(value) ? Object.fromEntries(trailers(value).map(row => [row.field, row.value])) : value);
     function trailerView(result, sourceField, targetField, available) {
         if (targetField && sourceField !== targetField) {
             const present = own(result, targetField), value = result[targetField];
@@ -397,24 +399,39 @@ const __rtApplyApis=(0,function (config, host, run) {
                 result.path = rawPath(originalRequest);
         }
         ;
-        if (requestRole && false && false && !own(result, 'id') && host.request && typeof host.request.sessionIndex === 'string') {
+        if (requestRole && false && config.to === 'qx' && !own(result, 'id') && host.request && typeof host.request.sessionIndex === 'string') {
             result.id = host.request.sessionIndex;
         }
         const nativeHeaders = value.headers;
         if (nativeHeaders !== undefined)
             result.headers = headerView(nativeHeaders);
         if (!requestRole)
-            trailerView(result, "h2_trailers", "trailers", false);
-        if (own(value, "status")) {
-            result["status"] = status(value["status"]);
-            ;
+            trailerView(result, "h2_trailers", target.responseTrailers, false);
+        if (own(value, target.responseStatus)) {
+            result["status"] = status(value[target.responseStatus]);
+            if ("status" !== target.responseStatus)
+                delete result[target.responseStatus];
         }
         const data = binaryBody(value);
         {
             if (data !== undefined && (typeof result.body !== 'string')) {
                 const body = bytes(data);
-                result.body =
-                    body;
+                result.body = config.to === 'qx' && true && true && ("task" === (requestRole ? 'request' : 'response') || requestRole && false)
+                    ? (function (value, data, decoder) {
+                        const headers = value.headers || {};
+                        const header = name => headers[Object.keys(headers).find(key => key.toLowerCase() === name)];
+                        const type = String(header('content-type') || '');
+                        const charset = /;\s*charset\s*=\s*["']?([^;"'\s]+)/i.exec(type)?.[1];
+                        if (charset && !/^utf-?8$/i.test(charset))
+                            return data;
+                        if (type && !/^(?:text\/|application\/(?:[\w.+-]+\+)?(?:json|xml)(?:\s*;|\s*$))/i.test(type.trim()))
+                            return data;
+                        const encoding = header('content-encoding');
+                        if (encoding && !/^identity$/i.test(String(encoding).trim()))
+                            return data;
+                        return new decoder('utf-8', { fatal: true }).decode(data);
+                    })(value, body, host.codecs.TextDecoder)
+                    : body;
             }
             delete result.bodyBytes;
         }
@@ -431,7 +448,7 @@ const __rtApplyApis=(0,function (config, host, run) {
         if (!synthetic && false && false && own(out, 'path')) {
             if (typeof out.path !== 'string' || !out.path.startsWith('/') || /[\r\n]/.test(out.path))
                 fail('QX request path must be an absolute request path');
-            {
+            if (config.to !== 'qx') {
                 if (!originalRequest)
                     fail('QX request path requires the original HTTP URL');
                 if (!own(out, 'url') || out.url === (host.request && host.request.url))
@@ -443,7 +460,7 @@ const __rtApplyApis=(0,function (config, host, run) {
             out.status = out.statusCode;
         delete out.statusCode;
         if (own(out, 'status'))
-            out.status = status(out.status);
+            out.status = target.completion.statusEncoding === 'line' ? statusLine(out.status) : status(out.status);
         if (own(out, 'headers')) {
             if (!out.headers || typeof out.headers !== 'object' || Array.isArray(out.headers))
                 fail('completion headers require a dictionary');
@@ -454,9 +471,14 @@ const __rtApplyApis=(0,function (config, host, run) {
             delete out.bodyBytes;
         }
         if (binary(out.body)) {
-            out.body = bytes(out.body);
+            if (target.binaryField === 'bodyBytes') {
+                out.bodyBytes = buffer(out.body);
+                delete out.body;
+            }
+            else
+                out.body = bytes(out.body);
         }
-        {
+        if (config.to === 'surge') {
             ;
             if (own(out, 'h2_trailers') && true && false && false && !synthetic)
                 out.trailers = out.h2_trailers;
@@ -467,11 +489,24 @@ const __rtApplyApis=(0,function (config, host, run) {
             }
         }
         for (const key of Object.keys(out))
-            if (!['url', 'headers', 'body', 'bodyBytes', 'status', 'abort', ...([]), ...([]), ...(['trailers'])].includes(key)) {
-                fail('unmapped completion field: ' + key);
+            if (!['url', 'headers', 'body', 'bodyBytes', 'status', 'abort', ...(config.to === 'qx' && false && !synthetic ? ['path'] : []), ...(config.to === 'loon' ? ['h2_trailers'] : []), ...(config.to === 'surge' ? ['trailers'] : [])].includes(key)) {
+                if (config.to === 'qx')
+                    delete out[key];
+                else
+                    fail('unmapped completion field: ' + key);
             }
-        ;
-        ;
+        if (target.completion.synthetic === 'flat')
+            delete out.abort;
+        if (target.completion.synthetic === 'flat' && !synthetic && false && own(out, 'headers') && !own(out, 'body') && !own(out, 'bodyBytes') && false) {
+            const original = host.response;
+            const data = original && binaryBody(original);
+            if (data !== undefined && data !== null)
+                out.bodyBytes = buffer(data);
+            else if (typeof original?.body === 'string')
+                out.body = original.body;
+            else
+                delete out.headers;
+        }
         return out;
     }
     function done(value) {
@@ -499,7 +534,10 @@ const __rtApplyApis=(0,function (config, host, run) {
             ;
         const out = message(payload, synthetic);
         if (synthetic) {
-            ;
+            if (target.completion.synthetic === 'flat') {
+                fail('QX synthetic response requires an echo declaration');
+                return finish(out);
+            }
             return finish({ response: out });
         }
         return finish(out);
@@ -522,7 +560,7 @@ const __rtApplyApis=(0,function (config, host, run) {
             requestBody = input.bodyBytes;
         if (requestBody !== undefined) {
             if (binary(requestBody))
-                req["body"] = bytes(requestBody);
+                req[target.binaryField] = target.http.style === 'promise' ? buffer(requestBody) : bytes(requestBody);
             else
                 req.body = requestBody;
         }
@@ -532,27 +570,31 @@ const __rtApplyApis=(0,function (config, host, run) {
         if (own(options, http.policy)) {
             const policyValue = options[http.policy];
             if (policyValue === http.directPolicy)
-                mapped["policy"] = "DIRECT";
-            else if (typeof policyValue === 'string' && policyValue.includes(','))
+                mapped["policy"] = target.http.directPolicy;
+            else if (config.to === 'surge' && typeof policyValue === 'string' && policyValue.includes(','))
                 mapped['policy-descriptor'] = policyValue;
             else
                 mapped["policy"] = policyValue;
         }
-        if (style === 'callback' && input['body-base64'] && true) {
+        if (style === 'callback' && input['body-base64'] && "loon" !== config.to) {
             if (typeof input.body !== 'string')
                 fail('body-base64 requires a String body');
             const raw = host.codecs.atob(input.body), data = new Uint8Array(raw.length);
             for (let i = 0; i < raw.length; i++)
                 data[i] = raw.charCodeAt(i);
             delete req.body;
-            req["body"] = data;
+            req[target.binaryField] = target.http.style === 'promise' ? buffer(data) : data;
         }
-        ;
+        if (target.http.style === 'promise') {
+            req.method = verb.toUpperCase();
+            req.opts = mapped;
+            return { req, verb };
+        }
         Object.assign(req, mapped);
-        if (http.timeoutMs !== null && true && own(input, 'timeout'))
-            req.timeout = input.timeout * http.timeoutMs / 1000;
+        if (http.timeoutMs !== null && target.http.timeoutMs !== null && own(input, 'timeout'))
+            req.timeout = input.timeout * http.timeoutMs / target.http.timeoutMs;
         for (const key of ['binary-mode', 'body-base64', 'alpn'])
-            if (style === 'callback' && own(input, key) && (key !== 'body-base64' || false) && (key !== 'alpn' || false))
+            if (style === 'callback' && own(input, key) && (key !== 'body-base64' || "loon" === config.to) && (key !== 'alpn' || "loon" === config.to))
                 req[key] = input[key];
         if (style === 'promise')
             req['binary-mode'] = true;
@@ -564,7 +606,7 @@ const __rtApplyApis=(0,function (config, host, run) {
             if (typeof callback !== 'function')
                 return fail('HTTP callback required');
             const plan = transport(input, 'callback', method);
-            {
+            if (target.http.style === 'callback') {
                 const fn = host.http && host.http[method];
                 if (typeof fn !== 'function')
                     return fail('native HTTP method unavailable');
@@ -574,8 +616,8 @@ const __rtApplyApis=(0,function (config, host, run) {
                     if (!r)
                         return callback('HTTP transport returned no response', r, data);
                     const result = Object.assign({}, r, { headers: headerView(r.headers || {}) });
-                    trailerView(result, "h2_trailers", "trailers", true);
-                    result.status = status(r["status"]);
+                    trailerView(result, "h2_trailers", target.http.responseTrailers, true);
+                    result.status = status(r[target.responseStatus]);
                     return callback(null, result, data);
                 });
             }
@@ -585,7 +627,6 @@ const __rtApplyApis=(0,function (config, host, run) {
                 return callback(null, { status: status(r.statusCode), headers: headers(r.headers || {}) }, input && input['binary-mode'] && own(r, 'bodyBytes') ? bytes(r.bodyBytes) : r.body);
             }, e => callback(e && e.error || e, undefined, undefined));
         };
-    ;
     ;
     ;
     ;
