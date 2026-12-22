@@ -74,186 +74,212 @@ const __rtHost={request:typeof $request==='undefined'?undefined:$request,codecs:
   function atob(value){if(!arguments.length)throw new TypeError('One argument required');let s=text(value).replace(/[\t\n\f\r ]/g,'');if(s.length%4===0)s=s.replace(/==?$/,'');if(s.length%4===1||/[^A-Za-z0-9+/]/.test(s))invalid();let bits=0,buffer=0,out='';for(let i=0;i<s.length;i++){buffer=(buffer<<6)|alphabet.indexOf(s[i]);bits+=6;if(bits>=8){bits-=8;out+=String.fromCharCode((buffer>>bits)&255);}}return out;}
   function btoa(value){if(!arguments.length)throw new TypeError('One argument required');const s=text(value);let out='';for(let i=0;i<s.length;i+=3){const a=s.charCodeAt(i),b=s.charCodeAt(i+1),c=s.charCodeAt(i+2);if(a>255||b>255||c>255)invalid();const word=(a<<16)|((b||0)<<8)|(c||0);out+=alphabet[(word>>>18)&63]+alphabet[(word>>>12)&63]+(i+1<s.length?alphabet[(word>>>6)&63]:'=')+(i+2<s.length?alphabet[word&63]:'=');}return out;}
   return {TextEncoder,TextDecoder,atob,btoa};
-})((undefined),{TextDecoder:typeof TextDecoder==='undefined'?undefined:TextDecoder}),response:typeof $response==='undefined'?undefined:$response,done:$done,global:globalThis};
+})((undefined),{TextDecoder:typeof TextDecoder==='undefined'?undefined:TextDecoder}),response:typeof $response==='undefined'?undefined:$response,done:$done,argument:typeof $argument==='undefined'?undefined:$argument,environment:typeof $environment==='undefined'?undefined:$environment,prefs:typeof $prefs==='undefined'?undefined:$prefs,global:globalThis};
 const __rtContexts={"response":{"qx":{"apiPlan":{"target":{"responseStatus":"statusCode","responseTrailers":null,"scriptStartTime":"absent","binaryField":"bodyBytes","store":{"style":"prefs","read":"valueForKey","write":"setValueForKey","remove":"removeValueForKey","undefinedDeletes":false},"http":{"responseTrailers":null,"style":"promise","root":"$task.fetch","optionsRoot":"opts","redirect":"redirection","cookie":"auto-cookie","tls":"skip-cert-verify","policy":"policy","timeoutMs":null,"directPolicy":"direct","defaults":{"redirect":true,"cookie":false,"tls":false}},"notification":{"root":"$notify","open":"open-url","media":"media-url","action":null,"openAction":null,"stringLink":false,"delay":false},"completion":{"statusEncoding":"line","synthetic":"flat"},"argument":"absent"}},"to":"qx"},"surge":{"apiPlan":{"target":{"responseStatus":"status","responseTrailers":"trailers","scriptStartTime":"epoch-seconds","binaryField":"body","store":{"style":"store","read":"read","write":"write","remove":null,"undefinedDeletes":false},"http":{"responseTrailers":"trailers","style":"callback","root":"$httpClient","optionsRoot":null,"redirect":"auto-redirect","cookie":"auto-cookie","tls":"insecure","policy":"policy","timeoutMs":1000,"directPolicy":"DIRECT","defaults":{"redirect":true,"cookie":true,"tls":false}},"notification":{"root":"$notification.post","open":"url","media":"media-url","action":"action","openAction":"open-url","stringLink":false,"delay":false},"completion":{"statusEncoding":"number","synthetic":"response"},"argument":"string"}},"to":"surge"}}},__rtConfig=__rtContexts[__rtHost.response===undefined?'request':'response']?.[__rtTarget];
 if(!__rtConfig)throw new Error('Unregistered HTTP source/target declaration');
 
 
-const __rtRunSource=(0,function(__rtScope){return(function($request,$response,$done){
+const __rtRunSource=(0,function(__rtScope){return(function($request,$response,$argument,$done){
 /* WayX: author source */
-var req = $request || {};
-var res = $response || {};
-var url = req.url || "";
+var url = $request.url;
+var body = $response.body || "";
+var text = typeof body === "string" ? body : "";
 
-var isHome = /\/CRM\/kfcad\/apphome6\/[^/?]+\.json/i.test(url);
-var isTarget =
-  /^https:\/\/res\.kfc\.com\.cn\/CRM\/kfcad\/(?:apphome6\/[^/?]+\.json|bootStrap\/rn\/[^/?]+\.json|notHomepage\/KFC\/rn\/[^/?]+\.json)(?:\?.*)?$/i.test(url);
-
-var homeTabs = [
-  "app6_tab2",
-  "app6_tab3",
-  "app6_tab5Ai",
-  "app6_tab5AiUnlogin"
-];
-
-var notHomeTabs = [
-  "tab2",
-  "tab3",
-  "tab5Ai",
-  "tab5AiUnlogin"
-];
-
-function isAdItem(value) {
-  if (!value || typeof value !== "object") {
-    return false;
-  }
-
-  var marker =
-    String(value.positionType || "") +
-    " " +
-    String(value.positionId || "") +
-    " " +
-    String(value.ccTag || "");
-
-  return /bootstrap.*ad|app6_bootStrapAd/i.test(marker);
+function toBool(v, def) {
+  if (v === undefined || v === null || v === "") return def;
+  if (typeof v === "boolean") return v;
+  var s = String(v).toLowerCase().trim();
+  return s === "true" || s === "1" || s === "yes" || s === "on";
 }
 
-function blankTab(key) {
-  return {
-    positionType: key,
-    positionId: key + "_hidden",
-    title: "",
-    subTitle: "",
-    path: "",
-    path2: "",
-    path3: "",
-    needLogin: false,
-    wholeLifeFlag: false,
-    show: false,
-    isShow: false,
-    visible: false,
-    hidden: true,
-    hide: true,
-    action: { url: "" }
-  };
-}
-
-function cleanNode(value, removed) {
-  if (Array.isArray(value)) {
-    return value
-      .filter(function (item) {
-        if (isAdItem(item)) {
-          removed.push("bootstrap-ad-item");
-          return false;
-        }
-        return true;
-      })
-      .map(function (item) {
-        return cleanNode(item, removed);
-      });
-  }
-
-  if (!value || typeof value !== "object") {
-    return value;
-  }
-
-  var output = {};
-
-  Object.keys(value).forEach(function (key) {
-    if (
-      /^(?:app6_)?(?:active)?bootstrapad$/i.test(key) ||
-      /^newhomepage_.*bootstrapad/i.test(key)
-    ) {
-      removed.push(key);
-      return;
-    }
-
-    if (
-      !isHome &&
-      /^(?:app6_)?tab(?:2|3|5Ai|5AiUnlogin)(?:_harmony)?$/i.test(key)
-    ) {
-      removed.push(key + "=>[]");
-      output[key] = [];
-      return;
-    }
-
-    if (
-      isHome &&
-      /^(?:app6_)?tab(?:2|3|5Ai|5AiUnlogin)(?:_harmony)?$/i.test(key)
-    ) {
-      removed.push(key + "=>blank");
-      output[key] = blankTab(key);
-      return;
-    }
-
-    output[key] = cleanNode(value[key], removed);
-  });
-
-  return output;
-}
-
-if (!isTarget || res.status !== 200 || typeof res.body !== "string") {
-  console.log(
-    "KFC ad/tab response skipped; status=" +
-      String(res.status) +
-      "; url=" +
-      url
-  );
-  $done({});
-} else {
+function getArg(name, def) {
   try {
-    var json = JSON.parse(res.body);
-    var removed = [];
-    var cleaned = cleanNode(json, removed);
-
-    // 空白占位用于避免 App 回退到内置的默认底栏配置。
-    if (!isHome && cleaned && cleaned.data && typeof cleaned.data === "object") {
-      notHomeTabs.forEach(function (key) {
-        cleaned.data[key] = [];
-      });
-      removed.push("notHomepage tabs=>[]");
-    }
-
-    if (isHome && cleaned && cleaned.data && typeof cleaned.data === "object") {
-      homeTabs.forEach(function (key) {
-        cleaned.data[key] = blankTab(key);
-      });
-      removed.push("apphome fallback tabs=>blank");
-    }
-
-    var headers = {};
-
-    Object.keys(res.headers || {}).forEach(function (key) {
-      var lower = key.toLowerCase();
-
-      if (
-        lower !== "content-length" &&
-        lower !== "content-encoding" &&
-        lower !== "etag" &&
-        lower !== "last-modified"
-      ) {
-        headers[key] = res.headers[key];
+    if (typeof $argument === "undefined" || $argument === null) return def;
+    if (Array.isArray($argument)) {
+      for (var i = 0; i < $argument.length; i++) {
+        var item = $argument[i];
+        if (item && typeof item === "object" && name in item) {
+          return toBool(item[name], def);
+        }
+        if (typeof item === "string") {
+          var am = item.match(new RegExp('"' + name + '"\\s*:\\s*"?([^",}]+)"?'));
+          if (am) return toBool(am[1], def);
+        }
       }
-    });
+      return def;
+    }
+    if (typeof $argument === "object" && name in $argument) {
+      return toBool($argument[name], def);
+    }
+    if (typeof $argument === "string") {
+      var m = $argument.match(new RegExp('"' + name + '"\\s*:\\s*"?([^",}]+)"?'));
+      if (m) return toBool(m[1], def);
+    }
+  } catch (e) {}
+  return def;
+}
 
-    headers["Content-Type"] = "application/json; charset=utf-8";
-    headers["Cache-Control"] = "no-store";
+var hideMemberCard = getArg("mine_hide_member_card", true);
+var hideToolbar = getArg("mine_hide_toolbar", true);
 
-    console.log("KFC ad/tab response: " + removed.join(","));
+var j;
+try {
+  j = JSON.parse(text);
+} catch (e) {
+  $done({});
+  throw new Error("parse");
+}
 
-    $done({
-      status: 200,
-      headers: headers,
-      body: JSON.stringify(cleaned)
-    });
-  } catch (e) {
-    console.log("KFC ad/tab JSON parse failed: " + String(e));
-    $done({});
+var BLOCK_TITLES = [
+  "新人商品2023",
+  "新人三单券2023",
+  "搜索底纹",
+  "文字搜索发现",
+  "搜索热榜",
+  "互动专区1",
+  "三排圈",
+  "一拖四",
+  "广告",
+  "推广"
+];
+if (hideMemberCard) BLOCK_TITLES.push("会员中心入口");
+if (hideToolbar) BLOCK_TITLES.push("常用工具栏");
+
+var BLOCK_INNER = ["双12", "今日疯抢", "轻松下厨房"];
+var SPLASH_BIZ = ["poweron_ad", "powerOnAd", "startup", "explosion_screen"];
+var AD_FEED_TYPES = ["3"];
+
+var removed = 0;
+var handled = false;
+
+function matchAny(t, list) {
+  if (typeof t !== "string") return false;
+  for (var i = 0; i < list.length; i++) {
+    if (t.indexOf(list[i]) >= 0) return true;
+  }
+  return false;
+}
+
+function isAdFeedScene(sc) {
+  try {
+    var cs = sc.content;
+    if (!Array.isArray(cs)) return false;
+    for (var i = 0; i < cs.length; i++) {
+      var t = String(cs[i].feedStreamType || "");
+      if (matchAny(t, AD_FEED_TYPES)) return true;
+    }
+  } catch (e) {}
+  return false;
+}
+
+function innerHit(o) {
+  try {
+    var s = JSON.stringify(o);
+    if (s.length > 60000) return false;
+    return matchAny(s, BLOCK_INNER);
+  } catch (e) {}
+  return false;
+}
+
+function dropFromArray(arr) {
+  var n = 0;
+  for (var i = arr.length - 1; i >= 0; i--) {
+    var el = arr[i];
+    if (!el || typeof el !== "object") continue;
+    if (matchAny(el.title, BLOCK_TITLES) || (el.title && matchAny(String(el.title), BLOCK_INNER))) {
+      arr.splice(i, 1);
+      n++;
+      continue;
+    }
+    if (el.bizCode === "bottom_feed_stream" && isAdFeedScene(el)) {
+      arr.splice(i, 1);
+      n++;
+      continue;
+    }
+    if (Array.isArray(el.subScenes)) {
+      for (var k = el.subScenes.length - 1; k >= 0; k--) {
+        if (innerHit(el.subScenes[k])) {
+          el.subScenes.splice(k, 1);
+          n++;
+        }
+      }
+    }
+  }
+  return n;
+}
+
+if (url.indexOf("querysinglepage") >= 0) {
+  var scenes = (j.data || {}).scenes;
+  if (Array.isArray(scenes)) {
+    for (var s = scenes.length - 1; s >= 0; s--) {
+      var code = "";
+      try {
+        code = String(scenes[s].bizCode || "");
+      } catch (e) {}
+      if (matchAny(code, SPLASH_BIZ)) {
+        scenes.splice(s, 1);
+        removed++;
+      }
+    }
+  }
+  handled = true;
+  console.log("HEMA_SPLASH removed=" + removed);
+}
+
+if (!handled && url.indexOf("querytabfeedstream") >= 0) {
+  var pageName = "";
+  try {
+    pageName = String((j.data || {}).pageName || "");
+  } catch (e) {}
+  if ((pageName.indexOf("购物车") >= 0 || pageName.indexOf("我的") >= 0) && Array.isArray((j.data || {}).scenes)) {
+    removed = j.data.scenes.length;
+    j.data.scenes = [];
+    handled = true;
+    console.log("HEMA_FEED cleared=" + pageName + "|" + removed);
   }
 }
+
+if (!handled && url.indexOf("querynoshopbanner") >= 0) {
+  try {
+    if (j.data && j.data.model && Array.isArray(j.data.model.banners)) {
+      removed = j.data.model.banners.length;
+      j.data.model.banners = [];
+      j.data.empty = "true";
+      j.data.successAndHasData = "false";
+    }
+  } catch (e) {}
+  handled = true;
+  console.log("HEMA_NOSHOP removed=" + removed);
+}
+
+if (!handled && url.indexOf("querychannelfeedstream") >= 0) {
+  try {
+    if (j.data && Array.isArray(j.data.scenes)) {
+      removed = j.data.scenes.length;
+      j.data.scenes = [];
+    }
+  } catch (e) {}
+  handled = true;
+  console.log("HEMA_CHANNEL_FEED cleared=" + removed);
+}
+
+if (!handled) {
+  (function walk(o, depth) {
+    if (!o || typeof o !== "object" || depth > 10) return;
+    if (Array.isArray(o)) {
+      removed += dropFromArray(o);
+      for (var i = 0; i < o.length; i++) walk(o[i], depth + 1);
+      return;
+    }
+    for (var key in o) walk(o[key], depth + 1);
+  })(j, 0);
+  console.log("HEMA_REMOVE removed=" + removed + " url=" + url.slice(0, 50));
+}
+
+$done({ body: JSON.stringify(j) });
 
 /* WayX: end author source */
-}).call(this,Object.prototype.hasOwnProperty.call(__rtScope,"$request")?__rtScope["$request"]:(typeof $request==='undefined'?undefined:$request),Object.prototype.hasOwnProperty.call(__rtScope,"$response")?__rtScope["$response"]:(typeof $response==='undefined'?undefined:$response),Object.prototype.hasOwnProperty.call(__rtScope,"$done")?__rtScope["$done"]:(typeof $done==='undefined'?undefined:$done));});
+}).call(this,Object.prototype.hasOwnProperty.call(__rtScope,"$request")?__rtScope["$request"]:(typeof $request==='undefined'?undefined:$request),Object.prototype.hasOwnProperty.call(__rtScope,"$response")?__rtScope["$response"]:(typeof $response==='undefined'?undefined:$response),Object.prototype.hasOwnProperty.call(__rtScope,"$argument")?__rtScope["$argument"]:(typeof $argument==='undefined'?undefined:$argument),Object.prototype.hasOwnProperty.call(__rtScope,"$done")?__rtScope["$done"]:(typeof $done==='undefined'?undefined:$done));});
 
 /* WayX: API adapter */
 const __rtApplyApis=(0,function (config, host, run) {
@@ -516,9 +542,60 @@ const __rtApplyApis=(0,function (config, host, run) {
     }
     ;
     ;
+    let argument = target.argument === 'absent' ? undefined : host.argument;
+    if (config.to === 'qx') {
+        const env = host.environment || {}, variables = env.variables;
+        let payload = variables && own(variables, '_rt_argument') ? variables._rt_argument : undefined;
+        if (payload === undefined && typeof env.sourcePath === 'string') {
+            const fragment = env.sourcePath.indexOf('#');
+            if (fragment >= 0)
+                for (const part of env.sourcePath.slice(fragment + 1).split('&')) {
+                    const eq = part.indexOf('=');
+                    if (eq >= 0 && part.slice(0, eq) === '_rt_argument') {
+                        payload = decodeURIComponent(part.slice(eq + 1));
+                        break;
+                    }
+                }
+        }
+        if (payload !== undefined) {
+            const text = String(payload);
+            const envelope = JSON.parse(text.startsWith('{') ? text : decodeURIComponent(text));
+            if (!envelope || typeof envelope !== 'object' || !own(envelope, 'value'))
+                fail('invalid Quantumult X argument payload');
+            argument = envelope.value;
+            if (typeof envelope.storeKey === 'string' && envelope.storeKey.startsWith('wayx.arguments.') && host.prefs) {
+                try {
+                    const saved = host.prefs.valueForKey(envelope.storeKey);
+                    if (saved !== undefined && saved !== null) {
+                        const value = JSON.parse(saved);
+                        if (typeof argument === 'string') {
+                            if (typeof value !== 'string')
+                                throw Error('expected a JSON string');
+                            argument = value;
+                        }
+                        else {
+                            if (!value || typeof value !== 'object' || Array.isArray(value))
+                                throw Error('expected a JSON object');
+                            const merged = Object.assign({}, argument);
+                            for (const key of Object.keys(value)) {
+                                if (!own(merged, key) || typeof merged[key] !== typeof value[key])
+                                    throw Error('unknown argument or incompatible type: ' + key);
+                                merged[key] = value[key];
+                            }
+                            argument = merged;
+                        }
+                    }
+                }
+                catch (error) {
+                    console.log('WayX ignored invalid saved arguments for ' + envelope.storeKey + ': ' + error.message);
+                }
+            }
+        }
+    }
     ;
     const overlay = {
-        $request: request, $response: response, $done: done
+        $request: request, $response: response, $done: done,
+        $argument: argument
     };
     return run.call(host.global, overlay);
 });

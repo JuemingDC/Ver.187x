@@ -1,22 +1,25 @@
 # Name: 肯德基去广告
 # Category: Ver.187x
-# Description: 移除启动广告 移除首页弹窗广告
-# Author: 杏九
-# Homepage: https://t.me/XinG9102
-# Tags: 去广告
-# Icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/17/92/c4/1792c4fb-5388-00f7-ae04-41628960f55f/AppIcon-1x_U007emarketing-0-10-0-0-85-220-0.png/512x512bb.jpg
-# Conversion time: 2026-12-22 13:46:29 +08:00
-# Source: https://raw.githubusercontent.com/xingjiu29/KFC/main/KFC
+# Author: xingjiu29
+# Source: https://raw.githubusercontent.com/xingjiu29/KFC/main/KFC.snippet
+# Upstream name = 肯德基去广告
+# Upstream desc = 移除启动广告 移除弹窗广告 精简首页 精简会员中心页 精简外送到家/到店自取页
+# Upstream author = 杏九
+# Upstream homepage = https://t.me/XinG9102
+# Upstream tag = 去广告
 
 # [filter_local]
-host, dynamicad.kfc.com.cn, reject
+host, adttrackingprd.hwwt8.com, reject
+host, trackingprd.hwwt8.com, reject
+ip-cidr, 203.107.1.1/32, reject
+ip-cidr, 203.107.1.33/32, reject
+ip-cidr, 203.107.1.34/32, reject
+ip-cidr, 203.107.1.35/32, reject
 
 # [rewrite_local]
-^https?://res\.kfc\.com\.cn/CRM/kfcad/pop/(?:index\.json|pop_[^/?]+\.json)(?:\?.*)?$ url reject-200
-# KFC广告底栏缓存绕过
-^https:\/\/res\.kfc\.com\.cn\/CRM\/kfcad\/(?:apphome6\/[^?]+\.json|bootStrap\/rn\/[^?]+\.json|notHomepage\/KFC\/rn\/[^?]+\.json) url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/kfc/kfc_home_request.js
-# KFC启动广告底栏处理
-^https:\/\/res\.kfc\.com\.cn\/CRM\/kfcad\/(?:apphome6\/[^?]+\.json|bootStrap\/rn\/[^?]+\.json|notHomepage\/KFC\/rn\/[^?]+\.json) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/kfc/kfc_home_response.js
+^https?:\/\/(?:dynamicad\.kfc\.com\.cn\/api\/(?:app\/(?:newad\/(?:bootStrap|newpop|promotionzone)|nearbyStoreAds)|app6\/pop|homePage\/v3\/personalAd)|res\.kfc\.com\.cn\/(?:CRM\/kfcad\/(?:bootStrap\/rn\/[^?]+\.json|pop\/[^?]+\.json|media_pop\/[^?]+\.json|promotionZone\/(?!index\.json)[^?]+\.json|components\/app\/calendar\/(?!index\.json)[^?]+\.json)|ruleConfig\/jsonFile\/cmsSetting_(?:messagePop|kfcHomePageRule)\.json)|(?:delivery\.4008823823\.com\.cn\/delivery-portal|rnorder\.kfc\.com\.cn\/preorder-portal)\/api\/v2\/activity\/magicCube|appprime\.kfc\.com\.cn\/api\/prime\/getComponentInfo|map\.kfc\.com\.cn\/map_coupon\/crowdChannel\/memberCenter\/query|aiagent\.kfc\.com\.cn\/agent-service\/aiagent\/menu\/getUserWelcome) url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/kfc/KFC.js
+^https?:\/\/res\.kfc\.com\.cn\/CRM\/kfcad\/(?:apphome6|newFeeds|configuration\/index\.json) url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/kfc/KFC.js
+^https?:\/\/(?:dynamicad\.kfc\.com\.cn\/api\/(?:app\/newad(?:\/(?:newFeeds|multiBrand))?|ordering\/ad)(?:\?|$)|res\.kfc\.com\.cn\/CRM\/kfcad\/(?:apphome6|newFeeds|configuration\/index\.json)|aiagent\.kfc\.com\.cn\/agent-service\/aiagent\/getUserWelcome) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/kfc/KFC.js
 
 # [mitm]
-hostname = res.kfc.com.cn
+hostname = dynamicad.kfc.com.cn, res.kfc.com.cn, delivery.4008823823.com.cn, rnorder.kfc.com.cn, appprime.kfc.com.cn, map.kfc.com.cn, aiagent.kfc.com.cn
