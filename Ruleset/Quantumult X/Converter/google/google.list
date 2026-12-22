@@ -1,11 +1,11 @@
 # Name: google
-# Updated: 2026-12-18 05:26:36 UTC
+# Updated: 2026-12-22 02:19:54 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Google.list
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 592
+# Rules: 591
 # Managed by: Ver.187x Rule Aggregator
 
 host,scholar.l.google.com,ssid
@@ -292,7 +292,6 @@ host-suffix,ggoogle.com,ssid
 host-suffix,gipscorp.com,ssid
 host-suffix,globaledu.org,ssid
 host-suffix,gmail.com,ssid
-host-suffix,gmodules.com,ssid
 host-suffix,go-lang.com,ssid
 host-suffix,go-lang.net,ssid
 host-suffix,go-lang.org,ssid

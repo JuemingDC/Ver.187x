@@ -1,0 +1,26 @@
+#!name=悦马星空 签到
+#!category=Ver.187x
+#!desc=Native QX conversion
+#!arguments=Capture:true,Schedule:true
+#!arguments-desc=Capture 捕获 · Schedule 定时。true 开启，false 关闭。
+#!requirement=CORE_VERSION>=22
+# Name: 悦马星空 签到
+# Author: 怎么肥事
+# Module group: 定时任务
+# Converted by: chance
+# Conversion time: 2026-12-22 10:29:12 +08:00
+# Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/ymxk.snippet
+# Upstream name = 悦马星空 签到
+# Upstream author = TG@ZenMoFiShi
+# Upstream update = 2026-12-21
+# Source: https://zenmofeishi.github.io/Qx/#rule/ymxk
+
+[Script]
+#!REQUIREMENT "'{{{Capture}}}'=='true'" zenmofeishi_ymxk_1 = type=http-request,pattern=^https:\/\/appapi\.changan-mazda\.com\.cn\/,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/ymxk/ymxk.js,requires-body=false
+#!REQUIREMENT "'{{{Capture}}}'=='true'" zenmofeishi_ymxk_2 = type=http-response,pattern=^https:\/\/appapi\.changan-mazda\.com\.cn\/api-auth\/oauth\/mobile\/mobileLogin(?:V2)?,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/ymxk/ymxk.js,requires-body=true
+#!REQUIREMENT "'{{{Capture}}}'=='true'" zenmofeishi_ymxk_3 = type=http-response,pattern=^https:\/\/appapi\.changan-mazda\.com\.cn\/api-auth\/oauth\/current\/user,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/ymxk/ymxk.js,requires-body=true
+#!REQUIREMENT "'{{{Capture}}}'=='true'" zenmofeishi_ymxk_4 = type=http-response,pattern=^https:\/\/appapi\.changan-mazda\.com\.cn\/api-user\/user\/usernameForWxV2,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/ymxk/ymxk.js,requires-body=true
+#!REQUIREMENT "'{{{Schedule}}}'=='true'" zenmofeishi_ymxk_5 = type=cron,cronexp="30 8 * * *",script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/ymxk/ymxk.js
+
+[MITM]
+#!REQUIREMENT "'{{{Capture}}}'=='true'" hostname = %APPEND% appapi.changan-mazda.com.cn

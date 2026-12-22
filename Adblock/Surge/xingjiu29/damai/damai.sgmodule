@@ -4,9 +4,10 @@
 #!arguments=hide_home_hotitem:true,hide_home_hotshow:true,hide_home_movie_coming:true
 #!arguments-desc=hide_home_hotitem: 首页隐藏「必看演出」 — true/false — 关闭后恢复首页必看演出模块\nhide_home_hotshow: 首页隐藏「热映电影」 — true/false — 关闭后恢复首页热映电影模块\nhide_home_movie_coming: 首页隐藏「待映电影」 — true/false — 关闭后恢复首页待映电影模块
 # Author: 杏九
+# Homepage: https://t.me/XinG9102
 # Tags: 去广告
 # Icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e8/1e/f7/e81ef7e2-43ad-7771-933d-46b6c4e50d32/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/512x512bb.jpg
-# Conversion time: 2026-12-20 11:09:29 +08:00
+# Conversion time: 2026-12-22 10:29:26 +08:00
 # Source: https://raw.githubusercontent.com/xingjiu29/Damai/main/Damai.plugin
 
 [Rule]

@@ -1,11 +1,11 @@
 # Name: cn
-# Updated: 2026-12-19 08:39:42 UTC
+# Updated: 2026-12-22 02:19:54 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, DH-Teams, Loyalsoldier, MetaCubeX, Sukka, V2Fly, gaoyifan
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaIP.list ; https://raw.githubusercontent.com/DH-Teams/DH-Geo_AS_IP_CN/main/Geo_AS_IP_CN_All_Surge.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/direct.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/cn.json ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china6.txt ; https://ruleset.skk.moe/List/non_ip/domestic.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 121796
+# Rules: 121790
 # Managed by: Ver.187x Rule Aggregator
 
 DOMAIN,c.android.clients.google.com
@@ -2269,7 +2269,6 @@ DOMAIN-SUFFIX,165image.vip
 DOMAIN-SUFFIX,165zhuji.com
 DOMAIN-SUFFIX,166.com
 DOMAIN-SUFFIX,166.net
-DOMAIN-SUFFIX,16612.cc
 DOMAIN-SUFFIX,166161.com
 DOMAIN-SUFFIX,166511.com
 DOMAIN-SUFFIX,1665213d91017.beer
@@ -7593,7 +7592,6 @@ DOMAIN-SUFFIX,75n474.com
 DOMAIN-SUFFIX,75pk.com
 DOMAIN-SUFFIX,75team.com
 DOMAIN-SUFFIX,75txt.com
-DOMAIN-SUFFIX,75ww.com
 DOMAIN-SUFFIX,7618.com
 DOMAIN-SUFFIX,7651.com
 DOMAIN-SUFFIX,766.com
@@ -8896,7 +8894,6 @@ DOMAIN-SUFFIX,9377a.com
 DOMAIN-SUFFIX,9377d.com
 DOMAIN-SUFFIX,9377j.com
 DOMAIN-SUFFIX,9377ja.com
-DOMAIN-SUFFIX,9377os.com
 DOMAIN-SUFFIX,9377s.com
 DOMAIN-SUFFIX,9378.com
 DOMAIN-SUFFIX,93913.com
@@ -10896,7 +10893,6 @@ DOMAIN-SUFFIX,airland1966.com
 DOMAIN-SUFFIX,airleaderchina.com
 DOMAIN-SUFFIX,airmart.vip
 DOMAIN-SUFFIX,airmate-china.com
-DOMAIN-SUFFIX,airmb.com
 DOMAIN-SUFFIX,airmobyte.com
 DOMAIN-SUFFIX,airnut.com
 DOMAIN-SUFFIX,airpipetech.com
@@ -15623,6 +15619,7 @@ DOMAIN-SUFFIX,bingfan.com
 DOMAIN-SUFFIX,bingganqy.com
 DOMAIN-SUFFIX,binggo.com
 DOMAIN-SUFFIX,binghelengmei.com
+DOMAIN-SUFFIX,bingimg.xyz
 DOMAIN-SUFFIX,bingjo.com
 DOMAIN-SUFFIX,binglai.net
 DOMAIN-SUFFIX,binglanggu.com
@@ -27725,6 +27722,7 @@ DOMAIN-SUFFIX,deb1c7bad11031.beer
 DOMAIN-SUFFIX,debaochina.com
 DOMAIN-SUFFIX,deben.me
 DOMAIN-SUFFIX,debian-cdn.org
+DOMAIN-SUFFIX,debug.group
 DOMAIN-SUFFIX,debug.moe
 DOMAIN-SUFFIX,debugdump.com
 DOMAIN-SUFFIX,debugo.com
@@ -37493,7 +37491,6 @@ DOMAIN-SUFFIX,ggg42.com
 DOMAIN-SUFFIX,ggg868.com
 DOMAIN-SUFFIX,gggcn.com
 DOMAIN-SUFFIX,gggfyl.com
-DOMAIN-SUFFIX,gggg5.com
 DOMAIN-SUFFIX,ggghny.com
 DOMAIN-SUFFIX,gggqa.com
 DOMAIN-SUFFIX,gggrp.com
@@ -46291,6 +46288,7 @@ DOMAIN-SUFFIX,houqigo.com
 DOMAIN-SUFFIX,houqinbao.com
 DOMAIN-SUFFIX,houqun.net
 DOMAIN-SUFFIX,houquner.com
+DOMAIN-SUFFIX,hourenlx.com
 DOMAIN-SUFFIX,hourui-arch.net
 DOMAIN-SUFFIX,house086.com
 DOMAIN-SUFFIX,house178.com
@@ -57027,7 +57025,6 @@ DOMAIN-SUFFIX,kefenxi.com
 DOMAIN-SUFFIX,kefoo.com
 DOMAIN-SUFFIX,kefu01.com
 DOMAIN-SUFFIX,kefutoutiao.com
-DOMAIN-SUFFIX,kefuzixun.net
 DOMAIN-SUFFIX,kefuzu.com
 DOMAIN-SUFFIX,kege.com
 DOMAIN-SUFFIX,kehaohao.com
@@ -58890,7 +58887,6 @@ DOMAIN-SUFFIX,lanfeiwine.com
 DOMAIN-SUFFIX,lanfeng.net
 DOMAIN-SUFFIX,lanfucai.com
 DOMAIN-SUFFIX,lanfucaijing.com
-DOMAIN-SUFFIX,lanfw.com
 DOMAIN-SUFFIX,lang8.net
 DOMAIN-SUFFIX,langan-group.com
 DOMAIN-SUFFIX,langao.com
@@ -73690,6 +73686,7 @@ DOMAIN-SUFFIX,qijianzs.com
 DOMAIN-SUFFIX,qijiapay.com
 DOMAIN-SUFFIX,qijiayoudao.net
 DOMAIN-SUFFIX,qijilvxing.com
+DOMAIN-SUFFIX,qijing.net
 DOMAIN-SUFFIX,qijishow.com
 DOMAIN-SUFFIX,qijishu.com
 DOMAIN-SUFFIX,qijiyun.vip
@@ -76825,7 +76822,6 @@ DOMAIN-SUFFIX,rtahengtai.com
 DOMAIN-SUFFIX,rtalink.com
 DOMAIN-SUFFIX,rtb5.com
 DOMAIN-SUFFIX,rtbbox.com
-DOMAIN-SUFFIX,rtbmax.com
 DOMAIN-SUFFIX,rtbpb.com
 DOMAIN-SUFFIX,rtbtmc.com
 DOMAIN-SUFFIX,rtc-web.com
@@ -83697,7 +83693,6 @@ DOMAIN-SUFFIX,stemceltech.com
 DOMAIN-SUFFIX,step-by-step.tech
 DOMAIN-SUFFIX,step-motor.com
 DOMAIN-SUFFIX,stepelectric.com
-DOMAIN-SUFFIX,stepfun.com
 DOMAIN-SUFFIX,stepsigriner.com
 DOMAIN-SUFFIX,stereorise.com
 DOMAIN-SUFFIX,steriguardmed.com
@@ -90764,7 +90759,6 @@ DOMAIN-SUFFIX,unishy.com
 DOMAIN-SUFFIX,unisiot.com
 DOMAIN-SUFFIX,unisoc.com
 DOMAIN-SUFFIX,unisonal.com
-DOMAIN-SUFFIX,unisound.com
 DOMAIN-SUFFIX,unispc.com
 DOMAIN-SUFFIX,unispim.com
 DOMAIN-SUFFIX,unissoft.com
@@ -96917,6 +96911,7 @@ DOMAIN-SUFFIX,xcxvs.com
 DOMAIN-SUFFIX,xcxwo.com
 DOMAIN-SUFFIX,xcxymw.com
 DOMAIN-SUFFIX,xcxzww.com
+DOMAIN-SUFFIX,xcyaigc.com
 DOMAIN-SUFFIX,xcyg.net
 DOMAIN-SUFFIX,xczhmzb.com
 DOMAIN-SUFFIX,xczhsh.com
@@ -96989,7 +96984,6 @@ DOMAIN-SUFFIX,xdqtech.com
 DOMAIN-SUFFIX,xdrcftv.com
 DOMAIN-SUFFIX,xdressy.com
 DOMAIN-SUFFIX,xdrtc.com
-DOMAIN-SUFFIX,xdrun.com
 DOMAIN-SUFFIX,xdsipo.com
 DOMAIN-SUFFIX,xdsp.mobi
 DOMAIN-SUFFIX,xdsyzzs.com

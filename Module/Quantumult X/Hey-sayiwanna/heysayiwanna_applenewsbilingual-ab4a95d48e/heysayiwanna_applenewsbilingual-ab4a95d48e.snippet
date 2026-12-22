@@ -3,10 +3,10 @@
 # Author: Hey-sayiwanna
 # Source: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/AppleNews/AppleNewsBilingual.qx.conf
 # Upstream name=Hey News！
-# Upstream desc=v3：支持 Apple News（iOS / iPadOS / macOS，含普通新闻稿与 News+ 杂志）。主要功能：去除信息流与文章内动态广告，默认走微软翻译在原生排版内生成轻字重次级灰中英双语对照（保留超链接与首字下沉）。
+# Upstream desc=v4：支持 Apple News（iOS / iPadOS / macOS，含普通新闻稿与 News+ 杂志）。修复：补传 Loon 插件脚本参数并同步脚本版本。
 # Upstream author=Hey-sayiwanna
 # Upstream homepage=https://github.com/Hey-sayiwanna/Surge-Modules
-# Upstream date=2026-12-18
+# Upstream date=2026-12-21
 
 # [mitm]
 hostname = c.apple.news, iadsdk.apple.com, *.iadsdk.apple.com, iadcontent.apple.com, iadmoo.apple.com, iadworkbench.apple.com, *.iad.apple.com, *.iad-apple.com, *.advp.apple.com, *.qwapi.com, qwapi.apple.com, banners.itunes.apple.com
@@ -15,4 +15,4 @@ hostname = c.apple.news, iadsdk.apple.com, *.iadsdk.apple.com, iadcontent.apple.
 # [rewrite_local]
 ^https?:\/\/(?:(?:[^\/:]+\.)?iadsdk\.apple\.com|iadcontent\.apple\.com|iadmoo\.apple\.com|iadworkbench\.apple\.com|(?:[^\/:]+\.)?iad\.apple\.com|(?:[^\/:]+\.)?iad-apple\.com|(?:[^\/:]+\.)?advp\.apple\.com|(?:[^\/:]+\.)?qwapi\.com|qwapi\.apple\.com|banners\.itunes\.apple\.com)(?::\d+)?\/ url reject
 # 二、Apple News 正文与 News+ 杂志原生双语精排与动态广告清理（QX 如需切换繁体中文可在 $prefs 写入 HeyNews_trad=1）
-^https?:\/\/c\.apple\.news\/(?:(?!AgEk)AgE[A-Za-z0-9_-]+|P\/1\/[^/?#]+\/imgfile(?:\?|$)) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/Hey-sayiwanna/heysayiwanna_applenewsbilingual-ab4a95d48e/AppleNewsBilingual.v3.js
+^https?:\/\/c\.apple\.news\/(?:(?!AgEk)AgE[A-Za-z0-9_-]+|P\/1\/[^/?#]+\/imgfile(?:\?|$)) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/Hey-sayiwanna/heysayiwanna_applenewsbilingual-ab4a95d48e/AppleNewsBilingual.v4.js

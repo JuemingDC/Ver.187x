@@ -16,6 +16,7 @@
 
 [URL Rewrite]
 # loon 专用写法
+
 # youtube 短链移除追踪参数
 (?i)(^https:\/\/youtu\.be\/[\w-]+)(?:\?si=\w+) $1 302
 
@@ -25,9 +26,9 @@
 
 [Script]
 # Disabled: upstream resource unavailable
-# youtube_request_init = type=http-request,pattern=(?i)^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.*,script-path=https://rucu6.pages.dev/Scripts/youtube/request.js,requires-body=true,binary-body-mode=true,argument="{\"captionLang\":\"{{{captionLang}}}\"}"
-# Disabled: upstream resource unavailable
 # youtube_request_log_event = type=http-request,pattern=(?i)^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event,script-path=https://rucu6.pages.dev/Scripts/youtube/request.js,requires-body=true,binary-body-mode=true
+# Disabled: upstream resource unavailable
+# youtube_request_init = type=http-request,pattern=(?i)^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.*,script-path=https://rucu6.pages.dev/Scripts/youtube/request.js,requires-body=true,binary-body-mode=true,argument="{\"captionLang\":\"{{{captionLang}}}\"}"
 # Disabled: upstream resource unavailable
 # youtube_response = type=http-response,pattern=(?i)^https:\/\/youtubei\.googleapis\.com\/(?:youtubei\/v1\/(?:browse|config|log_event|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch))(\?(.*))?$,script-path=https://rucu6.pages.dev/Scripts/youtube/response.js,requires-body=true,binary-body-mode=true,argument="{\"blockImmersive\":{{{blockImmersive}}},\"blockShorts\":{{{blockShorts}}},\"blockUpload\":{{{blockUpload}}},\"debug\":{{{debug}}},\"captionLang\":\"{{{captionLang}}}\"}"
 

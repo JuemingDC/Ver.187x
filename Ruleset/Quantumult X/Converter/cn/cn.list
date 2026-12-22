@@ -1,11 +1,11 @@
 # Name: cn
-# Updated: 2026-12-19 08:39:42 UTC
+# Updated: 2026-12-22 02:19:54 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, DH-Teams, Loyalsoldier, MetaCubeX, Sukka, V2Fly, gaoyifan
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaIP.list ; https://raw.githubusercontent.com/DH-Teams/DH-Geo_AS_IP_CN/main/Geo_AS_IP_CN_All_Surge.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/direct.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/cn.json ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china6.txt ; https://ruleset.skk.moe/List/non_ip/domestic.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 121796
+# Rules: 121790
 # Managed by: Ver.187x Rule Aggregator
 
 host,c.android.clients.google.com,direct
@@ -2269,7 +2269,6 @@ host-suffix,165image.vip,direct
 host-suffix,165zhuji.com,direct
 host-suffix,166.com,direct
 host-suffix,166.net,direct
-host-suffix,16612.cc,direct
 host-suffix,166161.com,direct
 host-suffix,166511.com,direct
 host-suffix,1665213d91017.beer,direct
@@ -7593,7 +7592,6 @@ host-suffix,75n474.com,direct
 host-suffix,75pk.com,direct
 host-suffix,75team.com,direct
 host-suffix,75txt.com,direct
-host-suffix,75ww.com,direct
 host-suffix,7618.com,direct
 host-suffix,7651.com,direct
 host-suffix,766.com,direct
@@ -8896,7 +8894,6 @@ host-suffix,9377a.com,direct
 host-suffix,9377d.com,direct
 host-suffix,9377j.com,direct
 host-suffix,9377ja.com,direct
-host-suffix,9377os.com,direct
 host-suffix,9377s.com,direct
 host-suffix,9378.com,direct
 host-suffix,93913.com,direct
@@ -10896,7 +10893,6 @@ host-suffix,airland1966.com,direct
 host-suffix,airleaderchina.com,direct
 host-suffix,airmart.vip,direct
 host-suffix,airmate-china.com,direct
-host-suffix,airmb.com,direct
 host-suffix,airmobyte.com,direct
 host-suffix,airnut.com,direct
 host-suffix,airpipetech.com,direct
@@ -15623,6 +15619,7 @@ host-suffix,bingfan.com,direct
 host-suffix,bingganqy.com,direct
 host-suffix,binggo.com,direct
 host-suffix,binghelengmei.com,direct
+host-suffix,bingimg.xyz,direct
 host-suffix,bingjo.com,direct
 host-suffix,binglai.net,direct
 host-suffix,binglanggu.com,direct
@@ -27725,6 +27722,7 @@ host-suffix,deb1c7bad11031.beer,direct
 host-suffix,debaochina.com,direct
 host-suffix,deben.me,direct
 host-suffix,debian-cdn.org,direct
+host-suffix,debug.group,direct
 host-suffix,debug.moe,direct
 host-suffix,debugdump.com,direct
 host-suffix,debugo.com,direct
@@ -37493,7 +37491,6 @@ host-suffix,ggg42.com,direct
 host-suffix,ggg868.com,direct
 host-suffix,gggcn.com,direct
 host-suffix,gggfyl.com,direct
-host-suffix,gggg5.com,direct
 host-suffix,ggghny.com,direct
 host-suffix,gggqa.com,direct
 host-suffix,gggrp.com,direct
@@ -46291,6 +46288,7 @@ host-suffix,houqigo.com,direct
 host-suffix,houqinbao.com,direct
 host-suffix,houqun.net,direct
 host-suffix,houquner.com,direct
+host-suffix,hourenlx.com,direct
 host-suffix,hourui-arch.net,direct
 host-suffix,house086.com,direct
 host-suffix,house178.com,direct
@@ -57027,7 +57025,6 @@ host-suffix,kefenxi.com,direct
 host-suffix,kefoo.com,direct
 host-suffix,kefu01.com,direct
 host-suffix,kefutoutiao.com,direct
-host-suffix,kefuzixun.net,direct
 host-suffix,kefuzu.com,direct
 host-suffix,kege.com,direct
 host-suffix,kehaohao.com,direct
@@ -58890,7 +58887,6 @@ host-suffix,lanfeiwine.com,direct
 host-suffix,lanfeng.net,direct
 host-suffix,lanfucai.com,direct
 host-suffix,lanfucaijing.com,direct
-host-suffix,lanfw.com,direct
 host-suffix,lang8.net,direct
 host-suffix,langan-group.com,direct
 host-suffix,langao.com,direct
@@ -73690,6 +73686,7 @@ host-suffix,qijianzs.com,direct
 host-suffix,qijiapay.com,direct
 host-suffix,qijiayoudao.net,direct
 host-suffix,qijilvxing.com,direct
+host-suffix,qijing.net,direct
 host-suffix,qijishow.com,direct
 host-suffix,qijishu.com,direct
 host-suffix,qijiyun.vip,direct
@@ -76825,7 +76822,6 @@ host-suffix,rtahengtai.com,direct
 host-suffix,rtalink.com,direct
 host-suffix,rtb5.com,direct
 host-suffix,rtbbox.com,direct
-host-suffix,rtbmax.com,direct
 host-suffix,rtbpb.com,direct
 host-suffix,rtbtmc.com,direct
 host-suffix,rtc-web.com,direct
@@ -83697,7 +83693,6 @@ host-suffix,stemceltech.com,direct
 host-suffix,step-by-step.tech,direct
 host-suffix,step-motor.com,direct
 host-suffix,stepelectric.com,direct
-host-suffix,stepfun.com,direct
 host-suffix,stepsigriner.com,direct
 host-suffix,stereorise.com,direct
 host-suffix,steriguardmed.com,direct
@@ -90764,7 +90759,6 @@ host-suffix,unishy.com,direct
 host-suffix,unisiot.com,direct
 host-suffix,unisoc.com,direct
 host-suffix,unisonal.com,direct
-host-suffix,unisound.com,direct
 host-suffix,unispc.com,direct
 host-suffix,unispim.com,direct
 host-suffix,unissoft.com,direct
@@ -96917,6 +96911,7 @@ host-suffix,xcxvs.com,direct
 host-suffix,xcxwo.com,direct
 host-suffix,xcxymw.com,direct
 host-suffix,xcxzww.com,direct
+host-suffix,xcyaigc.com,direct
 host-suffix,xcyg.net,direct
 host-suffix,xczhmzb.com,direct
 host-suffix,xczhsh.com,direct
@@ -96989,7 +96984,6 @@ host-suffix,xdqtech.com,direct
 host-suffix,xdrcftv.com,direct
 host-suffix,xdressy.com,direct
 host-suffix,xdrtc.com,direct
-host-suffix,xdrun.com,direct
 host-suffix,xdsipo.com,direct
 host-suffix,xdsp.mobi,direct
 host-suffix,xdsyzzs.com,direct

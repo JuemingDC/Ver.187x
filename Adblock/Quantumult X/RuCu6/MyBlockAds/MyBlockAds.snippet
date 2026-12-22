@@ -112,7 +112,6 @@ host-keyword, pglstatp-toutiao, reject
 host-suffix, adintl.cn, reject
 host-suffix, ads.linkedin.com, reject
 host-suffix, ads.vungle.com, reject
-host-suffix, adservice.google.com, reject
 host-suffix, adukwai.com, reject
 host-suffix, adx.hubcloud.com.cn, reject
 host-suffix, anythinktech.com, reject
@@ -120,7 +119,6 @@ host-suffix, applovin.com, reject
 host-suffix, applvn.com, reject
 host-suffix, appsflyer.com, reject
 host-suffix, appsflyersdk.com, reject
-host-suffix, googleadservices.com, reject
 host-suffix, googleadsserving.cn, reject
 host-suffix, googlesyndication.com, reject
 host-suffix, googletagservices.com, reject
@@ -163,7 +161,6 @@ host, open.e.kuaishou.cn, reject
 host, open.e.kuaishou.com, reject
 host, open.kuaishou.com, reject
 host, pagead2.googlesyndication-cn.com, reject
-host, pagead2.googlesyndication.com, reject
 #DOMAIN, s3.pstatp.com, REJECT
 host, s3a.pstatp.com, reject
 host, sdk.e.qq.com, reject
@@ -266,9 +263,7 @@ host-suffix, l.qq.com, reject
 host-suffix, ugdtimg.com, reject
 host, ad.tencentvideo.com, reject
 host, adsmind.apdcdn.tc.qq.com, reject
-host, adsmind.gdtimg.com, reject
 host, adsmind.tc.qq.com, reject
-host, adsmind.ugdtimg.com, reject
 host, adstats.tencentvideo.com, reject
 host, huatuocode.huatuo.qq.com, reject
 #DOMAIN, info4.video.qq.com, REJECT
@@ -279,9 +274,7 @@ host, livep.l.t002.ottcn.com, reject
 host, otheve.beacon.qq.com, reject
 host, pgdt.gtimg.cn, reject
 host, pgdt.gtimg.com, reject
-host, pgdt.ugdtimg.com, reject
 host, pro.bugly.qq.com, reject
-host, qzs.gdtimg.com, reject
 host, qzs.qq.com, reject
 host, rmonitor.qq.com, reject
 host, sdkconfig.video.qq.com, reject
@@ -298,7 +291,6 @@ ip-cidr, 47.110.187.87/32, reject
 host, adserviceretry.kglink.cn, direct
 host, ad.tencentmusic.com, reject
 host, ads.service.kugou.com, reject
-host, adserviceretry.kugou.com, reject
 host, adsfile.bssdlbig.kugou.com, reject
 host, adsfilebssdlbig.tx.kugou.com, reject
 host, adstats.tencentmusic.com, reject
@@ -346,10 +338,6 @@ host, switch.cup.com.cn, reject
 ^http:\/\/\w{32}\.jddebug\.com\/diagnose\? url reject-200
 {# 爱思助手 //list-app-m.i4.cn #} (?i)^https:\/\/list-app-m\.i4\.cn\/(?:adclickcb|getHotSearchList|getopfstadinfo)\.xhtml url reject
 
-# 阿里云盘 //*api.alipan.com, member.alipan.com
-(?i)^https:\/\/api\.alipan\.com\/adrive\/v1\/file\/getTopFolders url reject-dict
-(?i)^https:\/\/member\.alipan\.com\/v2\/activity\/sign_in_luckyBottle url reject-dict
-
 # 阿里巴巴 //acs.m.taobao.com, heic.alicdn.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com
 (?i)^https:\/\/(?:gw|heic)\.alicdn\.com\/imgextra\/i\d\/\d*\/?[\w!]+-\d-(?:octopus|tps)-(?:1080|1125)-\d{4}\.(?:jpg|png)_(?:1\d{3}|9\d{2})x(?:\d|1\d{3}|9\d{2})q[59]0 url reject-dict
 (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alibaba\.advertisementservice\.getadv url reject-dict
@@ -363,6 +351,10 @@ host, switch.cup.com.cn, reject
 (?i)^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.cainiao\.adx\.flyad\.getad url reject-dict
 (?i)^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.relationrecommend\.pailitaorecommend\.recommend url reject-dict
 (?i)^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(?:volvo\.secondfloor\.getconfig|shot\.resources\.load|wireless\.home\.(newface|splash)\.awesome\.get) url reject-dict
+
+# 阿里云盘 //*api.alipan.com, member.alipan.com
+(?i)^https:\/\/api\.alipan\.com\/adrive\/v1\/file\/getTopFolders url reject-dict
+(?i)^https:\/\/member\.alipan\.com\/v2\/activity\/sign_in_luckyBottle url reject-dict
 
 {# 百度云 //pan.baidu.com #} (?i)^https:\/\/pan\.baidu\.com\/(?:act\/|aipic\/|aisearch\/|api\/getsyscfg\?|buy\/adx?\/|rest\/) url reject-dict
 
@@ -393,10 +385,6 @@ host, switch.cup.com.cn, reject
 (?i)^https:\/\/p0\.pipi\.cn\/(?:adAdmin|mediaplus\/maoyantong_ads_fe)\/\w+\.(?:jpe?g|png)\?imageMogr2\/thumbnail\/(?:860x0|880x0|!165x165|!1049x1169) url reject-dict
 (?i)^https:\/\/p0\.pipi\.cn\/(?:adAdmin|mediaplus\/maoyantong_ads_fe)\/\w+\.jpe?g\?imageMogr2\/quality\/ url reject-dict
 
-# 墨迹天气 //mme.api.moji.com, sns.api.moji.com
-(?i)^https:\/\/sns\.api\.moji\.com\/(?:forum|user\/dynamic_v[89]\/json)\/ url reject-dict
-(?i)^https:\/\/mme\.api\.moji\.com\/json\/entrance\/list$ url jsonjq-response-body 'del(.entrance_region_res_list[] | select(.region_name == "皇冠区域" or .region_name == "banner区")) | .entrance_region_res_list[].entrance_res_list |= if . then map(select(.entrance_name | . != "墨迹钱包" and . != "墨圈")) else . end'
-
 {# 每日万年历 #} (?i)^http:\/\/app-cdn\.2q10\.com\/app\/ical\/honored\? url reject-dict
 
 # 美团 & 美团外卖 //flowplus.meituan.net, img.meituan.net, s3plus.meituan.net
@@ -409,19 +397,21 @@ host, switch.cup.com.cn, reject
 
 {# 米家 //home.mi.com #} (?i)^https:\/\/home\.mi\.com\/cgi-op\/api\/v1\/recommendation\/(?:banner|carousel\/banners|myTab|openingBanner) url reject-dict
 
+# 墨迹天气 //mme.api.moji.com, sns.api.moji.com
+(?i)^https:\/\/sns\.api\.moji\.com\/(?:forum|user\/dynamic_v[89]\/json)\/ url reject-dict
+(?i)^https:\/\/mme\.api\.moji\.com\/json\/entrance\/list$ url jsonjq-response-body 'del(.entrance_region_res_list[] | select(.region_name == "皇冠区域" or .region_name == "banner区")) | .entrance_region_res_list[].entrance_res_list |= if . then map(select(.entrance_name | . != "墨迹钱包" and . != "墨圈")) else . end'
+
 {# Reddit //gql.reddit.com, gql-fed.reddit.com #} (?i)^https:\/\/gql(-fed)?\.reddit\.com url jsonjq-response-body 'walk( if type == "object" then (if .isNsfw == true then .isNsfw = false else . end) | (if .isNsfwMediaBlocked == true then .isNsfwMediaBlocked = false else . end) | (if .isNsfwContentShown == false then .isNsfwContentShown = true else . end) | (if (.commentsPageAds | type == "array") then (.commentsPageAds = []) else . end) | (if ( (.node | type == "object") and (.node.cells | type == "array") and (.node.cells | any(.__typename? == "AdMetadataCell" or .isAdPost? == true)) ) then empty else . end) | (if (.node | type == "object") and (.node.adPayload | type == "object") then empty else . end) | (if .__typename == "AdPost" then empty else . end) else . end)'
 
 {# 太平洋寿险 //a.cpiccdn.com #} (?i)^https:\/\/a\.cpiccdn\.com\/config-center\/api\/configfile\/images\/\d{8}\/\d{13}_(?:(?:630|945|1035)_\d{2,4}|123_48|136_136|207_210|408_408|750_750|1125_\d{4})\.(gif|jpg|png)$ url reject-dict
 
 {# 网上国网 //osg-service.sgcc.com.cn #} (?i)^https:\/\/osg-service\.sgcc\.com\.cn:18600\/emss-pfa-appset-front\/bootpageoutter\/ url reject-dict
 
+{# 微信 //mp.weixin.qq.com #} (?i)^https:\/\/mp\.weixin\.qq\.com\/mp\/(?:cps_product_info|getappmsgad|getbizbanner|jsmonitor|masonryfeed|relatedarticle|relatedsearchword) url reject-dict
+
 # 下厨房 //api.xiachufang.com
 (?i)^https:\/\/api\.xiachufang\.com\/v2\/ad\/ url reject-dict
 (?i)^https:\/\/api\.xiachufang\.com\/v2\/homepage\/paged_waterfall_recommendations\.json url jsonjq-response-body '.multiplex_cells |= map(select(.recommendation_cell.label != "广告"))'
-
-{# 微信 //mp.weixin.qq.com #} (?i)^https:\/\/mp\.weixin\.qq\.com\/mp\/(?:cps_product_info|getappmsgad|getbizbanner|jsmonitor|masonryfeed|relatedarticle|relatedsearchword) url reject-dict
-
-{# 小米音箱 //marketing-aibox.v.mitvos.com #} (?i)^https:\/\/marketing-aibox\.v\.mitvos\.com\/(?:advertise|payGuide\/halfScreenMulti)\/ url reject-dict
 
 # 小米商城 //api.m.mi.com, shop-api.retail.mi.com, xiaomishop.retail.mi.com
 (?i)^https:\/\/api\.m\.mi\.com\/(?:v1\/(?:app\/popup_info|home\/page_feed|home\/recommendBlank|misearch\/search_input|product\/recommendv2)|v2\/search\/search_default) url reject-dict
@@ -438,6 +428,8 @@ host, switch.cup.com.cn, reject
 (?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/mf\/home\/v1\/index url jsonjq-response-body 'reduce [["data","floors",0,"data","left_icon_config"],["data","floors",0,"data","right_icon_config"]][] as $p (.; delpaths([$p]))'
 (?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/mf\/usercenter\/personalHome url jsonjq-response-body 'del(.data.carouselAD)'
 (?i)^https:\/\/xiaomishop\.retail\.mi\.com\/mtop\/xiaomishop\/product\/info url jsonjq-response-body 'del(.data.carouselAdInfo, .data.product.floatWindow)'
+
+{# 小米音箱 //marketing-aibox.v.mitvos.com #} (?i)^https:\/\/marketing-aibox\.v\.mitvos\.com\/(?:advertise|payGuide\/halfScreenMulti)\/ url reject-dict
 
 # 星星充电 //gateway.sccncdn.com, gateway.starcharge.com
 (?i)^https:\/\/gateway\.sccncdn\.com\/app\/v2\/apiV2\/advertisement\/marke\/list\/ url reject-dict
@@ -456,17 +448,17 @@ host, switch.cup.com.cn, reject
 # 12306_ads
 (?i)^https:\/\/mobile\.12306\.cn\/otsmobile\/app\/mgs\/mgw\.htm$ url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/MyBlockAds/header.js
 
-# 阿里云盘 //*api.alipan.com, member.alipan.com
-# aliyun_mine
-(?i)^https:\/\/(biz)?api\.alipan\.com\/apps\/v\d\/users?\/home\/(?:news|widgets) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/MyBlockAds/adrive.js
-# aliyun_board
-(?i)^https:\/\/member\.alipan\.com\/v1\/users\/onboard_list url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/MyBlockAds/adrive.js
-
 # 阿里巴巴 //acs.m.taobao.com, heic.alicdn.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com
 # taobao_1
 (?i)^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(?:cloudvideo\.video\.query|wireless\.home\.splash\.awesome\.get) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/MyBlockAds/myblockads.js
 # taobao_2
 (?i)^https:\/\/poplayer\.template\.alibaba\.com\/\w+\.json url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/MyBlockAds/myblockads.js
+
+# 阿里云盘 //*api.alipan.com, member.alipan.com
+# aliyun_mine
+(?i)^https:\/\/(biz)?api\.alipan\.com\/apps\/v\d\/users?\/home\/(?:news|widgets) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/MyBlockAds/adrive.js
+# aliyun_board
+(?i)^https:\/\/member\.alipan\.com\/v1\/users\/onboard_list url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/MyBlockAds/adrive.js
 
 # bolink_parking_ads
 {# 泊链停车缴费 //*.bolinkpay.com #} (?i)^https:\/\/[^\/]+\.bolinkpay\.com\/((nj\/|nw\/)?unionapi\/(index\.html|ad\/(getad|popUpBehavior))|capp\/api\/(information\/(getad|queryWxMotivate)|cappadinfo\/getADInfo))(\?|$) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/MyBlockAds/response-rewrite-%E6%B3%8A%E9%93%BE%E5%81%9C%E8%BD%A6%E7%BC%B4%E8%B4%B9-.bolinkpay.com-.bolinkpay-.com-nj-nw-unionapi-index-.html-ad-getad-popUpBehavior-capp-api-information-getad-queryWxMotivate-cappadinfo-getADInfo.js
@@ -508,4 +500,4 @@ host, switch.cup.com.cn, reject
 (?i)^https:\/\/jzts\.cmpassport\.com\/personalized\/getPushContent url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/MyBlockAds/cloud139.js
 
 # [mitm]
-hostname = ad.12306.cn, mobile.12306.cn, list-app-m.i4.cn, *api.alipan.com, member.alipan.com, acs.m.taobao.com, gw.alicdn.com, heic.alicdn.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, *.bolinkpay.com, pan.baidu.com, 2023.redircdn.com, www.washpayer.com, oneapph5.dongfeng-nissan.com.cn, api.douban.com, img3.doubanio.com, qnmob3.doubanio.com, image.mybank.icbc.com.cn, hfapp-service.qweather.net, acs-m.freshippo.com, gab.122.gov.cn, api.coolapk.com, adserviceretry.kglink.cn, gateway.kugou.com, p0.pipi.cn, mme.api.moji.com, sns.api.moji.com, flowplus.meituan.net, img.meituan.net, s3plus.meituan.net, home.mi.com, gql.reddit.com, gql-fed.reddit.com, a.cpiccdn.com, osg-service.sgcc.com.cn, api.xiachufang.com, mp.weixin.qq.com, weixin110.qq.com, security.wechat.com, marketing-aibox.v.mitvos.com, api.m.mi.com, shop-api.retail.mi.com, xiaomishop.retail.mi.com, gateway.sccncdn.com, gateway.starcharge.com, api-gateway-pan.xunlei.com, api-shoulei-ssl.xunlei.com, conf-m-ssl.xunlei.com, login-service.mobile-bank.psbc.com, wallet.95516.com, mobilepaas.abchina.com.cn, client.app.coc.10086.cn, clientaccess.10086.cn, ad.mcloud.139.com, jzts.cmpassport.com
+hostname = ad.12306.cn, mobile.12306.cn, acs.m.taobao.com, heic.alicdn.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, *api.alipan.com, member.alipan.com, *.bolinkpay.com, 2023.redircdn.com, www.washpayer.com, api.coolapk.com, adserviceretry.kglink.cn, gateway.kugou.com, weixin110.qq.com, security.wechat.com, api.m.mi.com, shop-api.retail.mi.com, api-gateway-pan.xunlei.com, mobilepaas.abchina.com.cn, client.app.coc.10086.cn, clientaccess.10086.cn, ad.mcloud.139.com, jzts.cmpassport.com, list-app-m.i4.cn, gw.alicdn.com, pan.baidu.com, oneapph5.dongfeng-nissan.com.cn, api.douban.com, img3.doubanio.com, qnmob3.doubanio.com, image.mybank.icbc.com.cn, hfapp-service.qweather.net, acs-m.freshippo.com, gab.122.gov.cn, p0.pipi.cn, mme.api.moji.com, sns.api.moji.com, flowplus.meituan.net, img.meituan.net, s3plus.meituan.net, home.mi.com, gql.reddit.com, gql-fed.reddit.com, a.cpiccdn.com, osg-service.sgcc.com.cn, api.xiachufang.com, mp.weixin.qq.com, marketing-aibox.v.mitvos.com, xiaomishop.retail.mi.com, gateway.sccncdn.com, gateway.starcharge.com, api-shoulei-ssl.xunlei.com, conf-m-ssl.xunlei.com, login-service.mobile-bank.psbc.com, wallet.95516.com
