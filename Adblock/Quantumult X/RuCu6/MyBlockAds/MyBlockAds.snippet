@@ -3,7 +3,7 @@
 # Description: Walalala 自用去广告大合集。
 # Author: RuCu6[https://github.com/RuCu6]
 # Icon: https://rucu6.pages.dev/Icons/app/walalala.png
-# Updated: 2026-12-19 15:57
+# Updated: 2026-12-23 03:29
 
 # Source: https://rucu6.pages.dev/Plugins/myblockads.lpx
 
@@ -14,21 +14,15 @@ host, ad.12306.cn, direct
 
 # ======= A ======= #
 # 阿里巴巴
-host-suffix, ut.taobao.com, reject
 host, dns.alidns.com, reject
 host, ems.youku.com, reject
 host, hudong.alicdn.com, reject
 host, ossgw.alicdn.com, reject
+host-suffix, ut.taobao.com, reject
 ip-cidr, 203.107.1.1/24, reject
 
 # Apple
 host, ca.iadsdk.apple.com, direct
-host-suffix, ads.internal.unity3d.com, reject
-host-suffix, ads.prd.ie.internal.unity3d.com, reject
-host-suffix, advp.apple.com, reject
-host-suffix, iad-apple.com, reject
-host-suffix, iadsdk.apple.com, reject
-host-suffix, unityads.unity3d.com, reject
 host, advertising.apple.com, reject
 host, api-adservices.apple.com, reject
 host, apple.comscoreresearch.com, reject
@@ -40,19 +34,25 @@ host, iadmoo.apple.com, reject
 host, iadworkbench.apple.com, reject
 host, launch.apple.com, reject
 host, qwapi.apple.com, reject
+host-suffix, ads.internal.unity3d.com, reject
+host-suffix, ads.prd.ie.internal.unity3d.com, reject
+host-suffix, advp.apple.com, reject
+host-suffix, iad-apple.com, reject
+host-suffix, iadsdk.apple.com, reject
+host-suffix, unityads.unity3d.com, reject
 
 # ======= B ======= #
 # 百度
-host-suffix, duapps.com, reject
-host-suffix, cpro.baidu.com, reject
-host-suffix, pos.baidu.com, reject
 host, afd.baidu.com, reject
 host, als.baidu.com, reject
 host, duclick.baidu.com, reject
-host, mobads.baidu.com, reject
 host, mobads-logs.baidu.com, reject
+host, mobads.baidu.com, reject
 host, nadvideo2.baidu.com, reject
 host, nsclick.baidu.com, reject
+host-suffix, cpro.baidu.com, reject
+host-suffix, duapps.com, reject
+host-suffix, pos.baidu.com, reject
 
 # 百度地图
 host, afdconf.baidu.com, reject
@@ -63,10 +63,10 @@ ip-cidr, 180.76.76.200/32, reject
 # 百度网盘
 
 # 泊链停车缴费
-host-suffix, zzspider.com, reject
+host, a.bolink.club, reject
 host, a.bolinkpay.com, reject
 host, tsad.bolink.club, reject
-host, a.bolink.club, reject
+host-suffix, zzspider.com, reject
 
 # ======= C ======= #
 # 昌原云充
@@ -94,39 +94,10 @@ host, adservice.sigmob.cn, reject
 
 # ======= G ======= #
 # 工商银行
-host-suffix, mall.icbc.com.cn, reject
 host, pageviewp.icbc.com.cn, reject
+host-suffix, mall.icbc.com.cn, reject
 
 # 广告联盟
-host-keyword, -ad-sign.byteimg.com, reject
-host-keyword, -ad., reject
-host-keyword, -ads-, reject
-host-keyword, ads.g.doubleclick, reject
-host-keyword, adservice, reject
-host-keyword, asiad.byteactivity, reject
-host-keyword, open.douyin.com, reject
-host-keyword, pangolin-dsp-toutiao, reject
-host-keyword, pangolin-sdk-toutiao, reject
-host-keyword, pangolin.snssdk.com, reject
-host-keyword, pglstatp-toutiao, reject
-host-suffix, adintl.cn, reject
-host-suffix, ads.linkedin.com, reject
-host-suffix, ads.vungle.com, reject
-host-suffix, adukwai.com, reject
-host-suffix, adx.hubcloud.com.cn, reject
-host-suffix, anythinktech.com, reject
-host-suffix, applovin.com, reject
-host-suffix, applvn.com, reject
-host-suffix, appsflyer.com, reject
-host-suffix, appsflyersdk.com, reject
-host-suffix, googleadsserving.cn, reject
-host-suffix, googlesyndication.com, reject
-host-suffix, googletagservices.com, reject
-host-suffix, kuaishouzt.com, reject
-host-suffix, mdt.qq.com, reject
-host-suffix, miaozhen.com, reject
-host-suffix, ubixioe.com, reject
-host-suffix, v.smtcdns.com, reject
 host, ad.toutiao.com, reject
 host, ad.zijieapi.com, reject
 host, adapi.izuiyou.com, reject
@@ -161,6 +132,35 @@ host, open.e.kuaishou.cn, reject
 host, open.e.kuaishou.com, reject
 host, open.kuaishou.com, reject
 host, pagead2.googlesyndication-cn.com, reject
+host-suffix, adintl.cn, reject
+host-suffix, ads.linkedin.com, reject
+host-suffix, ads.vungle.com, reject
+host-suffix, adukwai.com, reject
+host-suffix, adx.hubcloud.com.cn, reject
+host-suffix, anythinktech.com, reject
+host-suffix, applovin.com, reject
+host-suffix, applvn.com, reject
+host-suffix, appsflyer.com, reject
+host-suffix, appsflyersdk.com, reject
+host-suffix, googleadsserving.cn, reject
+host-suffix, googlesyndication.com, reject
+host-suffix, googletagservices.com, reject
+host-suffix, kuaishouzt.com, reject
+host-suffix, mdt.qq.com, reject
+host-suffix, miaozhen.com, reject
+host-suffix, ubixioe.com, reject
+host-suffix, v.smtcdns.com, reject
+host-keyword, -ad-sign.byteimg.com, reject
+host-keyword, -ad., reject
+host-keyword, -ads-, reject
+host-keyword, ads.g.doubleclick, reject
+host-keyword, adservice, reject
+host-keyword, asiad.byteactivity, reject
+host-keyword, open.douyin.com, reject
+host-keyword, pangolin-dsp-toutiao, reject
+host-keyword, pangolin-sdk-toutiao, reject
+host-keyword, pangolin.snssdk.com, reject
+host-keyword, pglstatp-toutiao, reject
 #DOMAIN, s3.pstatp.com, REJECT
 host, s3a.pstatp.com, reject
 host, sdk.e.qq.com, reject
@@ -184,10 +184,10 @@ host, ws.tapjoyads.com, reject
 host, scs.kakamobi.cn, reject
 
 # 极简排班
-host-suffix, admobile.top, reject
-host-suffix, tianmu.mobi, reject
 host, st.appsad.cn, reject
 host, tracking.adx.xlqeai.com, reject
+host-suffix, admobile.top, reject
+host-suffix, tianmu.mobi, reject
 
 {# 建设银行 #} host-keyword, adv.ccb.com, reject
 
@@ -245,27 +245,27 @@ host, api.zuihuimai.com, reject
 {# 数字联盟 #} host-suffix, shuzilm.cn, reject
 
 # Speedtest
-host-keyword, -adsystem.com, reject
 host, ads.pubmatic.com, reject
 host, id.hadron.ad.gt, reject
+host-keyword, -adsystem.com, reject
 
 # ======= T ======= #
 # 特来电
 host, target.ads.jihuoniao.com, reject
 
 # 腾讯
-host-keyword, trace.qq.com, reject
-host-keyword, trace.video.qq.com, reject
-host-suffix, e.qq.com, reject
-host-suffix, gdt.qq.com, reject
-host-suffix, gdtimg.com, reject
-host-suffix, l.qq.com, reject
-host-suffix, ugdtimg.com, reject
 host, ad.tencentvideo.com, reject
 host, adsmind.apdcdn.tc.qq.com, reject
 host, adsmind.tc.qq.com, reject
 host, adstats.tencentvideo.com, reject
 host, huatuocode.huatuo.qq.com, reject
+host-suffix, e.qq.com, reject
+host-suffix, gdt.qq.com, reject
+host-suffix, gdtimg.com, reject
+host-suffix, l.qq.com, reject
+host-suffix, ugdtimg.com, reject
+host-keyword, trace.qq.com, reject
+host-keyword, trace.video.qq.com, reject
 #DOMAIN, info4.video.qq.com, REJECT
 host, info6.video.qq.com, reject
 host, ios.bugly.qq.com, reject
@@ -311,9 +311,9 @@ host-suffix, aishuttler.com, reject
 host-suffix, wkanx.com, reject
 
 # 微信
-host-suffix, wxs.qq.com, reject
 host, badjs.weixinbridge.com, reject
 host, dns.weixin.qq.com.cn, direct
+host-suffix, wxs.qq.com, reject
 
 # ======= X ======= #
 # 迅雷 解除版权限制
@@ -323,9 +323,9 @@ host, dns.weixin.qq.com.cn, direct
 
 # ======= Y ======= #
 # 移花宫
-host-suffix, vsdrwee.com, reject
 host, carlinaframh.com, reject
 host, tong.8888888888.bid, reject
+host-suffix, vsdrwee.com, reject
 
 # 云闪付 开屏广告
 host, ads.95516.com, reject
@@ -350,7 +350,7 @@ host, switch.cup.com.cn, reject
 (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.trip\.activity\.querytmsresources url reject-dict
 (?i)^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.cainiao\.adx\.flyad\.getad url reject-dict
 (?i)^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.relationrecommend\.pailitaorecommend\.recommend url reject-dict
-(?i)^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(?:volvo\.secondfloor\.getconfig|shot\.resources\.load|wireless\.home\.(newface|splash)\.awesome\.get) url reject-dict
+(?i)^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(?:volvo\.secondfloor\.getconfig|wireless\.home\.splash\.awesome\.get) url reject-dict
 
 # 阿里云盘 //*api.alipan.com, member.alipan.com
 (?i)^https:\/\/api\.alipan\.com\/adrive\/v1\/file\/getTopFolders url reject-dict

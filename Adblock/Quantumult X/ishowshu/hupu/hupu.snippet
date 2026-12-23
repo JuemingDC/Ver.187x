@@ -12,6 +12,7 @@
 ^https:\/\/fairy\.mobileapi\.hupu\.com\/gallery\/getmod2 url reject-dict
 # 搜索框提示词
 ^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/search\/v2\/hintkeylist url reject-dict
+^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/search\/v2\/hotkeylist url reject-dict
 # 专区tab最近浏览
 ^https:\/\/bbs\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bbsallapi\/users\/browse\/topics url reject-dict
 # 话题榜
@@ -23,8 +24,8 @@
 ^https:\/\/goblin\.hupu\.com\/\d\/\d\.\d\.\d+\/interfaceAd\/getOther url jsonjq-response-body '.ad_code = -41 | .ads = [] | if has("interval") then .interval = 0 else . end'
 # 我的页面vip推广
 ^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bplapi\/user\/v1\/more url jsonjq-response-body 'del(.result.inviteInfo, .result.vipInfo)'
-# 推荐页横幅广告
-^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/buffer\/hotList url jsonjq-response-body '.result.topBanner = []'
+# 推荐页横幅广告和信息流广告
+^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/buffer\/hotList url jsonjq-response-body '.result.topBanner = [] | .result.data |= map(select(.type == "mt"))'
 # 专区顶部横幅
 ^https:\/\/bbs\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/topics\/\d url jsonjq-response-body '.data.topicResources = []'
 # 专区推荐tab
@@ -32,11 +33,13 @@
 # 我的页面底部菜单
 ^https:\/\/bbs\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bbsallapi\/lego\/data  url jsonjq-response-body '.data.cards |= map(select(.code != "multiIcon"))'
 # NBA页签到活动
-^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bplbffapi\/device\/v1\/nav\/content url jsonjq-response-body '.result.components |= map(select(.order != 5))'
+^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bplbffapi\/device\/v1\/nav\/content url jsonjq-response-body '.result.components |= map(select(.order | IN(4, 5) | not) | if .code == "match" then .data.eventInfo = [] else . end)'
 # 虎扑广场顶部话题
 ^https:\/\/bbs\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bbsallapi\/tab\/cardModule url jsonjq-response-body '.data = {}'
 # 顶部频道净化
-#^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bpldeviceapi\/device\/v1\/nav\/detail url jsonjq-response-body .result.topNav.navs |= map(.usePic = false)
+^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bpldeviceapi\/device\/v1\/nav\/detail url jsonjq-response-body '.result.topNav.navs |= map(select(.en != "videofeed"))'
+# NBA新闻流AI推广
+^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/basketballapi\/news\/newsCommonList url jsonjq-response-body '.result.newsCommonItems |= map(select(.data.newsContentType != "LINK"))'
 
 # [mitm]
 hostname = games.mobileapi.hupu.com, fairy.mobileapi.hupu.com, bbs.mobileapi.hupu.com, goblin.hupu.com, match-api.hupu.com, *.hupu.com

@@ -1,11 +1,11 @@
 # Name: cn
-# Updated: 2026-12-22 02:19:54 UTC
+# Updated: 2026-12-23 04:58:50 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, DH-Teams, Loyalsoldier, MetaCubeX, Sukka, V2Fly, gaoyifan
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaIP.list ; https://raw.githubusercontent.com/DH-Teams/DH-Geo_AS_IP_CN/main/Geo_AS_IP_CN_All_Surge.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/direct.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/cn.json ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china6.txt ; https://ruleset.skk.moe/List/non_ip/domestic.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 121790
+# Rules: 121794
 # Managed by: Ver.187x Rule Aggregator
 
 DOMAIN,c.android.clients.google.com
@@ -5780,7 +5780,6 @@ DOMAIN-SUFFIX,51yajk.com
 DOMAIN-SUFFIX,51yanwang.com
 DOMAIN-SUFFIX,51yey.com
 DOMAIN-SUFFIX,51yhdai.com
-DOMAIN-SUFFIX,51yhzp.com
 DOMAIN-SUFFIX,51yidun.com
 DOMAIN-SUFFIX,51yilu.com
 DOMAIN-SUFFIX,51yip.com
@@ -11032,6 +11031,7 @@ DOMAIN-SUFFIX,aixuedai.com
 DOMAIN-SUFFIX,aixuejun.com
 DOMAIN-SUFFIX,aixuekku.com
 DOMAIN-SUFFIX,aixuetang.com
+DOMAIN-SUFFIX,aixuex8.com
 DOMAIN-SUFFIX,aixuexi.com
 DOMAIN-SUFFIX,aixyy.com
 DOMAIN-SUFFIX,aixzu.com
@@ -32012,6 +32012,7 @@ DOMAIN-SUFFIX,enrz.com
 DOMAIN-SUFFIX,ens4.com
 DOMAIN-SUFFIX,enshide.com
 DOMAIN-SUFFIX,enshijob.com
+DOMAIN-SUFFIX,enshiparking.com
 DOMAIN-SUFFIX,ensignworld.com
 DOMAIN-SUFFIX,enstylement.com
 DOMAIN-SUFFIX,ent001.com
@@ -44524,6 +44525,7 @@ DOMAIN-SUFFIX,hfhs8x.info
 DOMAIN-SUFFIX,hfhuamei.com
 DOMAIN-SUFFIX,hfi-health.com
 DOMAIN-SUFFIX,hfish.net
+DOMAIN-SUFFIX,hfjiyuan.com
 DOMAIN-SUFFIX,hfjnxh.com
 DOMAIN-SUFFIX,hfjscn.com
 DOMAIN-SUFFIX,hfjsj.com
@@ -59175,6 +59177,7 @@ DOMAIN-SUFFIX,lattebank.com
 DOMAIN-SUFFIX,lattecake.com
 DOMAIN-SUFFIX,lattefinance.com
 DOMAIN-SUFFIX,lattice.vip
+DOMAIN-SUFFIX,lattoflex-cn.com
 DOMAIN-SUFFIX,laungee.com
 DOMAIN-SUFFIX,laupqc.com
 DOMAIN-SUFFIX,laurelfilms.com
@@ -63767,6 +63770,7 @@ DOMAIN-SUFFIX,mcyz.com
 DOMAIN-SUFFIX,mczhihui.com
 DOMAIN-SUFFIX,mczsok.com
 DOMAIN-SUFFIX,mczwlt.net
+DOMAIN-SUFFIX,mczytech.com
 DOMAIN-SUFFIX,mczyz.com
 DOMAIN-SUFFIX,mczz.net
 DOMAIN-SUFFIX,md5ma.com
