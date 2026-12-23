@@ -1,11 +1,11 @@
 # Name: cn
-# Updated: 2026-12-22 02:19:54 UTC
+# Updated: 2026-12-23 04:58:49 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, DH-Teams, Loyalsoldier, MetaCubeX, Sukka, V2Fly, gaoyifan
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaIP.list ; https://raw.githubusercontent.com/DH-Teams/DH-Geo_AS_IP_CN/main/Geo_AS_IP_CN_All_Surge.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/direct.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/cn.json ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china6.txt ; https://ruleset.skk.moe/List/non_ip/domestic.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 121790
+# Rules: 121794
 # Managed by: Ver.187x Rule Aggregator
 
 host,c.android.clients.google.com,direct
@@ -5780,7 +5780,6 @@ host-suffix,51yajk.com,direct
 host-suffix,51yanwang.com,direct
 host-suffix,51yey.com,direct
 host-suffix,51yhdai.com,direct
-host-suffix,51yhzp.com,direct
 host-suffix,51yidun.com,direct
 host-suffix,51yilu.com,direct
 host-suffix,51yip.com,direct
@@ -11032,6 +11031,7 @@ host-suffix,aixuedai.com,direct
 host-suffix,aixuejun.com,direct
 host-suffix,aixuekku.com,direct
 host-suffix,aixuetang.com,direct
+host-suffix,aixuex8.com,direct
 host-suffix,aixuexi.com,direct
 host-suffix,aixyy.com,direct
 host-suffix,aixzu.com,direct
@@ -32012,6 +32012,7 @@ host-suffix,enrz.com,direct
 host-suffix,ens4.com,direct
 host-suffix,enshide.com,direct
 host-suffix,enshijob.com,direct
+host-suffix,enshiparking.com,direct
 host-suffix,ensignworld.com,direct
 host-suffix,enstylement.com,direct
 host-suffix,ent001.com,direct
@@ -44524,6 +44525,7 @@ host-suffix,hfhs8x.info,direct
 host-suffix,hfhuamei.com,direct
 host-suffix,hfi-health.com,direct
 host-suffix,hfish.net,direct
+host-suffix,hfjiyuan.com,direct
 host-suffix,hfjnxh.com,direct
 host-suffix,hfjscn.com,direct
 host-suffix,hfjsj.com,direct
@@ -59175,6 +59177,7 @@ host-suffix,lattebank.com,direct
 host-suffix,lattecake.com,direct
 host-suffix,lattefinance.com,direct
 host-suffix,lattice.vip,direct
+host-suffix,lattoflex-cn.com,direct
 host-suffix,laungee.com,direct
 host-suffix,laupqc.com,direct
 host-suffix,laurelfilms.com,direct
@@ -63767,6 +63770,7 @@ host-suffix,mcyz.com,direct
 host-suffix,mczhihui.com,direct
 host-suffix,mczsok.com,direct
 host-suffix,mczwlt.net,direct
+host-suffix,mczytech.com,direct
 host-suffix,mczyz.com,direct
 host-suffix,mczz.net,direct
 host-suffix,md5ma.com,direct

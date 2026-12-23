@@ -662,7 +662,7 @@ Raw 查看原文，「配置」查看定时任务。
 
 ## Module
 
-共 86 项，按用途展开。
+共 87 项，按用途展开。
 
 <details>
 <summary><strong>功能增强</strong> · 31 项</summary>
@@ -740,7 +740,7 @@ Raw 查看原文，「配置」查看定时任务。
 <a id="tasks"></a>
 
 <details>
-<summary><strong>定时任务</strong> · 29 项</summary>
+<summary><strong>定时任务</strong> · 30 项</summary>
 
 **首次使用**　开启捕获，在应用内登录或签到。成功后关闭捕获，保留定时。仅定时的任务可跳过捕获。
 
@@ -780,6 +780,7 @@ Raw 查看原文，「配置」查看定时任务。
 | 星星充电 签到与任务 | [配⁠置](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/xxcd/xxcd.snippet) | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FZenmoFeiShi%2Fxxcd%2Fxxcd.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/xxcd/xxcd.sgmodule) |
 | 一点万象 签到 | [配⁠置](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/mixc/mixc.snippet) | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FZenmoFeiShi%2Fmixc%2Fmixc.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/mixc/mixc.sgmodule) |
 | 悦马星空 签到 | [配⁠置](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/ymxk/ymxk.snippet) | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FZenmoFeiShi%2Fymxk%2Fymxk.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/ymxk/ymxk.sgmodule) |
+| 中国移动签到 | [配⁠置](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/cmcc-sign/cmcc-sign.snippet) | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FZenmoFeiShi%2Fcmcc-sign%2Fcmcc-sign.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/cmcc-sign/cmcc-sign.sgmodule) |
 
 </details>
 
