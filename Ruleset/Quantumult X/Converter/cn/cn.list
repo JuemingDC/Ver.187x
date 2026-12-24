@@ -1,11 +1,11 @@
 # Name: cn
-# Updated: 2026-12-23 04:58:49 UTC
+# Updated: 2026-12-24 05:04:52 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, DH-Teams, Loyalsoldier, MetaCubeX, Sukka, V2Fly, gaoyifan
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaIP.list ; https://raw.githubusercontent.com/DH-Teams/DH-Geo_AS_IP_CN/main/Geo_AS_IP_CN_All_Surge.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/direct.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/cn.json ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china6.txt ; https://ruleset.skk.moe/List/non_ip/domestic.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 121794
+# Rules: 121806
 # Managed by: Ver.187x Rule Aggregator
 
 host,c.android.clients.google.com,direct
@@ -10892,6 +10892,7 @@ host-suffix,airland1966.com,direct
 host-suffix,airleaderchina.com,direct
 host-suffix,airmart.vip,direct
 host-suffix,airmate-china.com,direct
+host-suffix,airmb.com,direct
 host-suffix,airmobyte.com,direct
 host-suffix,airnut.com,direct
 host-suffix,airpipetech.com,direct
@@ -19736,6 +19737,7 @@ host-suffix,ceramicschina.com,direct
 host-suffix,ceramsoc.com,direct
 host-suffix,cercg.com,direct
 host-suffix,cere.cc,direct
+host-suffix,ceremony79.com,direct
 host-suffix,cerestools.com,direct
 host-suffix,cernet.com,direct
 host-suffix,cernet.net,direct
@@ -28333,6 +28335,7 @@ host-suffix,diact.com,direct
 host-suffix,diaidi.com,direct
 host-suffix,diaifu.net,direct
 host-suffix,diaigame.com,direct
+host-suffix,dialogue32.com,direct
 host-suffix,dialoguechinefrance.com,direct
 host-suffix,diamondfavour.net,direct
 host-suffix,diamondfsd.com,direct
@@ -47239,7 +47242,6 @@ host-suffix,huaweicloud-koophone.com,direct
 host-suffix,huaweicloud-smn.com,direct
 host-suffix,huaweicloud-smn.net,direct
 host-suffix,huaweicloud.com,direct
-host-suffix,huaweicloudapis.com,direct
 host-suffix,huaweicloudlive.com,direct
 host-suffix,huaweicloudsite.com,direct
 host-suffix,huaweicloudwaf.com,direct
@@ -50686,6 +50688,7 @@ host-suffix,insta360.com,direct
 host-suffix,instafogging.com,direct
 host-suffix,installgreat.com,direct
 host-suffix,installwage.com,direct
+host-suffix,institution2.com,direct
 host-suffix,instome.com,direct
 host-suffix,insulators-china.com,direct
 host-suffix,insun-china.com,direct
@@ -58889,6 +58892,7 @@ host-suffix,lanfeiwine.com,direct
 host-suffix,lanfeng.net,direct
 host-suffix,lanfucai.com,direct
 host-suffix,lanfucaijing.com,direct
+host-suffix,lanfw.com,direct
 host-suffix,lang8.net,direct
 host-suffix,langan-group.com,direct
 host-suffix,langao.com,direct
@@ -67976,6 +67980,7 @@ host-suffix,niugp.com,direct
 host-suffix,niuguwang.com,direct
 host-suffix,niuhuagong.com,direct
 host-suffix,niujinniu.com,direct
+host-suffix,niuk12020gi.com,direct
 host-suffix,niukk.com,direct
 host-suffix,niuming147.com,direct
 host-suffix,niumowang.com,direct
@@ -72688,6 +72693,7 @@ host-suffix,puritysilvers.store,direct
 host-suffix,puronglong.com,direct
 host-suffix,purplehi.com,direct
 host-suffix,purplelec.com,direct
+host-suffix,purpose36.com,direct
 host-suffix,purui020.com,direct
 host-suffix,puruimachinery.com,direct
 host-suffix,pusa123.com,direct
@@ -99044,6 +99050,7 @@ host-suffix,xju88.com,direct
 host-suffix,xjwell.com,direct
 host-suffix,xjwljb.com,direct
 host-suffix,xjwyglw.com,direct
+host-suffix,xjx11221ts.com,direct
 host-suffix,xjxa.com,direct
 host-suffix,xjxbmy.com,direct
 host-suffix,xjxbx.com,direct
@@ -113983,6 +113990,7 @@ ip-cidr,136.175.177.145/32,direct
 ip-cidr,137.59.59.0/24,direct
 ip-cidr,137.59.88.0/22,direct
 ip-cidr,138.113.108.0/24,direct
+ip-cidr,138.113.127.0/24,direct
 ip-cidr,138.113.151.0/24,direct
 ip-cidr,138.113.16.0/24,direct
 ip-cidr,138.113.216.0/24,direct
@@ -113990,7 +113998,11 @@ ip-cidr,138.113.221.0/24,direct
 ip-cidr,138.113.222.0/24,direct
 ip-cidr,138.113.236.0/23,direct
 ip-cidr,138.113.242.0/24,direct
-ip-cidr,138.113.96.0/24,direct
+ip-cidr,138.113.30.0/24,direct
+ip-cidr,138.113.40.0/24,direct
+ip-cidr,138.113.59.0/24,direct
+ip-cidr,138.113.94.0/24,direct
+ip-cidr,138.113.96.0/22,direct
 ip-cidr,138.252.118.0/24,direct
 ip-cidr,138.252.72.0/23,direct
 ip-cidr,139.129.0.0/16,direct
@@ -114291,6 +114303,7 @@ ip-cidr,157.167.236.5/32,direct
 ip-cidr,157.167.236.51/32,direct
 ip-cidr,157.167.236.6/32,direct
 ip-cidr,157.18.0.0/16,direct
+ip-cidr,157.185.138.0/24,direct
 ip-cidr,157.20.136.0/23,direct
 ip-cidr,157.20.194.0/23,direct
 ip-cidr,157.20.246.0/23,direct
@@ -121583,7 +121596,6 @@ ip6-cidr,2a0a:d682:d000::/36,direct
 ip6-cidr,2a0a:d685:1ff::/48,direct
 ip6-cidr,2a0a:d685:300::/40,direct
 ip6-cidr,2a0b:4340:550::/44,direct
-ip6-cidr,2a0b:4340:97::/48,direct
 ip6-cidr,2a0c:3b80:434e::/48,direct
 ip6-cidr,2a0c:3b80:636e::/48,direct
 ip6-cidr,2a0c:7880::/32,direct
