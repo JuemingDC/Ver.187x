@@ -1,11 +1,11 @@
 # Name: proxy
-# Updated: 2026-12-22 02:19:54 UTC
+# Updated: 2026-12-24 05:04:52 UTC
 # Converted by: chance
 # Source Authors: MetaCubeX
 # Category: Ver.187x
 # Sources: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/gfw.json
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 3791
+# Rules: 3790
 # Managed by: Ver.187x Rule Aggregator
 
 DOMAIN-SUFFIX,library.usc.cuhk.edu.hk
@@ -1256,7 +1256,6 @@ DOMAIN-SUFFIX,dpr.info
 DOMAIN-SUFFIX,dragonex.io
 DOMAIN-SUFFIX,dragonsprings.org
 DOMAIN-SUFFIX,drgan.net
-DOMAIN-SUFFIX,dropbooks.tv
 DOMAIN-SUFFIX,dscn.info
 DOMAIN-SUFFIX,dstk.dk
 DOMAIN-SUFFIX,dt18.com

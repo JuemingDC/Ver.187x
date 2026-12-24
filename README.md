@@ -16,7 +16,7 @@ Raw 查看原文，「配置」查看定时任务。
 
 ## Adblock
 
-共 444 项，按作者展开。
+共 445 项，按作者展开。
 
 <details>
 <summary><strong>chaoscard</strong> · 1 项</summary>
@@ -542,10 +542,11 @@ Raw 查看原文，「配置」查看定时任务。
 </details>
 
 <details>
-<summary><strong>xingjiu29</strong> · 26 项</summary>
+<summary><strong>xingjiu29</strong> · 27 项</summary>
 
 | 资源 | QX | Surge |
 | :--- | :---: | :---: |
+| 必胜客去广告 | [导⁠入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FQuantumult%2520X%2Fxingjiu29%2Fpizzahut%2Fpizzahut.snippet%2C%20tag%3D%E5%BF%85%E8%83%9C%E5%AE%A2%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/pizzahut/pizzahut.snippet) | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FSurge%2Fxingjiu29%2Fpizzahut%2Fpizzahut.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/pizzahut/pizzahut.sgmodule) |
 | 大麦去广告 | [导⁠入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FQuantumult%2520X%2Fxingjiu29%2Fdamai%2Fdamai.snippet%2C%20tag%3D%E5%A4%A7%E9%BA%A6%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/damai/damai.snippet) | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FSurge%2Fxingjiu29%2Fdamai%2Fdamai.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/damai/damai.sgmodule) |
 | 大众点评去广告 | [导⁠入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FQuantumult%2520X%2Fxingjiu29%2Fdianping%2Fdianping.snippet%2C%20tag%3D%E5%A4%A7%E4%BC%97%E7%82%B9%E8%AF%84%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/dianping.snippet) | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FSurge%2Fxingjiu29%2Fdianping%2Fdianping.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/dianping/dianping.sgmodule) |
 | 得物去广告 | [导⁠入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FQuantumult%2520X%2Fxingjiu29%2Fpoizon%2Fpoizon.snippet%2C%20tag%3D%E5%BE%97%E7%89%A9%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/poizon/poizon.snippet) | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FSurge%2Fxingjiu29%2Fpoizon%2Fpoizon.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/poizon/poizon.sgmodule) |
@@ -662,7 +663,7 @@ Raw 查看原文，「配置」查看定时任务。
 
 ## Module
 
-共 87 项，按用途展开。
+共 88 项，按用途展开。
 
 <details>
 <summary><strong>功能增强</strong> · 31 项</summary>
@@ -740,7 +741,7 @@ Raw 查看原文，「配置」查看定时任务。
 <a id="tasks"></a>
 
 <details>
-<summary><strong>定时任务</strong> · 30 项</summary>
+<summary><strong>定时任务</strong> · 31 项</summary>
 
 **首次使用**　开启捕获，在应用内登录或签到。成功后关闭捕获，保留定时。仅定时的任务可跳过捕获。
 
@@ -770,6 +771,7 @@ Raw 查看原文，「配置」查看定时任务。
 | PingMe 签到+视频奖励 | [配⁠置](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/pingme/pingme.snippet) | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FZenmoFeiShi%2Fpingme%2Fpingme.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/pingme/pingme.sgmodule) |
 | QQ音乐 签到与金币领奖 | [配⁠置](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/qqmusic/qqmusic.snippet) | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FZenmoFeiShi%2Fqqmusic%2Fqqmusic.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/qqmusic/qqmusic.sgmodule) |
 | 随乐游 签到 | [配⁠置](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/suileyoo/suileyoo.snippet) | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FZenmoFeiShi%2Fsuileyoo%2Fsuileyoo.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/suileyoo/suileyoo.sgmodule) |
+| 特来电签到 | [配⁠置](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/teld/teld.snippet) | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FZenmoFeiShi%2Fteld%2Fteld.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/teld/teld.sgmodule) |
 | T3打车 签到与福气任务 | [配⁠置](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/t3cx/t3cx.snippet) | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FZenmoFeiShi%2Ft3cx%2Ft3cx.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/t3cx/t3cx.sgmodule) |
 | 皖小能/芜湖充换电 签到 | [配⁠置](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/wxnwhchd/wxnwhchd.snippet) | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FZenmoFeiShi%2Fwxnwhchd%2Fwxnwhchd.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/wxnwhchd/wxnwhchd.sgmodule) |
 | 蔚来 签到与惊喜商城 | [配⁠置](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/nio/nio.snippet) | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FZenmoFeiShi%2Fnio%2Fnio.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/nio/nio.sgmodule) |

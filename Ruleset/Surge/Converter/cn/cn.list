@@ -1,11 +1,11 @@
 # Name: cn
-# Updated: 2026-12-23 04:58:50 UTC
+# Updated: 2026-12-24 05:04:52 UTC
 # Converted by: chance
 # Source Authors: Centralmatrix3, DH-Teams, Loyalsoldier, MetaCubeX, Sukka, V2Fly, gaoyifan
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/ChinaIP.list ; https://raw.githubusercontent.com/DH-Teams/DH-Geo_AS_IP_CN/main/Geo_AS_IP_CN_All_Surge.list ; https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/direct.txt ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/cn.json ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt ; https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china6.txt ; https://ruleset.skk.moe/List/non_ip/domestic.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 121794
+# Rules: 121806
 # Managed by: Ver.187x Rule Aggregator
 
 DOMAIN,c.android.clients.google.com
@@ -10892,6 +10892,7 @@ DOMAIN-SUFFIX,airland1966.com
 DOMAIN-SUFFIX,airleaderchina.com
 DOMAIN-SUFFIX,airmart.vip
 DOMAIN-SUFFIX,airmate-china.com
+DOMAIN-SUFFIX,airmb.com
 DOMAIN-SUFFIX,airmobyte.com
 DOMAIN-SUFFIX,airnut.com
 DOMAIN-SUFFIX,airpipetech.com
@@ -19736,6 +19737,7 @@ DOMAIN-SUFFIX,ceramicschina.com
 DOMAIN-SUFFIX,ceramsoc.com
 DOMAIN-SUFFIX,cercg.com
 DOMAIN-SUFFIX,cere.cc
+DOMAIN-SUFFIX,ceremony79.com
 DOMAIN-SUFFIX,cerestools.com
 DOMAIN-SUFFIX,cernet.com
 DOMAIN-SUFFIX,cernet.net
@@ -28333,6 +28335,7 @@ DOMAIN-SUFFIX,diact.com
 DOMAIN-SUFFIX,diaidi.com
 DOMAIN-SUFFIX,diaifu.net
 DOMAIN-SUFFIX,diaigame.com
+DOMAIN-SUFFIX,dialogue32.com
 DOMAIN-SUFFIX,dialoguechinefrance.com
 DOMAIN-SUFFIX,diamondfavour.net
 DOMAIN-SUFFIX,diamondfsd.com
@@ -47239,7 +47242,6 @@ DOMAIN-SUFFIX,huaweicloud-koophone.com
 DOMAIN-SUFFIX,huaweicloud-smn.com
 DOMAIN-SUFFIX,huaweicloud-smn.net
 DOMAIN-SUFFIX,huaweicloud.com
-DOMAIN-SUFFIX,huaweicloudapis.com
 DOMAIN-SUFFIX,huaweicloudlive.com
 DOMAIN-SUFFIX,huaweicloudsite.com
 DOMAIN-SUFFIX,huaweicloudwaf.com
@@ -50686,6 +50688,7 @@ DOMAIN-SUFFIX,insta360.com
 DOMAIN-SUFFIX,instafogging.com
 DOMAIN-SUFFIX,installgreat.com
 DOMAIN-SUFFIX,installwage.com
+DOMAIN-SUFFIX,institution2.com
 DOMAIN-SUFFIX,instome.com
 DOMAIN-SUFFIX,insulators-china.com
 DOMAIN-SUFFIX,insun-china.com
@@ -58889,6 +58892,7 @@ DOMAIN-SUFFIX,lanfeiwine.com
 DOMAIN-SUFFIX,lanfeng.net
 DOMAIN-SUFFIX,lanfucai.com
 DOMAIN-SUFFIX,lanfucaijing.com
+DOMAIN-SUFFIX,lanfw.com
 DOMAIN-SUFFIX,lang8.net
 DOMAIN-SUFFIX,langan-group.com
 DOMAIN-SUFFIX,langao.com
@@ -67976,6 +67980,7 @@ DOMAIN-SUFFIX,niugp.com
 DOMAIN-SUFFIX,niuguwang.com
 DOMAIN-SUFFIX,niuhuagong.com
 DOMAIN-SUFFIX,niujinniu.com
+DOMAIN-SUFFIX,niuk12020gi.com
 DOMAIN-SUFFIX,niukk.com
 DOMAIN-SUFFIX,niuming147.com
 DOMAIN-SUFFIX,niumowang.com
@@ -72688,6 +72693,7 @@ DOMAIN-SUFFIX,puritysilvers.store
 DOMAIN-SUFFIX,puronglong.com
 DOMAIN-SUFFIX,purplehi.com
 DOMAIN-SUFFIX,purplelec.com
+DOMAIN-SUFFIX,purpose36.com
 DOMAIN-SUFFIX,purui020.com
 DOMAIN-SUFFIX,puruimachinery.com
 DOMAIN-SUFFIX,pusa123.com
@@ -99044,6 +99050,7 @@ DOMAIN-SUFFIX,xju88.com
 DOMAIN-SUFFIX,xjwell.com
 DOMAIN-SUFFIX,xjwljb.com
 DOMAIN-SUFFIX,xjwyglw.com
+DOMAIN-SUFFIX,xjx11221ts.com
 DOMAIN-SUFFIX,xjxa.com
 DOMAIN-SUFFIX,xjxbmy.com
 DOMAIN-SUFFIX,xjxbx.com
@@ -113983,6 +113990,7 @@ IP-CIDR,136.175.177.145/32,no-resolve
 IP-CIDR,137.59.59.0/24,no-resolve
 IP-CIDR,137.59.88.0/22,no-resolve
 IP-CIDR,138.113.108.0/24,no-resolve
+IP-CIDR,138.113.127.0/24,no-resolve
 IP-CIDR,138.113.151.0/24,no-resolve
 IP-CIDR,138.113.16.0/24,no-resolve
 IP-CIDR,138.113.216.0/24,no-resolve
@@ -113990,7 +113998,11 @@ IP-CIDR,138.113.221.0/24,no-resolve
 IP-CIDR,138.113.222.0/24,no-resolve
 IP-CIDR,138.113.236.0/23,no-resolve
 IP-CIDR,138.113.242.0/24,no-resolve
-IP-CIDR,138.113.96.0/24,no-resolve
+IP-CIDR,138.113.30.0/24,no-resolve
+IP-CIDR,138.113.40.0/24,no-resolve
+IP-CIDR,138.113.59.0/24,no-resolve
+IP-CIDR,138.113.94.0/24,no-resolve
+IP-CIDR,138.113.96.0/22,no-resolve
 IP-CIDR,138.252.118.0/24,no-resolve
 IP-CIDR,138.252.72.0/23,no-resolve
 IP-CIDR,139.129.0.0/16,no-resolve
@@ -114291,6 +114303,7 @@ IP-CIDR,157.167.236.5/32,no-resolve
 IP-CIDR,157.167.236.51/32,no-resolve
 IP-CIDR,157.167.236.6/32,no-resolve
 IP-CIDR,157.18.0.0/16,no-resolve
+IP-CIDR,157.185.138.0/24,no-resolve
 IP-CIDR,157.20.136.0/23,no-resolve
 IP-CIDR,157.20.194.0/23,no-resolve
 IP-CIDR,157.20.246.0/23,no-resolve
@@ -121583,7 +121596,6 @@ IP-CIDR6,2a0a:d682:d000::/36,no-resolve
 IP-CIDR6,2a0a:d685:1ff::/48,no-resolve
 IP-CIDR6,2a0a:d685:300::/40,no-resolve
 IP-CIDR6,2a0b:4340:550::/44,no-resolve
-IP-CIDR6,2a0b:4340:97::/48,no-resolve
 IP-CIDR6,2a0c:3b80:434e::/48,no-resolve
 IP-CIDR6,2a0c:3b80:636e::/48,no-resolve
 IP-CIDR6,2a0c:7880::/32,no-resolve
