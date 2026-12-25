@@ -1,6 +1,6 @@
 #!name=广告拦截合集-重写
 #!category=Ver.187x
-#!desc=Native QX conversion · 47 declarations require review
+#!desc=Native QX conversion · 31 declarations require review
 #!requirement=CORE_VERSION>=20
 # Description: (支持约730款APP/小程序)针对部分APP和小程序广告进行拦截，某些APP要清除缓存或者重新安装拦截广告才会生效！
 # Author: 奶思
@@ -1589,6 +1589,18 @@ DOMAIN,richmanrules.jxedt.com,REJECT
 DOMAIN,o2o-ad-log-gateway.alibaba.com,REJECT
 # > 今日头条
 # hostname = p*.pstatp.com
+DOMAIN-KEYWORD,clk.gentags.net,REJECT
+DOMAIN-KEYWORD,dm.pstatp.com,REJECT
+DOMAIN-KEYWORD,dm.bytedance.com,REJECT
+DOMAIN-KEYWORD,uop.umeng.com,REJECT
+DOMAIN-KEYWORD,m.suning.com,REJECT
+DOMAIN-KEYWORD,adshare.toutiao.com,REJECT
+DOMAIN-KEYWORD,tunion-api.m.taobao.com,REJECT
+DOMAIN-KEYWORD,s1.pstatp.com,REJECT
+DOMAIN-KEYWORD,s2.pstatp.com,REJECT
+DOMAIN-KEYWORD,s3.pstatp.com,REJECT
+DOMAIN-KEYWORD,a3.pstatp.com,REJECT
+DOMAIN-KEYWORD,a3.bytecdn.cn,REJECT
 DOMAIN-SUFFIX,ad.toutiao.com,REJECT
 DOMAIN-SUFFIX,dm.toutiao.com,REJECT
 DOMAIN-SUFFIX,dsp.toutiao.com,REJECT
@@ -1983,6 +1995,10 @@ DOMAIN-KEYWORD,c-hzgt2.getui.com,REJECT
 # > 蘑菇街
 DOMAIN-SUFFIX,traffic.mogujie.com,REJECT
 # > 墨迹天气
+DOMAIN-KEYWORD,me.api.moji.com,REJECT
+DOMAIN-KEYWORD,android.bugly.qq.com,REJECT
+DOMAIN-KEYWORD,av1.xdrig.com,REJECT
+DOMAIN-KEYWORD,adash.man.aliyuncs.com,REJECT
 DOMAIN,ad.api.moji.com,REJECT
 DOMAIN,adlaunch.moji.com,REJECT
 DOMAIN,ads.mojicdn.com,REJECT

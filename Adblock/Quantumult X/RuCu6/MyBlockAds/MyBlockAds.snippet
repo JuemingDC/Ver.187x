@@ -2,7 +2,7 @@
 # Category: Ver.187x
 # Description: Walalala 自用去广告大合集。
 # Author: RuCu6[https://github.com/RuCu6]
-# Updated: 2026-12-23 03:29
+# Updated: 2026-12-25 10:41
 # Icon: https://rucu6.pages.dev/Icons/app/walalala.png
 # Source: https://rucu6.pages.dev/Plugins/myblockads.lpx
 # [filter_local]
@@ -332,7 +332,7 @@ host, switch.cup.com.cn, reject
 {# Yandex #} host, yandexmetrica.com, reject
 
 # [rewrite_local]
-^https:\/\/[^\/]+\.bolinkpay\.com\/(unionapi\/ad\/(getadcommon|getZfdNewAd|pushZfbNewResult)|capp\/api\/information\/(getAnXinAd|clickad)|capp\/coupon\/getPasswd3)(\?|$) url reject-200
+^https:\/\/[^\/]+\.bolinkpay\.com\/(unionapi\/ad\/(getadcommon|getPagePassWord|getZfdNewAd|pushZfbNewResult)|capp\/api\/information\/(getAnXinAd|clickad)|capp\/coupon\/getPasswd3)(\?|$) url reject-200
 ^http:\/\/\w{32}\.jddebug\.com\/diagnose\? url reject-200
 {# 爱思助手 //list-app-m.i4.cn #} (?i)^https:\/\/list-app-m\.i4\.cn\/(?:adclickcb|getHotSearchList|getopfstadinfo)\.xhtml url reject
 
