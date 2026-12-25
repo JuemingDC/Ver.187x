@@ -1,0 +1,33 @@
+name: One-time Actions artifact cleanup
+on:
+  push:
+    branches: [maintenance/actions-storage-20261225-149c7e7]
+    paths: [.github/workflows/one-time-storage-cleanup.yml]
+permissions:
+  actions: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Inventory, remove artifacts older than one day, and verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          endpoint="repos/$GITHUB_REPOSITORY/actions/artifacts"
+          inventory() {
+            gh api --paginate "$endpoint?per_page=100" --jq '.artifacts[] | [.id,.size_in_bytes,.created_at,.name] | @tsv' > "$1"
+            awk -F '\t' '{b+=$2} END{printf "INVENTORY %s count=%d bytes=%.0f\n",FILENAME,NR,b}' "$1"
+          }
+          inventory before.tsv
+          cutoff=$(date -u -d '24 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          while IFS=$'\t' read -r id size created name; do
+            if [[ "$created" < "$cutoff" ]]; then
+              gh api -X DELETE "$endpoint/$id"
+              echo "REMOVED $id $size $created"
+            fi
+          done < before.tsv
+          inventory after.tsv
+          head -20 after.tsv
+          gh api "repos/$GITHUB_REPOSITORY/actions/cache/usage" --jq '[.active_caches_count,.active_caches_size_in_bytes]'
