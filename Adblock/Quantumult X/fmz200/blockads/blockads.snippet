@@ -55,10 +55,10 @@ host-keyword, in-page-push, reject
 
 # > 17173（网络游戏门户网站）
 # [filter_local]
-host-suffix, ad.17173.com, reject 
-host-suffix, cvda.17173.com, reject 
-host-suffix, log1.17173.com, reject 
-host-suffix, vda.17173.com, reject 
+host-suffix, ad.17173.com, reject
+host-suffix, cvda.17173.com, reject
+host-suffix, log1.17173.com, reject
+host-suffix, vda.17173.com, reject
 host-suffix, s.17173cdn.com, reject
 
 # > 178游戏网
@@ -148,9 +148,9 @@ host-suffix, ad.365rili.com, reject
 # ^https?:\/\/gateway\.36kr\.com\/api\/adx\/ad\/show url reject
 
 # > 39健康网
-host-suffix, app-g.39.net, reject 
-host-suffix, d.39.net, reject 
-host-suffix, dpvc.39.net, reject 
+host-suffix, app-g.39.net, reject
+host-suffix, d.39.net, reject
+host-suffix, dpvc.39.net, reject
 host-suffix, thetestpage.39.net, reject
 
 
@@ -172,8 +172,8 @@ host-suffix, thetestpage.39.net, reject
 
 # > 51CTO学堂
 # [filter_local]
-host-suffix, gg.51cto.com, reject 
-host-suffix, gg2.51cto.com, reject 
+host-suffix, gg.51cto.com, reject
+host-suffix, gg2.51cto.com, reject
 host-suffix, gg3.51cto.com, reject
 
 # > 555影视
@@ -399,7 +399,7 @@ host-suffix, mradx.net, reject
 
 # > 阿里云
 # [filter_local]
-IP-CIDR, 203.107.1.1/24, reject
+ip-cidr, 203.107.1.1/24, reject
 
 # > 阿里云盘
 # hostname = api.alipan.com, member.alipan.com
@@ -474,11 +474,11 @@ host-suffix, noxagile.duapp.com, reject
 host-suffix, paopao.iqiyi.com, reject
 host-suffix, policy.video.iqiyi.com, reject
 host-suffix, ifacelog.iqiyi.com, reject
-IP-CIDR, 203.107.63.154/32, reject
-IP-CIDR, 101.227.97.240/32, reject
-IP-CIDR, 101.227.200.11/32, reject
-IP-CIDR, 101.227.200.28/32, reject
-IP-CIDR, 124.192.153.42/32, reject
+ip-cidr, 203.107.63.154/32, reject
+ip-cidr, 101.227.97.240/32, reject
+ip-cidr, 101.227.200.11/32, reject
+ip-cidr, 101.227.200.28/32, reject
+ip-cidr, 124.192.153.42/32, reject
 
 # 播放页开通会员提示
 # [rewrite_local]
@@ -556,27 +556,27 @@ IP-CIDR, 124.192.153.42/32, reject
 
 # > Adobe
 # [filter_local]
-host-suffix, 3dns-2.adobe.com, reject 
-host-suffix, 3dns-3.adobe.com, reject 
-host-suffix, activate.adobe.com, reject 
-host-suffix, activate-sea.adobe.com, reject 
-host-suffix, activate-sjc0.adobe.com, reject 
-host-suffix, adobe-dns.adobe.com, reject 
-host-suffix, adobe-dns-2.adobe.com, reject 
-host-suffix, adobe-dns-3.adobe.com, reject 
-host-suffix, ereg.adobe.com, reject 
-host-suffix, get3.adobe.com, reject 
-host-suffix, hl2rcv.adobe.com, reject 
-host-suffix, practivate.adobe.com, reject 
-host-suffix, wip3.adobe.com, reject 
-host-suffix, wwis-dubc1-vip60.adobe.com, reject 
-host-suffix, lm.licenses.adobe.com, reject 
-host-suffix, na2m-pr.licenses.adobe.com, reject 
-host-suffix, na1r.services.adobe.com, reject 
-host-suffix, hlrcv.stage.adobe.com, reject 
-host-suffix, activate.wip3.adobe.com, reject 
-host-suffix, ereg.wip3.adobe.com, reject 
-host-suffix, lmlicenses.wip4.adobe.com, reject 
+host-suffix, 3dns-2.adobe.com, reject
+host-suffix, 3dns-3.adobe.com, reject
+host-suffix, activate.adobe.com, reject
+host-suffix, activate-sea.adobe.com, reject
+host-suffix, activate-sjc0.adobe.com, reject
+host-suffix, adobe-dns.adobe.com, reject
+host-suffix, adobe-dns-2.adobe.com, reject
+host-suffix, adobe-dns-3.adobe.com, reject
+host-suffix, ereg.adobe.com, reject
+host-suffix, get3.adobe.com, reject
+host-suffix, hl2rcv.adobe.com, reject
+host-suffix, practivate.adobe.com, reject
+host-suffix, wip3.adobe.com, reject
+host-suffix, wwis-dubc1-vip60.adobe.com, reject
+host-suffix, lm.licenses.adobe.com, reject
+host-suffix, na2m-pr.licenses.adobe.com, reject
+host-suffix, na1r.services.adobe.com, reject
+host-suffix, hlrcv.stage.adobe.com, reject
+host-suffix, activate.wip3.adobe.com, reject
+host-suffix, ereg.wip3.adobe.com, reject
+host-suffix, lmlicenses.wip4.adobe.com, reject
 # Marketo
 host-suffix, marketo.com, reject
 host-suffix, asia.marketo.com, reject
@@ -588,8 +588,8 @@ host-suffix, munchkin.marketo.net, reject
 host, geo2.adobe.com, reject
 
 # > Akamai
-host-suffix, appnext-a.akamaihd.net, reject 
-host-suffix, lbstatic-a.akamaihd.net, reject 
+host-suffix, appnext-a.akamaihd.net, reject
+host-suffix, lbstatic-a.akamaihd.net, reject
 host-suffix, toots-a.akamaihd.net, reject
 
 # > Amazon
@@ -885,7 +885,7 @@ host, lc.map.baidu.com, reject
 # hostname = tiebac.baidu.com
 # 屏蔽域名dns查询
 # [filter_local]
-IP-CIDR, 180.76.76.200/32, reject
+ip-cidr, 180.76.76.200/32, reject
 
 # [rewrite_local]
 ^http(s:\/\/tiebac|:\/\/c\.tieba)\.baidu\.com\/(c\/(s\/sync|f\/(ad\/getSplashAd|frs\/(page|threadlist|generalTabList)|pb\/(pic)?page|excellent\/personalized))$|tiebaads\/commonbatch\?) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/blockads/tieba-json.js
@@ -1646,7 +1646,7 @@ host-suffix, ad.duoduo.link, reject
 # > Dr.Peng
 # IP-CIDR, 10.72.25.0/24, reject
 # [filter_local]
-IP-CIDR, 211.161.101.110/32, reject
+ip-cidr, 211.161.101.110/32, reject
 
 
 # >>>>>>>>>>>>>>> ✅ E ✅ <<<<<<<<<<<<<<
@@ -1721,12 +1721,12 @@ host-suffix, byteorge.com, reject
 # 下面两条误杀严重导致懂车帝无法正常使用
 #host-suffix, bytegoofy.com, reject
 #host-suffix, bytedance.com, reject
-IP-CIDR, 49.71.37.101/32, reject
-IP-CIDR, 117.71.105.23/32, reject
-IP-CIDR, 218.94.207.205/32, reject
-IP-CIDR, 117.92.229.188/32, reject
-IP-CIDR, 101.36.166.16/32, reject
-IP-CIDR, 180.96.2.114/32, reject
+ip-cidr, 49.71.37.101/32, reject
+ip-cidr, 117.71.105.23/32, reject
+ip-cidr, 218.94.207.205/32, reject
+ip-cidr, 117.92.229.188/32, reject
+ip-cidr, 101.36.166.16/32, reject
+ip-cidr, 180.96.2.114/32, reject
 
 # 去章末广告
 # [rewrite_local]
@@ -2031,49 +2031,49 @@ host-keyword, umeng, reject
 host-suffix, 1a-1791.com, reject
 host-suffix, rumble.com, reject
 # Ad-Stir
-host-suffix, ad-stir.com, reject 
+host-suffix, ad-stir.com, reject
 # Adadapted
-host-suffix, adadapted.com, reject 
-host-suffix, ads.adadapted.com, reject 
+host-suffix, adadapted.com, reject
+host-suffix, ads.adadapted.com, reject
 # AdChina
-host-suffix, adchina.com, reject 
-host-suffix, adchina.io, reject 
+host-suffix, adchina.com, reject
+host-suffix, adchina.io, reject
 # AddThis
-host-suffix, addthis.com, reject 
-host-suffix, addthisedge.com, reject 
+host-suffix, addthis.com, reject
+host-suffix, addthisedge.com, reject
 # Adform
-host-keyword, adform, reject 
+host-keyword, adform, reject
 # Adhouyi (广告后台)
-host-suffix, ad.adhouyi.cn, reject 
-host-suffix, adhouyi.com, reject 
+host-suffix, ad.adhouyi.cn, reject
+host-suffix, adhouyi.com, reject
 # Adinall
-host-suffix, adinall.com, reject 
+host-suffix, adinall.com, reject
 # Adition
-host-suffix, ad8.adfarm1.adition.com, reject 
-host-suffix, dsp.adfarm1.adition.com, reject 
+host-suffix, ad8.adfarm1.adition.com, reject
+host-suffix, dsp.adfarm1.adition.com, reject
 # Adjust
-host-suffix, adjust.io, reject 
+host-suffix, adjust.io, reject
 # Admarvel
 host-suffix, admarvel.com, reject
 # AdRoll
-host-suffix, adroll.com, reject 
+host-suffix, adroll.com, reject
 # Adtaily
-host-suffix, adtaily.com, reject 
+host-suffix, adtaily.com, reject
 # Adups
-host-suffix, fota4.adups.cn, reject 
-host-suffix, adups.com, reject 
+host-suffix, fota4.adups.cn, reject
+host-suffix, adups.com, reject
 # Adview
-host-suffix, adview.cn, reject 
+host-suffix, adview.cn, reject
 # Adwo
-host-suffix, adwo.com, reject 
+host-suffix, adwo.com, reject
 # Adzerk
-host-suffix, adzerk.net, reject 
+host-suffix, adzerk.net, reject
 # Ad-m.asia
 host-suffix, sync-dsp.ad-m.asia, reject
 # AdColony
 host-suffix, adcolony.com, reject
 # AerServ
-host-suffix, aerserv.com, reject 
+host-suffix, aerserv.com, reject
 # Airpush
 host-suffix, airpush.com, reject
 # App-Adforce
@@ -2284,7 +2284,7 @@ host-suffix, my.mobfox.com, reject
 # 魔窗
 host-suffix, magicwindow.cn, reject
 # Mathtag
-host-KEYWORD, mathtag, reject
+host-keyword, mathtag, reject
 host-suffix, mathtag.com, reject
 host-suffix, pixel.mathtag.com, reject
 host-suffix, sync.mathtag.com, reject
@@ -2927,7 +2927,7 @@ host-suffix, mini.hao123.com, reject
 ;host-suffix, applvn.com, reject
 
 # > Huawei AspiegelBot
-IP-CIDR, 114.119.160.0/21, reject
+ip-cidr, 114.119.160.0/21, reject
 
 
 # >>>>>>>>>>>>>>> ✅ I ✅ <<<<<<<<<<<<<<
@@ -3024,19 +3024,19 @@ host, o2o-ad-log-gateway.alibaba.com, reject
 
 # > 今日头条
 # hostname = p*.pstatp.com
-host-KEYWORD,clk.gentags.net, url reject
-host-KEYWORD,dm.pstatp.com, url reject
-host-KEYWORD,dm.bytedance.com, url reject
-host-KEYWORD,uop.umeng.com, url reject
-host-KEYWORD,m.suning.com, url reject
-host-KEYWORD,adshare.toutiao.com, url reject
-host-KEYWORD,tunion-api.m.taobao.com, url reject
-host-KEYWORD,s1.pstatp.com, url reject
-host-KEYWORD,s2.pstatp.com, url reject
-host-KEYWORD,s3.pstatp.com, url reject
-host-KEYWORD,a3.pstatp.com, url reject
-host-KEYWORD,a3.bytecdn.cn, url reject
 # [filter_local]
+host-keyword, clk.gentags.net, reject
+host-keyword, dm.pstatp.com, reject
+host-keyword, dm.bytedance.com, reject
+host-keyword, uop.umeng.com, reject
+host-keyword, m.suning.com, reject
+host-keyword, adshare.toutiao.com, reject
+host-keyword, tunion-api.m.taobao.com, reject
+host-keyword, s1.pstatp.com, reject
+host-keyword, s2.pstatp.com, reject
+host-keyword, s3.pstatp.com, reject
+host-keyword, a3.pstatp.com, reject
+host-keyword, a3.bytecdn.cn, reject
 host-suffix, ad.toutiao.com, reject
 host-suffix, dm.toutiao.com, reject
 host-suffix, dsp.toutiao.com, reject
@@ -3145,8 +3145,8 @@ host-suffix, ad.3.cn, reject
 host-suffix, jd.c-ptsp.com.cn, reject
 # 屏蔽DNS
 host, dns.jd.com, reject
-IP-CIDR, 101.124.19.122/32, reject
-IP6-CIDR, 2402:db40:5100:1011::5/128, reject
+ip-cidr, 101.124.19.122/32, reject
+ip6-cidr, 2402:db40:5100:1011::5/128, reject
 
 # [rewrite_local]
 ^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/blockads/jingdong.js
@@ -4026,11 +4026,11 @@ host-suffix, traffic.mogujie.com, reject
 ^https?:\/\/api\.mgzf\.com\/renter-operation\/home\/startHomePage url reject
 
 # > 墨迹天气
-host-KEYWORD,me.api.moji.com, url reject
-host-KEYWORD,android.bugly.qq.com, url reject
-host-KEYWORD,av1.xdrig.com, url reject
-host-KEYWORD,adash.man.aliyuncs.com, url reject
 # [filter_local]
+host-keyword, me.api.moji.com, reject
+host-keyword, android.bugly.qq.com, reject
+host-keyword, av1.xdrig.com, reject
+host-keyword, adash.man.aliyuncs.com, reject
 host, ad.api.moji.com, reject
 host, adlaunch.moji.com, reject
 host, ads.mojicdn.com, reject
@@ -4618,7 +4618,7 @@ host-suffix, v.gdt.qq.com, reject
 host, amsweb-cdn-gz-1258344696.file.myqcloud.com, reject
 host, wallpaper-1258344696.file.myqcloud.com, reject
 host, xs.gdt.qq.com, reject
-IP-CIDR, 120.222.240.171/32, reject
+ip-cidr, 120.222.240.171/32, reject
 
 # [rewrite_local]
 ^https?:\/\/us\.l\.qq\.com\/exapp url reject
@@ -5117,11 +5117,11 @@ host, soul-ad.soulapp.cn, reject
 host, ad-r.soulapp.cn, reject
 host, ad-reward.soulapp.cn, reject
 host-suffix, cdn.soulapp.cn, reject
-IP-CIDR, 47.56.131.76/32, reject
-IP-CIDR, 47.97.215.55/32, reject
-IP-CIDR, 47.99.42.29/32, reject
-IP-CIDR, 120.27.235.201/32, reject
-IP-CIDR, 121.196.197.147/32, reject
+ip-cidr, 47.56.131.76/32, reject
+ip-cidr, 47.97.215.55/32, reject
+ip-cidr, 47.99.42.29/32, reject
+ip-cidr, 120.27.235.201/32, reject
+ip-cidr, 121.196.197.147/32, reject
 
 # 替换信息收集
 # [rewrite_local]
@@ -6525,7 +6525,7 @@ https://mgesq.api.mgtv.com/dsl/index.+ url script-response-body https://raw.gith
 
 # > 小米
 # [filter_local]
-host-KEYWORD, XiaoQiang, reject
+host-keyword, XiaoQiang, reject
 host-suffix, ad.mi.com, reject
 host-suffix, ad1.xiaomi.com, reject
 host-suffix, admob.xiaomi.com, reject
@@ -6702,7 +6702,7 @@ host-suffix, baihemob.com, reject
 host-suffix, ad.bwton.com, reject
 host-suffix, api.wxcjgg.cn, reject
 host-suffix, shunchangzhixing.com, reject
-IP-CIDR, 114.132.165.205/32, reject
+ip-cidr, 114.132.165.205/32, reject
 
 # 多余模块
 # ^https:\/\/xxyx-client-api\.xiaoxiaoyouxuan\.com\/vajra url reject-dict
@@ -7619,14 +7619,14 @@ host-suffix, zhengxiaoliu.top, reject
 # > 知乎
 # hostname = api.zhihu.com, www.zhihu.com, appcloud2.zhihu.com, m-cloud.zhihu.com, zhuanlan.zhihu.com, link.zhihu.com
 # [filter_local]
-USER-AGENT,AVOS*, reject
+user-agent, AVOS*, reject
 host, appcloud.zhihu.com, reject
 host, appcloud2.in.zhihu.com, reject
 host, mqtt.zhihu.com, reject
 host, sugar.zhihu.com, reject
 host, crash2.zhihu.com, reject
-IP-CIDR, 118.89.204.198/32, reject
-IP6-CIDR,2402:4e00:1200:ed00:0:9089:6dac:96b6/128, reject
+ip-cidr, 118.89.204.198/32, reject
+ip6-cidr, 2402:4e00:1200:ed00:0:9089:6dac:96b6/128, reject
 
 # 首页 悬浮图标,顶部横幅,开屏广告,关注页推荐,推荐信息流,热榜信息流,热榜直播,回答底部卡片
 # [rewrite_local]
@@ -7721,8 +7721,8 @@ host, ad.21cn.com, reject
 host, ad.k.21cn.com, reject
 host, admarket.21cn.com, reject
 host, adshows.21cn.com, reject
-IP-CIDR, 122.229.8.47/32, reject
-IP-CIDR, 122.229.29.89/32, reject
+ip-cidr, 122.229.8.47/32, reject
+ip-cidr, 122.229.29.89/32, reject
 
 # [rewrite_local]
 ^https?:\/\/cloud\.189\.cn\/include\/splash\/ url reject
@@ -7806,7 +7806,7 @@ host-suffix, usercollection.chinadaily.com.cn, reject
 # > 中国移动
 # hostname = client.app.coc.10086.cn, app.10086.cn
 # [filter_local]
-IP-CIDR, 120.240.95.37/32, reject
+ip-cidr, 120.240.95.37/32, reject
 
 # [rewrite_local]
 ^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/startInit url reject

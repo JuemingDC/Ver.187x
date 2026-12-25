@@ -1,22 +1,22 @@
 # Name: lan
-# Updated: 2026-12-05 10:50:17 UTC
+# Updated: 2026-12-25 03:51:47 UTC
 # Source Authors: Ver.187x
 # Category: Ver.187x
 # Sources: https://manual.nssurge.com/rules/ruleset.html#lan
 # Licenses: See .github/sources/rules.json and original source repositories
 # Rules: 14
 
-host-suffix,local,direct
-ip-cidr,0.0.0.0/8,direct
-ip-cidr,10.0.0.0/8,direct
-ip-cidr,100.64.0.0/10,direct
-ip-cidr,127.0.0.0/8,direct
-ip-cidr,169.254.0.0/16,direct
-ip-cidr,172.16.0.0/12,direct
-ip-cidr,192.0.0.0/24,direct
-ip-cidr,192.0.2.0/24,direct
-ip-cidr,192.168.0.0/16,direct
-ip-cidr,224.0.0.0/4,direct
-ip6-cidr,::1/128,direct
-ip6-cidr,fc00::/7,direct
-ip6-cidr,fe80::/10,direct
+host-suffix, local, direct
+ip-cidr, 0.0.0.0/8, direct
+ip-cidr, 10.0.0.0/8, direct
+ip-cidr, 100.64.0.0/10, direct
+ip-cidr, 127.0.0.0/8, direct
+ip-cidr, 169.254.0.0/16, direct
+ip-cidr, 172.16.0.0/12, direct
+ip-cidr, 192.0.0.0/24, direct
+ip-cidr, 192.0.2.0/24, direct
+ip-cidr, 192.168.0.0/16, direct
+ip-cidr, 224.0.0.0/4, direct
+ip6-cidr, ::1/128, direct
+ip6-cidr, fc00::/7, direct
+ip6-cidr, fe80::/10, direct

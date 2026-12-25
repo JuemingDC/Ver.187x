@@ -3,7 +3,7 @@
 #!desc=Walalala 自用去广告大合集。
 #!requirement=CORE_VERSION>=20
 # Author: RuCu6[https://github.com/RuCu6]
-# Updated: 2026-12-23 03:29
+# Updated: 2026-12-25 10:41
 # Icon: https://rucu6.pages.dev/Icons/app/walalala.png
 # Source: https://rucu6.pages.dev/Plugins/myblockads.lpx
 [Rule]
@@ -68,7 +68,7 @@ DOMAIN,a.bolink.club,REJECT,extended-matching,pre-matching
 DOMAIN,a.bolinkpay.com,REJECT,extended-matching,pre-matching
 DOMAIN,tsad.bolink.club,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,zzspider.com,REJECT,extended-matching,pre-matching
-URL-REGEX,^https:\/\/[^\/]+\.bolinkpay\.com\/(unionapi\/ad\/(getadcommon|getZfdNewAd|pushZfbNewResult)|capp\/api\/information\/(getAnXinAd|clickad)|capp\/coupon\/getPasswd3)(\?|$),REJECT,extended-matching
+URL-REGEX,^https:\/\/[^\/]+\.bolinkpay\.com\/(unionapi\/ad\/(getadcommon|getPagePassWord|getZfdNewAd|pushZfbNewResult)|capp\/api\/information\/(getAnXinAd|clickad)|capp\/coupon\/getPasswd3)(\?|$),REJECT,extended-matching
 
 # ======= C ======= #
 # 昌原云充

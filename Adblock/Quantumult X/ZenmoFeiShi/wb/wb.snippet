@@ -7,10 +7,10 @@
 #开屏广告参考neishe321
 # [filter_local]
 host, bootpreload.uve.weibo.com, reject
-host,wbapp.uve.weibo.com,reject
-host,sdkapp.uve.weibo.com,reject
-host,bootrealtime.uve.weibo.com,reject
-host-suffix,biz.weibo.com,reject
+host, wbapp.uve.weibo.com, reject
+host, sdkapp.uve.weibo.com, reject
+host, bootrealtime.uve.weibo.com, reject
+host-suffix, biz.weibo.com, reject
 
 # [rewrite_local]
 ^https:\/\/api\.weibo\.cn\/2\/statuses\/container_detail_comment url jsonjq-response-body 'def str: (. // "") | tostring; def is_jd: (type == "object") and ( ((.content_auth_info?.content_auth_title? | str) == "荐读") or ((.content_auth_info_dark?.content_auth_title? | str) == "荐读") or ((.data?.content_auth_info?.content_auth_title? | str) == "荐读") or ((.data?.content_auth_info_dark?.content_auth_title? | str) == "荐读") or ((.data?.content_auth_title? | str) == "荐读") or ((.data?.blog?.content_auth_info?.content_auth_title? | str) == "荐读") or ((.data?.blog?.content_auth_info_dark?.content_auth_title? | str) == "荐读") or ((.data?.blog?.content_auth_title? | str) == "荐读") ); def has_ad_source: (type == "object") and ( ((.actionlog?.source? | str) == "ad") or ((.data?.actionlog?.source? | str) == "ad") or ((.data?.blog?.actionlog?.source? | str) == "ad") or (if (.data?.blog?.buttons | type) == "array" then ((.data.blog.buttons | map(.actionlog?.source? | str) | index("ad")) != null) else false end) ); def is_comment_header_filter: (type == "object") and ( ((.type? | str) == "comment_header_filter") or ((.data?.type? | str) == "comment_header_filter") ); def is_ad: (type == "object") and ( ((.mblogtypename? | str) == "广告") or ((.data?.mblogtypename? | str) == "广告") or ((.data?.blog?.mblogtypename? | str) == "广告") or (.ad_object? != null) or (.data?.ad_object? != null) or (.adid? != null) or (.data?.adid? != null) or (.is_ad_card? == 1 or .is_ad_card? == true or .data?.is_ad_card? == 1 or .data?.is_ad_card? == true) or (.ad_marked? == true or .data?.ad_marked? == true) or has_ad_source or is_jd ); if (.items | type) == "array" then .items |= map(select((is_ad | not) and (is_comment_header_filter | not))) else . end'
