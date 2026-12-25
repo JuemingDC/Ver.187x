@@ -42,4 +42,4 @@ http-request ^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/(?:mtop\.
 hostname = %APPEND% *.gds.alibabadns.com, acs.m.taobao.com, amdc.m.taobao.com
 
 [Map Local]
-^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.cbu\.(?:global\.ads\.skan\.query|user\.movingline\.gateway)\/ data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.cbu\.(?:global\.ads\.skan\.query|user\.movingline\.gateway)\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
