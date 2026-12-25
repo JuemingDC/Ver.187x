@@ -6,8 +6,8 @@
 #!arguments-desc=tab: 移除底栏创建按钮 — true/false — 此开关控制是否移除底栏创建按钮\nuseractivity: 启用Apple设备接力 — true/false — 此开关控制是否使用Apple设备接力
 # Author: 001ProMax[https://github.com/001ProMax]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://hub.kelee.one/icons/app/Spotify.png
-# Source: https://hub.kelee.one/plugins/Spotify_remove_ads.lpx
+# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Spotify.png
+# Source: https://kelee.one/Tool/Loon/Lpx/Spotify_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id324684580
 # Tags: 去广告
 # Homepage: https://hub.kelee.one

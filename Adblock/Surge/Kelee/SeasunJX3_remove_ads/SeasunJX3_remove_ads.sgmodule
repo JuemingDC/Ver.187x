@@ -3,8 +3,8 @@
 #!desc=移除热门推送活动，并解决无法在Surge运行时更新和登录的问题。
 # Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://hub.kelee.one/icons/app/SeasunJX3.png
-# Source: https://hub.kelee.one/plugins/SeasunJX3_remove_ads.lpx
+# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/SeasunJX3.png
+# Source: https://kelee.one/Tool/Loon/Lpx/SeasunJX3_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id1002355194
 # Tags: 去广告
 # Platform: iOS, iPadOS, macOS

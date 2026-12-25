@@ -3,8 +3,8 @@
 # Description: 移除开屏广告、首页广告、板块广告、帖内广告和我的页面广告。
 # Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://hub.kelee.one/icons/app/FlyerTea.png
-# Source: https://hub.kelee.one/plugins/FlyerTea_remove_ads.lpx
+# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/FlyerTea.png
+# Source: https://kelee.one/Tool/Loon/Lpx/FlyerTea_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id547560608
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
@@ -18,7 +18,7 @@
 # 移除板块广告
 {# 板块广告 #} (?i)^https:\/\/www\.flyert\.com\.cn\/api\/mobile\/index\.php\?version=5 url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/FlyerTea_remove_ads/FlyerTea_remove_ads.js
 # 我的页面 - 新用户推广横幅
-# http-response ^https:\/\/www\.flyert\.com\.cn\/api\/mobile\/index\.php\?module=basicdata&type=app_onoff script-path=https://hub.kelee.one/plugins/js/FlyerTea/FlyerTea_remove_ads.js, requires-body=true, tag=清理我的页面
+# http-response ^https:\/\/www\.flyert\.com\.cn\/api\/mobile\/index\.php\?module=basicdata&type=app_onoff script-path=https://kelee.one/Resource/JavaScript/FlyerTea/FlyerTea_remove_ads.js, requires-body=true, tag=清理我的页面
 # 签到弹窗广告
 # 移除签到弹窗广告
 (?i)^https:\/\/www\.flyert\.com\.cn\/api\/mobile\/index\.php\?module=plugin&id=k_misign:sign url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/FlyerTea_remove_ads/FlyerTea_remove_ads.js

@@ -987,7 +987,6 @@ host-suffix, advertising.speed.cdn.vip.xunlei.com, reject
 host-suffix, ad.quickapp.hybrid.xiaomi.com, reject
 host-suffix, aiclean.us.cloud.360safe.com, reject
 host-suffix, analysis.kp.sec.miui.com, reject
-host-suffix, api.data.pt.mcclatchy.com, reject
 host-suffix, api.mobula.ds.duapps.com, reject
 host-suffix, avlyun.sec.intl.miui.com, reject
 host-suffix, call.me.sel.sony.com, reject
@@ -1229,7 +1228,6 @@ host-suffix, d.bruhn-lohnbeschichtung.de, reject
 host-suffix, d.meituan.net, reject
 host-suffix, d.shareaholic.com, reject
 host-suffix, d0f95a1f9c.28d8f2171f.com, reject
-host-suffix, d142xaskhyz56v.cloudfront.net, reject
 host-suffix, d6.mobaders.com, reject
 host-suffix, dash.getsitecontrol.com, reject
 host-suffix, data.360safe.com, reject
@@ -2350,7 +2348,6 @@ host-suffix, xadchina.cn, reject
 host-suffix, xenptltmlulty.online, reject
 host-suffix, xhlive.cam, reject
 host-suffix, xhlive.org, reject
-host-suffix, xhuhfqj3eh3xozg21brv.cfd, reject
 host-suffix, xinfubao.site, reject
 host-suffix, xmlads.com, reject
 host-suffix, xmlorbit.com, reject
