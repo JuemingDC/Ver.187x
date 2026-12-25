@@ -5,7 +5,7 @@
 # Updated: 2026-12-19 15:57
 # Icon: https://rucu6.pages.dev/Icons/app/amap.png
 # Source: https://rucu6.pages.dev/Plugins/amap.lpx
-{# 移除广告下发请求 #} ^http:\/\/.+\/amdc\/mobileDispatch \r\n[Uu][Ss][Ee][Rr]-[Aa][Gg][Ee][Nn][Tt]:[\x20\t]*AMapiPhone[^\r\n]*(?:\r\n|$) url-and-header reject-200
+{# 移除广告下发请求 #} (?i)^http:\/\/.+\/amdc\/mobileDispatch \r\n[Uu][Ss][Ee][Rr]-[Aa][Gg][Ee][Nn][Tt]:[\x20\t]*AMapiPhone[^\r\n]*(?:\r\n|$) url-and-header reject-200
 # 此条可以屏蔽首次进入的天气动效图层 但是会导致足迹不显示地图数据
 #^https:\/\/mps\.amap\.com\/ws\/mps\/scene\? reject-dict
 # 导航详情页 - 路线规划、地点详情页、搜索详情页、导航结束页
