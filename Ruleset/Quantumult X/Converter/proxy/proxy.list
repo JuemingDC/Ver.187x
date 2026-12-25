@@ -1,10 +1,8 @@
 # Name: proxy
-# Updated: 2026-12-25 03:51:47 UTC
 # Source Authors: MetaCubeX
 # Category: Ver.187x
 # Sources: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/gfw.json
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 3784
 
 host-suffix, library.usc.cuhk.edu.hk, ssid
 host-suffix, mjlsh.usc.cuhk.edu.hk, ssid

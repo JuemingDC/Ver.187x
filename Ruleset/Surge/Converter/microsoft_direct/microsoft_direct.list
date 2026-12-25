@@ -1,10 +1,8 @@
 # Name: microsoft_direct
-# Updated: 2026-12-18 05:26:36 UTC
 # Source Authors: MetaCubeX, QuixoticHeart, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/azure@cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/bing@cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/microsoft@cn.json ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/microsoft-cn.list ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/microsoft.list
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 189
 
 DOMAIN,b.c2r.ts.cdn.office.net
 DOMAIN,f.c2r.ts.cdn.office.net

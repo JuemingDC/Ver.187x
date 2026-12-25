@@ -1,12 +1,5 @@
 # NAME: Apple APNs
-# DESC: Converted from Shadowrocket/Surge module to Quantumult X filter list.
 # SOURCE: https://raw.githubusercontent.com/ttyyss2233/Tool/main/shadowrocket/mokuai/Apns.module
-# Modified: 2026-10-27 (chance). Route proxy actions through the ssid policy group.
-# Modified: 2026-12-04 (chance). The shared akadns.net suffix is managed by the Apple ruleset; use native QX IP rules.
-# TOTAL: 11
-# HOST: 2
-# IP-CIDR: 5
-# IP6-CIDR: 4
 
 host-suffix, push.apple.com, ssid
 host-keyword, apple.com.edgekey.net, ssid

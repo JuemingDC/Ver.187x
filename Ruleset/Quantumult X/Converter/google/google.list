@@ -1,10 +1,8 @@
 # Name: google
-# Updated: 2026-12-25 03:51:47 UTC
 # Source Authors: Centralmatrix3, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Google.list
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 592
 
 host, scholar.l.google.com, ssid
 host, alt1-mtalk.google.com, ssid

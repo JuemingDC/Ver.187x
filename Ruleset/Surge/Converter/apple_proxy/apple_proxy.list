@@ -1,10 +1,8 @@
 # Name: apple_proxy
-# Updated: 2026-12-18 05:26:36 UTC
 # Source Authors: ACL4SSR, Centralmatrix3, DustinWin, QuixoticHeart, Tartarus2014, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Apple.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/GlobalMedia.list ; https://raw.githubusercontent.com/DustinWin/ruleset_geodata/sing-box-ruleset/media.json ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/apple-proxy.list ; https://raw.githubusercontent.com/Tartarus2014/Loon-Script/master/Rule/Apple/TestFlight.lsr
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 21
 
 DOMAIN,docs-assets.developer.apple.com
 DOMAIN,apple.comscoreresearch.com

@@ -13,7 +13,6 @@
 # Upstream #!update-url=https://raw.githubusercontent.com/salem-2007/apple-cert-block/main/AntiRevoke.plugin
 # Target: Surge
 # 模块分类: 工具 / 证书状态检查屏蔽
-# Modified: 2026-10-30 (chance). 保留源 17 条精确域名拒绝规则、原注释和 3 个 MITM 主机；仅转换客户端格式。
 # Note: 屏蔽在线状态检查不延长证书有效期，也不保证已吊销应用可用。
 # Note: 源包含第三方 CA 的 OCSP/CRL 域名，作用范围不限于 Apple 应用签名。
 # =========================================

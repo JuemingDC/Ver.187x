@@ -1,10 +1,8 @@
 # Name: microsoft_proxy
-# Updated: 2026-12-25 02:02:46 UTC
 # Source Authors: Centralmatrix3, QuixoticHeart, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/OneDrive.list ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/microsoft.list
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 460
 
 DOMAIN,aurora-customization-usw2.lithium.com
 DOMAIN,azure.microsoft.com

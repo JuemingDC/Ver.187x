@@ -1,10 +1,8 @@
 # Name: x
-# Updated: 2026-12-25 03:51:47 UTC
 # Source Authors: Centralmatrix3, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Twitter.list
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 23
 
 host-suffix, twitter.map.fastly.net, ssid
 host-suffix, cms-twdigitalassets.com, ssid
