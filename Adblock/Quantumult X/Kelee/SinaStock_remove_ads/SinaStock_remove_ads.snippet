@@ -11,7 +11,7 @@
 
 
 
-{# 横幅广告 #} (?i)^https:\/\/news\.cj\.sina\.cn\/app\/v1\/news724\/list\? url jsonjq-response-body 'del(.result.data.ad)'
+{# 横幅广告 #} (?i)^https:\/\/news\.cj\.sina\.cn\/app\/v1\/news724\/list\? url jsonjq-response-body '. as $r|try del(.result.data.ad)catch $r'
 
 {# 我的页面 #} (?i)^https:\/\/app\.cj\.sina\.com\.cn\/apps\/api\/user\/center\? url jsonjq-response-body '.result.data |= with_entries(select(.key == "button" or .key == "account" or .key == "balance"))'
 
@@ -19,7 +19,7 @@
 
 {# 文章 - 横幅广告 #} (?i)^https:\/\/news\.cj\.sina\.cn\/toutiao\/content\? url jsonjq-response-body 'del(.result.data[]?.ad, .result.data[]?.report)'
 
-{# 交易 - 横幅广告 #} (?i)^https:\/\/app\.cj\.sina\.com\.cn\/api\/deal\/index\? url jsonjq-response-body 'del(.data.banner)'
+{# 交易 - 横幅广告 #} (?i)^https:\/\/app\.cj\.sina\.com\.cn\/api\/deal\/index\? url jsonjq-response-body '. as $r|try del(.data.banner)catch $r'
 
 {# 股票搜索索引配置 #} (?i)^https:\/\/search\.cj\.sina\.cn\/stock\/get_index_new\? url reject-dict
 
@@ -29,7 +29,7 @@
 
 {# 股票异动/热股相关列表 #} (?i)^https:\/\/quotes\.sina\.com\.cn\/cn\/api\/openapi\.php\/PriceChangeService\.getSearchList\? url reject-dict
 
-{# 精简启动配置 #} (?i)^https:\/\/app\.cj\.sina\.com\.cn\/clientSetting\/api\/start\/init\? url jsonjq-response-body 'del(.result.data.search_ad, .result.data.center_ads, .result.data.banner_new_tagid, .result.data.ad_hasAddScreenParam, .result.data.us_trade, .result.data.open_account, .result.data.us_hq_trade)'
+{# 精简启动配置 #} (?i)^https:\/\/app\.cj\.sina\.com\.cn\/clientSetting\/api\/start\/init\? url jsonjq-response-body '. as $r|try del(.result.data.search_ad,.result.data.center_ads,.result.data.banner_new_tagid,.result.data.ad_hasAddScreenParam,.result.data.us_trade,.result.data.open_account,.result.data.us_hq_trade)catch $r'
 
 {# 信息流 #} (?i)^https:\/\/(newscj\.xincai\.com|news\.cj\.sina\.cn)\/app\/v1\/feed\? url jsonjq-response-body '.data.feed.data |= map(select((.author // "") != ""))'
 

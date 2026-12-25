@@ -13,9 +13,9 @@
 
 {# 开屏广告 #} (?i)^https:\/\/fanyi-app\.baidu\.com\/transapp\/v2\/api\/launch\/config\? url reject-dict
 
-{# 我的 #} (?i)^https:\/\/fanyi-app\.baidu\.com\/transapp\/comment\/my\? url jsonjq-response-body 'del(.data.taskBanner, .data.act)'
+{# 我的 #} (?i)^https:\/\/fanyi-app\.baidu\.com\/transapp\/comment\/my\? url jsonjq-response-body '. as $r|try del(.data.taskBanner,.data.act)catch $r'
 
-{# 学习 - 横幅 - 会导致课程名称乱码 #} (?i)^https:\/\/fanyi-app\.baidu\.com\/transapp\/recitewd\/myplan\? url jsonjq-response-body 'del(.data.activityRec, .data.activityRecList)'
+{# 学习 - 横幅 - 会导致课程名称乱码 #} (?i)^https:\/\/fanyi-app\.baidu\.com\/transapp\/recitewd\/myplan\? url jsonjq-response-body '. as $r|try del(.data.activityRec,.data.activityRecList)catch $r'
 
 {# 学习 - 精品课 #} (?i)^https:\/\/fanyi-app\.baidu\.com\/static\/react-activity\/page\/courseBoutique\.html\? url reject
 

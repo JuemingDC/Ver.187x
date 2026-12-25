@@ -14,10 +14,10 @@
 [Body Rewrite]
 
 # 看广告解锁视频弹窗
-http-response-jq (?i)^https:\/\/(v-api\.crazymaplestudios\.com|d1k8g7qaebqd28\.cloudfront\.net)\/api\/video\/book\/getBookDetailV2$ 'del(.data.ad_vip)'
+http-response-jq (?i)^https:\/\/(v-api\.crazymaplestudios\.com|d1k8g7qaebqd28\.cloudfront\.net)\/api\/video\/book\/getBookDetailV2$ '. as $r|try del(.data.ad_vip)catch $r'
 
 # 移除搜索栏填充词
-http-response-jq (?i)^https:\/\/(v-api\.crazymaplestudios\.com|d1k8g7qaebqd28\.cloudfront\.net)\/api\/video\/hall\/infoV3$ 'del(.data.search_keyword_list)'
+http-response-jq (?i)^https:\/\/(v-api\.crazymaplestudios\.com|d1k8g7qaebqd28\.cloudfront\.net)\/api\/video\/hall\/infoV3$ '. as $r|try del(.data.search_keyword_list)catch $r'
 
 [Map Local]
 # 开屏广告

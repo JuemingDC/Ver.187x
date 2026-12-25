@@ -13,9 +13,9 @@
 
 {# 发现 - 弹窗 #} (?i)^https:\/\/www\.imxingzhe\.com\/api\/v1\/pop\/window\/\? url reject-dict
 
-{# 我的 - 横幅 #} (?i)^https:\/\/www\.imxingzhe\.com\/api\/v4\/account\/get_user_info\? url jsonjq-response-body 'del(.banner)'
+{# 我的 - 横幅 #} (?i)^https:\/\/www\.imxingzhe\.com\/api\/v4\/account\/get_user_info\? url jsonjq-response-body '. as $r|try del(.banner)catch $r'
 
 # 发现 - 横幅
-(?i)^https:\/\/www\.imxingzhe\.com\/api\/v4\/discovery\/ios\/\? url jsonjq-response-body '(del(.banners, .ad)) | (.display_areas |= map(select(.name == "赛事" or .name == "行者帮" or .name == "头条" or .name == "排行榜" or .name == "约伴")))'
+(?i)^https:\/\/www\.imxingzhe\.com\/api\/v4\/discovery\/ios\/\? url jsonjq-response-body '(. as $r|try del(.banners,.ad)catch $r) | (.display_areas |= map(select(.name == "赛事" or .name == "行者帮" or .name == "头条" or .name == "排行榜" or .name == "约伴")))'
 
 hostname = www.imxingzhe.com

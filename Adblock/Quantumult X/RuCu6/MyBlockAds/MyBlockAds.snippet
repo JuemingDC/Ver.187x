@@ -356,8 +356,8 @@ host, switch.cup.com.cn, reject
 
 # 昌原云充 五代十路 //www.washpayer.com
 (?i)^https:\/\/www\.washpayer\.com\/(?:ad\/getBannerAd|ad\/user-adword|user\/getBannerList) url reject-dict
-(?i)^http:\/\/ad\.5tao5ai\.com\/common\/getReceipt\? url jsonjq-response-body 'del(.payload.adInfo)'
-(?i)^https:\/\/www\.washpayer\.com\/common\/getReceipt url jsonjq-response-body 'del(.payload.adInfo)'
+(?i)^http:\/\/ad\.5tao5ai\.com\/common\/getReceipt\? url jsonjq-response-body '. as $r|try del(.payload.adInfo)catch $r'
+(?i)^https:\/\/www\.washpayer\.com\/common\/getReceipt url jsonjq-response-body '. as $r|try del(.payload.adInfo)catch $r'
 
 {# 东风日产 //oneapph5.dongfeng-nissan.com.cn #} (?i)^https:\/\/oneapph5\.dongfeng-nissan\.com\.cn\/mb-gw\/(?:dndc-gateway\/nissan\/platform\/api\/advertisement\/app\/ad-content|ly-mp-iov-forwarding-service\/iov\/login\/advertapp\/listByCarSeries) url reject-dict
 
@@ -415,15 +415,15 @@ host, switch.cup.com.cn, reject
 (?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/mf\/home\/v1\/feed url reject-dict
 (?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/navi\/(?:rec\/merge\/|skywheel\/(?:homePage\/bottomFloatLayer|mishop\/splash|shop\/resourceAms|ucenter\/pendant|ucenter\/popup)) url reject-dict
 (?i)^https:\/\/xiaomishop\.retail\.mi\.com\/mtop\/xiaomishop\/product\/compose url reject-dict
-(?i)^https:\/\/api\.m\.mi\.com\/v1\/order\/expressView url jsonjq-response-body 'del(.data.bottom.ad_info)'
+(?i)^https:\/\/api\.m\.mi\.com\/v1\/order\/expressView url jsonjq-response-body '. as $r|try del(.data.bottom.ad_info)catch $r'
 (?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/act\/mishopSearch\/(?:discovery|getBeforePageBanners) url jsonjq-response-body '.data = []'
 (?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/act\/mishopSearch\/getHotSearchRank url jsonjq-response-body '.data.tabs = []'
 (?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/act\/mishopSearch\/getSearchBeforePageConfig url jsonjq-response-body '.data = {aiSearchNewStyle: false, aiSearchTabEnable: false}'
 (?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/act\/mishopSearch\/mainSearch url jsonjq-response-body '.data.recProductList = []'
 (?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/act\/mishopSearch\/searchInput url jsonjq-response-body '.data = [{jumpType: 5, width: 0, cornerMarker: "", params: {shadingWordId: "0"}, searchTitle: "", jumpUrl: "", height: 0}]'
-(?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/mf\/home\/v1\/index url jsonjq-response-body 'reduce [["data","floors",0,"data","left_icon_config"],["data","floors",0,"data","right_icon_config"]][] as $p (.; delpaths([$p]))'
-(?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/mf\/usercenter\/personalHome url jsonjq-response-body 'del(.data.carouselAD)'
-(?i)^https:\/\/xiaomishop\.retail\.mi\.com\/mtop\/xiaomishop\/product\/info url jsonjq-response-body 'del(.data.carouselAdInfo, .data.product.floatWindow)'
+(?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/mf\/home\/v1\/index url jsonjq-response-body '. as $r|try del(.data.floors[0].data.left_icon_config,.data.floors[0].data.right_icon_config)catch $r'
+(?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/mf\/usercenter\/personalHome url jsonjq-response-body '. as $r|try del(.data.carouselAD)catch $r'
+(?i)^https:\/\/xiaomishop\.retail\.mi\.com\/mtop\/xiaomishop\/product\/info url jsonjq-response-body '. as $r|try del(.data.carouselAdInfo)catch $r|. as $r|try del(.data.product.floatWindow)catch $r'
 
 {# 小米音箱 //marketing-aibox.v.mitvos.com #} (?i)^https:\/\/marketing-aibox\.v\.mitvos\.com\/(?:advertise|payGuide\/halfScreenMulti)\/ url reject-dict
 
@@ -433,7 +433,7 @@ host, switch.cup.com.cn, reject
 
 # 迅雷 //api-shoulei-ssl.xunlei.com, conf-m-ssl.xunlei.com
 (?i)^https:\/\/api-shoulei-ssl\.xunlei\.com\/flowhub\/v1\/slots:batchGet url reject-dict
-(?i)^https:\/\/conf-m-ssl\.xunlei\.com\/external\/[0-9-a-z]+\? url jsonjq-response-body 'del(.values.me_config.common_service_list)'
+(?i)^https:\/\/conf-m-ssl\.xunlei\.com\/external\/[0-9-a-z]+\? url jsonjq-response-body '. as $r|try del(.values.me_config.common_service_list)catch $r'
 
 {# 邮储银行 //login-service.mobile-bank.psbc.com #} (?i)^https:\/\/login-service\.mobile-bank\.psbc\.com\/sn10\/api\/public\/v1\/(?:getStartUpAdvPicture|qryPopInfo)\/ url reject-dict
 

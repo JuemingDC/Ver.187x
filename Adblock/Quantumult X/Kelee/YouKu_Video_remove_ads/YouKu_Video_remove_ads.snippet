@@ -37,8 +37,8 @@ host, adsmind.ugdtimg.com, reject
 host, pre-acs.youku.com, reject
 host, youku-acs.m.taobao.com, reject
 
-{# 开屏广告、水印、贴片广告 #} (?i)^https:\/\/un-acs\.youku\.com\/gw\/mtop\.youku\.play\.ups\.appinfo\.get url jsonjq-response-body 'del(.data.data.ad, .data.data.watermark, .data.data.ykad)'
+{# 开屏广告、水印、贴片广告 #} (?i)^https:\/\/un-acs\.youku\.com\/gw\/mtop\.youku\.play\.ups\.appinfo\.get url jsonjq-response-body '. as $r|try del(.data.data.ad,.data.data.watermark,.data.data.ykad)catch $r'
 
-{# 热剧弹窗 #} (?i)^https:\/\/push\.m\.youku\.com\/collect-api\/get_push_interval_config_wx\? url jsonjq-response-body 'del(.data.tipContent, .data.tipContentNew)'
+{# 热剧弹窗 #} (?i)^https:\/\/push\.m\.youku\.com\/collect-api\/get_push_interval_config_wx\? url jsonjq-response-body '. as $r|try del(.data.tipContent,.data.tipContentNew)catch $r'
 
 hostname = push.m.youku.com, un-acs.youku.com

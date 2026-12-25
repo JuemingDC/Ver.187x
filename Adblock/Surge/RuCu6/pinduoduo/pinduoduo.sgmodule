@@ -22,9 +22,9 @@ DOMAIN,th.pinduoduo.com,REJECT,extended-matching,pre-matching
 DOMAIN,titan.pinduoduo.com,REJECT,extended-matching,pre-matching
 
 [Body Rewrite]
-http-response-jq (?i)^https:\/\/api\.pinduoduo\.com\/api\/oak\/integration\/render 'del(.bottom_section_list, .ui.bottom_section, .ui.live_section.float_info)'
-http-response-jq (?i)^https:\/\/api\.pinduoduo\.com\/api\/philo\/personal\/hub\? 'del(.monthly_card_entrance, .personal_banner, .personal_center_style_v2_vo, .icon_set.icons, .icon_set.top_personal_icons, .title_bar_items)'
-http-response-jq (?i)^https:\/\/api\.pinduoduo\.com\/search 'del(.expansion)'
+http-response-jq (?i)^https:\/\/api\.pinduoduo\.com\/api\/oak\/integration\/render 'reduce [["bottom_section_list"],["ui","bottom_section"],["ui","live_section","float_info"]][] as $p(.;. as $r|try delpaths([$p])catch $r)'
+http-response-jq (?i)^https:\/\/api\.pinduoduo\.com\/api\/philo\/personal\/hub\? '. as $r|try del(.monthly_card_entrance,.personal_banner,.personal_center_style_v2_vo)catch $r|. as $r|try del(.icon_set.icons,.icon_set.top_personal_icons)catch $r|. as $r|try del(.title_bar_items)catch $r'
+http-response-jq (?i)^https:\/\/api\.pinduoduo\.com\/search '. as $r|try del(.expansion)catch $r'
 
 [Map Local]
 (?i)^https:\/\/api\.(?:pinduoduo|yangkeduo)\.com\/api\/cappuccino\/splash\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"

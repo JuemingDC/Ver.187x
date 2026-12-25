@@ -12,6 +12,6 @@
 
 
 
-(?i)^https:\/\/confssl\d?\.iweimai\.cn\/wm_ios_update\.json\? url jsonjq-response-body '(setpath(["isShowCJAd"]; 0)) | (del(.launchAd, .adBanners, .ad))'
+(?i)^https:\/\/confssl\d?\.iweimai\.cn\/wm_ios_update\.json\? url jsonjq-response-body '(if type=="object" and has("isShowCJAd") then .isShowCJAd=0 else . end) | (. as $r|try del(.launchAd,.adBanners,.ad)catch $r)'
 
 hostname = confssl*.iweimai.cn

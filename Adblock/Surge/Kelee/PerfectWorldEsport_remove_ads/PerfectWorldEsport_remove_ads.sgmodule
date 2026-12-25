@@ -13,7 +13,7 @@
 
 [Body Rewrite]
 # 开屏广告
-http-response-jq (?i)^https:\/\/api\.wmpvp\.com\/api\/v1\/config\/promote$ 'del(.data.ad)'
+http-response-jq (?i)^https:\/\/api\.wmpvp\.com\/api\/v1\/config\/promote$ '. as $r|try del(.data.ad)catch $r'
 
 [Map Local]
 

@@ -26,6 +26,6 @@ host, adui.tg.meitu.com, reject
 # 首页右上角推广图标
 # ^https:\/\/(api|tool)\.xiuxiu\.meitu\.com\/v\d\/tool\/common\/operation_icon\.json response-body-json-del data.home_top_icon
 
-{# 设计室 - 右上角VIP图标data.vip #} (?i)^https:\/\/api\.posters\.meitu\.com\/common\/init\.json url jsonjq-response-body 'del(.data.vip)'
+{# 设计室 - 右上角VIP图标data.vip #} (?i)^https:\/\/api\.posters\.meitu\.com\/common\/init\.json url jsonjq-response-body '. as $r|try del(.data.vip)catch $r'
 
 hostname = api.posters.meitu.com

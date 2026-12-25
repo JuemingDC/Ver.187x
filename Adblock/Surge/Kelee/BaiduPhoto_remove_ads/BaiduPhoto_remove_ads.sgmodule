@@ -14,7 +14,7 @@
 [Body Rewrite]
 
 # 其他配置
-http-response-jq (?i)^https:\/\/mbd\.baidu\.com\/ccs\/v1\/start\/confsync\? 'del(.data.service.config.advertisement, .data.service.config.youa.pm_config_ad)'
+http-response-jq (?i)^https:\/\/mbd\.baidu\.com\/ccs\/v1\/start\/confsync\? '. as $r|try del(.data.service.config.advertisement)catch $r|. as $r|try del(.data.service.config.youa.pm_config_ad)catch $r'
 
 [Map Local]
 # 一刻核心经常变更的配置

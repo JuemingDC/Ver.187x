@@ -14,7 +14,7 @@
 [Body Rewrite]
 
 # 我的 - 横幅
-http-response-jq (?i)^https:\/\/api\.wakeup\.fun\/wakeup\/user\/mine$ 'del(.data.bannerItems)'
+http-response-jq (?i)^https:\/\/api\.wakeup\.fun\/wakeup\/user\/mine$ '. as $r|try del(.data.bannerItems)catch $r'
 
 [Map Local]
 # 弹窗、横幅

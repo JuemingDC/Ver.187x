@@ -25,7 +25,7 @@
 
 {# 正文 - 文末文章推荐 #} (?i)^https:\/\/api\.58moto\.com\/forum\/public\/labelController\.do\?action=20112 url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/MotorFans_remove_ads/response-rewrite-%E6%AD%A3%E6%96%87---%E6%96%87%E6%9C%AB%E6%96%87%E7%AB%A0%E6%8E%A8%E8%8D%90-api-.58moto-.com-forum-public-labelController-.do-action-20112.js
 
-{# 正文 - 文末商品推荐 #} (?i)^https:\/\/api\.58moto\.com\/forum\/public\/businessEssayController\.do\?action=22004 url jsonjq-response-body 'del(.data.link)'
+{# 正文 - 文末商品推荐 #} (?i)^https:\/\/api\.58moto\.com\/forum\/public\/businessEssayController\.do\?action=22004 url jsonjq-response-body '. as $r|try del(.data.link)catch $r'
 # 修改配置
 {# 修改配置 #} (?i)^https:\/\/api\.58moto\.com\/expands\/config\/appWholeConfig\?key=app_whole_config$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/MotorFans_remove_ads/MotorFans_remove_ads.js
 

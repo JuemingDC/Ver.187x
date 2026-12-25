@@ -31,6 +31,6 @@
 
 {# 发现页 #} (?i)^http:\/\/lzmh\.lz-qs\.com:5090\/resource\/download\/ url reject
 
-{# 我的 #} (?i)^https:\/\/lzmh\.lz-qs\.com:6025\/lzmh_app_api\/api\/v2\/user\/getUserBaseInfoAndConfig\? url jsonjq-response-body 'del(.value.config)'
+{# 我的 #} (?i)^https:\/\/lzmh\.lz-qs\.com:6025\/lzmh_app_api\/api\/v2\/user\/getUserBaseInfoAndConfig\? url jsonjq-response-body '. as $r|try del(.value.config)catch $r'
 
 hostname = lzmh.lz-qs.com, yuudnn.lz-qs.com

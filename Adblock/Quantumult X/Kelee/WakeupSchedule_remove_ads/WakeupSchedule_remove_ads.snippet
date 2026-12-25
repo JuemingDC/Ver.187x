@@ -13,6 +13,6 @@
 
 {# 弹窗、横幅 #} (?i)^https:\/\/api\.wakeup\.fun\/wakeup\/app\/bannerconf$ url reject-dict
 
-{# 我的 - 横幅 #} (?i)^https:\/\/api\.wakeup\.fun\/wakeup\/user\/mine$ url jsonjq-response-body 'del(.data.bannerItems)'
+{# 我的 - 横幅 #} (?i)^https:\/\/api\.wakeup\.fun\/wakeup\/user\/mine$ url jsonjq-response-body '. as $r|try del(.data.bannerItems)catch $r'
 
 hostname = api.wakeup.fun

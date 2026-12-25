@@ -23,10 +23,10 @@ DOMAIN,adx-api.zdmimg.com,REJECT,extended-matching,pre-matching
 [Body Rewrite]
 
 # 停用静默推送广告、禁止通过百川SDK跳转到广告页面
-http-response-jq (?i)^https:\/\/app-api\.smzdm\.com\/util\/update$ 'setpath(["data","silence_local_push"]; 0) | setpath(["data","baichuan_redirect_switch"]; 0)'
+http-response-jq (?i)^https:\/\/app-api\.smzdm\.com\/util\/update$ 'reduce [[["data","silence_local_push"],0],[["data","baichuan_redirect_switch"],0]][] as [$p,$v](.;. as $r|try(if getpath($p[:-1])|has($p[-1]) then setpath($p;$v) else . end)catch $r)'
 
 # 删除静默推送的广告文案、视频缓存广告配置、好价列表右下角悬浮广告、首页右下角悬浮部件、社区弹窗
-http-response-jq (?i)^https:\/\/app-api\.smzdm\.com\/util\/update$ 'del(.data.silence_local_push_msg, .data.video_cache_num_configs, .data.haojia_widget, .data.widget, .data.operation_float)'
+http-response-jq (?i)^https:\/\/app-api\.smzdm\.com\/util\/update$ '. as $r|try del(.data.silence_local_push_msg,.data.video_cache_num_configs,.data.haojia_widget,.data.widget,.data.operation_float)catch $r'
 
 # 弹窗广告
 http-response-jq (?i)^https:\/\/app-api\.smzdm\.com\/util\/update$ 'def r: if type=="object" then if has("ad_campaign_name") and (.ad_campaign_name|type=="string") and (.ad_campaign_name|test("\\S")) then empty else . end elif type=="array" then map(r) else . end; .data.operation_float |= map(map(r))'
@@ -35,35 +35,35 @@ http-response-jq (?i)^https:\/\/app-api\.smzdm\.com\/util\/update$ 'def r: if ty
 http-response-jq (?i)^https:\/\/homepage-api\.smzdm\.com\/v3\/home\? '.data.component |= map( if (.zz_content | type) == "array" then .zz_content |= map( select( ( (.ad_campaign_id? | type == "string" and length > 0) // false ) or ( (.tag? | type == "string" and length > 0) // false ) or ( (.model_type? == "ads" and (type == "string")) // false ) | not ) ) else . end ) | .data.component |= map( select(.zz_type == "circular_banner" or .zz_type == "filter" or .zz_type == "list") ) | .data.component |= map( .zz_content |= ( if type == "array" then map( if type == "object" and (.article_channel_type // "") == "questionnaire" then empty else . end ) else . end ) ) | del(.data.theme) | .data.component |= map( if .zz_content | type == "object" then .zz_content |= del(.circular_banner_option) else . end )'
 
 # 好价 - 顶部主题皮肤
-http-response-jq (?i)^https:\/\/haojia-api\.smzdm\.com\/home\/list\? 'del(.data.header_operation.theme)'
+http-response-jq (?i)^https:\/\/haojia-api\.smzdm\.com\/home\/list\? '. as $r|try del(.data.header_operation.theme)catch $r'
 
 # 好价 - 列表 - 红包推广、广告横幅
 http-response-jq (?i)^https:\/\/haojia-api\.smzdm\.com\/home\/list\? '.data.rows |= map(select(.cell_type == "39001")) | .data.banner_v2 |= map(select(.cell_type == "21028"))'
 
 # 好价 - 详情 - 优惠券
-http-response-jq (?i)^https:\/\/haojia\.m\.smzdm\.com\/detail_modul\/user_related_modul\? 'del(.data.super_coupon)'
+http-response-jq (?i)^https:\/\/haojia\.m\.smzdm\.com\/detail_modul\/user_related_modul\? '. as $r|try del(.data.super_coupon)catch $r'
 
 # 好价 - 详情 - 横幅
-http-response-jq (?i)^https:\/\/haojia\.m\.smzdm\.com\/detail_modul\/other_modul\? 'del(.data.banner)'
+http-response-jq (?i)^https:\/\/haojia\.m\.smzdm\.com\/detail_modul\/other_modul\? '. as $r|try del(.data.banner)catch $r'
 
 # 我的 - 活动入口、横幅、邀请晒物、社区新人福利
-http-response-jq (?i)^https:\/\/user-api\.smzdm\.com\/vip$ 'del(.data.activity_entrance_info, .data.big_banner, .data.top_banner, .data.banner_switch, .data.yaoqingshaiwu, .data.right_info)'
+http-response-jq (?i)^https:\/\/user-api\.smzdm\.com\/vip$ '. as $r|try del(.data.activity_entrance_info,.data.big_banner,.data.top_banner,.data.banner_switch,.data.yaoqingshaiwu,.data.right_info)catch $r'
 
 # 搜索结果 - 信息流广告、置顶广告 
 http-response-jq (?i)^https:\/\/s-api\.smzdm\.com\/sou\/list_v10\? '.data.rows |= map(select(.model_type != "ads")) | .data.top_aladdin |= map(select(has("ad") | not))'
 
 # 搜索页面 - 搜索发现、推广横幅、红包横幅
-http-response-jq (?i)^https:\/\/s-api\.smzdm\.com\/sou\/filter\/tags\/hot_tags\? 'del(.data.search_faxian, .data.tonglan, .data.hongbao)'
+http-response-jq (?i)^https:\/\/s-api\.smzdm\.com\/sou\/filter\/tags\/hot_tags\? '. as $r|try del(.data.search_faxian,.data.tonglan,.data.hongbao)catch $r'
 
 # 搜索页面 - 热门主题榜单、榜单广告
 http-response-jq (?i)^https:\/\/s-api\.smzdm\.com\/sou\/filter\/tags\/hot_tags\? '.data.hot_tab |= (if type == "array" then map(select(.search_method != "热点主题榜")) else . end) | if .data.hot_tab then .data.hot_tab |= map(if .search_method == "热搜榜搜索热榜" and .rows then .rows |= map(select(.pos != null and ((.pos | tonumber) != null))) else . end) else . end'
 
 # 好价 - 商品列表的优惠券覆盖
-http-response-jq (?i)^https:\/\/haojia-api\.smzdm\.com\/detail\/\d+\? 'del(.data.quan_log)'
-http-response-jq (?i)^https:\/\/haojia-cdn\.smzdm\.com\/preload\/\d+\/fiphone\/v\d+_\d+_\d+\/wx\d+\/im\d+\/[0-9a-z]+\/[0-9a-z]+\.json$ 'del(.data.quan_log)'
+http-response-jq (?i)^https:\/\/haojia-api\.smzdm\.com\/detail\/\d+\? '. as $r|try del(.data.quan_log)catch $r'
+http-response-jq (?i)^https:\/\/haojia-cdn\.smzdm\.com\/preload\/\d+\/fiphone\/v\d+_\d+_\d+\/wx\d+\/im\d+\/[0-9a-z]+\/[0-9a-z]+\.json$ '. as $r|try del(.data.quan_log)catch $r'
 
 # 文章 - 文末横幅广告
-http-response-jq (?i)^https:\/\/post\.m\.smzdm\.com\/ajax_app\/ajax_get_footer_list\? 'del(.data.tuiguang_ad, .data.activity_banner)'
+http-response-jq (?i)^https:\/\/post\.m\.smzdm\.com\/ajax_app\/ajax_get_footer_list\? '. as $r|try del(.data.tuiguang_ad,.data.activity_banner)catch $r'
 
 [Map Local]
 # 开屏广告

@@ -336,9 +336,9 @@ function compileSourceRegex(node) {
 }
 const __rtCaptures = Object.create(null);
 const __rtArgs = {};
-let __rtHeaders = { ...($request.headers || {}) };
-let __rtBody = $request.body;
-function __rtValue(name) { return resolveSemanticVariable(name, { url: $request.url, request: { ...$request, headers: __rtHeaders }, response: {}, arguments: __rtArgs }, new Map(Object.entries(__rtCaptures))); }
+let __rtHeaders = { ...($response.headers || {}) };
+let __rtBody = $response.body;
+function __rtValue(name) { return resolveSemanticVariable(name, { url: $request.url, request: $request, response: { ...$response, headers: __rtHeaders }, arguments: __rtArgs }, new Map(Object.entries(__rtCaptures))); }
 function __rtTpl(parts) { let out = ""; for (const [kind, name] of parts) {
     const v = kind === "s" ? name : __rtValue(name);
     if (v === undefined)
@@ -359,11 +359,11 @@ function __rtHeaderReplace(n, p, r, f = "") { const w = String(n).toLowerCase();
         __rtHeaders[k] = __rtRegexReplace(__rtHeaders[k], p, f, r); }
 function __rtKey(n) { return Object.keys(__rtHeaders).find(k => k.toLowerCase() === String(n).toLowerCase()); }
 if ((() => {
-    const result = evaluateCondition({ "type": "comparison", "operator": "~=", "left": { "type": "variable", "name": "url" }, "right": { "type": "regex", "pattern": "^https?:\\/\\/(?:cn-acs\\.m|e2e-mtop|netflow-mtop|netflow-reply-mtop|home-bff-mtop|nbpushcenter-mtop|cnactivitycenter-mtop|cn-lde-mtop)\\.cainiao\\.com\\/gw\\/", "flags": "", "raw": "/^https?:\\\\/\\\\/(?:cn-acs\\.m|e2e-mtop|netflow-mtop|netflow-reply-mtop|home-bff-mtop|nbpushcenter-mtop|cnactivitycenter-mtop|cn-lde-mtop)\\.cainiao\\.com\\\\/gw\\\\//" }, "capture": null }, { url: $request.url, request: $request, response: typeof $response !== "undefined" ? $response : {}, arguments: {} });
+    const result = evaluateCondition({ "type": "comparison", "operator": "~=", "left": { "type": "variable", "name": "url" }, "right": { "type": "regex", "pattern": "^https?:\\/\\/(?:(?:cn-acs\\.m|e2e-mtop|netflow-mtop|netflow-reply-mtop|home-bff-mtop|nbpushcenter-mtop|cnactivitycenter-mtop|cn-lde-mtop|acs-m\\.conso|page)\\.cainiao\\.com\\/|guide-acs\\.m\\.taobao\\.com\\/(?:gw|h5)\\/mtop\\.(?:cainiao|cnmd|com\\.cainiao)\\.|mobilegw(?:-sibling)?\\.alipay\\.com\\/mgw\\.htm)", "flags": "", "raw": "/^https?:\\\\/\\\\/(?:(?:cn-acs\\.m|e2e-mtop|netflow-mtop|netflow-reply-mtop|home-bff-mtop|nbpushcenter-mtop|cnactivitycenter-mtop|cn-lde-mtop|acs-m\\.conso|page)\\.cainiao\\.com\\\\/|guide-acs\\.m\\.taobao\\.com\\\\/(?:gw|h5)\\\\/mtop\\.(?:cainiao|cnmd|com\\.cainiao)\\.|mobilegw(?:-sibling)?\\.alipay\\.com\\\\/mgw\\.htm)/" }, "capture": null }, { url: $request.url, request: $request, response: typeof $response !== "undefined" ? $response : {}, arguments: {} });
     Object.assign(__rtCaptures, result.captures);
     return result.matched;
 })()) {
-    __rtDel("available-dictionary");
+    __rtWith("clear", v => __rtSet("Alt-Svc", v));
     $done({ headers: __rtHeaders });
 }
 else {

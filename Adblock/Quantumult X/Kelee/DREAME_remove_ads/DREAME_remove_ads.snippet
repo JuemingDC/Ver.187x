@@ -19,6 +19,6 @@
 
 {# 精简底栏 #} (?i)^https:\/\/cn\.iot\.dreame\.tech:\d+\/dreame-product\/public\/common-plugin$ url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/DREAME_remove_ads/response-rewrite-%E7%B2%BE%E7%AE%80%E5%BA%95%E6%A0%8F-cn-.iot-.dreame-.tech-d-dreame-product-public-common-plugin.js
 
-{# 桌面图标配置 #} (?i)^https:\/\/cn\.iot\.dreame\.tech:13267\/dreame-system\/dreame-app\/setting\/query$ url jsonjq-response-body 'del(.data.appIconConfig)'
+{# 桌面图标配置 #} (?i)^https:\/\/cn\.iot\.dreame\.tech:13267\/dreame-system\/dreame-app\/setting\/query$ url jsonjq-response-body '. as $r|try del(.data.appIconConfig)catch $r'
 
 hostname = cn-mall.dreame.tech, cn-wxmall.dreame.tech, cn.iot.dreame.tech

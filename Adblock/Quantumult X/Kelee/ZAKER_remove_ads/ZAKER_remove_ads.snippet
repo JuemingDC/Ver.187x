@@ -14,8 +14,8 @@
 {# 开屏广告 #} (?i)^https:\/\/iphone\.myzaker\.com\/zaker\/cover\.php\? url reject-dict
 
 # 文末广告
-(?i)^https:\/\/iphone\.myzaker\.com\/zaker\/article_mongo_sec\.php\? url jsonjq-response-body 'del(.data.ad_url)'
-(?i)^https:\/\/ggs\.myzaker\.com\/zk_article_ad\.php\? url jsonjq-response-body 'del(.data.article_bottom, .data.recommend_ad)'
+(?i)^https:\/\/iphone\.myzaker\.com\/zaker\/article_mongo_sec\.php\? url jsonjq-response-body '. as $r|try del(.data.ad_url)catch $r'
+(?i)^https:\/\/ggs\.myzaker\.com\/zk_article_ad\.php\? url jsonjq-response-body '. as $r|try del(.data.article_bottom,.data.recommend_ad)catch $r'
 
 {# 订阅 - 置顶轮播图广告 #} (?i)^https:\/\/iphone\.myzaker\.com\/zaker\/follow_promote\.php\? url jsonjq-response-body '.data.list |= map(select(.type != "web"))'
 

@@ -16,8 +16,8 @@
 {# 首页 - 顶部功能入口、我的页面 - 互动娱乐 #} (?i)^https:\/\/userapi\.qiekj\.com\/appTitle\/get$ url reject-dict
 
 # 首页 - 好物推荐
-(?i)^https:\/\/userapi\.qiekj\.com\/local-life\/tab-order$ url jsonjq-response-body 'setpath(["data"]; "[]")'
-(?i)^https:\/\/userapi\.qiekj\.com\/integralGoods\/queryIntegralGoodsCategoryList$ url jsonjq-response-body 'setpath(["data"]; "[]")'
+(?i)^https:\/\/userapi\.qiekj\.com\/local-life\/tab-order$ url jsonjq-response-body 'if type=="object" and has("data") then .data="[]" else . end'
+(?i)^https:\/\/userapi\.qiekj\.com\/integralGoods\/queryIntegralGoodsCategoryList$ url jsonjq-response-body 'if type=="object" and has("data") then .data="[]" else . end'
 
 {# 首页 - 积分推广语 #} (?i)^https:\/\/userapi\.qiekj\.com\/integralRecord\/integralDailStatistics$ url reject-dict
 

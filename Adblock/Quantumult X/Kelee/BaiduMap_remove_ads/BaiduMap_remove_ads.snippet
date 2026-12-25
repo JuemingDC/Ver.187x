@@ -13,14 +13,14 @@
 
 {# 开屏广告 #} (?i)^https:\/\/afd\.baidu\.com\/afd\/entry\?action=(update|query) url reject-dict
 
-{# 出行 - 推荐项目 #} (?i)^https:\/\/newclient\.map\.baidu\.com\/feed\/govui\/rich_content url jsonjq-response-body 'del(.data)'
+{# 出行 - 推荐项目 #} (?i)^https:\/\/newclient\.map\.baidu\.com\/feed\/govui\/rich_content url jsonjq-response-body '. as $r|try del(.data)catch $r'
 # ^https:\/\/newclient\.map\.baidu\.com\/client\/imap\/dl\/s\/UpdateInfo\.php\? reject-dict
 
-{# 出行 - 文字横幅 #} (?i)^https:\/\/newclient\.map\.baidu\.com\/client\/noticebar\/get\? url jsonjq-response-body 'del(.content.multi_data)'
+{# 出行 - 文字横幅 #} (?i)^https:\/\/newclient\.map\.baidu\.com\/client\/noticebar\/get\? url jsonjq-response-body '. as $r|try del(.content.multi_data)catch $r'
 
-{# 我的 - 语音包、活动专区 #} (?i)^https:\/\/newclient\.map\.baidu\.com\/(client\/)?usersystem\/mine\/page\? url jsonjq-response-body 'setpath(["data"]; "{}")'
+{# 我的 - 语音包、活动专区 #} (?i)^https:\/\/newclient\.map\.baidu\.com\/(client\/)?usersystem\/mine\/page\? url jsonjq-response-body 'if type=="object" and has("data") then .data="{}" else . end'
 
-{# 我的 - 精选服务 #} (?i)^https:\/\/newclient\.map\.baidu\.com\/client\/phpui2\/\?qt=ads&type=user_home_new_service url jsonjq-response-body 'del(.ads)'
+{# 我的 - 精选服务 #} (?i)^https:\/\/newclient\.map\.baidu\.com\/client\/phpui2\/\?qt=ads&type=user_home_new_service url jsonjq-response-body '. as $r|try del(.ads)catch $r'
 
 {# 打车 - 弹窗 #} (?i)^https:\/\/yongche\.baidu\.com\/gomarketing\/api\/popup\/getentrancecordovaurl$ url reject-dict
 
@@ -33,6 +33,6 @@
 (?i)^https:\/\/ecom\.map\.baidu\.com\/ad-ops\/afd\/popup\? url reject-dict
 (?i)^https:\/\/maphotel\.baidu\.com\/hotel\/goextranet\/activity\/detail\? url reject-dict
 
-{# 周边 - 盲盒卡Result.cards[1] / 搜索热词Result.cards[4] / 每周优惠券卡Result.cards[5] / 推送Result.cards[9] #} (?i)^https:\/\/newclient\.map\.baidu\.com\/living\/nearby\/api\? url jsonjq-response-body 'reduce [["Result","cards",1],["Result","cards",4],["Result","cards",5],["Result","cards",9]][] as $p (.; delpaths([$p]))'
+{# 周边 - 盲盒卡Result.cards[1] / 搜索热词Result.cards[4] / 每周优惠券卡Result.cards[5] / 推送Result.cards[9] #} (?i)^https:\/\/newclient\.map\.baidu\.com\/living\/nearby\/api\? url jsonjq-response-body 'reduce [["Result","cards",1],["Result","cards",4],["Result","cards",5],["Result","cards",9]][] as $p(.;. as $r|try delpaths([$p])catch $r)'
 
 hostname = afd.baidu.com, newclient.map.baidu.com, yongche.baidu.com, ecom.map.baidu.com

@@ -15,7 +15,7 @@
 
 {# 首页 - 信息流广告 #} (?i)^https:\/\/api\.xiachufang\.com\/v2\/homepage\/paged_waterfall_recommendations\.json$ url jsonjq-response-body 'del(.multiplex_cells[] | select(.recommendation_cell.impression_sensor_events[]?.properties.target_type? == "ad"))'
 
-{# 首页 - 广告配置 #} (?i)^https:\/\/api\.xiachufang\.com\/v2\/config\/get\.json$ url jsonjq-response-body 'del(.content.recipe_ad, .content.splash_ad_req_time, .content.splash_sdk_ad_req_time, .content.splash_ad_lifecycle_interval, .content.waterfall_ad_feedback, .content.homepage_waterfall_test_ad_pos, .content.ad_app_look_around, .content.ad_sdk_text_removal_keywords)'
+{# 首页 - 广告配置 #} (?i)^https:\/\/api\.xiachufang\.com\/v2\/config\/get\.json$ url jsonjq-response-body '. as $r|try del(.content.recipe_ad,.content.splash_ad_req_time,.content.splash_sdk_ad_req_time,.content.splash_ad_lifecycle_interval,.content.waterfall_ad_feedback,.content.homepage_waterfall_test_ad_pos,.content.ad_app_look_around,.content.ad_sdk_text_removal_keywords)catch $r'
 
 # 首页 - 标签精简[前端标签内容被硬编码，修改此处会导致标签内容错乱]
 # ^https:\/\/api\.xiachufang\.com\/v2\/config\/get\.json$ response-body-json-jq '.content.tab_name |= map(select(. == "关注" or . == "推荐" or . == "分类"))'

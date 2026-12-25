@@ -17,7 +17,7 @@ DOMAIN,api-ad-product.huxiu.com,REJECT,extended-matching,pre-matching
 [Body Rewrite]
 
 # 视频 - 平台精选 - 直播预约
-http-response-jq (?i)^https:\/\/api-ms-feed\.huxiu\.com\/v1\/media\/recommend$ 'del(.data.live)'
+http-response-jq (?i)^https:\/\/api-ms-feed\.huxiu\.com\/v1\/media\/recommend$ '. as $r|try del(.data.live)catch $r'
 
 [Map Local]
 # 广告配置

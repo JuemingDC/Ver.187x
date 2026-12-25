@@ -14,10 +14,10 @@
 [Body Rewrite]
 
 # 我的 - 横幅
-http-response-jq (?i)^https:\/\/www\.imxingzhe\.com\/api\/v4\/account\/get_user_info\? 'del(.banner)'
+http-response-jq (?i)^https:\/\/www\.imxingzhe\.com\/api\/v4\/account\/get_user_info\? '. as $r|try del(.banner)catch $r'
 
 # 发现 - 横幅
-http-response-jq (?i)^https:\/\/www\.imxingzhe\.com\/api\/v4\/discovery\/ios\/\? 'del(.banners, .ad)'
+http-response-jq (?i)^https:\/\/www\.imxingzhe\.com\/api\/v4\/discovery\/ios\/\? '. as $r|try del(.banners,.ad)catch $r'
 http-response-jq (?i)^https:\/\/www\.imxingzhe\.com\/api\/v4\/discovery\/ios\/\? '.display_areas |= map(select(.name == "赛事" or .name == "行者帮" or .name == "头条" or .name == "排行榜" or .name == "约伴"))'
 
 [Map Local]

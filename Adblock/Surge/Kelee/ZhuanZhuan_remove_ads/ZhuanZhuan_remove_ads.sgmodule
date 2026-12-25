@@ -14,10 +14,10 @@
 [Body Rewrite]
 
 # 首页 - 精简
-http-response-jq (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzlogic\/mycontinenthomepage\? 'del(.respData.topOpera.leftOpera, .respData.topOpera.rightOpera2, .respData.topActBanner, .respData.bmArea)'
+http-response-jq (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzlogic\/mycontinenthomepage\? '. as $r|try del(.respData.topOpera.leftOpera,.respData.topOpera.rightOpera2)catch $r|. as $r|try del(.respData.topActBanner,.respData.bmArea)catch $r'
 
 # 首页 - 顶部下拉配置
-http-response-jq (?i)^https:\/\/app\.zhuanzhuan\.com\/zzx\/transfer\/getConfigInfo\? 'del(.respData.freeMarketTabLeadPop, .respData.topOperations)'
+http-response-jq (?i)^https:\/\/app\.zhuanzhuan\.com\/zzx\/transfer\/getConfigInfo\? '. as $r|try del(.respData.freeMarketTabLeadPop,.respData.topOperations)catch $r'
 
 # 首页 - 悬浮挂件、信息流推广
 http-response-jq (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getfeedflowinfo\? 'if .respData.userRed.campName == "OCD挂件" then del(.respData.userRed) else . end | .respData.infoData |= map(del(.rotateResource,.appRecommendResource,."cargoGroupCardV2"))'
@@ -26,7 +26,7 @@ http-response-jq (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getfee
 http-response-jq (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmymoretools$ 'walk(if type == "object" and .name == "免流量特权" then empty else . end) | del(.respData.groupList[] | select(.groupName == "活动参与" or .groupName == "金融工具"))'
 
 # 精简我的页面
-http-response-jq (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmyprofilev3$ 'del(.respData.bmNewInfo)'
+http-response-jq (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmyprofilev3$ '. as $r|try del(.respData.bmNewInfo)catch $r'
 http-response-jq (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmyprofilev3$ 'del(.respData.itemGroupList[].itemList[] | select(.name == "天天赚钱" or .name == "借钱")) | del(.respData.itemGroupList[] | select(.groupType == 15))'
 
 [Map Local]

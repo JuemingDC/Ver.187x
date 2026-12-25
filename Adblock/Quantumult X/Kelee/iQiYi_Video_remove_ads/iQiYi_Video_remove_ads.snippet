@@ -21,7 +21,7 @@ ip-cidr, 116.211.198.237/32, reject
 host, api.iqiyi.com, reject
 host, access.if.iqiyi.com, reject
 
-{# 首页 - 焦点图广告、卡片广告 #} (?i)^https:\/\/cards\.iqiyi\.com\/views_home\/3\.0\/qy_home\? url jsonjq-response-body '(del(.base.statistics)) | (del(.cards[] | select(.alias_name == "focus" or .alias_name == "ad_mobile_flow" or .alias_name == "ad_trueview")))'
+{# 首页 - 焦点图广告、卡片广告 #} (?i)^https:\/\/cards\.iqiyi\.com\/views_home\/3\.0\/qy_home\? url jsonjq-response-body '(. as $r|try del(.base.statistics)catch $r) | (del(.cards[] | select(.alias_name == "focus" or .alias_name == "ad_mobile_flow" or .alias_name == "ad_trueview")))'
 
 # 首页 - 焦点图广告、卡片广告 // 如果 "cards[*].alias_name" 的值是 "focus" 或 "ad_mobile_flow" 或 "ad_trueview"，则删除所在的对象
 
@@ -29,7 +29,7 @@ host, access.if.iqiyi.com, reject
 
 {# 瀑布流广告 // 删除 "base.statistics.ad_str" 字段 // 如果 "cards[*].blocks[*].block_class" 存在，则删除它所在的对象 #} (?i)^https:\/\/cards\.iqiyi\.com\/waterfall(-plt)?\/3\.0\/feed\? url jsonjq-response-body 'del(.base.statistics | select(.ad_str)) | del(.. | select(.block_class?))'
 
-{# 播放页 - 评论区活动标签入口 #} (?i)^https:\/\/cards\.iqiyi\.com\/views_plt\/3\.0\/player_tabs_v2\? url jsonjq-response-body '(del(.kv_pair.activity_tab)) | (del(.cards[] | select(.alias_name == "play_vip_promotion" or .alias_name == "play_detail_tag" or .alias_name == "play_chat_entrance" or .alias_name == "play_ad_no_vip" or .alias_name == "play_vertical_short_video" or .alias_name == "play_rap_custom" or .alias_name == "play_topical_tab" or .alias_name == "play_vertical" or .alias_name == "play_water_fall_like")) | del(.. | select(.block_class?)))'
+{# 播放页 - 评论区活动标签入口 #} (?i)^https:\/\/cards\.iqiyi\.com\/views_plt\/3\.0\/player_tabs_v2\? url jsonjq-response-body '(. as $r|try del(.kv_pair.activity_tab)catch $r) | (del(.cards[] | select(.alias_name == "play_vip_promotion" or .alias_name == "play_detail_tag" or .alias_name == "play_chat_entrance" or .alias_name == "play_ad_no_vip" or .alias_name == "play_vertical_short_video" or .alias_name == "play_rap_custom" or .alias_name == "play_topical_tab" or .alias_name == "play_vertical" or .alias_name == "play_water_fall_like")) | del(.. | select(.block_class?)))'
 
 # 播放页 - 会员推广"play_vip_promotion" 详情标签v2"play_detail_tag" 聊天室入口"play_chat_entrance" 非会员视频关联位广告"play_ad_no_vip" 竖图-精彩短视频"play_vertical_short_video" 综艺定制card-1"play_rap_custom" 混剪"play_topical_tab 竖屏内容"play_vertical" 猜你喜欢"play_water_fall_like" 卡片广告"cards[*].blocks[*].block_class"
 # 如果 "cards[*].alias_name" 的值是 "play_vip_promotion" 或 "play_detail_tag" 或 "play_chat_entrance" 或 "play_ad_no_vip" 或 "play_vertical_short_video" 或 "play_rap_custom" 或 "play_topical_tab" 或 "play_vertical"，则删除所在的对象
@@ -51,17 +51,17 @@ host, access.if.iqiyi.com, reject
 
 {# 视频评论区广告 // 如果"cards[*].alias_name"路径存在就保留当前对象 #} (?i)^https?:\/\/comment-card\.iqiyi\.com\/views_comment\/3\.0\/long_video_comments\? url jsonjq-response-body '.cards |= map(select(has("alias_name")))'
 
-{# 精简底栏 - 底栏皮肤 #} (?i)^https?:\/\/iface2\.iqiyi\.com\/views_menus\/3\.0\/bottom_theme\? url jsonjq-response-body '(del(.theme_list)) | (.cards |= map(.items |= map(select(.other.bottom_tab_type == "rec" or .other.bottom_tab_type == "my"))))'
+{# 精简底栏 - 底栏皮肤 #} (?i)^https?:\/\/iface2\.iqiyi\.com\/views_menus\/3\.0\/bottom_theme\? url jsonjq-response-body '(. as $r|try del(.theme_list)catch $r) | (.cards |= map(.items |= map(select(.other.bottom_tab_type == "rec" or .other.bottom_tab_type == "my"))))'
 # 精简底栏 - 按钮
 
 {# 顶部标签页 #} (?i)^https?:\/\/iface2\.iqiyi\.com\/views_menus\/3\.0\/home_top_menu\? url jsonjq-response-body '.nav_group_data[].nav_list |= map(select(. == "0" or . == "2" or . == "1007" or . == "1" or . == "6" or . == "3"))'
 
 # 修改全局配置
-(?i)^https?:\/\/iface2\.iqiyi\.com\/fusion\/3\.0\/common_switch\? url jsonjq-response-body '(del(.content.resource.cast_device_ad)) | (setpath(["content","switchs","app_ad","app_ad_enable"]; 0) | setpath(["content","switchs","app_ad","app_ad_duration"]; 0) | setpath(["content","switchs","ios_tech","kPreadAdHintSwitch"]; 0) | setpath(["content","switchs","ios_tech","ad_download"]; 0) | setpath(["content","switchs","m_qiyi_ios_tech","KFocusAdVideoPlayTimesIn4G"]; 0))'
+(?i)^https?:\/\/iface2\.iqiyi\.com\/fusion\/3\.0\/common_switch\? url jsonjq-response-body '(. as $r|try del(.content.resource.cast_device_ad)catch $r) | (reduce [[["content","switchs","app_ad","app_ad_enable"],0],[["content","switchs","app_ad","app_ad_duration"],0],[["content","switchs","ios_tech","kPreadAdHintSwitch"],0],[["content","switchs","ios_tech","ad_download"],0],[["content","switchs","m_qiyi_ios_tech","KFocusAdVideoPlayTimesIn4G"],0]][] as [$p,$v](.;. as $r|try(if getpath($p[:-1])|has($p[-1]) then setpath($p;$v) else . end)catch $r))'
 
-{# 开屏广告和播放广告 #} (?i)^https?:\/\/(kjp|t7z)\.cupid\.iqiyi\.com\/mixer\? url jsonjq-response-body 'del(.adSlots)'
+{# 开屏广告和播放广告 #} (?i)^https?:\/\/(kjp|t7z)\.cupid\.iqiyi\.com\/mixer\? url jsonjq-response-body '. as $r|try del(.adSlots)catch $r'
 
-{# 搜索框填充词 #} (?i)^https?:\/\/search\.video\.iqiyi\.com\/q\? url jsonjq-response-body 'del(.data)'
+{# 搜索框填充词 #} (?i)^https?:\/\/search\.video\.iqiyi\.com\/q\? url jsonjq-response-body '. as $r|try del(.data)catch $r'
 
 {# 我的页面菜单 #} (?i)^https?:\/\/iface2\.iqiyi\.com\/aggregate\/3\.0\/getMyMenus\? url jsonjq-response-body '.data |= map(select(.statistic.block != "wd_liebiao_2") | select(all(.menuList[]?.statistic2.block; . != "wd_liebiao_3")))'
 

@@ -27,19 +27,19 @@ DOMAIN,rttrack.ddxq.mobi,REJECT,extended-matching,pre-matching
 [Body Rewrite]
 
 # 商品分类 - 横幅推广
-http-response-jq (?i)^https:\/\/maicai\.api\.ddxq\.mobi\/homeApi\/categoriesNewDetail\? 'del(.data.ad_info)'
+http-response-jq (?i)^https:\/\/maicai\.api\.ddxq\.mobi\/homeApi\/categoriesNewDetail\? '. as $r|try del(.data.ad_info)catch $r'
 
 # 商品分类 - AI入口
-http-response-jq (?i)^https:\/\/maicai\.api\.ddxq\.mobi\/tool\/getConfig\? 'del(.data.ai_enter_config)'
+http-response-jq (?i)^https:\/\/maicai\.api\.ddxq\.mobi\/tool\/getConfig\? '. as $r|try del(.data.ai_enter_config)catch $r'
 
 # 福利中心、右下角悬浮广告
-http-response-jq (?i)^https?:\/\/maicai\.api\.ddxq\.mobi\/homeApi\/newDetails\? 'del(.data.top_advert_data, .data.suspension)'
+http-response-jq (?i)^https?:\/\/maicai\.api\.ddxq\.mobi\/homeApi\/newDetails\? '. as $r|try del(.data.top_advert_data,.data.suspension)catch $r'
 
 # 首页横幅广告
 http-response-jq (?i)^https?:\/\/maicai\.api\.ddxq\.mobi\/homeApi\/newDetails\? '.data.list |= map(select(has("capsule_freedom_zone") | not))'
 
 # 商品页面AI入口
-http-response-jq (?i)^https:\/\/maicai\.api\.ddxq\.mobi\/guide-service\/productApi\/productDetail\/info\? 'del(.data.detail.chatEntry)'
+http-response-jq (?i)^https:\/\/maicai\.api\.ddxq\.mobi\/guide-service\/productApi\/productDetail\/info\? '. as $r|try del(.data.detail.chatEntry)catch $r'
 
 # 底部栏AI入口
 http-response-jq (?i)^https?:\/\/maicai\.api\.ddxq\.mobi\/homeApi\/bottomNavi 'del(.data.adId?) | if (.data.bottom_list? | length > 0) then .data.bottom_list |= map(select(.type != "eatwhat")) else . end'

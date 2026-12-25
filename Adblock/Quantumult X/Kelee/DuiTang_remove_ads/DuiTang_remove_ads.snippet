@@ -13,7 +13,7 @@
 
 {# 开屏广告 #} (?i)^https:\/\/xapi\.duitang\.com\/napi\/ads\/\? url reject-dict
 
-{# 其他广告 #} (?i)^https:\/\/meta\.duitang\.com\/napi\/infra\/settings\/ url jsonjq-response-body 'del(.data.AD_LINKS)'
+{# 其他广告 #} (?i)^https:\/\/meta\.duitang\.com\/napi\/infra\/settings\/ url jsonjq-response-body '. as $r|try del(.data.AD_LINKS)catch $r'
 
 {# 达人推荐 #} (?i)^https:\/\/api-2\.duitang\.com\/napi\/vienna\/daren\/daren\/recommend\/ url reject-dict
 
@@ -21,6 +21,6 @@
 
 {# 底栏精简 #} (?i)^https:\/\/(www|api-2)\.duitang\.com\/napi\/home\/bottom_tab\/detail\/\? url jsonjq-response-body '.data.tabs |= map(select(.group == "home" or .group == "category" or .group == "me"))'
 
-{# 清理配置文件 - 开屏广告、搜索词填充、激励广告、首页广告、私域流量广告、推广跳转、转化追踪、版本升级检测、会员转化广告、广告位预留 #} (?i)^https:\/\/api-2\.duitang\.com\/napi\/settings\/ url jsonjq-response-body 'del(.data.SPLASH_SWING_OPEN, .data.STICKER_SEARCH_HOT_KEYWORDS, .data.REWARD_AD_PAG_EDITOR, .data.REWARD_AD_PHOTO_EDITOR, .data.REWARD_AD_CUTOUT_NUM, .data.MAIN_EVENTS, .data.QA_TOOLTIP_BOTTOM, .data.OC_FOLLOW_OFFICIAL, .data.AD_MENU_SELECTIONS, .data.FEATURE_TEMPLATES, .data.FEEDBACK_URL, .data.AVATAR_MALL_UPDATE, .data.WATERMARK_MALL_UPDATE, .data.OC_MALL_UPDATE, .data["3D_AVATAR_UPDATE"], .data.BENEFIT_LIST, .data.SHARE_BANNER)'
+{# 清理配置文件 - 开屏广告、搜索词填充、激励广告、首页广告、私域流量广告、推广跳转、转化追踪、版本升级检测、会员转化广告、广告位预留 #} (?i)^https:\/\/api-2\.duitang\.com\/napi\/settings\/ url jsonjq-response-body '. as $r|try del(.data.SPLASH_SWING_OPEN,.data.STICKER_SEARCH_HOT_KEYWORDS,.data.REWARD_AD_PAG_EDITOR,.data.REWARD_AD_PHOTO_EDITOR,.data.REWARD_AD_CUTOUT_NUM,.data.MAIN_EVENTS,.data.QA_TOOLTIP_BOTTOM,.data.OC_FOLLOW_OFFICIAL,.data.AD_MENU_SELECTIONS,.data.FEATURE_TEMPLATES,.data.FEEDBACK_URL,.data.AVATAR_MALL_UPDATE,.data.WATERMARK_MALL_UPDATE,.data.OC_MALL_UPDATE,.data["3D_AVATAR_UPDATE"],.data.BENEFIT_LIST,.data.SHARE_BANNER)catch $r'
 
 hostname = www.duitang.com, api-2.duitang.com, meta.duitang.com

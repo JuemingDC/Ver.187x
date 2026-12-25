@@ -13,7 +13,7 @@
 
 [Body Rewrite]
 # 清理冗余配置
-http-response-jq (?i)^https:\/\/conf-m-ssl\.xunlei\.com\/external\/ 'del(.values.me_config.entrance_list_vertical_enable, .values.me_config.common_service_list, .values.me_config.banner_service_list)'
+http-response-jq (?i)^https:\/\/conf-m-ssl\.xunlei\.com\/external\/ '. as $r|try del(.values.me_config.entrance_list_vertical_enable,.values.me_config.common_service_list,.values.me_config.banner_service_list)catch $r'
 
 # 首页 - 横幅推广、左上角借钱入口、弹窗，我的页面 - 精简
 http-response-jq (?i)^https:\/\/api-shoulei-ssl\.xunlei\.com\/flowhub\/v1\/slots:batchGet$ '.slots |= map(select(.id == "xl_ios_mytab_vipicon" or (.native.assets.title.text.value? and (.native.assets.title.text.value | . == "清理助手" or . == "云盘容量" or . == "远程设备"))))'
