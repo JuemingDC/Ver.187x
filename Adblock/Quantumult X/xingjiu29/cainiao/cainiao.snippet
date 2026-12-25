@@ -1,6 +1,6 @@
 # Name: 菜鸟去广告
 # Category: Ver.187x
-# Description: 移除开屏广告、穿山甲/优量汇广告、首页信息流广告瀑布流、首页/寄件/同城闪送/裹酱全屏弹窗、首页营销图标与活动卡片、我的页推广模块、搜索页推荐卡片、寄件页横幅/悬浮挂件/AI入口/营销角标与订单列表推广
+# Description: 已同步适配微信/支付宝小程序（菜鸟、菜鸟裹裹寄件、菜鸟集运、菜鸟驿站）；移除开屏广告、穿山甲/优量汇广告、首页信息流广告瀑布流、首页/寄件/同城闪送/裹酱全屏弹窗、首页营销图标与活动卡片、我的页推广模块、搜索页推荐卡片、寄件页横幅/悬浮挂件/AI入口/营销角标与订单列表推广
 # Author: 杏九
 # Icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e7/54/bb/e754bbfe-71e5-6134-4019-3e4673ddd2fd/AppIcon-0-0-1x_U007ephone-0-1-0-sRGB-85-220-0.png/512x512bb.jpg
 # Source: https://raw.githubusercontent.com/xingjiu29/Cainiao/main/Cainiao.sgmodule
@@ -8,6 +8,13 @@
 
 host, amdc.m.taobao.com, reject
 host, amdc.alipay.com.cn, reject
+host, amdc.alipay.com, reject
+host, amdc-thirdparty.alipay.com, reject
+host, mdgw.alipay.com, reject
+host, mcgw.alipay.com, reject
+host, mugw.alipay.com, reject
+host, aquic.alipay.com, reject
+host, streamgw-quic.alipay.com, reject
 host, adtrack.qianwen.com, reject
 host, unet.ucweb.com, reject
 host, tnc3-alisc1.zijieapi.com, reject
@@ -17,6 +24,8 @@ host, ef-dongfeng.tanx.com, reject
 host-suffix, cainiao.com, direct
 host-suffix, alicdn.com, direct
 host, guide-acs.m.taobao.com, direct
+host, mobilegw.alipay.com, direct
+host, mobilegw-sibling.alipay.com, direct
 ^https?:\/\/(?:(?:cn-acs\.m|e2e-mtop|netflow-mtop|netflow-reply-mtop|home-bff-mtop|nbpushcenter-mtop|cnactivitycenter-mtop|cn-lde-mtop|acs-m\.conso)\.cainiao\.com\/(?:gw|h5)\/|guide-acs\.m\.taobao\.com\/(?:gw|h5)\/mtop\.(?:cainiao|cnmd|com\.cainiao)\.) url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/cainiao/xingjiu29_cainiao-request-rewrite-cn-acs-.m-e2e-mtop-netflow-mtop-netflow-reply-mtop-home-bff-mtop-nbpushcenter-mtop-cnactivitycenter-mtop-cn-lde-mtop-acs-m-.conso-.cainiao-.com-gw-d789fa3f65.js
 ^https?:\/\/(?:(?:cn-acs\.m|e2e-mtop|netflow-mtop|netflow-reply-mtop|home-bff-mtop|nbpushcenter-mtop|cnactivitycenter-mtop|cn-lde-mtop|acs-m\.conso)\.cainiao\.com\/(?:gw|h5)\/|guide-acs\.m\.taobao\.com\/(?:gw|h5)\/mtop\.(?:cainiao|cnmd|com\.cainiao)\.) url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/cainiao/xingjiu29_cainiao-request-rewrite-cn-acs-.m-e2e-mtop-netflow-mtop-netflow-reply-mtop-home-bff-mtop-nbpushcenter-mtop-cnactivitycenter-mtop-cn-lde-mtop-acs-m-.conso-.cainiao-.com-gw.js
 ^https?:\/\/(?:(?:cn-acs\.m|e2e-mtop|netflow-mtop|netflow-reply-mtop|home-bff-mtop|nbpushcenter-mtop|cnactivitycenter-mtop|cn-lde-mtop|acs-m\.conso)\.cainiao\.com\/(?:gw|h5)\/|guide-acs\.m\.taobao\.com\/(?:gw|h5)\/mtop\.(?:cainiao|cnmd|com\.cainiao)\.) url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/cainiao/request-rewrite-cn-acs-.m-e2e-mtop-netflow-mtop-netflow-reply-mtop-home-bff-mtop-nbpushcenter-mtop-cnactivitycenter-mtop-cn-lde-mtop-acs-m-.conso-.cainiao-.com-gw-h5-guide-acs-.m-..js
