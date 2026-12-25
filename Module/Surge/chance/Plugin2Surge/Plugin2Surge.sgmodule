@@ -3,7 +3,8 @@
 #!desc=将 hub.kelee.one / pluginhub.kelee.one 的 Loon 插件导入链接转换为 Surge 模块安装，并交由 ScriptHub 转换
 #!requirement=CORE_VERSION>=20
 # Author: chance
-# Date: 2026-06-13 22:00
+# Updated: 2026-06-13 22:00
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f9e9.png
 
 [General]
 force-http-engine-hosts = %APPEND% script.hub, *.script.hub

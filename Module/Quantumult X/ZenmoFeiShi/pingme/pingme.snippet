@@ -1,15 +1,12 @@
 # Name: PingMe 签到+视频奖励
 # Category: Ver.187x
-# Author: 怎么肥事
 # Module group: 定时任务
-# Converted by: chance
-# Conversion time: 2026-12-22 13:46:09 +08:00
+# Author: TG@ZenMoFiShi
+# Updated: 2026-12-22
+# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/pingme.png
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/pingme.snippet
-# Upstream name = PingMe 签到+视频奖励
-# Upstream author = TG@ZenMoFiShi
-# Upstream update = 2026-12-22
-# 定时开关：将任务行加入 [task_local]，用 enabled=true/false 控制。 捕获开关：单独启停本任务的重写。
 # Source: https://zenmofeishi.github.io/Qx/#rule/pingme
+# 定时开关：将任务行加入 [task_local]，用 enabled=true/false 控制。 捕获开关：单独启停本任务的重写。
 
 # [rewrite_local]
 ^https:\/\/api\.pingmeapp\.net\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo) url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/pingme/pingme.js

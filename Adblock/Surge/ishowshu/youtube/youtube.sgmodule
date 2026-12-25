@@ -1,15 +1,10 @@
 #!name=Youtube
 #!category=Ver.187x
-# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/Youtube.png
-#!desc=Native QX conversion
+#!desc=移除广告
 #!requirement=CORE_VERSION>=20
-# Name: Youtube
-# Author: 树先生
+# Author: Maasea
+# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/Youtube.png
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/youtube.snippet
-# Upstream name = Youtube
-# Upstream author = Maasea
-# Upstream desc = 移除广告
-
 [Map Local]
 ^https:\/\/rr[\w-]+\.googlevideo\.com\/initplayback\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 

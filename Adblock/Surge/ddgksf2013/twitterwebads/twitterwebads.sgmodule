@@ -1,9 +1,9 @@
 #!name=推特网页净化[墨鱼版]
 #!category=Ver.187x
-#!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-# Name: 推特网页净化[墨鱼版]
 # Author: ddgksf2013
+# Updated: 2026-12-19
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f9e9.png
 # Source: https://ddgksf2013.top/rewrite/TwitterWebAds.conf
 // ==UserScript==
 // @ScriptName        推特网页净化[墨鱼版]

@@ -1,15 +1,10 @@
 #!name=乐橙
 #!category=Ver.187x
-# Icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/LeCheng.png
-#!desc=Native QX conversion
+#!desc=移除开屏广告
 #!requirement=CORE_VERSION>=20
-# Name: 乐橙
 # Author: 树先生
+# Icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/LeCheng.png
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/lecheng.snippet
-# Upstream name = 乐橙
-# Upstream desc = 移除开屏广告
-# Upstream author = 树先生
-
 [Rule]
 DOMAIN-SUFFIX,ubixioe.com,REJECT
 DOMAIN,s.tuia.cn,REJECT

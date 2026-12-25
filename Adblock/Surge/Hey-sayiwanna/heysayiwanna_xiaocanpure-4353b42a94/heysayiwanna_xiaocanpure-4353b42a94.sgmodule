@@ -4,12 +4,12 @@
 #!requirement=CORE_VERSION>=20
 #!arguments=option:1,option_1:美团红包/淘宝红包/京东红包
 #!arguments-desc=去掉首页金刚区：1=整块去掉（默认），0=按「金刚区保留」显示顶部图标\n金刚区保留：当「去掉首页金刚区」填 0 时生效，用 / 或 、 分隔想留下的图标名（按填写顺序排列），默认「美团红包/淘宝红包/京东红包」。可选：美团红包、淘宝红包（即闪购红包）、京东红包、抖音隐藏券、蚕豆挑战赛、天天红包雨、免费开红包、购物返现、大牌补贴、爆品好价、闪购叠红包、美团闪购、美团超市、猫超5折券、水果神券、水饮特惠、特价团购、零食特惠、全场1元起；也可填「自家」或「全部」\n注意：请将本模块放在「广告平台拦截器」下方（Surge 越靠下优先级越高）
-# Upstream author=Hey-sayiwanna
-# Upstream homepage=https://github.com/Hey-sayiwanna/Surge-Modules
-# Upstream category=Surge去广告
-# Upstream date=2026-12-20
-# Upstream version=12
+# Author: Hey-sayiwanna
+# Updated: 2026-12-20
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f9e9.png
 # Source: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.sgmodule
+# Upstream homepage=https://github.com/Hey-sayiwanna/Surge-Modules
+# Upstream version=12
 
 [Rule]
 # 小蚕接口走 QUIC 时 MITM 接不住，逼回 HTTPS

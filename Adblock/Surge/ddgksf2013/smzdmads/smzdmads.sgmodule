@@ -1,9 +1,9 @@
 #!name=什么值得买净化[墨鱼版]
 #!category=Ver.187x
-#!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-# Name: 什么值得买净化[墨鱼版]
 # Author: ddgksf2013
+# Updated: 2024-08-12
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f6e1.png
 # Source: https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/SmzdmAds.conf
 // ==UserScript==
 // @ScriptName        什么值得买净化[墨鱼版]

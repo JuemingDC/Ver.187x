@@ -3,10 +3,10 @@
 #!desc=移除开屏广告、首页/菜单页弹窗、我的页促销双卡与横幅广告、菜单页分类间横幅广告、新人/AR营销弹窗、任务推送条、跑马灯及底栏「特惠」角标；支持自定义隐藏首页中部促销三卡片、AI Lucky 悬浮球、首页底部即享商品瀑布流、我的页小幸运、礼品卡及咖啡日历
 #!arguments=homePromoCards:true,homeRecommend:true,homeMallFeed:true,aiLuckyFloat:true,mineLittleLuck:true,mineGiftCard:true,mineCalendar:true
 #!arguments-desc=homePromoCards:首页-中部促销三卡片\nhomeRecommend:首页-人气推荐\nhomeMallFeed:首页-底部商品瀑布流\naiLuckyFloat:全局-AI Lucky 悬浮球\nmineLittleLuck:我的-我的小幸运\nmineGiftCard:我的-礼品卡\nmineCalendar:我的-咖啡日历
-# Upstream author=杏九
-# Upstream homepage=https://t.me/XinG9102
-# Upstream icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/af/44/61/af4461db-e234-3033-ecf7-ddd1c94e57ad/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/512x512bb.jpg
+# Author: 杏九
+# Icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/af/44/61/af4461db-e234-3033-ecf7-ddd1c94e57ad/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/512x512bb.jpg
 # Source: https://raw.githubusercontent.com/xingjiu29/LuckinCoffee/main/LuckinCoffee.sgmodule
+# Upstream homepage=https://t.me/XinG9102
 
 [Rule]
 DOMAIN,netmanager.lkcoffee.com,REJECT

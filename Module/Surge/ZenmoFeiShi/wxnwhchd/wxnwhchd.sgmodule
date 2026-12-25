@@ -1,18 +1,13 @@
 #!name=皖小能/芜湖充换电 签到
 #!category=Ver.187x
-#!desc=Native QX conversion
 #!arguments=Capture:true,Schedule:true
 #!arguments-desc=Capture 捕获 · Schedule 定时。true 开启，false 关闭。
 #!requirement=CORE_VERSION>=22
-# Name: 皖小能/芜湖充换电 签到
-# Author: 怎么肥事
 # Module group: 定时任务
-# Converted by: chance
-# Conversion time: 2026-12-22 13:46:09 +08:00
+# Author: TG@ZenMoFiShi
+# Updated: 2026-12-18
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/23f0.png
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/wxnwhchd.snippet
-# Upstream name = 皖小能/芜湖充换电 签到
-# Upstream author = TG@ZenMoFiShi
-# Upstream update = 2026-12-18
 # Source: https://zenmofeishi.github.io/Qx/#rule/wxnwhchd
 
 [Script]

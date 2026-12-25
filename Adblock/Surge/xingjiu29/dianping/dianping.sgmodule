@@ -4,10 +4,9 @@
 #!arguments=home_hide_feed:true,hide_tab_city:false,hide_tab_hottopic:true,hide_tab_nearby:true,hide_tab_follow:true,my_hide_wallet_row:true
 #!arguments-desc=home_hide_feed: 隐藏首页信息流 — true/false — 开启后隐藏首页信息流瀑布；关闭则恢复原信息流\nhide_tab_city: 隐藏城市频道 — true/false — 默认保留城市频道；四个频道全开时会自动保留\nhide_tab_hottopic: 隐藏热点频道 — true/false — 默认隐藏首页顶部「热点」频道\nhide_tab_nearby: 隐藏附近频道 — true/false — 默认隐藏首页顶部「附近」频道\nhide_tab_follow: 隐藏关注频道 — true/false — 默认隐藏首页顶部「关注」频道\nmy_hide_wallet_row: 我的页隐藏「卡券/钱包」行 — true/false — 隐藏卡券、钱包、免费试、大众评审等
 # Author: SummerSun
-# Tags: 去广告
-# Icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/dc/f3/c5/dcf3c59c-ad17-7bea-5972-ccd8a164deb9/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.jpeg/512x512bb.jpg
-# Conversion time: 2026-12-24 13:05:33 +08:00
+# Icon: https://raw.githubusercontent.com/xingjiu29/Dianping/main/Dianping.png
 # Source: https://raw.githubusercontent.com/xingjiu29/Dianping/main/Dianping.plugin
+# Tags: 去广告
 
 [Rule]
 AND,((DOMAIN,mapi.dianping.com,extended-matching),(PROTOCOL,QUIC)),REJECT

@@ -1,10 +1,9 @@
 #!name=喜马拉雅净化[墨鱼版]
 #!category=Ver.187x
-# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/ximalaya.png
-#!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-# Name: 喜马拉雅净化[墨鱼版]
 # Author: ddgksf2013
+# Updated: 2024-04-13
+# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/ximalaya.png
 # Source: https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/Ximalaya.conf
 // ==UserScript==
 // @ScriptName        喜马拉雅净化[墨鱼版]

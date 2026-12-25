@@ -1,9 +1,9 @@
 #!name=彩云天气净化[墨鱼版]
 #!category=Ver.187x
-#!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-# Name: 彩云天气净化[墨鱼版]
 # Author: ddgksf2013
+# Updated: 2024-09-27
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f6e1.png
 # Source: https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/CaiYunAds.conf
 // ==UserScript==
 // @ScriptName        彩云天气净化[墨鱼版]

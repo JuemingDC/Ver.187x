@@ -1,9 +1,9 @@
 #!name=google自动翻页
 #!category=Ver.187x
-#!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-# Name: google自动翻页
 # Author: 墨鱼 / ddgksf2013
+# Updated: 2024-01-01
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f9e9.png
 # Source: https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/Html/EndlessGoogle.conf
 // ==UserScript==
 // @ScriptName        google自动翻页

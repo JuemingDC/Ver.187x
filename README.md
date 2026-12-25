@@ -16,7 +16,7 @@ Raw 查看原文，「配置」查看定时任务。
 
 ## Adblock
 
-共 445 项，按作者展开。
+共 446 项，按作者展开。
 
 <details>
 <summary><strong>chaoscard</strong> · 1 项</summary>
@@ -542,10 +542,11 @@ Raw 查看原文，「配置」查看定时任务。
 </details>
 
 <details>
-<summary><strong>xingjiu29</strong> · 27 项</summary>
+<summary><strong>xingjiu29</strong> · 28 项</summary>
 
 | 资源 | QX | Surge |
 | :--- | :---: | :---: |
+| 阿里巴巴去广告 | [导⁠入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FQuantumult%2520X%2Fxingjiu29%2F1688%2F1688.snippet%2C%20tag%3D%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/1688/1688.snippet) | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FSurge%2Fxingjiu29%2F1688%2F1688.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/1688/1688.sgmodule) |
 | 必胜客去广告 | [导⁠入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FQuantumult%2520X%2Fxingjiu29%2Fpizzahut%2Fpizzahut.snippet%2C%20tag%3D%E5%BF%85%E8%83%9C%E5%AE%A2%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/pizzahut/pizzahut.snippet) | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FSurge%2Fxingjiu29%2Fpizzahut%2Fpizzahut.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/pizzahut/pizzahut.sgmodule) |
 | 大麦去广告 | [导⁠入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FQuantumult%2520X%2Fxingjiu29%2Fdamai%2Fdamai.snippet%2C%20tag%3D%E5%A4%A7%E9%BA%A6%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/damai/damai.snippet) | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FSurge%2Fxingjiu29%2Fdamai%2Fdamai.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/damai/damai.sgmodule) |
 | 大众点评去广告 | [导⁠入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FQuantumult%2520X%2Fxingjiu29%2Fdianping%2Fdianping.snippet%2C%20tag%3D%E5%A4%A7%E4%BC%97%E7%82%B9%E8%AF%84%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/dianping.snippet) | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FSurge%2Fxingjiu29%2Fdianping%2Fdianping.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/dianping/dianping.sgmodule) |
@@ -663,7 +664,7 @@ Raw 查看原文，「配置」查看定时任务。
 
 ## Module
 
-共 88 项，按用途展开。
+共 90 项，按用途展开。
 
 <details>
 <summary><strong>功能增强</strong> · 31 项</summary>
@@ -741,7 +742,7 @@ Raw 查看原文，「配置」查看定时任务。
 <a id="tasks"></a>
 
 <details>
-<summary><strong>定时任务</strong> · 31 项</summary>
+<summary><strong>定时任务</strong> · 33 项</summary>
 
 **首次使用**　开启捕获，在应用内登录或签到。成功后关闭捕获，保留定时。仅定时的任务可跳过捕获。
 
@@ -765,6 +766,7 @@ Raw 查看原文，「配置」查看定时任务。
 | 老百姓大药房 签到 | [配⁠置](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/lbx/lbx.snippet) | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FZenmoFeiShi%2Flbx%2Flbx.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/lbx/lbx.sgmodule) |
 | 老娘舅中式快餐 签到与积分商城 | [配⁠置](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/laoniangjiu/laoniangjiu.snippet) | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FZenmoFeiShi%2Flaoniangjiu%2Flaoniangjiu.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/laoniangjiu/laoniangjiu.sgmodule) |
 | 美的服务签到 | [配⁠置](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/midea/midea.snippet) | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FZenmoFeiShi%2Fmidea%2Fmidea.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/midea/midea.sgmodule) |
+| 茉莉奶白 | [配⁠置](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/mlnb/mlnb.snippet) | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FZenmoFeiShi%2Fmlnb%2Fmlnb.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/mlnb/mlnb.sgmodule) |
 | NS论坛 签到 | [配⁠置](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/nodeseek/nodeseek.snippet) | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FZenmoFeiShi%2Fnodeseek%2Fnodeseek.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/nodeseek/nodeseek.sgmodule) |
 | 拼多多打卡（自动获取 CK） | [配⁠置](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/pdddk/pdddk.snippet) | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FZenmoFeiShi%2Fpdddk%2Fpdddk.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/pdddk/pdddk.sgmodule) |
 | PingMe 签到 | — | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2Fchance%2FPingMe%2FPingMe.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/chance/PingMe/PingMe.sgmodule) |
@@ -780,6 +782,7 @@ Raw 查看原文，「配置」查看定时任务。
 | WeTalk 自动化签到+视频奖励 | — | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2Fchance%2FWeTalk%2FWeTalk.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/chance/WeTalk/WeTalk.sgmodule) |
 | 🐻 携程旅行 &#91;签到&#93; | [配⁠置](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/NobyDa/ctripdailybonus/ctripdailybonus.snippet) | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FNobyDa%2Fctripdailybonus%2Fctripdailybonus.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/NobyDa/ctripdailybonus/ctripdailybonus.sgmodule) |
 | 星星充电 签到与任务 | [配⁠置](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/xxcd/xxcd.snippet) | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FZenmoFeiShi%2Fxxcd%2Fxxcd.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/xxcd/xxcd.sgmodule) |
+| 一点点奶茶签到 | [配⁠置](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/alittle/alittle.snippet) | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FZenmoFeiShi%2Falittle%2Falittle.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/alittle/alittle.sgmodule) |
 | 一点万象 签到 | [配⁠置](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/mixc/mixc.snippet) | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FZenmoFeiShi%2Fmixc%2Fmixc.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/mixc/mixc.sgmodule) |
 | 悦马星空 签到 | [配⁠置](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/ymxk/ymxk.snippet) | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FZenmoFeiShi%2Fymxk%2Fymxk.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/ymxk/ymxk.sgmodule) |
 | 中国移动签到 | [配⁠置](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/cmcc-sign/cmcc-sign.snippet) | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FModule%2FSurge%2FZenmoFeiShi%2Fcmcc-sign%2Fcmcc-sign.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/cmcc-sign/cmcc-sign.sgmodule) |

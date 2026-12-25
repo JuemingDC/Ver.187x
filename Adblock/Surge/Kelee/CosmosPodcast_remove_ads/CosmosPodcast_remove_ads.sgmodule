@@ -2,15 +2,14 @@
 #!category=Ver.187x
 #!desc=移除开屏广告、搜索框推荐词和AI总结。
 #!requirement=CORE_VERSION>=20
-
-# Open URL: https://apps.apple.com/app/id1488894313
 # Author: wish
+# Updated: 2026-10-02 13:57:49
+# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/CosmosPodcast.png
+# Source: https://kelee.one/Tool/Loon/Lpx/CosmosPodcast_remove_ads.lpx
+# Open URL: https://apps.apple.com/app/id1488894313
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/CosmosPodcast.png
-# Updated: 2026-10-02 13:57:49
 
-# Source: https://kelee.one/Tool/Loon/Lpx/CosmosPodcast_remove_ads.lpx
 
 [Body Rewrite]
 http-response-jq (?i)^https:\/\/api\.xiaoyuzhoufm\.com\/v1\/discovery-feed\/list '.data |= map(select(.type != "DISCOVERY_HEADER" and .type != "DISCOVERY_BANNER"))'

@@ -1,15 +1,10 @@
 #!name=哔哩哔哩
 #!category=Ver.187x
-# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/bilibili.png
-#!desc=Native QX conversion
+#!desc=B站去广告
 #!requirement=CORE_VERSION>=20
-# Name: 哔哩哔哩
-# Author: 树先生
+# Author: kokoryh, 树先生
+# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/bilibili.png
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/bilibili-qx.snippet
-# Upstream name = 哔哩哔哩
-# Upstream desc = B站去广告
-# Upstream author = kokoryh, 树先生
-
 [Rule]
 DOMAIN,app.biliapi.net,REJECT
 DOMAIN,api.biliapi.net,REJECT

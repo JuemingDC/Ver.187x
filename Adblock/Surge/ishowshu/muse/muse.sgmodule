@@ -1,14 +1,11 @@
-#!arguments=PROXY:PROXY
-#!arguments-desc=PROXY:Upstream proxy policy group
 #!name=muse
 #!category=Ver.187x
-#!desc=Native QX conversion
+#!arguments=PROXY:PROXY
+#!arguments-desc=PROXY:Upstream proxy policy group
 #!requirement=CORE_VERSION>=20
-# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/Muse.png
-# Name: muse
 # Author: 树先生
+# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/Muse.png
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/filter/muse.snippet
-
 [Rule]
 DOMAIN-SUFFIX,muse.ai,{{{PROXY}}}
 DOMAIN-SUFFIX,meta.ai,{{{PROXY}}}

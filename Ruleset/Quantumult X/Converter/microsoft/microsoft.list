@@ -1,12 +1,10 @@
 # Name: microsoft
-# Updated: 2026-12-20 02:16:05 UTC
-# Converted by: chance
+# Updated: 2026-12-25 02:02:46 UTC
 # Source Authors: Centralmatrix3, MetaCubeX, QuixoticHeart, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/OneDrive.list ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/azure@cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/bing@cn.json ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/microsoft@cn.json ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/microsoft-cn.list ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/microsoft.list
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 642
-# Managed by: Ver.187x Rule Aggregator
+# Rules: 658
 
 host,b.c2r.ts.cdn.office.net,direct
 host,f.c2r.ts.cdn.office.net,direct
@@ -224,6 +222,7 @@ host-suffix,skydrive.wns.windows.com,ssid
 host-suffix,l-0005.l-msedge.net,ssid
 host-suffix,live.com.au,ssid
 host-suffix,microsoftstore.com.hk,ssid
+host-suffix,oneclient.sfx.ms,ssid
 host-suffix,onedrive.co.uk,ssid
 host-suffix,onedrive.live.com,ssid
 host-suffix,photos.live.com,ssid
@@ -234,14 +233,18 @@ host-suffix,storage.live.com,ssid
 host-suffix,storage.msn.com,ssid
 host-suffix,visualstudio.co.uk,ssid
 host-suffix,1drv.com,ssid
+host-suffix,1drv.ms,ssid
 host-suffix,a-msedge.net,ssid
 host-suffix,aadrm.com,ssid
 host-suffix,adaptivecards.io,ssid
+host-suffix,aka.ms,ssid
 host-suffix,ankarazirvesi2018.com,ssid
 host-suffix,api-extractor.com,ssid
 host-suffix,apisof.net,ssid
+host-suffix,appcenter.ms,ssid
 host-suffix,applicationinsights.io,ssid
 host-suffix,applicationinsights.net,ssid
+host-suffix,aria.ms,ssid
 host-suffix,asp.net,ssid
 host-suffix,aspnetcdn.com,ssid
 host-suffix,azure-api.net,ssid
@@ -308,6 +311,7 @@ host-suffix,breakdown.me,ssid
 host-suffix,c-msedge.net,ssid
 host-suffix,callersbane.com,ssid
 host-suffix,centralvalidation.com,ssid
+host-suffix,ch9.ms,ssid
 host-suffix,charticulator.com,ssid
 host-suffix,cloudapp.net,ssid
 host-suffix,cloudappsecurity.com,ssid
@@ -321,6 +325,7 @@ host-suffix,crmdynint.com,ssid
 host-suffix,crossborderexpansion.com,ssid
 host-suffix,devopsassessment.net,ssid
 host-suffix,devopsms.com,ssid
+host-suffix,dictate.ms,ssid
 host-suffix,docs.com,ssid
 host-suffix,doom.com,ssid
 host-suffix,dot.net,ssid
@@ -342,6 +347,7 @@ host-suffix,gameuxmasterguide.com,ssid
 host-suffix,gears5.com,ssid
 host-suffix,gearspop.com,ssid
 host-suffix,gearstactics.com,ssid
+host-suffix,gfx.ms,ssid
 host-suffix,gigjam.com,ssid
 host-suffix,gotcosmos.com,ssid
 host-suffix,graphengine.io,ssid
@@ -351,6 +357,7 @@ host-suffix,hotmail.com,ssid
 host-suffix,hotmail.eu,ssid
 host-suffix,hotmail.net,ssid
 host-suffix,hotmail.org,ssid
+host-suffix,hummingbird.ms,ssid
 host-suffix,ie10.com,ssid
 host-suffix,ie11.com,ssid
 host-suffix,ie8.co,ssid
@@ -362,6 +369,7 @@ host-suffix,internetexplorer.co,ssid
 host-suffix,internetexplorer.com,ssid
 host-suffix,intunewiki.com,ssid
 host-suffix,iotinactionevents.com,ssid
+host-suffix,jwt.ms,ssid
 host-suffix,kidgrid.tv,ssid
 host-suffix,kumo.com,ssid
 host-suffix,l-msedge.net,ssid
@@ -541,6 +549,7 @@ host-suffix,onedrive.net,ssid
 host-suffix,onedrive.org,ssid
 host-suffix,onenote.com,ssid
 host-suffix,onenote.net,ssid
+host-suffix,onestore.ms,ssid
 host-suffix,opentranslatorstothings.org,ssid
 host-suffix,opticsforthecloud.net,ssid
 host-suffix,orithegame.com,ssid
@@ -571,6 +580,7 @@ host-suffix,sankie.net,ssid
 host-suffix,serverlesslibrary.net,ssid
 host-suffix,sfbassets.com,ssid
 host-suffix,sfbassets.net,ssid
+host-suffix,sfx.ms,ssid
 host-suffix,sharepoint.com,ssid
 host-suffix,sharepointonline.com,ssid
 host-suffix,signalr.net,ssid
@@ -581,14 +591,17 @@ host-suffix,skypeassets.net,ssid
 host-suffix,spo-msedge.net,ssid
 host-suffix,sprinklesapp.com,ssid
 host-suffix,sqlserveronlinux.com,ssid
+host-suffix,staffhub.ms,ssid
 host-suffix,start.com,ssid
 host-suffix,successwithteams.com,ssid
 host-suffix,surface.com,ssid
+host-suffix,svc.ms,ssid
 host-suffix,sway-cdn.com,ssid
 host-suffix,sway.com,ssid
 host-suffix,sysinternals.com,ssid
 host-suffix,t-msedge.net,ssid
 host-suffix,tailwindtraders.com,ssid
+host-suffix,techhub.ms,ssid
 host-suffix,tellmewhygame.com,ssid
 host-suffix,tfsallin.net,ssid
 host-suffix,timelinestoryteller.com,ssid
@@ -616,6 +629,7 @@ host-suffix,vscode-webview.net,ssid
 host-suffix,vscode.dev,ssid
 host-suffix,vscodeedu.app,ssid
 host-suffix,vscodeedu.com,ssid
+host-suffix,wbd.ms,ssid
 host-suffix,what-fan.net,ssid
 host-suffix,windows-int.net,ssid
 host-suffix,windows.com,ssid

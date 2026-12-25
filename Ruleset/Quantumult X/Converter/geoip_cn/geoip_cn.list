@@ -1,11 +1,9 @@
 # Name: geoip_cn
 # Updated: 2026-12-05 10:50:17 UTC
-# Converted by: chance
 # Source Authors: Ver.187x
 # Category: Ver.187x
 # Sources: https://manual.nssurge.com/rules/ip.html#geoip
 # Licenses: See .github/sources/rules.json and original source repositories
 # Rules: 1
-# Managed by: Ver.187x Rule Aggregator
 
 geoip,cn,direct

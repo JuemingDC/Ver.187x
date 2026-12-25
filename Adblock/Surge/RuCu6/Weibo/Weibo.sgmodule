@@ -2,13 +2,10 @@
 #!category=Ver.187x
 #!desc=随时随地刷纯粹的信息流。
 #!requirement=CORE_VERSION>=20
-
 # Author: RuCu6[https://github.com/RuCu6], zmqcherish[https://github.com/zmqcherish]
-# Icon: https://rucu6.pages.dev/Icons/app/weibo.png
 # Updated: 2026-12-23 03:24
-
+# Icon: https://rucu6.pages.dev/Icons/app/weibo.png
 # Source: https://rucu6.pages.dev/Plugins/weibo.lpx
-
 [Rule]
 # 请求放行
 DOMAIN-SUFFIX,uve.weibo.com,DIRECT,extended-matching

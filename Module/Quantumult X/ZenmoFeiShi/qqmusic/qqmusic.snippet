@@ -1,15 +1,12 @@
 # Name: QQ音乐 签到与金币领奖
 # Category: Ver.187x
-# Author: 怎么肥事
 # Module group: 定时任务
-# Converted by: chance
-# Conversion time: 2026-12-22 13:46:09 +08:00
+# Author: TG@ZenMoFiShi
+# Updated: 2026-12-19
+# Icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/QQMusic.png
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/qqmusic.snippet
-# Upstream name = QQ音乐 签到与金币领奖
-# Upstream author = TG@ZenMoFiShi
-# Upstream update = 2026-12-19
-# 定时开关：将任务行加入 [task_local]，用 enabled=true/false 控制。 捕获开关：单独启停本任务的重写。
 # Source: https://zenmofeishi.github.io/Qx/#rule/qqmusic
+# 定时开关：将任务行加入 [task_local]，用 enabled=true/false 控制。 捕获开关：单独启停本任务的重写。
 
 # [rewrite_local]
 ^https:\/\/u6\.y\.qq\.com\/cgi-bin\/musics\.fcg\?(?:[^&]*&)*_webcgikey=GetSignInSummary(?:_[A-Za-z0-9_]+)?(?:&|$) url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/qqmusic/qqmusic.js

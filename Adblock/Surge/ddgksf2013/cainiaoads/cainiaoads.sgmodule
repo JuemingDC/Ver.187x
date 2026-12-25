@@ -1,9 +1,9 @@
 #!name=菜鸟[菜鸟裹裹](支付宝小程序)净化[墨鱼版]
 #!category=Ver.187x
-#!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-# Name: 菜鸟[菜鸟裹裹](支付宝小程序)净化[墨鱼版]
 # Author: ddgksf2013
+# Updated: 2025-10-07
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f6e1.png
 # Source: https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/CainiaoAds.conf
 // ==UserScript==
 // @ScriptName        菜鸟[菜鸟裹裹](支付宝小程序)净化[墨鱼版]

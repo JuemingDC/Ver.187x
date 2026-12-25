@@ -1,15 +1,10 @@
 #!name=顺丰app净化
 #!category=Ver.187x
-# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/shunfeng.png
-#!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-# Name: 顺丰app净化
 # Author: 怎么肥事
+# Updated: 2024-02-01
+# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/shunfeng.png
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/SF.snippet
-# Upstream name = 顺丰app净化
-# Upstream author = 怎么肥事
-# Upstream update = 2024-02-01
-
 [Map Local]
 ^https:\/\/ccsp-egmas\.sf-express\.com\/cx-app-video\/video\/app\/video\/labelClusterList data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https:\/\/ucmp\.sf-express\.com\/proxy\/esgcempcore\/memberGoods\/pointMallService\/goodsList data-type=text data="{}" status-code=200 header="Content-Type:application/json"

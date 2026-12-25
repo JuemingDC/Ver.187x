@@ -1,15 +1,14 @@
 #!name=航旅纵横去广告
 #!category=Ver.187x
 #!desc=过滤航旅纵横广告
-
-# Open URL: https://apps.apple.com/app/id480161784
 # Author: 佚名
+# Updated: 2026-10-02 13:57:49
+# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Umetrip.png
+# Source: https://kelee.one/Tool/Loon/Lpx/Umetrip_remove_ads.lpx
+# Open URL: https://apps.apple.com/app/id480161784
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Umetrip.png
-# Updated: 2026-10-02 13:57:49
 
-# Source: https://kelee.one/Tool/Loon/Lpx/Umetrip_remove_ads.lpx
 
 [Rule]
 URL-REGEX,^http?:\/\/(discardrp|startup)\.umetrip\.com\/gateway\/api\/umetrip\/native,REJECT,extended-matching

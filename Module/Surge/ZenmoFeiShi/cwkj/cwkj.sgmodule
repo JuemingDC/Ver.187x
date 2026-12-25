@@ -1,16 +1,11 @@
 #!name=畅玩空间
 #!category=Ver.187x
-#!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-# Name: 畅玩空间
-# Author: 怎么肥事
 # Module group: 解锁会员
-# Converted by: chance
-# Conversion time: 2026-12-22 13:46:09 +08:00
+# Author: 怎么肥事
+# Updated: 2026-4-14
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f9e9.png
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Cwkj.snippet
-# Upstream name = 畅玩空间
-# Upstream author = 怎么肥事
-# Upstream update = 2026-4-14
 // 用户信息 - 修改等级/VIP
 
 [Body Rewrite]

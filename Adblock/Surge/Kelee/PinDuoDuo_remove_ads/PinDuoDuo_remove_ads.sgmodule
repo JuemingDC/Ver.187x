@@ -2,15 +2,14 @@
 #!category=Ver.187x
 #!desc=移除开屏广告、底栏多多视频、会场入口、聊天页面精选推荐及推广，精简首页和个人中心。
 #!requirement=CORE_VERSION>=20
-
-# Open URL: https://apps.apple.com/app/id1044283059
 # Author: ZenmoFeiShi[https://github.com/ZenmoFeiShi], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Updated: 2026-10-02 13:57:49
+# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/PinDuoDuo.png
+# Source: https://kelee.one/Tool/Loon/Lpx/PinDuoDuo_remove_ads.lpx
+# Open URL: https://apps.apple.com/app/id1044283059
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/PinDuoDuo.png
-# Updated: 2026-10-02 13:57:49
 
-# Source: https://kelee.one/Tool/Loon/Lpx/PinDuoDuo_remove_ads.lpx
 
 [Rule]
 AND,((URL-REGEX,^http:\/\/((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\/d(\d)?,extended-matching),(USER-AGENT,"*com.xunmeng.pinduoduo*")),REJECT

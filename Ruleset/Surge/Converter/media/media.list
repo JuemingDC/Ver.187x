@@ -1,12 +1,10 @@
 # Name: media
-# Updated: 2026-12-22 12:57:38 UTC
-# Converted by: chance
+# Updated: 2026-12-25 02:02:46 UTC
 # Source Authors: ACL4SSR, Centralmatrix3, DustinWin, Sukka, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/GlobalMedia.list ; https://raw.githubusercontent.com/DustinWin/ruleset_geodata/sing-box-ruleset/media.json ; https://ruleset.skk.moe/List/ip/stream.conf ; https://ruleset.skk.moe/List/non_ip/stream.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 1010
-# Managed by: Ver.187x Rule Aggregator
+# Rules: 1016
 
 DOMAIN,44wilhpljf.execute-api.ap-southeast-1.amazonaws.com
 DOMAIN,cbsi.live.ott.irdeto.com
@@ -146,6 +144,8 @@ DOMAIN,kp-config-smart-tv.akamaized.net
 DOMAIN,ktpx.amazon.com
 DOMAIN,linear-abematv.akamaized.net
 DOMAIN,nbbb1bb7.pmhcjk.com
+DOMAIN,p-bstarstatic.akamaized.net
+DOMAIN,p.bstarstatic.com
 DOMAIN,p16-tiktok-dm-sticker-sign-sg.ibyteimg.com
 DOMAIN,p16-tiktokcdn-com.akamaized.net
 DOMAIN,players.brightcove.net
@@ -157,6 +157,8 @@ DOMAIN,static.siege-amazon.com
 DOMAIN,staticasiafox.akamaized.net
 DOMAIN,tmdb-image-prod.b-cdn.net
 DOMAIN,tmdb-web-image-prod.b-cdn.net
+DOMAIN,upos-bstar-mirrorakam.akamaized.net
+DOMAIN,upos-bstar1-mirrorakam.akamaized.net
 DOMAIN,video.friday.tw
 DOMAIN,videos-f.jwpsrv.com
 DOMAIN,vod-abematv.akamaized.net
@@ -400,6 +402,7 @@ DOMAIN-SUFFIX,crunchyroll.com
 DOMAIN-SUFFIX,d4dj-pj.com
 DOMAIN-SUFFIX,da-files.com
 DOMAIN-SUFFIX,dailymotion.com
+DOMAIN-SUFFIX,dandanplay.com
 DOMAIN-SUFFIX,dandanplay.net
 DOMAIN-SUFFIX,dandanzan.cc
 DOMAIN-SUFFIX,dash.ai
@@ -412,6 +415,7 @@ DOMAIN-SUFFIX,daznservices.com
 DOMAIN-SUFFIX,db.tt
 DOMAIN-SUFFIX,ddo.jp
 DOMAIN-SUFFIX,deezer.com
+DOMAIN-SUFFIX,delta-dubbing.online
 DOMAIN-SUFFIX,denfaminicogamer.jp
 DOMAIN-SUFFIX,dengekionline.com
 DOMAIN-SUFFIX,deviantart.com
@@ -565,6 +569,7 @@ DOMAIN-SUFFIX,hembed.com
 DOMAIN-SUFFIX,hibiki-cast.jp
 DOMAIN-SUFFIX,hibiki-site.com
 DOMAIN-SUFFIX,hidive.com
+DOMAIN-SUFFIX,himalaya.com
 DOMAIN-SUFFIX,hjholdings.jp
 DOMAIN-SUFFIX,hobbigame.com
 DOMAIN-SUFFIX,homebox.com
@@ -688,8 +693,6 @@ DOMAIN-SUFFIX,musical.ly
 DOMAIN-SUFFIX,mvk.com
 DOMAIN-SUFFIX,my5.tv
 DOMAIN-SUFFIX,mynavi.jp
-DOMAIN-SUFFIX,mypikpak.com
-DOMAIN-SUFFIX,mypikpak.net
 DOMAIN-SUFFIX,mytvsuper.com
 DOMAIN-SUFFIX,naver.com
 DOMAIN-SUFFIX,nbys.tv
@@ -698,6 +701,7 @@ DOMAIN-SUFFIX,nbyy.tv
 DOMAIN-SUFFIX,nephobox.com
 DOMAIN-SUFFIX,nettyinternet.com
 DOMAIN-SUFFIX,newpppp.com
+DOMAIN-SUFFIX,nico.ms
 DOMAIN-SUFFIX,nicochannel.jp
 DOMAIN-SUFFIX,nicodic.jp
 DOMAIN-SUFFIX,nicomanga.jp

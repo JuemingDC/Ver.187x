@@ -1,9 +1,9 @@
 #!name=forceinstalltf
 #!category=Ver.187x
-#!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-# Name: forceinstalltf
 # Author: 墨鱼 / ddgksf2013
+# Updated: 2022-03-12
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f9e9.png
 # Source: https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/Function/ForceInstallTF.conf
 // ==UserScript==
 // @Name              M系列Mac解除iOS TF軟件下載限制

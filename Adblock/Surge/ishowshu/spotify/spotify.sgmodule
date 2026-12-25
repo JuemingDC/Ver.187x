@@ -1,15 +1,10 @@
 #!name=Spotify
 #!category=Ver.187x
-# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/spotify.png
-#!desc=Native QX conversion
+#!desc=移除广告,顺序听歌,仅支持新版本(旧版不兼容
 #!requirement=CORE_VERSION>=20
-# Name: Spotify
-# Author: 树先生
+# Author: Auto-001(电报@SOLO灵魂), 001ProMax, 树先生
+# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/spotify.png
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/spotify.snippet
-# Upstream name = Spotify
-# Upstream desc = 移除广告,顺序听歌,仅支持新版本(旧版不兼容
-# Upstream author = Auto-001(电报@SOLO灵魂), 001ProMax, 树先生
-
 [URL Rewrite]
 ^https:\/\/(?:\w+-spclient|spclient\.wg)\.spotify\.com(?::443)?\/artistview\/v1\/artist\/(.*)&platform=iphone https://spclient.wg.spotify.com/artistview/v1/artist/$1&platform=ipad 302
 

@@ -4,7 +4,8 @@
 #!requirement=CORE_VERSION>=22
 #!arguments=Capture:true,Schedule:true
 #!arguments-desc=Capture 捕获 · Schedule 定时。true 开启，false 关闭。
-# author=fmz200, converted for Surge
+# Author: fmz200, converted for Surge
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f9e9.png
 
 [Script]
 #!REQUIREMENT "'{{{Capture}}}'=='true'" PingMe获取签到参数 = type=http-request, pattern=^https://api\.pingmeapp\.net/app/queryBalanceAndBonus, script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/chance/PingMe/get_cookie.js, timeout=60

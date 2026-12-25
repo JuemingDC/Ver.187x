@@ -1,14 +1,10 @@
 #!name=天天跳绳
 #!category=Ver.187x
-#!desc=Native QX conversion
+#!desc=移除广告
 #!requirement=CORE_VERSION>=20
-# Name: 天天跳绳
 # Author: 树先生
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f6e1.png
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/ttts.snippet
-# Upstream name = 天天跳绳
-# Upstream author = 树先生
-# Upstream desc = 移除广告
-
 [Map Local]
 ^https:\/\/api\.tiantiantiaosheng\.com\/api2\/abtest\/ads_v2 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https:\/\/api\.tiantiantiaosheng\.com\/api2\/ad_sys\/fetch data-type=text data="{}" status-code=200 header="Content-Type:application/json"

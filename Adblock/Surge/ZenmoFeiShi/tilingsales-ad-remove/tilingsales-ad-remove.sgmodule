@@ -1,14 +1,10 @@
 #!name=瓜子影视净化
 #!category=Ver.187x
-#!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-# Name: 瓜子影视净化
 # Author: 怎么肥事
+# Updated: 2026-08-11
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f6e1.png
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/TilingSales_ad_remove.snippet
-# Upstream name = 瓜子影视净化
-# Upstream author = 怎么肥事
-# Upstream update = 2026-08-11
-
 [Map Local]
 ^https?:\/\/[\w.-]+\/App\/Ad\/splashInfo data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/[\w.-]+\/App\/Ad\/noticeInfo data-type=text data="{}" status-code=200 header="Content-Type:application/json"

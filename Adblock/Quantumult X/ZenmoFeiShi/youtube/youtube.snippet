@@ -1,12 +1,10 @@
 # Name: YouTube 自动增强
 # Category: Ver.187x
-# Author: 怎么肥事
-
+# Description: 去广告、自动最高画质、Shorts 与首页推荐过滤、原生简体字幕与独立翻译
+# Author: TG@ZenMoFiShi
+# Updated: 2026-12-16
+# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/Youtube.png
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Youtube.snippet
-# Upstream name = YouTube 自动增强
-# Upstream author = TG@ZenMoFiShi
-# Upstream update = 2026-12-16
-# Upstream desc = 去广告、自动最高画质、Shorts 与首页推荐过滤、原生简体字幕与独立翻译
 # [rewrite_local]
 ^https?:\/\/[\w-]+\.googlevideo\.com\/(?!dclk_video_ads).+?&ctier=L(&.+?),ctier,(.+) url 302 https://$1$2$3
 ^https?:\/\/[\w-]+\.googlevideo\.com\/(?!(dclk_video_ads|videoplayback\?|initplayback(?:\?|$))).+[?&]oad(?:=|&|$) url reject-200

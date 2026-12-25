@@ -1,13 +1,10 @@
 #!name=T3出行
 #!category=Ver.187x
-#!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-# Name: T3出行
 # Author: 怎么肥事
+# Updated: 2026-4-14
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f6e1.png
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/T3.snippet
-# Upstream name = T3出行
-# Upstream author = 怎么肥事
-# Upstream update = 2026-4-14
 // 广告弹窗 & 推送 & 负一屏 & 活动
 
 [URL Rewrite]

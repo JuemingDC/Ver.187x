@@ -1,0 +1,18 @@
+# Name: 一点点奶茶签到
+# Category: Ver.187x
+# Module group: 定时任务
+# Author: TG@ZenMoFiShi
+# Updated: 2026-12-24
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/23f0.png
+# Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/alittle.snippet
+# Source: https://zenmofeishi.github.io/Qx/#rule/alittle
+# 定时开关：将任务行加入 [task_local]，用 enabled=true/false 控制。 捕获开关：单独启停本任务的重写。
+
+# [rewrite_local]
+^https:\/\/crmapi\.alittle-group\.cn\/ url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/alittle/alittle_sign.js
+
+# [mitm]
+hostname = crmapi.alittle-group.cn
+
+# [task_local]
+38 8 * * * https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/alittle/alittle_sign.js, tag=一点点奶茶签到, enabled=true

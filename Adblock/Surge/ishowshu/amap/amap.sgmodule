@@ -1,15 +1,11 @@
 #!name=高德地图
 #!category=Ver.187x
-# Icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/GaodeMap.jpg
-#!desc=Native QX conversion
+#!desc=移除广告
 #!requirement=CORE_VERSION>=20
-# Name: 高德地图
 # Author: 树先生
+# Updated: 2026-12-24
+# Icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/GaodeMap.jpg
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/amap-new.snippet
-# Upstream name = 高德地图
-# Upstream desc = 移除广告
-# Upstream author = 树先生
-# Upstream date = 2026-12-24
 # 阿里平台广告
 
 [Map Local]

@@ -5,10 +5,8 @@
 #!arguments=cron:20 8 * * *,Schedule:true
 #!arguments-desc=Schedule 定时。true 开启，false 关闭。\n定时签到：Cron表达式，默认每天早上 08:20 执行。（如需动画疯答题，不建议在凌晨0:00-0:30执行）
 # Module group: 定时任务
-# Converted by: chance
-# Upstream category=🐻 NobyDa
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/23f0.png
 # Source: https://raw.githubusercontent.com/NobyDa/Script/master/Surge/Module/BahamutDailyBonus.sgmodule
-# Conversion time: 2026-12-22 13:46:38 +08:00
 
 [Script]
 #!REQUIREMENT "'{{{Schedule}}}'=='true'" 巴哈姆特[签到] = type=cron,cronexp="{{{cron}}}",wake-system=1,script-update-interval=0,timeout=300,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/NobyDa/bahamutdailybonus/BahamutDailyBonus.js

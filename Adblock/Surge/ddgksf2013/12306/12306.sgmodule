@@ -1,10 +1,8 @@
 #!name=12306
 #!category=Ver.187x
-# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/12306.png
-#!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-# Name: 12306
 # Author: ddgksf2013
+# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/12306.png
 # Source: https://raw.githubusercontent.com/ddgksf2013/Scripts/master/12306.js
 # *********************************************
 # > 应用名称：墨鱼自用12306去广告脚本

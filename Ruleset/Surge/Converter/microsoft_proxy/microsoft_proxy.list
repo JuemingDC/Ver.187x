@@ -1,12 +1,10 @@
 # Name: microsoft_proxy
-# Updated: 2026-12-20 02:16:05 UTC
-# Converted by: chance
+# Updated: 2026-12-25 02:02:46 UTC
 # Source Authors: Centralmatrix3, QuixoticHeart, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/OneDrive.list ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/microsoft.list
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 445
-# Managed by: Ver.187x Rule Aggregator
+# Rules: 460
 
 DOMAIN,aurora-customization-usw2.lithium.com
 DOMAIN,azure.microsoft.com
@@ -37,14 +35,18 @@ DOMAIN-SUFFIX,spoprod-a.akamaihd.net
 DOMAIN-SUFFIX,storage.live.com
 DOMAIN-SUFFIX,visualstudio.co.uk
 DOMAIN-SUFFIX,1drv.com
+DOMAIN-SUFFIX,1drv.ms
 DOMAIN-SUFFIX,a-msedge.net
 DOMAIN-SUFFIX,aadrm.com
 DOMAIN-SUFFIX,adaptivecards.io
+DOMAIN-SUFFIX,aka.ms
 DOMAIN-SUFFIX,ankarazirvesi2018.com
 DOMAIN-SUFFIX,api-extractor.com
 DOMAIN-SUFFIX,apisof.net
+DOMAIN-SUFFIX,appcenter.ms
 DOMAIN-SUFFIX,applicationinsights.io
 DOMAIN-SUFFIX,applicationinsights.net
+DOMAIN-SUFFIX,aria.ms
 DOMAIN-SUFFIX,asp.net
 DOMAIN-SUFFIX,aspnetcdn.com
 DOMAIN-SUFFIX,azure-api.net
@@ -111,6 +113,7 @@ DOMAIN-SUFFIX,breakdown.me
 DOMAIN-SUFFIX,c-msedge.net
 DOMAIN-SUFFIX,callersbane.com
 DOMAIN-SUFFIX,centralvalidation.com
+DOMAIN-SUFFIX,ch9.ms
 DOMAIN-SUFFIX,charticulator.com
 DOMAIN-SUFFIX,cloudapp.net
 DOMAIN-SUFFIX,cloudappsecurity.com
@@ -124,6 +127,7 @@ DOMAIN-SUFFIX,crmdynint.com
 DOMAIN-SUFFIX,crossborderexpansion.com
 DOMAIN-SUFFIX,devopsassessment.net
 DOMAIN-SUFFIX,devopsms.com
+DOMAIN-SUFFIX,dictate.ms
 DOMAIN-SUFFIX,docs.com
 DOMAIN-SUFFIX,doom.com
 DOMAIN-SUFFIX,dot.net
@@ -145,6 +149,7 @@ DOMAIN-SUFFIX,gameuxmasterguide.com
 DOMAIN-SUFFIX,gears5.com
 DOMAIN-SUFFIX,gearspop.com
 DOMAIN-SUFFIX,gearstactics.com
+DOMAIN-SUFFIX,gfx.ms
 DOMAIN-SUFFIX,gigjam.com
 DOMAIN-SUFFIX,gotcosmos.com
 DOMAIN-SUFFIX,graphengine.io
@@ -154,6 +159,7 @@ DOMAIN-SUFFIX,hotmail.com
 DOMAIN-SUFFIX,hotmail.eu
 DOMAIN-SUFFIX,hotmail.net
 DOMAIN-SUFFIX,hotmail.org
+DOMAIN-SUFFIX,hummingbird.ms
 DOMAIN-SUFFIX,ie10.com
 DOMAIN-SUFFIX,ie11.com
 DOMAIN-SUFFIX,ie8.co
@@ -165,6 +171,7 @@ DOMAIN-SUFFIX,internetexplorer.co
 DOMAIN-SUFFIX,internetexplorer.com
 DOMAIN-SUFFIX,intunewiki.com
 DOMAIN-SUFFIX,iotinactionevents.com
+DOMAIN-SUFFIX,jwt.ms
 DOMAIN-SUFFIX,kidgrid.tv
 DOMAIN-SUFFIX,kumo.com
 DOMAIN-SUFFIX,l-msedge.net
@@ -344,6 +351,7 @@ DOMAIN-SUFFIX,onedrive.net
 DOMAIN-SUFFIX,onedrive.org
 DOMAIN-SUFFIX,onenote.com
 DOMAIN-SUFFIX,onenote.net
+DOMAIN-SUFFIX,onestore.ms
 DOMAIN-SUFFIX,opentranslatorstothings.org
 DOMAIN-SUFFIX,opticsforthecloud.net
 DOMAIN-SUFFIX,orithegame.com
@@ -374,6 +382,7 @@ DOMAIN-SUFFIX,sankie.net
 DOMAIN-SUFFIX,serverlesslibrary.net
 DOMAIN-SUFFIX,sfbassets.com
 DOMAIN-SUFFIX,sfbassets.net
+DOMAIN-SUFFIX,sfx.ms
 DOMAIN-SUFFIX,sharepoint.com
 DOMAIN-SUFFIX,sharepointonline.com
 DOMAIN-SUFFIX,signalr.net
@@ -384,14 +393,17 @@ DOMAIN-SUFFIX,skypeassets.net
 DOMAIN-SUFFIX,spo-msedge.net
 DOMAIN-SUFFIX,sprinklesapp.com
 DOMAIN-SUFFIX,sqlserveronlinux.com
+DOMAIN-SUFFIX,staffhub.ms
 DOMAIN-SUFFIX,start.com
 DOMAIN-SUFFIX,successwithteams.com
 DOMAIN-SUFFIX,surface.com
+DOMAIN-SUFFIX,svc.ms
 DOMAIN-SUFFIX,sway-cdn.com
 DOMAIN-SUFFIX,sway.com
 DOMAIN-SUFFIX,sysinternals.com
 DOMAIN-SUFFIX,t-msedge.net
 DOMAIN-SUFFIX,tailwindtraders.com
+DOMAIN-SUFFIX,techhub.ms
 DOMAIN-SUFFIX,tellmewhygame.com
 DOMAIN-SUFFIX,tfsallin.net
 DOMAIN-SUFFIX,timelinestoryteller.com
@@ -419,6 +431,7 @@ DOMAIN-SUFFIX,vscode-webview.net
 DOMAIN-SUFFIX,vscode.dev
 DOMAIN-SUFFIX,vscodeedu.app
 DOMAIN-SUFFIX,vscodeedu.com
+DOMAIN-SUFFIX,wbd.ms
 DOMAIN-SUFFIX,what-fan.net
 DOMAIN-SUFFIX,windows-int.net
 DOMAIN-SUFFIX,windows.com

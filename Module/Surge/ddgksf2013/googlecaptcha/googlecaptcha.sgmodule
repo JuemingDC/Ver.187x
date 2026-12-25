@@ -1,9 +1,8 @@
 #!name=Google人机
 #!category=Ver.187x
-#!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-# Name: Google人机
 # Author: NobyDa
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f9e9.png
 # Source: https://raw.githubusercontent.com/NobyDa/Script/master/QuantumultX/Snippet/GoogleCAPTCHA.snippet
 # QuantumultX 远程重写配置片段
 # Google搜索人机验证解决方案

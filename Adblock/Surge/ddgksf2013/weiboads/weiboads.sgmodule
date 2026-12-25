@@ -1,9 +1,9 @@
 #!name=微博&微博国际版净化[墨鱼版]
 #!category=Ver.187x
-#!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-# Name: 微博&微博国际版净化[墨鱼版]
 # Author: ddgksf2013
+# Updated: 2025-09-16
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f6e1.png
 # Source: https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/WeiboAds.conf
 // ==UserScript==
 // @ScriptName        微博&微博国际版净化[墨鱼版]

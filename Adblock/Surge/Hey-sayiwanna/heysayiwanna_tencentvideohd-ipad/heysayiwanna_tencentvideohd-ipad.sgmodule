@@ -4,8 +4,9 @@
 #!requirement=CORE_VERSION>=20
 #!arguments=drop_more:1,engine:jsc
 #!arguments-desc=drop_more: 是否隐藏个人中心底部“更多功能”区域（1=隐藏，0=保留）\nengine: 脚本引擎（jsc=默认，最快，每个请求少排队约 0.2–0.4 秒；webview=稳妥。如果 Surge 提示脚本内存过多或去广告失效，改成 webview 即可，不用重新推送）
-# Upstream auto-quic-block = true
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f9e9.png
 # Source: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideoHD-iPad.sgmodule
+# Upstream auto-quic-block = true
 
 [Rule]
 # 腾讯 HTTPDNS（119.29.29.98）：立即拒绝，App 马上回退系统 DNS，不卡启动

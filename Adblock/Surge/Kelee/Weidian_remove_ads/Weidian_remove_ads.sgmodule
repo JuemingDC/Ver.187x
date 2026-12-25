@@ -2,15 +2,14 @@
 #!category=Ver.187x
 #!desc=移除开屏广告、弹窗广告、猜你喜欢、猜你想搜、关注推荐，精简搜索页和我的页面。
 #!requirement=CORE_VERSION>=20
-
-# Open URL: https://apps.apple.com/app/id860384719
 # Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Updated: 2026-10-02 13:57:49
+# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Weidian.png
+# Source: https://kelee.one/Tool/Loon/Lpx/Weidian_remove_ads.lpx
+# Open URL: https://apps.apple.com/app/id860384719
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Weidian.png
-# Updated: 2026-10-02 13:57:49
 
-# Source: https://kelee.one/Tool/Loon/Lpx/Weidian_remove_ads.lpx
 
 [Map Local]
 (?i)^https:\/\/thor\.weidian\.com\/ares\/home\.splash\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"

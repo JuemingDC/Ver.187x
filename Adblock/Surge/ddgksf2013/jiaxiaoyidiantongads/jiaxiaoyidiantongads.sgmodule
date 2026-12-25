@@ -1,9 +1,9 @@
 #!name=驾校一点通净化[墨鱼版]
 #!category=Ver.187x
-#!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-# Name: 驾校一点通净化[墨鱼版]
 # Author: ddgksf2013
+# Updated: 2026-03-24
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f6e1.png
 # Source: https://ddgksf2013.top/rewrite/JiaXiaoYiDianTongAds.conf
 // ==UserScript==
 // @ScriptName        驾校一点通净化[墨鱼版]

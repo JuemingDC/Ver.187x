@@ -1,14 +1,11 @@
 #!name=B站星榜热播通知
 #!category=Ver.187x
-#!desc=Native QX conversion
 #!arguments=Schedule:true
 #!arguments-desc=Schedule 定时。true 开启，false 关闭。
 #!requirement=CORE_VERSION>=22
-# Name: B站星榜热播通知
-# Author: 怎么肥事
 # Module group: 定时任务
-# Converted by: chance
-# Conversion time: 2026-12-22 13:46:09 +08:00
+# Author: 怎么肥事
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/23f0.png
 # Source: https://zenmofeishi.github.io/Qx/#rule/bilibili-rank
 
 [Script]

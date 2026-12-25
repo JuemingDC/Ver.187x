@@ -1,12 +1,10 @@
 # Name: media
-# Updated: 2026-12-22 12:57:38 UTC
-# Converted by: chance
+# Updated: 2026-12-25 02:02:46 UTC
 # Source Authors: ACL4SSR, Centralmatrix3, DustinWin, Sukka, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/GlobalMedia.list ; https://raw.githubusercontent.com/DustinWin/ruleset_geodata/sing-box-ruleset/media.json ; https://ruleset.skk.moe/List/ip/stream.conf ; https://ruleset.skk.moe/List/non_ip/stream.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 1010
-# Managed by: Ver.187x Rule Aggregator
+# Rules: 1016
 
 host,44wilhpljf.execute-api.ap-southeast-1.amazonaws.com,ssid
 host,cbsi.live.ott.irdeto.com,ssid
@@ -146,6 +144,8 @@ host,kp-config-smart-tv.akamaized.net,ssid
 host,ktpx.amazon.com,ssid
 host,linear-abematv.akamaized.net,ssid
 host,nbbb1bb7.pmhcjk.com,ssid
+host,p-bstarstatic.akamaized.net,ssid
+host,p.bstarstatic.com,ssid
 host,p16-tiktok-dm-sticker-sign-sg.ibyteimg.com,ssid
 host,p16-tiktokcdn-com.akamaized.net,ssid
 host,players.brightcove.net,ssid
@@ -157,6 +157,8 @@ host,static.siege-amazon.com,ssid
 host,staticasiafox.akamaized.net,ssid
 host,tmdb-image-prod.b-cdn.net,ssid
 host,tmdb-web-image-prod.b-cdn.net,ssid
+host,upos-bstar-mirrorakam.akamaized.net,ssid
+host,upos-bstar1-mirrorakam.akamaized.net,ssid
 host,video.friday.tw,ssid
 host,videos-f.jwpsrv.com,ssid
 host,vod-abematv.akamaized.net,ssid
@@ -400,6 +402,7 @@ host-suffix,crunchyroll.com,ssid
 host-suffix,d4dj-pj.com,ssid
 host-suffix,da-files.com,ssid
 host-suffix,dailymotion.com,ssid
+host-suffix,dandanplay.com,ssid
 host-suffix,dandanplay.net,ssid
 host-suffix,dandanzan.cc,ssid
 host-suffix,dash.ai,ssid
@@ -412,6 +415,7 @@ host-suffix,daznservices.com,ssid
 host-suffix,db.tt,ssid
 host-suffix,ddo.jp,ssid
 host-suffix,deezer.com,ssid
+host-suffix,delta-dubbing.online,ssid
 host-suffix,denfaminicogamer.jp,ssid
 host-suffix,dengekionline.com,ssid
 host-suffix,deviantart.com,ssid
@@ -565,6 +569,7 @@ host-suffix,hembed.com,ssid
 host-suffix,hibiki-cast.jp,ssid
 host-suffix,hibiki-site.com,ssid
 host-suffix,hidive.com,ssid
+host-suffix,himalaya.com,ssid
 host-suffix,hjholdings.jp,ssid
 host-suffix,hobbigame.com,ssid
 host-suffix,homebox.com,ssid
@@ -688,8 +693,6 @@ host-suffix,musical.ly,ssid
 host-suffix,mvk.com,ssid
 host-suffix,my5.tv,ssid
 host-suffix,mynavi.jp,ssid
-host-suffix,mypikpak.com,ssid
-host-suffix,mypikpak.net,ssid
 host-suffix,mytvsuper.com,ssid
 host-suffix,naver.com,ssid
 host-suffix,nbys.tv,ssid
@@ -698,6 +701,7 @@ host-suffix,nbyy.tv,ssid
 host-suffix,nephobox.com,ssid
 host-suffix,nettyinternet.com,ssid
 host-suffix,newpppp.com,ssid
+host-suffix,nico.ms,ssid
 host-suffix,nicochannel.jp,ssid
 host-suffix,nicodic.jp,ssid
 host-suffix,nicomanga.jp,ssid
