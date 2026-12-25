@@ -31,19 +31,19 @@ AND,((OR,((DOMAIN-SUFFIX,bytegecko.com,extended-matching),(DOMAIN-SUFFIX,byteeff
 [Body Rewrite]
 
 # 左侧边栏 - 常用小程序、常访问的人
-http-response-jq (?i)^https:\/\/((aweme\.snssdk\.com|api5-normal-m\.amemv\.com)|api5-normal-m\.amemv\.com)\/aweme\/homepage\/sidebar_data\/\? '. as $r|try del(.data_map.recently_apps,.data_map.recently_users)catch $r'
+http-response-jq (?i)^https:\/\/((aweme\.snssdk\.com|api5-normal-m\.amemv\.com)|api5-normal-m\.amemv\.com)\/aweme\/homepage\/sidebar_data\/\? 'del(.data_map?.recently_apps?, .data_map?.recently_users?)'
 
 # 底栏皮肤
 # ^https:\/\/(aweme\.snssdk\.com|api5-normal-m\.amemv\.com)\/service\/settings\/v3\/\?need_personal_recommend response-body-json-del data.key_vids_mp.tab_bar_background_use_server_time data.key_vids_mp.dynamic_plus_icon_config data.key_vids_mp.tabbar_config data.key_vids_mp.homepage_two_session_tab_skin_2025 data.key_vids_mp.homepage_tab_skin_enable
 
 # 底栏切换
-http-response-jq (?i)^https:\/\/(aweme\.snssdk\.com|api5-normal-m\.amemv\.com)\/aweme\/homepage\/render\/\? '. as $r|try del(.data.tab_config)catch $r'
+http-response-jq (?i)^https:\/\/(aweme\.snssdk\.com|api5-normal-m\.amemv\.com)\/aweme\/homepage\/render\/\? 'del(.data?.tab_config?)'
 
 # 左侧边栏、首页顶部标签
 http-response-jq (?i)^https:\/\/(aweme\.snssdk\.com|api5-normal-m\.amemv\.com)\/aweme\/homepage\/render\/\? '.data.tab_list[]? |= (if .extra.side_bar.modules != null then .extra.side_bar.modules[]?.items[]? |= (if .data.first_page_module?.module_title == "常用功能" then .data={} else . end) else . end) | .data.tab_list |= map(if .extra.tab_list != null then .extra.tab_list |= map(select(.tab_id | IN("homepage_tablive", "homepage_follow", "homepage_hot_container"))) else . end) | .data.tab_list |= map(select(.extra.tab_list != null and (.extra.tab_list | length > 0)))'
 
 # 底栏皮肤
-http-response-jq (?i)^https:\/\/(aweme\.snssdk\.com|api5-normal-m\.amemv\.com)\/tfe\/api\/request_combine\/v1\/\?need_personal_recommend '. as $r|try(if .data["/service/settings/v3/"].body.data.settings|type=="object" then .data["/service/settings/v3/"].body.data.settings|=reduce [["homepage_two_session_tab_skin_2025",false],["homepage_tab_skin_enable",false]][] as [$k,$v](.;if has($k) then .[$k]=$v else . end) else . end)catch $r'
+http-response-jq (?i)^https:\/\/(aweme\.snssdk\.com|api5-normal-m\.amemv\.com)\/tfe\/api\/request_combine\/v1\/\?need_personal_recommend '(.data?["/service/settings/v3/"]?.body?.data?.settings? | objects) |= (reduce [["homepage_two_session_tab_skin_2025", false], ["homepage_tab_skin_enable", false]][] as [$k, $v] (.; select(has($k))[$k] = $v))'
 
 [MITM]
 hostname = %APPEND% aweme.snssdk.com, api5-normal-m.amemv.com

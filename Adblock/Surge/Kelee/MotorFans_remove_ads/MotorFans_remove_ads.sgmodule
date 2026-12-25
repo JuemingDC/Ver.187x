@@ -14,7 +14,7 @@
 [Body Rewrite]
 
 # 正文 - 文末商品推荐
-http-response-jq (?i)^https:\/\/api\.58moto\.com\/forum\/public\/businessEssayController\.do\?action=22004 '. as $r|try del(.data.link)catch $r'
+http-response-jq (?i)^https:\/\/api\.58moto\.com\/forum\/public\/businessEssayController\.do\?action=22004 'del(.data?.link?)'
 
 [Map Local]
 # 广告下发

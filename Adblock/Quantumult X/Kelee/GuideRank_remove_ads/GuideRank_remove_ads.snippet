@@ -20,10 +20,10 @@
 (?i)^https:\/\/zone\.guiderank-app\.com\/guiderank-web\/app\/common\/getWeworkCategoryPromotionInfo url reject-dict
 
 # 首页精简
-(?i)^https:\/\/zone\.guiderank-app\.com\/guiderank-web\/app\/home\/getHomePageV url jsonjq-response-body '. as $r|try del(.data.countdownBanner,.data.newEvaluations,.data.freeToPayBannerPhotoUrl,.data.groupBuyingList,.data.multiCountdownBanner,.data.banners,.data.multiPlatformBanner,.data.specialSaleBannerPhotoUrl,.data.guide90Evaluation,.data.insurancePromotions)catch $r'
+(?i)^https:\/\/zone\.guiderank-app\.com\/guiderank-web\/app\/home\/getHomePageV url jsonjq-response-body 'del(.data? | objects | (.countdownBanner, .newEvaluations, .freeToPayBannerPhotoUrl, .groupBuyingList, .multiCountdownBanner, .banners, .multiPlatformBanner, .specialSaleBannerPhotoUrl, .guide90Evaluation, .insurancePromotions))'
 (?i)^https:\/\/zone\.guiderank-app\.com\/guiderank-web\/app\/stockTaking\/pageStockTakingForHomePage url reject-dict
 
-{# 单单返 - 好物推荐、小编精选 #} (?i)^https:\/\/zone\.guiderank-app\.com\/guiderank-web\/app\/common\/getInitData\.do url jsonjq-response-body '. as $r|try del(.data.SpecialSalePageMidTabConfig)catch $r'
+{# 单单返 - 好物推荐、小编精选 #} (?i)^https:\/\/zone\.guiderank-app\.com\/guiderank-web\/app\/common\/getInitData\.do url jsonjq-response-body 'del(.data?.SpecialSalePageMidTabConfig?)'
 
 {# 单单返 - 好物推荐 #} (?i)^https:\/\/zone\.guiderank-app\.com\/guiderank-web\/app\/specialSale\/pageRecommendedItems url reject-dict
 

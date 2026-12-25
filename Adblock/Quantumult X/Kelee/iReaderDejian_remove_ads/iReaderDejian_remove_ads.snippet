@@ -14,14 +14,14 @@
 host, smad.ms.zhangyue.net, reject
 host, saad.ms.zhangyue.net, reject
 
-{# 修改配置 // 七日广告、短剧展示、短剧SDK #} (?i)^https:\/\/dj\.palmestore\.com\/zybk\/api\/powerup\/userGroup\? url jsonjq-response-body '. as $r|try del(.body.sevenDaysAd,.body.shortPlayShow,.body.sdkShortPlayAB)catch $r'
+{# 修改配置 // 七日广告、短剧展示、短剧SDK #} (?i)^https:\/\/dj\.palmestore\.com\/zybk\/api\/powerup\/userGroup\? url jsonjq-response-body 'del(.body?.sevenDaysAd?, .body?.shortPlayShow?, .body?.sdkShortPlayAB?)'
 
 # 广告下发
 (?i)^https:\/\/dj\.palmestore\.com\/djad\/ url reject-dict
 (?i)^https:\/\/dj\.palmestore\.com\/zybk\/api\/ad\/ url reject-dict
 (?i)^https:\/\/dj\.palmestore\.com\/zyapi\/bookstore\/ad\/ url reject-dict
 
-{# 搜索栏 - 填充词 #} (?i)^https:\/\/dj\.palmestore\.com\/zybk\/api\/search\/index\? url jsonjq-response-body '. as $r|try del(.body.keywords)catch $r'
+{# 搜索栏 - 填充词 #} (?i)^https:\/\/dj\.palmestore\.com\/zybk\/api\/search\/index\? url jsonjq-response-body 'del(.body?.keywords?)'
 
 {# 书架 - 左上角推广 #} (?i)^https:\/\/dj\.palmestore\.com\/zybk\/api\/bookshelf\/index\? url reject-dict
 

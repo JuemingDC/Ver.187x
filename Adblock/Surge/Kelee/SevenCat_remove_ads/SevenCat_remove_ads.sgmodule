@@ -29,7 +29,7 @@ DOMAIN-SUFFIX,gdt.qq.com,REJECT,extended-matching,pre-matching
 [Body Rewrite]
 
 # 精简我的页面
-http-response-jq (?i)^https:\/\/xiaoshuo\.wtzw\.com\/api\/v\d\/user\/my-center\? '. as $r|try del(.data.func_area[1])catch $r|. as $r|try del(.data.func_area[2])catch $r'
+http-response-jq (?i)^https:\/\/xiaoshuo\.wtzw\.com\/api\/v\d\/user\/my-center\? 'del(.data?.func_area?[1]?) | del(.data?.func_area?[2]?)'
 
 [Map Local]
 # 开屏广告

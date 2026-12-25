@@ -11,11 +11,11 @@
 
 
 
-{# 开屏广告 #} (?i)^https:\/\/app\.missevan\.com\/site\/launch\? url jsonjq-response-body '. as $r|try del(.info.splash,.info.splash_ready)catch $r'
+{# 开屏广告 #} (?i)^https:\/\/app\.missevan\.com\/site\/launch\? url jsonjq-response-body 'del(.info?.splash?, .info?.splash_ready?)'
 
 {# 广告跟踪 #} (?i)^https:\/\/data\.missevan\.com\/site\/ad-track$ url reject-dict
 
-{# 配置文件 - 底栏直播入口、底栏直播通知、关闭青少年模式弹窗 #} (?i)^https:\/\/app\.missevan\.com\/site\/config$ url jsonjq-response-body '(reduce [["info","tab_bar_live"],["0"],["info","enable_tab_bar_live_notice"],["false"],["info","teenager_popup_mode"],["0"]][] as $p(.;. as $r|try delpaths([$p])catch $r)) | (. as $r|try del(.info.httpdns,.info.homepage_top_task_button)catch $r) | (.info.cronet |= (fromjson | .quic=false | tojson))'
+{# 配置文件 - 底栏直播入口、底栏直播通知、关闭青少年模式弹窗 #} (?i)^https:\/\/app\.missevan\.com\/site\/config$ url jsonjq-response-body '(del(.info?.tab_bar_live?, .info?.enable_tab_bar_live_notice?, .info?.teenager_popup_mode?, .["0"]?, .false?)) | (del(.info?.httpdns?, .info?.homepage_top_task_button?)) | (.info.cronet |= (fromjson | .quic=false | tojson))'
 
 # 清理HTTPDNS、首页顶部任务按钮配置
 
@@ -35,6 +35,6 @@
 
 {# 播放器 - 右上角直播入口 #} (?i)^https:\/\/fm\.missevan\.com\/api\/v2\/chatroom\/sound\/recommend\? url reject-dict
 
-{# 搜索填充词 #} (?i)^https:\/\/app\.missevan\.com\/site\/get-top$ url jsonjq-response-body '. as $r|try del(.info.search_words)catch $r'
+{# 搜索填充词 #} (?i)^https:\/\/app\.missevan\.com\/site\/get-top$ url jsonjq-response-body 'del(.info?.search_words?)'
 
 hostname = app.missevan.com, data.missevan.com, fm.missevan.com

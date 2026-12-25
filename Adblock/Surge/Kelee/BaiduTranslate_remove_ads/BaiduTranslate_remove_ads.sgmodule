@@ -19,10 +19,10 @@
 [Body Rewrite]
 
 # 我的
-http-response-jq (?i)^https:\/\/fanyi-app\.baidu\.com\/transapp\/comment\/my\? '. as $r|try del(.data.taskBanner,.data.act)catch $r'
+http-response-jq (?i)^https:\/\/fanyi-app\.baidu\.com\/transapp\/comment\/my\? 'del(.data?.taskBanner?, .data?.act?)'
 
 # 学习 - 横幅 - 会导致课程名称乱码
-http-response-jq (?i)^https:\/\/fanyi-app\.baidu\.com\/transapp\/recitewd\/myplan\? '. as $r|try del(.data.activityRec,.data.activityRecList)catch $r'
+http-response-jq (?i)^https:\/\/fanyi-app\.baidu\.com\/transapp\/recitewd\/myplan\? 'del(.data?.activityRec?, .data?.activityRecList?)'
 
 [Map Local]
 # 开屏广告

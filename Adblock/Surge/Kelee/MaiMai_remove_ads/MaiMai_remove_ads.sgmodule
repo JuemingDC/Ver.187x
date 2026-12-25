@@ -14,7 +14,7 @@
 [Body Rewrite]
 
 # 帖子末尾 - 看过此贴的用户也在看
-http-response-jq (?i)^https:\/\/(h3\.)?open\.taou\.com\/maimai\/feed\/v6\/detail_recommend_feeds\? '. as $r|try del(.feeds)catch $r'
+http-response-jq (?i)^https:\/\/(h3\.)?open\.taou\.com\/maimai\/feed\/v6\/detail_recommend_feeds\? 'del(.feeds?)'
 
 [Map Local]
 # 开屏广告、职位页面横幅

@@ -12,7 +12,7 @@
 
 host, ad-sdk-config.youdao.com, reject
 
-{# 首页右上角推广 #} (?i)^https:\/\/dict\.youdao\.com\/homepage\/toolbar\/get\/ url jsonjq-response-body '. as $r|try del(.data.vipTag)catch $r'
+{# 首页右上角推广 #} (?i)^https:\/\/dict\.youdao\.com\/homepage\/toolbar\/get\/ url jsonjq-response-body 'del(.data?.vipTag?)'
 
 {# 弹窗 #} (?i)^https:\/\/dict\.youdao\.com\/vip\/activity\/startup\/ url reject-dict
 

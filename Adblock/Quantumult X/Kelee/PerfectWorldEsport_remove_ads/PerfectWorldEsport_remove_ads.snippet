@@ -11,7 +11,7 @@
 
 
 
-{# 开屏广告 #} (?i)^https:\/\/api\.wmpvp\.com\/api\/v1\/config\/promote$ url jsonjq-response-body '. as $r|try del(.data.ad)catch $r'
+{# 开屏广告 #} (?i)^https:\/\/api\.wmpvp\.com\/api\/v1\/config\/promote$ url jsonjq-response-body 'del(.data?.ad?)'
 
 {# 搜索 - 填充词、热榜 #} (?i)^https:\/\/appactivity\.wmpvp\.com\/hotsearch\/all\? url reject-dict
 

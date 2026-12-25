@@ -16,7 +16,7 @@
 
 # 弹窗和首页红点词
 (?i)^https:\/\/api\.meiyan\.com\/vip\/permission_update_popup\.json\? url reject-dict
-(?i)^https:\/\/api\.meiyan\.com\/operation\/get_config\.json\? url jsonjq-response-body '(. as $r|try del(.response.time_limit,.response.bubble,.response.person_center)catch $r) | (reduce [[["response","function_pop","meiyan_style","is_pop"],false],[["response","onoff","vip_half_window_exit_remain_popup","open"],0],[["response","onoff","vip_home_exit_remain_popup"],0]][] as [$p,$v](.;. as $r|try(if getpath($p[:-1])|has($p[-1]) then setpath($p;$v) else . end)catch $r))'
+(?i)^https:\/\/api\.meiyan\.com\/operation\/get_config\.json\? url jsonjq-response-body '(del(.response? | objects | (.time_limit, .bubble, .person_center))) | ((.response?.function_pop?.meiyan_style? | select(has("is_pop")?).is_pop) = false | (.response?.onoff?.vip_half_window_exit_remain_popup? | select(has("open")?).open) = 0 | (.response?.onoff? | select(has("vip_home_exit_remain_popup")?).vip_home_exit_remain_popup) = 0)'
 # 精简首页功能栏目并移除美颜推荐
 {# 首页功能栏目和美颜推荐 #} (?i)^https:\/\/api\.meiyan\.com\/operation\/home\.json\? url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/MeituMYXJ_remove_ads/MeituMYXJ_remove_ads.js
 

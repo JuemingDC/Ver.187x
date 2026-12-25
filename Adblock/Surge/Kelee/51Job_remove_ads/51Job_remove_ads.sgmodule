@@ -14,13 +14,13 @@
 [Body Rewrite]
 
 # 首页 - 招聘信息流 - 广告
-http-response-jq (?i)^https:\/\/cupid\.51jobapp\.com\/open\/noauth\/recommend\/job-tab-dynamic\? '. as $r|try del(.resultbody.adsTabFeeds)catch $r'
+http-response-jq (?i)^https:\/\/cupid\.51jobapp\.com\/open\/noauth\/recommend\/job-tab-dynamic\? 'del(.resultbody?.adsTabFeeds?)'
 
 # 任务弹窗
-http-response-jq (?i)^https:\/\/cupid\.51jobapp\.com\/open\/user-task\/user\/task\/ '. as $r|try del(.resultbody.availableTaskList)catch $r'
+http-response-jq (?i)^https:\/\/cupid\.51jobapp\.com\/open\/user-task\/user\/task\/ 'del(.resultbody?.availableTaskList?)'
 
 # 我的页面 - 横幅推广
-http-response-jq (?i)^https:\/\/cupid\.51jobapp\.com\/open\/tab\/good-job\/modules\? '. as $r|try del(.resultbody.bannerList)catch $r'
+http-response-jq (?i)^https:\/\/cupid\.51jobapp\.com\/open\/tab\/good-job\/modules\? 'del(.resultbody?.bannerList?)'
 
 [Map Local]
 # 开屏广告

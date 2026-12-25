@@ -13,16 +13,16 @@
 
 [Body Rewrite]
 # 首页 - 推荐 - 语聊横幅
-http-response-jq (?i)^https:\/\/iosapi\.peiyinxiu\.com\/Api\/live\/LiveList '. as $r|try del(.data.banners)catch $r'
+http-response-jq (?i)^https:\/\/iosapi\.peiyinxiu\.com\/Api\/live\/LiveList 'del(.data?.banners?)'
 
 # 首页 - 推荐 - 语聊关注推荐
-http-response-jq (?i)^https:\/\/iosapi\.peiyinxiu\.com\/api\/live\/FollowList '. as $r|try del(.obj.data)catch $r'
+http-response-jq (?i)^https:\/\/iosapi\.peiyinxiu\.com\/api\/live\/FollowList 'del(.obj?.data?)'
 
 # 首页 - 关注推荐
-http-response-jq (?i)^https:\/\/iosapi\.peiyinxiu\.com\/Api\/Friend\/GetRecommendUsers '. as $r|try del(.obj.data)catch $r'
+http-response-jq (?i)^https:\/\/iosapi\.peiyinxiu\.com\/Api\/Friend\/GetRecommendUsers 'del(.obj?.data?)'
 
 # 消息 - 群聊推荐
-http-response-jq (?i)^https:\/\/iosapi\.peiyinxiu\.com\/api\/Union\/HomeData '. as $r|try del(.obj.data)catch $r'
+http-response-jq (?i)^https:\/\/iosapi\.peiyinxiu\.com\/api\/Union\/HomeData 'del(.obj?.data?)'
 
 [Script]
 # 首页 - 底部弹窗

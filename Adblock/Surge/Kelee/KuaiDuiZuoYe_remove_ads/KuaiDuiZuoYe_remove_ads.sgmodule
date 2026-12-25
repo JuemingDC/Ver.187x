@@ -18,7 +18,7 @@ DOMAIN,adx.zuoyebang.com,REJECT,extended-matching,pre-matching
 [Body Rewrite]
 
 # 求资料 - 横幅推广
-http-response-jq (?i)^https:\/\/www\.kuaiduizuoye\.com\/codesearch\/aid\/home$ '. as $r|try del(.data.homeBannerList)catch $r'
+http-response-jq (?i)^https:\/\/www\.kuaiduizuoye\.com\/codesearch\/aid\/home$ 'del(.data?.homeBannerList?)'
 
 [Map Local]
 # 广告配置

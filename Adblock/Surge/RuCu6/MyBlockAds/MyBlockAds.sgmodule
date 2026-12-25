@@ -358,23 +358,23 @@ DOMAIN,yandexmetrica.com,REJECT,extended-matching,pre-matching
 (?i)^https:\/\/wallet\.95516\.com(:10533)?\/s\/wl\/icon\/large\/1 _ reject
 
 [Body Rewrite]
-http-response-jq (?i)^http:\/\/ad\.5tao5ai\.com\/common\/getReceipt\? '. as $r|try del(.payload.adInfo)catch $r'
-http-response-jq (?i)^https:\/\/www\.washpayer\.com\/common\/getReceipt '. as $r|try del(.payload.adInfo)catch $r'
+http-response-jq (?i)^http:\/\/ad\.5tao5ai\.com\/common\/getReceipt\? 'del(.payload?.adInfo?)'
+http-response-jq (?i)^https:\/\/www\.washpayer\.com\/common\/getReceipt 'del(.payload?.adInfo?)'
 http-response-jq (?i)^https:\/\/mme\.api\.moji\.com\/json\/entrance\/list$ 'del(.entrance_region_res_list[] | select(.region_name == "皇冠区域" or .region_name == "banner区")) | .entrance_region_res_list[].entrance_res_list |= if . then map(select(.entrance_name | . != "墨迹钱包" and . != "墨圈")) else . end'
 
 # Reddit //gql.reddit.com, gql-fed.reddit.com
 http-response-jq (?i)^https:\/\/gql(-fed)?\.reddit\.com 'walk( if type == "object" then (if .isNsfw == true then .isNsfw = false else . end) | (if .isNsfwMediaBlocked == true then .isNsfwMediaBlocked = false else . end) | (if .isNsfwContentShown == false then .isNsfwContentShown = true else . end) | (if (.commentsPageAds | type == "array") then (.commentsPageAds = []) else . end) | (if ( (.node | type == "object") and (.node.cells | type == "array") and (.node.cells | any(.__typename? == "AdMetadataCell" or .isAdPost? == true)) ) then empty else . end) | (if (.node | type == "object") and (.node.adPayload | type == "object") then empty else . end) | (if .__typename == "AdPost" then empty else . end) else . end)'
 http-response-jq (?i)^https:\/\/api\.xiachufang\.com\/v2\/homepage\/paged_waterfall_recommendations\.json '.multiplex_cells |= map(select(.recommendation_cell.label != "广告"))'
-http-response-jq (?i)^https:\/\/api\.m\.mi\.com\/v1\/order\/expressView '. as $r|try del(.data.bottom.ad_info)catch $r'
+http-response-jq (?i)^https:\/\/api\.m\.mi\.com\/v1\/order\/expressView 'del(.data?.bottom?.ad_info?)'
 http-response-jq (?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/act\/mishopSearch\/(?:discovery|getBeforePageBanners) '.data = []'
 http-response-jq (?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/act\/mishopSearch\/getHotSearchRank '.data.tabs = []'
 http-response-jq (?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/act\/mishopSearch\/getSearchBeforePageConfig '.data = {aiSearchNewStyle: false, aiSearchTabEnable: false}'
 http-response-jq (?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/act\/mishopSearch\/mainSearch '.data.recProductList = []'
 http-response-jq (?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/act\/mishopSearch\/searchInput '.data = [{jumpType: 5, width: 0, cornerMarker: "", params: {shadingWordId: "0"}, searchTitle: "", jumpUrl: "", height: 0}]'
-http-response-jq (?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/mf\/home\/v1\/index '. as $r|try del(.data.floors[0].data.left_icon_config,.data.floors[0].data.right_icon_config)catch $r'
-http-response-jq (?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/mf\/usercenter\/personalHome '. as $r|try del(.data.carouselAD)catch $r'
-http-response-jq (?i)^https:\/\/xiaomishop\.retail\.mi\.com\/mtop\/xiaomishop\/product\/info '. as $r|try del(.data.carouselAdInfo)catch $r|. as $r|try del(.data.product.floatWindow)catch $r'
-http-response-jq (?i)^https:\/\/conf-m-ssl\.xunlei\.com\/external\/[0-9-a-z]+\? '. as $r|try del(.values.me_config.common_service_list)catch $r'
+http-response-jq (?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/mf\/home\/v1\/index 'del(.data?.floors?[0]?.data? | objects | (.left_icon_config, .right_icon_config))'
+http-response-jq (?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/mf\/usercenter\/personalHome 'del(.data?.carouselAD?)'
+http-response-jq (?i)^https:\/\/xiaomishop\.retail\.mi\.com\/mtop\/xiaomishop\/product\/info 'del(.data?.carouselAdInfo?, .data?.product?.floatWindow?)'
+http-response-jq (?i)^https:\/\/conf-m-ssl\.xunlei\.com\/external\/[0-9-a-z]+\? 'del(.values?.me_config?.common_service_list?)'
 
 [Map Local]
 

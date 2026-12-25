@@ -17,7 +17,7 @@ DOMAIN,ad.iot.360.cn,REJECT,extended-matching,pre-matching
 
 [Body Rewrite]
 # 删除 - 底栏商城入口、首页视频教程、广告配置、我的页面推广语
-http-response-jq (?i)^https:\/\/jia\.360\.cn\/conf\/v1\.json '. as $r|try del(.tab_conf,.ad_conf,.activity)catch $r'
+http-response-jq (?i)^https:\/\/jia\.360\.cn\/conf\/v1\.json 'del(.tab_conf?, .ad_conf?, .activity?)'
 
 [MITM]
 hostname = %APPEND% jia.360.cn

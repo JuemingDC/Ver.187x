@@ -21,9 +21,9 @@ host, stun1.qvb.qcloud.com, reject
 ^(http:\/\/)((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\/(hlsh5p1\.douyucdn2\.cn)(.*) url 307 $1$5$6
 {# 开屏广告 #} (?i)^https:\/\/rtbapi\.douyucdn\.cn\/japi\/sign\/app\/getinfo url reject-dict
 
-{# 首页直播间悬浮窗 - 直播间悬浮窗data.pendant_a / 直播间宝箱data.entrance_d #} (?i)^https:\/\/apiv2\.douyucdn\.cn\/japi\/entrance\/roomRes\/nc\/m\/list url jsonjq-response-body '. as $r|try del(.data.pendant_a,.data.entrance_d)catch $r'
+{# 首页直播间悬浮窗 - 直播间悬浮窗data.pendant_a / 直播间宝箱data.entrance_d #} (?i)^https:\/\/apiv2\.douyucdn\.cn\/japi\/entrance\/roomRes\/nc\/m\/list url jsonjq-response-body 'del(.data?.pendant_a?, .data?.entrance_d?)'
 
-{# 修改应用配置 - 大神游戏陪玩greatGodGameSitterSwitch / 关注更多主播入口followMoreAnchorEntrance / 直播横幅sdklivebanner / 首页活动悬浮窗homeActFloatSwitch / 带货开关bringGoodsSwitch / QQ游戏qqGameSwitch #} (?i)^https:\/\/venus\.douyucdn\.cn\/venus\/config\/static\/update.+keyCodeSet=flow_config url jsonjq-response-body 'if type=="object" then reduce [["greatGodGameSitterSwitch",0],["followMoreAnchorEntrance",0],["sdklivebanner",0],["homeActFloatSwitch",0],["bringGoodsSwitch",0],["qqGameSwitch",0]][] as [$k,$v](.;if has($k) then .[$k]=$v else . end) else . end'
+{# 修改应用配置 - 大神游戏陪玩greatGodGameSitterSwitch / 关注更多主播入口followMoreAnchorEntrance / 直播横幅sdklivebanner / 首页活动悬浮窗homeActFloatSwitch / 带货开关bringGoodsSwitch / QQ游戏qqGameSwitch #} (?i)^https:\/\/venus\.douyucdn\.cn\/venus\/config\/static\/update.+keyCodeSet=flow_config url jsonjq-response-body 'objects |= (reduce [["greatGodGameSitterSwitch", 0], ["followMoreAnchorEntrance", 0], ["sdklivebanner", 0], ["homeActFloatSwitch", 0], ["bringGoodsSwitch", 0], ["qqGameSwitch", 0]][] as [$k, $v] (.; select(has($k))[$k] = $v))'
 # 移除首页轮播图和视频流广告
 {# 首页轮播图和视频流广告 #} (?i)^https:\/\/apiv2\.douyucdn\.cn\/mgapi\/livenc\/home\/getRecV3 url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Douyu_remove_ads/Douyu_remove_ads.js
 

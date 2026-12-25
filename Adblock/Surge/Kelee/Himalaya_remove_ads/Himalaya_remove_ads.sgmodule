@@ -28,16 +28,16 @@ http-response-jq (?i)^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/disco
 http-response-jq (?i)^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/discovery-category\/customCategories\/ '.categoryList |= map(.itemList |= map(select(.title | test("直播|123狂欢节|SVIP"; "i") | not))) | .customCategoryList |= map(select(.title | test("直播|123狂欢节|SVIP"; "i") | not))'
 
 # 全局广告
-http-response-jq (?i)^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/football-portal\/diff2\/batch\? '. as $r|try del(.json.ad,.json.toc)catch $r'
+http-response-jq (?i)^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/football-portal\/diff2\/batch\? 'del(.json?.ad?, .json?.toc?)'
 
 # 订阅 - 精简类别
 http-response-jq (?i)^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/nexus-web\/v\d\/tabs\/customTabs\? '.data.feedTabs |= map(select(.name != "大赛"))'
 
 # 播放器 - 提示语
-http-response-jq (?i)^https:\/\/mobwsa\.ximalaya\.com\/mobile-playpage\/playpage\/tabs\/v2\/ '. as $r|try del(.data.playpage.resourceMap.defaultResource,.data.playpage.resourceMap.playPageTip)catch $r'
+http-response-jq (?i)^https:\/\/mobwsa\.ximalaya\.com\/mobile-playpage\/playpage\/tabs\/v2\/ 'del(.data?.playpage?.resourceMap? | objects | (.defaultResource, .playPageTip))'
 
 # 我的页面 - 右上角免费听图标
-http-response-jq (?i)^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/mobile-user\/v\d\/homePage\/ '. as $r|try del(.data.freeListenV2)catch $r'
+http-response-jq (?i)^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/mobile-user\/v\d\/homePage\/ 'del(.data?.freeListenV2?)'
 
 # 我的页面 - 服务模块
 http-response-jq (?i)^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/mobile-user\/v\d\/homePage\/ '.data.serviceModule.entrances |= map(select(.name == "全部服务"))'

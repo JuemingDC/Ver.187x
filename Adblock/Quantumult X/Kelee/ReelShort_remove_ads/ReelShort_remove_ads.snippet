@@ -15,10 +15,10 @@
 
 {# 为你推荐弹窗 #} (?i)^https:\/\/(v-api\.crazymaplestudios\.com|d1k8g7qaebqd28\.cloudfront\.net)\/api\/video\/hall\/landingPage$ url reject-dict
 
-{# 看广告解锁视频弹窗 #} (?i)^https:\/\/(v-api\.crazymaplestudios\.com|d1k8g7qaebqd28\.cloudfront\.net)\/api\/video\/book\/getBookDetailV2$ url jsonjq-response-body '. as $r|try del(.data.ad_vip)catch $r'
+{# 看广告解锁视频弹窗 #} (?i)^https:\/\/(v-api\.crazymaplestudios\.com|d1k8g7qaebqd28\.cloudfront\.net)\/api\/video\/book\/getBookDetailV2$ url jsonjq-response-body 'del(.data?.ad_vip?)'
 
 (?i)^https:\/\/(v-api\.crazymaplestudios\.com|d1k8g7qaebqd28\.cloudfront\.net)\/api\/video\/book\/getPayModeV2$ url reject-dict
 
-{# 移除搜索栏填充词 #} (?i)^https:\/\/(v-api\.crazymaplestudios\.com|d1k8g7qaebqd28\.cloudfront\.net)\/api\/video\/hall\/infoV3$ url jsonjq-response-body '. as $r|try del(.data.search_keyword_list)catch $r'
+{# 移除搜索栏填充词 #} (?i)^https:\/\/(v-api\.crazymaplestudios\.com|d1k8g7qaebqd28\.cloudfront\.net)\/api\/video\/hall\/infoV3$ url jsonjq-response-body 'del(.data?.search_keyword_list?)'
 
 hostname = v-api.crazymaplestudios.com, d1k8g7qaebqd28.cloudfront.net

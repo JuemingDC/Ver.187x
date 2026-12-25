@@ -17,7 +17,7 @@ DOMAIN,saad.ms.zhangyue.net,REJECT,extended-matching,pre-matching
 [Body Rewrite]
 
 # 开屏广告
-http-response-jq (?i)^https:\/\/(webboot\.zhangyue\.com|ih2\.ireader\.com)\/zybook4\/iphone\/u\/p\/api\.php\? '. as $r|try del(.Splash)catch $r'
+http-response-jq (?i)^https:\/\/(webboot\.zhangyue\.com|ih2\.ireader\.com)\/zybook4\/iphone\/u\/p\/api\.php\? 'del(.Splash?)'
 
 # 书城 - 出版/听书 - 顶部横幅
 http-response-jq (?i)^https:\/\/(webboot\.zhangyue\.com|ih2\.ireader\.com)\/bookstore\/read\/visual\/channel\/list\? '.body.list |= map(select(.id | contains("ad_") | not))'

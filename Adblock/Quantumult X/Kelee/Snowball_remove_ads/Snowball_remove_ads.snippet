@@ -36,7 +36,7 @@
 
 {# 推荐直播 #} (?i)^https:\/\/api\.xueqiu\.com\/livestream\/structure\/live\/hotCard\.json url reject-dict
 
-{# 通知权限提醒、活动中心广告位（多条）、首页“开户”Tab广告、核心开户广告（平安证券）、多券商开户广告聚合、App下载广告、首页标签图登录转化广告、微信客服引流广告、微信小程序弹窗广告、券商开户路由（广告投放引擎）、用户分群标签（精准广告投放）、我的页面付费/活动入口广告 #} (?i)^https:\/\/open\.xueqiu\.com\/mpaas\/config\/content\?.*timeline_tab_name url jsonjq-response-body '. as $r|try del(.data.im_notice_show,.data.request_notice_show,.data.timeline_tab_name,.data.profileMenuConfig_anonymous_V12,.data.trade_open_account_promotion_url,.data.trade_unify_open_account_list,.data.community_ad_download_msg,.data.home_tab_dynamic,.data.home_tab_dynamic_before,.data.home_tab_dynamic_after,.data.isitor_page_login_config,.data.open_wechat_mini_app_config,.data.user_guide_contact_config,.data.brokers_router_config,.data.my_page_right_items)catch $r'
+{# 通知权限提醒、活动中心广告位（多条）、首页“开户”Tab广告、核心开户广告（平安证券）、多券商开户广告聚合、App下载广告、首页标签图登录转化广告、微信客服引流广告、微信小程序弹窗广告、券商开户路由（广告投放引擎）、用户分群标签（精准广告投放）、我的页面付费/活动入口广告 #} (?i)^https:\/\/open\.xueqiu\.com\/mpaas\/config\/content\?.*timeline_tab_name url jsonjq-response-body 'del(.data? | objects | (.im_notice_show, .request_notice_show, .timeline_tab_name, .profileMenuConfig_anonymous_V12, .trade_open_account_promotion_url, .trade_unify_open_account_list, .community_ad_download_msg, .home_tab_dynamic, .home_tab_dynamic_before, .home_tab_dynamic_after, .isitor_page_login_config, .open_wechat_mini_app_config, .user_guide_contact_config, .brokers_router_config, .my_page_right_items))'
 
 {# 私募 - 加群广告 #} (?i)^https:\/\/fund\.xueqiu\.com\/fundx\/activity\/x\/web\/c\/index\/dataByCode\? url reject-dict
 

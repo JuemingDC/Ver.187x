@@ -19,7 +19,7 @@
 [Body Rewrite]
 
 # 首页 - 体检套餐推荐
-http-response-jq (?i)^https:\/\/soapi\.91160\.com\/homepage-recommendation\/recommendation\/medical\/complex\? '. as $r|try del(.data.checkupList)catch $r'
+http-response-jq (?i)^https:\/\/soapi\.91160\.com\/homepage-recommendation\/recommendation\/medical\/complex\? 'del(.data?.checkupList?)'
 
 # 首页 - 推荐套餐、推荐科普
 http-response-jq (?i)^https:\/\/soapi\.91160\.com\/homepage-recommendation\/homepage\/flow\? '.data.rows |= map(select(.type as $type | ["GOOD", "ARTICLE"] | index($type) | not))'

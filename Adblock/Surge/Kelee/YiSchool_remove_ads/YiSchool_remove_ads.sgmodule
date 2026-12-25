@@ -14,7 +14,7 @@
 [Body Rewrite]
 
 # 获取用户扩展配置
-http-response-jq (?i)^https:\/\/compus\.xiaofubao\.com\/compus\/user\/getUserExt$ '. as $r|try del(.data.adPopSwitch,.data.adSplashSwitch)catch $r'
+http-response-jq (?i)^https:\/\/compus\.xiaofubao\.com\/compus\/user\/getUserExt$ 'del(.data?.adPopSwitch?, .data?.adSplashSwitch?)'
 
 # 首页 - 金刚位
 http-response-jq (?i)^https:\/\/compus\.xiaofubao\.com\/compus\/application\/getHomeAppList$ '.rows|=map(select(.appCode=="kechengbiao_app1" or .appCode=="siliuji" or .appCode=="NEWJIAOFEIDATING"))'

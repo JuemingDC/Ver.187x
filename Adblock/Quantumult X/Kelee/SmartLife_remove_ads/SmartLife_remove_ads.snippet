@@ -11,7 +11,7 @@
 
 
 
-{# 广告配置 #} (?i)^https:\/\/i\.ilife798\.com\/api\/v\d\/acc\/login$ url jsonjq-response-body '. as $r|try del(.data.ar,.data.showAd)catch $r'
+{# 广告配置 #} (?i)^https:\/\/i\.ilife798\.com\/api\/v\d\/acc\/login$ url jsonjq-response-body 'del(.data?.ar?, .data?.showAd?)'
 
 # 积分任务
 (?i)^https:\/\/i\.ilife798\.com\/api\/v\d\/acc\/score\/mission-lst$ url reject-dict

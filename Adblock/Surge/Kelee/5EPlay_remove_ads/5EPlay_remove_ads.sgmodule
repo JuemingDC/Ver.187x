@@ -13,13 +13,13 @@
 
 [Body Rewrite]
 # 配置精简
-http-response-jq (?i)^https:\/\/app\.5eplay\.com\/api\/app\/dync_config\? '. as $r|try del(.data.function_configs.startup_ad_switch,.data.function_configs.startup_ad_timeout,.data.function_configs.startup_ad_day_max,.data.function_configs.app_bar_guide_width,.data.function_configs.app_bar_guide_height,.data.function_configs.app_bar_guide_url,.data.function_configs.app_bar_guide_time,.data.function_configs.home_tab_event_tag,.data.function_configs.home_tab_event_tag_ext,.data.function_configs.home_tab_player_tag,.data.function_configs.home_tab_player_tag_ext,.data.function_configs.task_center_entrance,.data.function_configs.store_go,.data.function_configs.wall_closed)catch $r'
+http-response-jq (?i)^https:\/\/app\.5eplay\.com\/api\/app\/dync_config\? 'del(.data?.function_configs? | objects | (.startup_ad_switch, .startup_ad_timeout, .startup_ad_day_max, .app_bar_guide_width, .app_bar_guide_height, .app_bar_guide_url, .app_bar_guide_time, .home_tab_event_tag, .home_tab_event_tag_ext, .home_tab_player_tag, .home_tab_player_tag_ext, .task_center_entrance, .store_go, .wall_closed))'
 
 # 悬浮广告
-http-response-jq (?i)^https:\/\/app\.5eplay\.com\/api\/index\/tab_v\d\?category_id=tab_1&page=\d$ '. as $r|try del(.data.float_advertise)catch $r'
+http-response-jq (?i)^https:\/\/app\.5eplay\.com\/api\/index\/tab_v\d\?category_id=tab_1&page=\d$ 'del(.data?.float_advertise?)'
 
 # 搜索 - 兜底填充词
-http-response-jq (?i)^https:\/\/ya-api-app\.5eplay\.com\/v\d\/search\/config$ '. as $r|try del(.data.placeholder)catch $r'
+http-response-jq (?i)^https:\/\/ya-api-app\.5eplay\.com\/v\d\/search\/config$ 'del(.data?.placeholder?)'
 
 [Map Local]
 

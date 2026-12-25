@@ -14,7 +14,7 @@
 [Body Rewrite]
 
 # 底栏配置
-http-response-jq (?i)^https:\/\/consumer\.fcbox\.com\/v1\/dynamicConfig\/findTabbarConfig\/mainPage$ '. as $r|try del(.data.lifeService,.data.mall,.data.wash)catch $r'
+http-response-jq (?i)^https:\/\/consumer\.fcbox\.com\/v1\/dynamicConfig\/findTabbarConfig\/mainPage$ 'del(.data?.lifeService?, .data?.mall?, .data?.wash?)'
 
 [Map Local]
 # 首页 - 各类服务推广
