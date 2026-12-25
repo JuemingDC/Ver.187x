@@ -1,0 +1,45 @@
+#!name=菜鸟去广告
+#!category=Ver.187x
+#!desc=移除开屏广告、穿山甲/优量汇广告、首页信息流广告瀑布流、首页/寄件/同城闪送/裹酱全屏弹窗、首页营销图标与活动卡片、我的页推广模块、搜索页推荐卡片、寄件页横幅/悬浮挂件/AI入口/营销角标与订单列表推广
+# Author: 杏九
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f9e9.png
+# Source: https://raw.githubusercontent.com/xingjiu29/Cainiao/main/Cainiao.plugin
+
+[Rule]
+DOMAIN,amdc.m.taobao.com,REJECT,extended-matching,pre-matching
+AND,((DOMAIN,cn-acs.m.cainiao.com,extended-matching),(PROTOCOL,UDP)),REJECT
+AND,((DOMAIN,e2e-mtop.cainiao.com,extended-matching),(PROTOCOL,UDP)),REJECT
+AND,((DOMAIN,netflow-mtop.cainiao.com,extended-matching),(PROTOCOL,UDP)),REJECT
+AND,((DOMAIN,netflow-reply-mtop.cainiao.com,extended-matching),(PROTOCOL,UDP)),REJECT
+AND,((DOMAIN,home-bff-mtop.cainiao.com,extended-matching),(PROTOCOL,UDP)),REJECT
+AND,((DOMAIN,cn-acs.m.cainiao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,e2e-mtop.cainiao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,netflow-mtop.cainiao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,netflow-reply-mtop.cainiao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,home-bff-mtop.cainiao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,cn-acs.m.cainiao.com,extended-matching),(DEST-PORT,80)),REJECT,pre-matching
+AND,((DOMAIN,e2e-mtop.cainiao.com,extended-matching),(DEST-PORT,80)),REJECT,pre-matching
+AND,((DOMAIN,netflow-mtop.cainiao.com,extended-matching),(DEST-PORT,80)),REJECT,pre-matching
+DOMAIN,admonitor-feedback.cn-hangzhou.log.aliyuncs.com,REJECT,extended-matching,pre-matching
+DOMAIN,adtrack.qianwen.com,REJECT,extended-matching,pre-matching
+DOMAIN,unet.ucweb.com,REJECT,extended-matching,pre-matching
+DOMAIN,nbnetflow-reply-log.cn-wulanchabu.log.aliyuncs.com,REJECT,extended-matching,pre-matching
+DOMAIN,h-adashx.ut.cainiao.com,REJECT,extended-matching,pre-matching
+DOMAIN,cainiao-app-logs.cn-zhangjiakou.log.aliyuncs.com,REJECT,extended-matching,pre-matching
+DOMAIN,report-user-online-event.cn-wulanchabu.log.aliyuncs.com,REJECT,extended-matching,pre-matching
+DOMAIN,tnc3-alisc1.zijieapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,mssdk.volces.com,REJECT,extended-matching,pre-matching
+DOMAIN,gm.mmstat.com,REJECT,extended-matching,pre-matching
+DOMAIN,s-gm.mmstat.com,REJECT,extended-matching,pre-matching
+DOMAIN,log.mmstat.com,REJECT,extended-matching,pre-matching
+DOMAIN,wgo.mmstat.com,REJECT,extended-matching,pre-matching
+
+[Script]
+菜鸟-云控本地下发 = type=http-request,pattern=^https?:\/\/dorangesource\.alicdn\.com\/nscn[a-z]+\.json(\?|$),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/cainiao/Cainiao.js,timeout=10
+菜鸟-拦截信息流与广告上报 = type=http-request,pattern=^https?:\/\/(netflow-mtop\.cainiao\.com|netflow-reply-mtop\.cainiao\.com|cn-acs\.m\.cainiao\.com)\/gw\/(mtop\.cainiao\.guoguo\.nbnetflow\.ads\.index\.cn|mtop\.cainiao\.adkeyword\.get\.cn|mtop\.cainiao\.tdbuyer\.agent\.activity\.title\.config\.cn|mtop\.cainiao\.guoguo\.ads\.(expose\.mreply|expose\.reply|click\.reply|close\.reply)\.cn)\/,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/cainiao/Cainiao.js,timeout=10
+菜鸟-云控索引接管 = type=http-response,pattern=^https?:\/\/dorangesource\.alicdn\.com\/im[a-z0-9]+\.json(\?|$),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/cainiao/Cainiao.js,requires-body=true,timeout=10
+菜鸟-全场景去广告与净化 = type=http-response,pattern=^https?:\/\/(cn-acs\.m\.cainiao\.com|e2e-mtop\.cainiao\.com|netflow-mtop\.cainiao\.com|home-bff-mtop\.cainiao\.com)\/gw\/(mtop\.cainiao\.guoguo\.nbnetflow\.ads\.(mshow|show|batch\.show\.v2)\.cn|mtop\.cainiao\.guoguo\.tdwxgateway\.ads\.show\.cn|mtop\.cainiao\.app\.e2e\.engine\.page\.fetch(\.cn)?|mtop\.cainiao\.tdbuyer\.cvr\.user\.strategy\.cn|mtop\.cainiao\.tdservicedisplay\.service\.list\.discount\.cn|mtop\.cainiao\.tdbuyer\.cusmer\.group\.international\.get\.global\.cn|mtop\.cainiao\.app\.home\.v90\.bottom\.area|mtop\.cainiao\.school\.homedelivery\.app\.home\.entry\.bubble\.cn)\/,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/cainiao/Cainiao.js,requires-body=true,timeout=10
+菜鸟-寄件页AI与营销模块净化 = type=http-response,pattern=^https?:\/\/page\.cainiao\.com\/mcn\/union-post(\/index\.html)?(\?|#|$),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/cainiao/Cainiao.js,requires-body=true,timeout=10
+
+[MITM]
+hostname = %APPEND% cn-acs.m.cainiao.com, e2e-mtop.cainiao.com, netflow-mtop.cainiao.com, netflow-reply-mtop.cainiao.com, home-bff-mtop.cainiao.com, page.cainiao.com, dorangesource.alicdn.com
