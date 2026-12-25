@@ -6,9 +6,8 @@
 # Source: https://raw.githubusercontent.com/xingjiu29/Starbucks/main/Starbucks.plugin
 # Homepage: https://t.me/XinG9102
 # Tags: 去广告
-
-# [rewrite_local]
 # 星巴克-去除开屏广告
+
 ^https:\/\/bff\.starbucks\.com\.cn\/app-bff-api\/(auth|default)\/app-config\/full(\?|$) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/starbucks/Starbucks.js
 # 星巴克-去除弹窗与推广
 ^https:\/\/bff\.starbucks\.com\.cn\/app-bff-api\/(auth|default)\/event\/promotion\/distribution(\/refresh)?(\?|$) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/starbucks/Starbucks.js
@@ -18,6 +17,4 @@
 ^https:\/\/bff\.starbucks\.com\.cn\/(bff2\/user\/account\/profile|app-bff-api\/(auth|default)\/mine\/info)(\?|$) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/starbucks/Starbucks.js
 # 星巴克-点单页横幅净化
 ^https:\/\/bff\.starbucks\.com\.cn\/bff2\/merge\/(mop|mod)\/store-menu(\?|$) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/starbucks/Starbucks.js
-
-# [mitm]
 hostname = bff.starbucks.com.cn

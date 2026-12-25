@@ -1,27 +1,28 @@
 # Name: 学习通去广告
 # Category: Ver.187x
 # Description: 移除开屏广告、横幅推广，精简校园补给站频道。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ChaoXingStudy.png
-# Source: https://kelee.one/Tool/Loon/Lpx/ChaoXingStudy_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/ChaoXingStudy.png
+# Source: https://hub.kelee.one/plugins/ChaoXingStudy_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id977946724
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/learn\.chaoxing\.com\/apis\/service\/appConfig\? url jsonjq-response-body 'del(.data.ad)'
+{# 开屏广告 #} (?i)^https:\/\/learn\.chaoxing\.com\/apis\/service\/appConfig\? url jsonjq-response-body 'del(.data.ad)'
 
+# 横幅
 (?i)^https:\/\/home-yd\.chaoxing\.com\/apis\/data\/getAdsRecommend\? url reject-dict
 (?i)^https:\/\/home-yd\.chaoxing\.com\/apis\/banner\/getConfigInfoForXsqy\? url reject-dict
 
-(?i)^https:\/\/apps\.chaoxing\.com\/apis\/home\/getHpXsqy\.jspx\? url jsonjq-response-body '(.data.list |= map(select(.pid == 4 or .pid == 44)) | .data.list_xsqy |= map(select(.pid == 4 or .pid == 44)) | .data.list_xysqbj |= map(select(.pid == 4 or .pid == 44)) | .data.lanmu |= map(select(.id == 4 or .id == 44))) | (del(.data.list_timeapp))'
+{# 校园补给站 - 频道 #} (?i)^https:\/\/apps\.chaoxing\.com\/apis\/home\/getHpXsqy\.jspx\? url jsonjq-response-body '(.data.list |= map(select(.pid == 4 or .pid == 44)) | .data.list_xsqy |= map(select(.pid == 4 or .pid == 44)) | .data.list_xysqbj |= map(select(.pid == 4 or .pid == 44)) | .data.lanmu |= map(select(.id == 4 or .id == 44))) | (del(.data.list_timeapp))'
 
+# 校园补给站 - 频道
+
+# 活动
 (?i)^https:\/\/groupyd2\.chaoxing\.com\/apis\/activity\/getActivitys_attention\? url reject-dict
 (?i)^https:\/\/appswh\.chaoxing\.com\/apis\/activity\/getNoteTopicList\? url reject-dict
 
-# [mitm]
 hostname = learn.chaoxing.com, home-yd.chaoxing.com, apps.chaoxing.com, groupyd2.chaoxing.com, appswh.chaoxing.com

@@ -3,24 +3,25 @@
 # Description: 过滤信息流推广，移除图片及视频水印，如有异常，请先清除缓存再尝试。
 # Author: RuCu6[https://github.com/RuCu6], fmz200[https://github.com/fmz200]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/RedPaper.png
-# Source: https://kelee.one/Tool/Loon/Lpx/RedPaper_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/RedPaper.png
+# Source: https://hub.kelee.one/plugins/RedPaper_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id741292507
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/ci\.xiaohongshu\.com\/system_config\/watermark url reject-img
+{# 小红书水印 #} (?i)^https:\/\/ci\.xiaohongshu\.com\/system_config\/watermark url reject-img
 
+# 惊喜弹窗
 (?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/surprisebox\/(?:get_style|open|submit_action) url reject-dict
 (?i)^https:\/\/www\.xiaohongshu\.com\/api\/marketing\/box\/trigger\? url reject-dict
 
+# 信息流
 (?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/(?:v2\/guide\/user_banner|v3\/note\/guide) url reject-dict
 (?i)^https:\/\/www\.xiaohongshu\.com\/api\/sns\/(?:v1\/ads\/resource|v2\/hey\/\w+\/hey_gallery) url reject-dict
 
+# 搜索页
 (?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/banner_list$ url jsonjq-response-body 'setpath(["data"]; "{}")'
 (?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/hot_list$ url jsonjq-response-body 'setpath(["data","items"]; "[]")'
 (?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/search\/hint url jsonjq-response-body 'setpath(["data","hint_words"]; "[]")'
@@ -61,5 +62,4 @@
 # 移除视频水印
 (?i)^https:\/\/(?:edith|rec|www)\.xiaohongshu\.com\/api\/sns\/(?:v4\/note\/videofeed|v10\/note\/video\/save) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/RedPaper_remove_ads/RedPaper_remove_ads.js
 
-# [mitm]
 hostname = ci.xiaohongshu.com, edith.xiaohongshu.com, rec.xiaohongshu.com, so.xiaohongshu.com, www.xiaohongshu.com

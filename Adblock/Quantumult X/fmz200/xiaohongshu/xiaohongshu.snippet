@@ -10,7 +10,6 @@
 # Upstream tg-group=https://t.me/QuantumultXCommunity
 
 
-# [filter_local]
 host, ads-img-qc.xhscdn.com, reject
 host, ads-img-al.xhscdn.com, reject
 host, ads-video-al.xhscdn.com, reject
@@ -18,7 +17,6 @@ host, ads-video-qc.xhscdn.com, reject
 host, t-ads.xiaohongshu.com, reject
 
 # 惊喜弹窗
-# [rewrite_local]
 ^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/surprisebox\/(get_style|open|submit_action) url reject-dict
 ^https?:\/\/www\.(xiaohongshu|rnote)\.com\/api\/marketing\/box\/trigger\? url reject-dict
 # 信息流
@@ -47,5 +45,4 @@ host, t-ads.xiaohongshu.com, reject
 # 评论区图片水印 (实验功能可能无效)
 ^https?:\/\/ci\.(xiaohongshu|rnote)\.com\/system_config\/watermark url reject-img
 
-# [mitm]
 hostname = edith.xiaohongshu.com, www.xiaohongshu.com, ci.xiaohongshu.com, rec.xiaohongshu.com, edith.rnote.com, www.rnote.com, ci.rnote.com, so.rnote.com, rec.rnote.com

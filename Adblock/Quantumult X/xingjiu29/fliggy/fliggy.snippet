@@ -7,13 +7,10 @@
 # Homepage: https://t.me/XinG9102
 # Tags: 去广告
 
-# [filter_local]
 host-suffix, h-adashx.ut.fliggy.com, reject
 host-suffix, wgo.mmstat.com, reject
 host-suffix, log.mmstat.com, reject
 host-suffix, s-gm.mmstat.com, reject
-
-# [rewrite_local]
 mtop\.fliggy\.crm\.pageresources url reject-dict
 mtop\.fliggy\.crm\.popresource url reject-dict
 mtop\.fliggy\.crm\.screen\.predict url reject-dict
@@ -40,6 +37,4 @@ mtop\.trip\.ftaxi\.promotion\.cards\.suggest url reject-dict
 mtop\.trip\.hotel\.recommend url reject-dict
 # 飞猪去广告
 ^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.(?:fliggy\.crm\.screen\.availablesplashstrategies|trip\.badge\.query|trip\.search\.hotword\.rax|fliggy\.traveldetail\.ultron\.detail\.thirdscreen\.get|fliggy\.ssif\.pattern\.home|fliggy\.guide\.pattern\.route)/[0-9.]+ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/fliggy/Fliggy.js
-
-# [mitm]
 hostname = acs.m.taobao.com

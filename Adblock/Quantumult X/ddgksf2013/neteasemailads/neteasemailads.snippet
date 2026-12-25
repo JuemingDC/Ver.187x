@@ -19,12 +19,10 @@
 
 
 
-# [mitm]
 hostname = dashi.163.com, appconf.mail.163.com, mail.163.com
 
 
 # > 任务推广@ddgksf2013
-# [rewrite_local]
 ^https?:\/\/dashi\.163\.com\/task-center-api\/fapi\/task url reject-dict
 # > 我的页面简化@ddgksf2013
 ^https?:\/\/appconf\.mail\.163\.com\/mailmaster\/api\/page\/.*conf\.do url jsonjq-response-body '.data |= del(.masterLoginGuideList, .masterOperatorList, .functionOperatorInfoList, .memberOperator, .activityTabInfoList, .extList)'

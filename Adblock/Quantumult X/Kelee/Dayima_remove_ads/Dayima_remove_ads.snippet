@@ -1,27 +1,24 @@
 # Name: 大姨妈月经期助手去广告
 # Category: Ver.187x
 # Description: 移除信息流广告，精简首页金刚位及我的页面。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Dayima.png
-# Source: https://kelee.one/Tool/Loon/Lpx/Dayima_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/Dayima.png
+# Source: https://hub.kelee.one/plugins/Dayima_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id527809600
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/forumapi\.yoloho\.com\/index\/recommend\/listV\d\? url jsonjq-response-body '.recommendList |= map(select(.voType == 0))'
+{# 首页 - 信息流 #} (?i)^https:\/\/forumapi\.yoloho\.com\/index\/recommend\/listV\d\? url jsonjq-response-body '.recommendList |= map(select(.voType == 0))'
 
-(?i)^https:\/\/dataapi\.yoloho\.com\/tool\/bubble\/event\/new\/iconList\? url jsonjq-response-body '.data |= map(select(.id == 21 or .id == 23 or .id == 24 or .id == 40))'
+{# 首页 - 金刚位 #} (?i)^https:\/\/dataapi\.yoloho\.com\/tool\/bubble\/event\/new\/iconList\? url jsonjq-response-body '.data |= map(select(.id == 21 or .id == 23 or .id == 24 or .id == 40))'
 
-(?i)^https:\/\/forumapi\.yoloho\.com\/topic\/relate\/recommend\/flow\/getList\? url reject-dict
+{# 文章 - 你可能感兴趣的文章 #} (?i)^https:\/\/forumapi\.yoloho\.com\/topic\/relate\/recommend\/flow\/getList\? url reject-dict
 
-(?i)^https:\/\/dataapi\.yoloho\.com\/tool\/card\/mine\/app\? url jsonjq-response-body '.data |= map(select(.type == "1"))'
+{# 我的 #} (?i)^https:\/\/dataapi\.yoloho\.com\/tool\/card\/mine\/app\? url jsonjq-response-body '.data |= map(select(.type == "1"))'
 
-(?i)^https:\/\/shop18476221\.m\.youzan\.com\/wscshop\/showcase\/feature\? url reject
+{# 商城 #} (?i)^https:\/\/shop18476221\.m\.youzan\.com\/wscshop\/showcase\/feature\? url reject
 
-# [mitm]
 hostname = forumapi.yoloho.com, dataapi.yoloho.com, shop18476221.m.youzan.com

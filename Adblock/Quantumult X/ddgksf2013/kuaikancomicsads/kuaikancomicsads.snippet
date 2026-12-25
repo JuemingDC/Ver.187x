@@ -23,11 +23,9 @@
 
 
 
-# [mitm]
 hostname = api.kkmh.com,cdn-api.kkmh.com,cdn-search.kkmh.com, search.kkmh.com,pay.kkmh.com, cdn-pay.kkmh.com
 
 # > 青少年
-# [rewrite_local]
 ^https?:\/\/.*kkmh\.com\/v\d\/app\/young_config\/get url reject-200
 # > 搜索填词
 ^https?:\/\/.*kkmh\.com\/search\/app\/shading_word\/v\d\/list\? url jsonjq-response-body '.data.shading_words=[]'

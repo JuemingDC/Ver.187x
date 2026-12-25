@@ -21,11 +21,9 @@
 // ==/UserScript==
 
 
-# [mitm]
 hostname = sub.seeyouyima.com, common.seeyouyima.com, users.seeyouyima.com, circle.xmseeyouyima.com, config-service.seeyouyima.com
 
 
-# [filter_local]
 host, jingqi.youzibuy.com, reject
 host, mgo.seeyouyima.com, reject
 host, ad.seeyouyima.com, reject
@@ -33,7 +31,6 @@ host, ad-logs.seeyouyima.com, reject
 host, circle.seeyouyima.com, reject
 host, ab.seeyouyima.com, reject
 
-# [rewrite_local]
 ^https?:\/\/sub\.seeyouyima\.com\/v\d\/sub\/my_vip url jsonjq-response-body '.data={}'
 ^https?:\/\/common\.seeyouyima\.com\/v\d\/conf_list url reject
 ^https?:\/\/users\.seeyouyima\.com\/v\d\/wo\? url jsonjq-response-body 'del(.data.circle)'

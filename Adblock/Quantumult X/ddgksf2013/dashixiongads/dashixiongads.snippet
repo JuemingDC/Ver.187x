@@ -21,9 +21,7 @@
 // ==/UserScript==
 
 
-# [mitm]
 hostname = app.dsx.ac
 
 
-# [rewrite_local]
 ^http:\/\/app\.dsx\.ac\/ndsx\.php\/v\d\/logs url jsonjq-response-body 'del(.data.banners) | if .data.is_top then .data = [] else . end'

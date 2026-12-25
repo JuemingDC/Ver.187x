@@ -21,10 +21,8 @@
 // ==/UserScript==
 
 
-# [mitm]
 hostname = api.wfdata.club
 
-# [rewrite_local]
 ^https?:\/\/api\.wfdata\.club\/v\d\/yesfeng\/(infoCenterAd|yesList) url reject-200
 ^https?:\/\/api\.wfdata\.club\/v\d\/user\/homePageInfo url jsonjq-response-body '.data.userBaseInfo.isVip = true|.data.userBaseInfo.vipExpiryDate = "2029-12-31" '
 ^https?:\/\/api\.wfdata\.club\/v\d\/content\/home_insert url reject-200

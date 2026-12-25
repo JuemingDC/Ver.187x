@@ -2,10 +2,10 @@
 #!category=Ver.187x
 #!desc=移除开屏广告、横幅广告、弹窗广告，精简底栏及我的页面。
 #!requirement=CORE_VERSION>=20
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/TianQiTong.png
-# Source: https://kelee.one/Tool/Loon/Lpx/TianQiTong_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/TianQiTong.png
+# Source: https://hub.kelee.one/plugins/TianQiTong_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id458032309
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
@@ -13,15 +13,19 @@
 
 [Body Rewrite]
 
+# 底栏
 http-response-jq (?i)^https:\/\/tqt\.weibo\.cn\/master\/nav\/tab\? 'map(.tabs|=map(select(.type=="weather" or .type=="radar" or .type=="my")))'
 
 [Map Local]
+# 广告配置
 (?i)^https:\/\/forecast\.sina\.cn\/app\/overall\/switch\.php\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/tqt\.weibo\.cn\/business\/advert\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/tqt\.weibo\.cn\/user\/device\/ad_multi_star\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 活动
 (?i)^https:\/\/tqt\.weibo\.cn\/operation\/activity\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 我的
 (?i)^https:\/\/tqt\.weibo\.cn\/api\/user\/user\/\d\.\d\/\?method=personal_center$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

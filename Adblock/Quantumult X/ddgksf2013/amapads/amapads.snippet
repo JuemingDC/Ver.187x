@@ -21,15 +21,12 @@
 // ==/UserScript==
 
 
-# [mitm]
 hostname = m5.amap.com, m5-zb.amap.com, center.amap.com, amap-aos-info-nogw.amap.com, ai.amap.com
 
-# [filter_local]
 host-suffix, optimus-ads.amap.com, direct
 
 
 # > 高德地图_开屏请求@ddgksf2013
-# [rewrite_local]
 ^https?:\/\/.*\.amap\.com\/ws\/aos\/alimama\/splash_screen url reject-200
 # > 高德地图_首页底部信息流@ddgksf2013
 ^https?:\/\/.*\.amap\.com\/v\d\/ai_rec\/ url reject-dict

@@ -1,23 +1,21 @@
 # Name: 马克水印相机去广告
 # Category: Ver.187x
 # Description: 移除开屏广告，拍摄首页悬浮挂件，侧边栏横幅广告。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/marki.png
-# Source: https://kelee.one/Tool/Loon/Lpx/marki_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/marki.png
+# Source: https://hub.kelee.one/plugins/marki_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id1518226677
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/marki\.markiapp\.com\/mkg\/MomStats\/getFlowWindowList$ url reject-dict
+{# 悬浮挂件 #} (?i)^https:\/\/marki\.markiapp\.com\/mkg\/MomStats\/getFlowWindowList$ url reject-dict
 
+# 广告下发
 (?i)^https?:\/\/marki\.markiapp\.com\/mkg\/Advertising\/ url reject-dict
 (?i)^https:\/\/marki\.markiapp\.com\/mkg\/MomStats\/getIntegralAdv$ url reject-dict
 (?i)^https:\/\/market-callback\.markiapp\.com\/adcenter\/ url reject-dict
 
-# [mitm]
 hostname = marki.markiapp.com, market-callback.markiapp.com

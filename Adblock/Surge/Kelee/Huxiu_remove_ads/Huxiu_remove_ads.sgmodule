@@ -2,10 +2,10 @@
 #!category=Ver.187x
 #!desc=移除广告配置、信息流直播预约横幅、相关文章推荐、48小时热文推荐，精简搜索页面。
 #!requirement=CORE_VERSION>=20
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Huxiu.png
-# Source: https://kelee.one/Tool/Loon/Lpx/Huxiu_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/Huxiu.png
+# Source: https://hub.kelee.one/plugins/Huxiu_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id557509598
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
@@ -16,17 +16,23 @@ DOMAIN,api-ad-product.huxiu.com,REJECT,extended-matching,pre-matching
 
 [Body Rewrite]
 
+# 视频 - 平台精选 - 直播预约
 http-response-jq (?i)^https:\/\/api-ms-feed\.huxiu\.com\/v1\/media\/recommend$ 'del(.data.live)'
 
 [Map Local]
+# 广告配置
 (?i)^https:\/\/api-ms-config\.huxiu\.com\/v1\/adConfig$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 咨询 - 推荐 - 直播预约
 (?i)^https:\/\/api-web-feed\.huxiu\.com\/v1\/index\/recommendContentsNew$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 热搜
 (?i)^https:\/\/api-search\.huxiu\.com\/api\/searchIndex$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 文末 - 相关文章推荐
 (?i)^https:\/\/api-article\.huxiu\.com\/v2\/article\/getTextArticleRelated$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 文末 - 48小时热文
 (?i)^https:\/\/api-web-moment\.huxiu\.com\/v3\/moment\/getDetailRecdArticle$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

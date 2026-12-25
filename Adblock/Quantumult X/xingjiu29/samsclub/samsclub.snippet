@@ -7,12 +7,9 @@
 # Homepage: https://t.me/XinG9102
 # Tags: 去广告
 
-# [rewrite_local]
 ^https?:\/\/api-sams\.walmartmobile\.cn\/ url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/samsclub/xingjiu29_samsclub-request-rewrite-api-sams-.walmartmobile-.cn.js
 ^https?:\/\/api-sams\.walmartmobile\.cn\/ url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/samsclub/request-rewrite-api-sams-.walmartmobile-.cn.js
 ^https?:\/\/api-sams\.walmartmobile\.cn\/api\/v\d+\/sams\/goods-sr-portal\/cartRecommend url reject-dict
 # 山姆去广告
 ^https?:\/\/api-sams\.walmartmobile\.cn\/api\/v\d+\/sams\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/samsclub/SamsClub.js
-
-# [mitm]
 hostname = api-sams.walmartmobile.cn

@@ -35,7 +35,6 @@
 
 # > 12123
 # hostname = gab.122.gov.cn
-# [filter_local]
 host-suffix, v3.fstats.xyz, reject
 host-suffix, wss.haoyundmn.com, reject
 host-suffix, new.xiongzhangad.com, reject
@@ -43,7 +42,6 @@ host-suffix, alexametrics.com, reject
 host-keyword, in-page-push, reject
 
 #^https?:\/\/gab\.122\.gov\.cn\/eapp\/m\/sysquery url reject
-# [rewrite_local]
 ^https?:\/\/gab\.122\.gov\.cn\/eapp\/m\/sysquery\/adver$ url reject
 
 # > 12306
@@ -51,7 +49,6 @@ host-keyword, in-page-push, reject
 ^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList url script-analyze-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/blockads/12306.js
 
 # > 17173（网络游戏门户网站）
-# [filter_local]
 host-suffix, ad.17173.com, reject
 host-suffix, cvda.17173.com, reject
 host-suffix, log1.17173.com, reject
@@ -78,7 +75,6 @@ host-suffix, counter.m1905.com, reject
 
 # > 21经济网
 # hostname = api.21jingji.com
-# [rewrite_local]
 ^https?:\/\/api\.21jingji\.com\/ad\/ url reject
 
 # > 2345天气王
@@ -87,7 +83,6 @@ host-suffix, counter.m1905.com, reject
 ^http?:\/\/tianqi\.2345\.com\/api\/content\/getContentFeeds\.php url reject-dict
 
 # > 2345网址导航
-# [filter_local]
 host-suffix, dl.2345.com, reject
 host-suffix, download.2345.com, reject
 host-suffix, ggcode.2345.com, reject
@@ -133,11 +128,9 @@ host-suffix, tran.news.so.com, reject
 # > 360儿童卫士
 # hostname = ad.life.360.cn
 # 开屏广告 感谢【别怕我又不乱来】分享
-# [rewrite_local]
 ^https?:\/\/ad\.life\.360\.cn\/v2\/app\/advertisement\/config\?sdk_ver= url reject-dict
 
 # > 365日历
-# [filter_local]
 host-suffix, ad.365rili.com, reject
 
 # > 36kr
@@ -158,7 +151,6 @@ host-suffix, thetestpage.39.net, reject
 
 # > 500
 # hostname = evs.500.com
-# [rewrite_local]
 ^https?:\/\/evs\.500\.com\/esinfo\/loading\/loading url reject
 
 # > 51信用卡管家
@@ -168,20 +160,17 @@ host-suffix, thetestpage.39.net, reject
 ^https?:\/\/api\.u51\.com\/generic-config-gateway\/api\/v\d\/guanjia\/me-tab2\/config url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/blockads/51card.js
 
 # > 51CTO学堂
-# [filter_local]
 host-suffix, gg.51cto.com, reject
 host-suffix, gg2.51cto.com, reject
 host-suffix, gg3.51cto.com, reject
 
 # > 555影视
 # hostname = vip7.fzwdyy.cn, *.qyfxgd.cn, *.weilai555.com, *.ecoliving168.com
-# [rewrite_local]
 ^https?:\/\/vip7\.fzwdyy\.cn:8083\/api\/(getAdvertInfo|getGOOGAdvert) url reject-200
 ^https?:\/\/[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+){1,3}(:\d+)?\/api\/v\d\/advert url reject
 ^https?:\/\/[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+){1,3}(:\d+)?\/api\/v\d\/movie\/index_recommend url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/blockads/555Ad.js
 
 # > 58汽车
-# [filter_local]
 host-suffix, 58.xgo.com.cn, reject
 host-suffix, imp.xgo.com.cn, reject
 
@@ -205,7 +194,6 @@ host-suffix, tracklog.58.com, reject
 host-suffix, zzpush.58.com, reject
 host-suffix, jump.luna.58.com, reject
 
-# [rewrite_local]
 ^https?:\/\/.+?\.58cdn\.com\.cn\/brandads\/ url reject-200
 ^https?:\/\/app\.58\.com\/api\/home\/(advertising|appadv)\/ url reject
 ^https?:\/\/app\.58\.com\/api\/home\/invite\/popupAdv url reject-200
@@ -224,7 +212,6 @@ host-suffix, jump.luna.58.com, reject
 # >>>>>>>>>>>>>>> ✅ 9 ✅ <<<<<<<<<<<<<<
 
 # > 9to5Mac
-# [filter_local]
 host-suffix, ad-delivery.net, reject
 host-suffix, spot.im, reject
 host-suffix, revjet.com, reject
@@ -260,7 +247,6 @@ host-suffix, mradx.net, reject
 
 # > 阿里巴巴
 # hostname = acs.m.taobao.com, heic.alicdn.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com
-# [rewrite_local]
 ^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.fliggy\.crm\.screen\.(allresource|predict) url reject-dict
 ^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alibaba\.advertisementservice\.getadv url reject-dict
 ^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alimama\.etao\.config\.query\/.+?etao_advertise url reject-dict
@@ -395,12 +381,10 @@ host-suffix, mradx.net, reject
 # host-suffix, newton-api.ele.me, reject
 
 # > 阿里云
-# [filter_local]
 ip-cidr, 203.107.1.1/24, reject
 
 # > 阿里云盘
 # hostname = api.alipan.com, member.alipan.com
-# [rewrite_local]
 ^https:\/\/api\.alipan\.com\/adrive\/v1\/file\/getTopFolders url reject-dict
 ^https:\/\/api\.alipan\.com\/apps\/v2\/users\/home\/(news|widgets) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/blockads/adrive.js
 ^https:\/\/member\.alipan\.com\/v1\/users\/onboard_list url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/blockads/adrive.js
@@ -411,20 +395,17 @@ ip-cidr, 203.107.1.1/24, reject
 ^https?:\/\/gw\.aihuishou\.com\/app-portal\/home\/getadvertisement url reject
 
 # > 爱卡汽车网
-# [filter_local]
 host-suffix, d0.xcar.com.cn, reject
 host-suffix, dw.xcar.com.cn, reject
 host-suffix, pv.xcar.com.cn, reject
 
 # > 爱美剧
 # hostname = api.bjxkhc.com
-# [rewrite_local]
 ^https?:\/\/api\.bjxkhc\.com\/index\.php\/app\/ios\/ver/index_ios$ url reject
 ^https?:\/\/api\.bjxkhc\.com\/index\.php\/app\/ios\/pay/ok$ url reject-dict
 ^https?:\/\/api\.bjxkhc\.com\/index\.php\/app\/ios\/ads\/ url reject
 
 # > 爱拍
-# [filter_local]
 host-suffix, apas.aipai.com, reject
 host-suffix, atiws.aipai.com, reject
 host-suffix, mlog.aipai.com, reject
@@ -478,7 +459,6 @@ ip-cidr, 101.227.200.28/32, reject
 ip-cidr, 124.192.153.42/32, reject
 
 # 播放页开通会员提示
-# [rewrite_local]
 ^https?:\/\/act\.vip\.iqiyi\.com\/interact\/api\/v2\/show\? url reject-dict
 # 首页信息流广告
 ^https?:\/\/[\d\.]+\/3f1\/cards\.iqiyi\.com\/(views_home\/3\.0\/qy_home|waterfall\/3\.0\/feed)\? url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/blockads/cnftp.js
@@ -552,7 +532,6 @@ ip-cidr, 124.192.153.42/32, reject
 ^https?:\/\/api-new\.app\.acfun\.cn\/rest\/app\/flash\/screen\/ url reject
 
 # > Adobe
-# [filter_local]
 host-suffix, 3dns-2.adobe.com, reject
 host-suffix, 3dns-3.adobe.com, reject
 host-suffix, activate.adobe.com, reject
@@ -602,12 +581,10 @@ host-suffix, secretmedia.s3.amazonaws.com, reject
 host-suffix, smblock.s3.amazonaws.com, reject
 host-suffix, whistleout.s3.amazonaws.com, reject
 
-# [rewrite_local]
 ^https?:\/\/api-cslp-emt\.amazon\.cn\/gateway\/content\/widget\/popup url reject-200
 ^https?:\/\/api-cslp-emt\.amazon\.cn\/gateway\/recommend url reject-dict
 
 # > AOL（美国在线）
-# [filter_local]
 host-suffix, adinfo.aol.com, reject
 host-suffix, dynamic.aol.com, reject
 host-suffix, free.aol.com, reject
@@ -645,14 +622,12 @@ host-suffix, u3.ucweb.com, reject
 
 # > AppSo
 # hostname = sso.ifanr.com
-# [rewrite_local]
 ^https?:\/\/sso\.ifanr\.com\/jiong\/IOS\/appso\/splash\/ url reject
 
 
 # >>>>>>>>>>>>>>> ✅ B ✅ <<<<<<<<<<<<<<
 
 # > 百词斩
-# [filter_local]
 host, advertise.baicizhan.com, reject
 host, advertise.baicizhan.org, reject
 
@@ -819,7 +794,6 @@ host-suffix, zz.bdstatic.com, reject
 host-suffix, baidustatic.com, reject
 host-suffix, duapps.com, reject
 
-# [rewrite_local]
 ^https?:\/\/fcvbjbcebos\.baidu\.com\/.+.mp4 url reject
 ^https?:\/\/fcvbjbcebos\.baidu\.com\/.+?\.mp4 url reject-img
 ^https?:\/\/cover\.baidu\.com\/cover\/page\/dspSwitchAds\/ url reject
@@ -840,13 +814,11 @@ host-suffix, duapps.com, reject
 
 # > 百度地图
 # hostname = dss0.bdstatic.com, tb1.bdstatic.com, tb2.bdstatic.com, ss0.bdstatic.com, gss0.bdstatic.com, newclient.map.baidu.com
-# [filter_local]
 host, afd.baidu.com, reject
 host, afdconf.baidu.com, reject
 host, httpdns.baidubce.com, reject
 host, lc.map.baidu.com, reject
 
-# [rewrite_local]
 ^https?:\/\/dss0\.bdstatic\.com\/-0U0bnSm1A5BphGlnYG\/ url reject-200
 ^https?:\/\/dss0\.bdstatic\.com\/.+/tam-ogel\/.+\.(jpg|mp4) url reject
 ^https?:\/\/tb1\.bdstatic\.com\/tb\/cms\/ngmis\/adsense\/*.jpg url reject
@@ -881,10 +853,8 @@ host, lc.map.baidu.com, reject
 # > 百度贴吧
 # hostname = tiebac.baidu.com
 # 屏蔽域名dns查询
-# [filter_local]
 ip-cidr, 180.76.76.200/32, reject
 
-# [rewrite_local]
 ^http(s:\/\/tiebac|:\/\/c\.tieba)\.baidu\.com\/(c\/(s\/sync|f\/(ad\/getSplashAd|frs\/(page|threadlist|generalTabList)|pb\/(pic)?page|excellent\/personalized))$|tiebaads\/commonbatch\?) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/blockads/tieba-json.js
 ^http(s:\/\/tiebac|:\/\/c\.tieba)\.baidu\.com\/c\/(b\/ad\/adBid|f\/(frs\/(page|threadlist|generalTabList)|ad\/getFeedAd|pb\/page|excellent\/personalized))\?cmd url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/blockads/tieba-proto.js
 
@@ -917,7 +887,6 @@ ip-cidr, 180.76.76.200/32, reject
 ^https?:\/\/mres\.aibank\.com\/app\/resource\/cim\/cim0000001\/.+\.jpg url reject-200
 
 # > 百姓网
-# [filter_local]
 host-suffix, admx.baixing.com, reject
 host-suffix, tu.baixing.com, reject
 host-suffix, d.admx.baixing.com, reject
@@ -933,7 +902,6 @@ host-suffix, interaction.bayimob.com, reject
 # > 半月谈
 # hostname = www.banyuetanapp.com
 # 开屏广告
-# [rewrite_local]
 ^https?:\/\/www\.banyuetanapp\.com\/byt-api\/ad\/getAdvertList\?adSpaceId=100000002 url reject-200
 
 # > 薄荷健康
@@ -959,13 +927,11 @@ host-suffix, interaction.bayimob.com, reject
 ^https:\/\/api\.boohee\.com\/meta-interface\/v1\/index\/sensor-banners\? url reject-dict
 
 # > 宝宝树
-# [filter_local]
 host-suffix, titan.babytree.com, reject
 host-suffix, titan01.babytree.com, reject
 
 # > 宝宝树孕育
 # hostname = aimg.babytreeimg.com, plough.babytree.com, mapiweb.babytree.com, go.babytree.com
-# [rewrite_local]
 ^https?:\/\/aimg\.babytreeimg\.com\/group1\/M00\/*\/*\/.*.jpg url reject-200
 # 开屏广告 感谢【alist.choc.ga】分享
 ^https?:\/\/plough\.babytree\.com\/plough\.do url reject-200
@@ -975,7 +941,6 @@ host-suffix, titan01.babytree.com, reject
 ^https?:\/\/go\.babytree\.com\/go_tool\/api\/feeding_record\/get_home_banner_info url reject-dict
 
 # > 暴风影音
-# [filter_local]
 host-suffix, active.baofeng.com, reject
 host-suffix, logger.baofeng.com, reject
 host-suffix, midinfo.baofeng.com, reject
@@ -1029,7 +994,6 @@ host-suffix, resource.baomihua.com, reject
 
 # > 北京首汽
 # hostname = gateway.shouqiev.com
-# [rewrite_local]
 ^https?:\/\/gateway\.shouqiev\.com\/fsda\/app\/bootImage\.json url reject
 
 # > 北京银行
@@ -1045,21 +1009,17 @@ host-suffix, resource.baomihua.com, reject
 ^https?:\/\/channel\.beitaichufang\.com\/channel\/api\/v\d\/promote\/ios\/start\/page url reject
 
 # > 奔图
-# [filter_local]
 host-suffix, ad.pantum.com, reject
 
 # > 本来生活
 # hostname = img0*.benlailife.com
-# [rewrite_local]
 ^https?:\/\/img0[1-9]{1}\.benlailife\.com\/AppHomePageImage\/upload\/files\/.*.jpg url reject-200
 
 # > 崩坏3
-# [filter_local]
 host-suffix, ad.bh3.com, reject
 
 # > 比特球云盘
 # hostname = pan-api.bitqiu.com
-# [rewrite_local]
 ^https?:\/\/pan-api\.bitqiu\.com\/activity\/getPromoteGuide url reject
 
 # > 比亚迪王朝
@@ -1068,7 +1028,6 @@ host-suffix, ad.bh3.com, reject
 ^https:\/\/cache\.bydauto\.com\.cn\/dilink_user_upload\/20 url reject-200
 
 # > 笔趣阁
-# [filter_local]
 host-suffix, j.biquge520.cc, reject
 host-suffix, m.biquge5200.cc, reject
 host-suffix, tt.biquge.la, reject
@@ -1076,7 +1035,6 @@ host-suffix, tt.biquge.la, reject
 # > 币安
 # hostname = www.binance.info, www.yingwangtech.net, www.binance.com
 # 开屏广告
-# [rewrite_local]
 ^https?:\/\/www\.(binance|yingwangtech)\.(com|info|net)\/bapi\/composite\/v1\/public\/market\/holiday-atmosphere url reject-dict
 
 # > 币世界
@@ -1119,7 +1077,6 @@ host-suffix, tt.biquge.la, reject
 ^https?:\/\/api\.sfacg\.com\/ioscfg url reject
 
 # > BBC
-# [filter_local]
 host-suffix, visualscience.external.bbc.co.uk, reject
 
 # > Bing
@@ -1129,7 +1086,6 @@ host-suffix, c.bing.com, reject
 # > Blued
 # hostname = social.blued.cn
 # 主页推荐直播 
-# [rewrite_local]
 ^https?:\/\/social\.blued\.cn\/users\/recommend url reject-dict
 # 未登录时个人界面广告
 ^https?:\/\/social\.blued\.cn\/users\/no_auth\/benefit url reject-dict
@@ -1137,7 +1093,6 @@ host-suffix, c.bing.com, reject
 ^https?:\/\/social\.blued\.cn\/users\/.+\/more\/ios\?v=2 url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/blockads/blued.js
 
 # > Braze
-# [filter_local]
 host-suffix, iad.appboy.com, reject
 host-suffix, iad-03.appboy.com, reject
 host-suffix, iad-01.braze.com, reject
@@ -1157,7 +1112,6 @@ host-suffix, bshare.optimix.asia, reject
 
 # > 财经杂志
 # hostname = api.caijingmobile.com
-# [rewrite_local]
 ^https?:\/\/api\.caijingmobile\.com\/(ad|advert)\/ url reject
 
 # > 财联社
@@ -1166,12 +1120,10 @@ host-suffix, bshare.optimix.asia, reject
 
 # > 财新网
 # hostname = gg.caixin.com
-# [filter_local]
 host-suffix, apollo.caixin.com, reject
 host-suffix, logstat.caixin.com, reject
 host-suffix, promote.caixin.com, reject
 
-# [rewrite_local]
 ^https?:\/\/gg\.caixin\.com\/s\?z=caixin&op=1&c=3362 url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/blockads/caixinAd.js
 
 # > 彩云天气
@@ -1223,12 +1175,10 @@ http:\/\/ad\.myfriday\.cn\/d\/json\/1\.1 url reject
 
 # > 车来了
 # hostname = pic1.chelaile.net.cn, api.chelaile.net.cn, atrace.chelaile.net.cn, web.chelaile.net.cn, cdn.*.chelaileapp.cn
-# [filter_local]
 host-suffix, atrace.chelaile.net.cn, reject
 host, logs.chelaile.net.cn, reject
 host, ad.chelaile.net.cn, reject
 
-# [rewrite_local]
 ^https?:\/\/pic1\.chelaile\.net\.cn\/adv\/ url reject
 ^https?:\/\/(api|atrace)\.chelaile\.net\.cn\/adpub\/ url reject
 ^https?:\/\/api\.chelaile\.net\.cn\/goocity\/advert\/ url reject
@@ -1242,14 +1192,12 @@ host, ad.chelaile.net.cn, reject
 ^https:\/\/gw\.chuangkit\.com\/team\/app\/common\/ad\/ url reject-dict
 
 # > 创维
-# [filter_local]
 host-suffix, hoisin.coocaa.com, reject
 host-suffix, hoisin.coocaatv.com, reject
 host, data-hoisin.coocaa.com, reject
 
 # > 刺猬猫阅读
 # hostname = app.hbooker.com
-# [rewrite_local]
 ^https?:\/\/app\.hbooker\.com\/setting\/get_startpage_url_list url reject
 
 # > 长城炼金术
@@ -1260,7 +1208,6 @@ host, data-hoisin.coocaa.com, reject
 # > C&J Marketing
 # https://www.zhihu.com/question/46746200
 # 苏州思杰马克丁软件有限公司
-# [filter_local]
 host-suffix, alienskins.cn, reject
 host-suffix, anydeskchina.cn, reject
 host-suffix, betterzipcn.com, reject
@@ -1283,7 +1230,6 @@ host, exp.360in.com, reject
 
 # > clicli
 # hostname = js-ad.ayximgs.com
-# [rewrite_local]
 ^https?:\/\/js-ad\.ayximgs\.com\.ad-universe-cdn\.hzhcbkj\.cn\/xgapp\.php\/v2\/top_notice url reject
 
 # > Clubmed
@@ -1292,7 +1238,6 @@ host, exp.360in.com, reject
 ^https?:\/\/clubmed\.bd\.clubmedmnp\.com\/miniorder\/api\/basic\/common url reject-dict
 
 # > CNN
-# [filter_local]
 host-suffix, customad.cnn.com, reject
 host-suffix, gdyn.cnn.com, reject
 host-suffix, metrics.cnn.com, reject
@@ -1301,12 +1246,10 @@ host-suffix, i.l.cnn.net, reject
 
 # > crunchyroll
 # hostname = beta-api.crunchyroll.com
-# [rewrite_local]
 ^https?:\/\/beta-api\.crunchyroll\.com\/cms url response-body offset_ms":\d+ response-body offset_ms":99999999999999
 
 # > CSDN
 # hostname = app-gw.csdn.net, gw.csdn.net
-# [filter_local]
 host-suffix, ad.csdn.net, reject
 host-suffix, counter.csdn.net, reject
 host-suffix, dc.csdn.net, reject
@@ -1314,7 +1257,6 @@ host-suffix, dc2.csdn.net, reject
 host-suffix, medal.blog.csdn.net, reject
 
 # 感谢【Jörgen Frecht】分享
-# [rewrite_local]
 ^https?:\/\/app-gw\.csdn\.net\/silkroad-api\/api\/v\d\/assemble\/list\/pub\/channel\/app_open_screen_ad url reject
 ^https?:\/\/app-gw\.csdn\.net\/abtesting\/v2\/getList? url reject
 ^https?:\/\/gw\.csdn\.net\/cms-app\/v\d+\/home_page\/open_advertisement url reject
@@ -1375,14 +1317,12 @@ host-suffix, medal.blog.csdn.net, reject
 ^https?:\/\/ddplus\.meituan\.net\/v\d\/mss_\w+\/picassovc url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/blockads/dianping.js
 
 # > 当当网
-# [filter_local]
 host-suffix, a.dangdang.com, reject
 host-suffix, schprompt.dangdang.com, reject
 host-suffix, t.dangdang.com, reject
 
 # > 当当阅读
 # hostname = e.dangdang.com, api.dangdang.com, mapi.dangdang.com
-# [rewrite_local]
 ^https?:\/\/e\.dangdang\.com\/media\/api.+\?action=getDeviceStartPage url reject
 ^https?:\/\/e\.dangdang\.com\/.+?getDeviceStartPage url reject
 ^https?:\/\/api\.dangdang\.com\/mapi\d\/mobile\/init url reject
@@ -1437,10 +1377,8 @@ host-suffix, t.dangdang.com, reject
 # hostname = pt-starimg.didistatic.com, omgup*.xiaojukeji.com
 # 支付界面图片有误杀
 ;host-keyword, pt-starimg.didistatic.com, reject
-# [filter_local]
 ip-cidr, 203.107.1.1/24, reject
 
-# [rewrite_local]
 ^https?:\/\/pt-starimg\.didistatic\.com\/static\/starimg\/node\/.*.(jpg|png|gif) url reject-200
 ^https?:\/\/omgup[0-9]{1}\.xiaojukeji\.com\/api url reject-200
 
@@ -1454,7 +1392,6 @@ ip-cidr, 203.107.1.1/24, reject
 ^https?:\/\/www\.didapinche\.com\/app\/adstat\/ url reject-200
 
 # > 电脑之家
-# [filter_local]
 host-suffix, btn.pchome.net, reject
 host-suffix, js-1.pchome.net, reject
 host-suffix, pf.pchome.net, reject
@@ -1464,7 +1401,6 @@ host-suffix, adcl.pchome.com.tw, reject
 
 # > 电视家
 # hostname = api.gaoqingdianshi.com, cdn.dianshihome.com
-# [rewrite_local]
 ^https?:\/\/api\.gaoqingdianshi\.com\/api\/v\d\/ad\/ url reject
 ^https?:\/\/cdn\.dianshihome\.com\/static\/ad\/ url reject
 
@@ -1486,22 +1422,18 @@ host-suffix, adcl.pchome.com.tw, reject
 
 # > 叮嗒出行
 # hostname = img.admobile.top, webcdn.m.qq.com
-# [filter_local]
 host-keyword, image.bianxianmao.com, reject
 
-# [rewrite_local]
 ^https?:\/\/img\.admobile\.top\/admobile-adRequest\/.*.(jpg|png) url reject-200
 ^https?:\/\/webcdn\.m\.qq\.com\/qiantu\/upload\/202[0-9]{5}\/.*.(jpg|png) url reject-200
 
 # > 叮咚买菜
 # hostname = maicai.api.ddxq.mobi, gw.api.ddxq.mobi, user.api.ddxq.mobi
-# [filter_local]
 host, trackercollect.ddxq.mobi, reject
 host, ddfs-public.ddimg.mobi, reject
 host, rttrack.ddxq.mobi, reject
 
 # 开屏广告
-# [rewrite_local]
 ^https?:\/\/maicai\.api\.ddxq\.mobi\/advert\/ url reject
 # 首页弹窗
 ^https?:\/\/maicai\.api\.ddxq\.mobi\/homeApi\/getHomeAdPop url reject
@@ -1543,12 +1475,10 @@ host, rttrack.ddxq.mobi, reject
 
 # > 东方财富
 # hostname = emdcadvertise.eastmoney.com
-# [filter_local]
 host-suffix, bduserlog.eastmoney.com, reject
 host-suffix, js4.eastmoney.com, reject
 host-suffix, same.eastmoney.com, reject
 
-# [rewrite_local]
 ^https?:\/\/emdcadvertise\.eastmoney\.com\/infoService\/v\d url reject
 
 # > 东方航空
@@ -1557,7 +1487,6 @@ host-suffix, same.eastmoney.com, reject
 ^https?:\/\/app\.ceair\.com\/customize\/main\/adScreen url reject-dict
 
 # > 东方网
-# [filter_local]
 host-suffix, afpimages.eastday.com, reject
 host-suffix, jiaoben.eastday.com, reject
 host-suffix, mini.eastday.com, reject
@@ -1573,7 +1502,6 @@ host-keyword, p6-pack.byteimg.com, reject
 # hostname = ap.dongqiudi.com
 host-keyword, apimg.qunliao.info, reject
 
-# [rewrite_local]
 ^https?:\/\/ap\.dongqiudi\.com\/plat\/v url reject
 
 # > 动画疯
@@ -1589,7 +1517,6 @@ host-keyword, apimg.qunliao.info, reject
 ^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/appspace-getway\/getWay\/dkkj-system-web\/system\/v\d\/init-config url reject-200
 
 # > 抖音
-# [filter_local]
 host-keyword, bds.snssdk.com, reject
 host-keyword, p3.pstatp.com, reject
 
@@ -1599,7 +1526,6 @@ host-suffix, wan.douyu.com, reject
 host-suffix, g.wan.douyu.com, reject
 host-suffix, dotcounter.douyutv.com, reject
 
-# [rewrite_local]
 ^https?:\/\/daoyu\.sdo\.com\/api\/userCommon\/getAppStartAd url reject
 ^https?:\/\/rtbapi\.douyucdn\.cn\/japi\/sign\/app\/getinfo url reject-dict
 ^https?:\/\/staticlive\.douyucdn\.cn\/upload\/signs\/ url reject
@@ -1613,12 +1539,10 @@ host-suffix, dotcounter.douyutv.com, reject
 
 # > 豆瓣
 # hostname = api.douban.com
-# [filter_local]
 host-suffix, erebor.douban.com, reject
 host-suffix, ad.doubanio.com, reject
 
 # 如开启可自行添加主机名 img*.douban.com, frodo.douban.com, erebor.douban.com
-# [rewrite_local]
 ^https?:\/\/api\.douban\.com\/v\d\/app_ads\/ url reject-dict
 ^https?:\/\/api\.douban\.com\/b.*\/common_ads\?.* url reject-dict
 ^https?:\/\/img\d\.doubanio\.com\/view\/dale-online\/dale_ad\/ url reject
@@ -1626,7 +1550,6 @@ host-suffix, ad.doubanio.com, reject
 ^https?:\/\/erebor\.douban\.com\/count\/\?ad= url reject
 
 # > 多多视频
-# [filter_local]
 host-suffix, bayescom.com, reject
 
 # > 朵朵校友圈
@@ -1636,13 +1559,11 @@ host-suffix, ad.duoduo.link, reject
 # > DLabel云标签
 # hostname = dudian-oss.oss-cn-shenzhen.aliyuncs.com, imagepc.ctaiot.com
 # 去开屏广告
-# [rewrite_local]
 ^https:\/\/imagepc\.ctaiot\.com\/dlabel\/0\/startpage url reject
 ^https:\/\/dudian-oss\.oss-cn-shenzhen\.aliyuncs\.com\/dlabel\/1\/startpage url reject
 
 # > Dr.Peng
 # IP-CIDR, 10.72.25.0/24, reject
-# [filter_local]
 ip-cidr, 211.161.101.110/32, reject
 
 
@@ -1657,7 +1578,6 @@ host-suffix, mobile-pubt.ele.me, reject
 host-suffix, newton-api.ele.me, reject
 
 # 开屏广告
-# [rewrite_local]
 ^https?:\/\/elemecdn\.com\/.+\/sitemap url reject
 ^https?:\/\/fuss10\.elemecdn\.com\/.+\/w\/640\/h\/\d{3,4} url reject
 ^https?:\/\/fuss10\.elemecdn\.com\/.+\/w\/750\/h\/\d{3,4} url reject
@@ -1696,7 +1616,6 @@ host-suffix, newton-api.ele.me, reject
 
 # > 番茄小说
 # hostname = *.pangolin-sdk-toutiao.com, *.pangolin-sdk-toutiao.*, *.pstatp.com, *.pstatp.com.*, *.pglstatp-toutiao.com.*, *.pglstatp-toutiao.com, gurd.snssdk.com, gurd.snssdk.com.*, i-lq.snssdk.com, i-lq.snssdk.com.*, *default.ixigua.com
-# [filter_local]
 host, i-lq.snssdk.com, reject
 host, is-lq.snssdk.com, reject
 host, ug-sinfonlinea.bytedance.com, reject
@@ -1726,7 +1645,6 @@ ip-cidr, 101.36.166.16/32, reject
 ip-cidr, 180.96.2.114/32, reject
 
 # 去章末广告
-# [rewrite_local]
 ^https?:\/\/.+\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk\/(get_ads|stats|settings)\/ url reject
 ^https?:\/\/.+\.pglstatp-toutiao\.com\/.+\/toutiao\.mp4 url reject
 ^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/(obj|img)\/(ad-app-package|ad)\/.+ url reject
@@ -1752,7 +1670,6 @@ ip-cidr, 180.96.2.114/32, reject
 ^https?:\/\/l[0-9]{1}\.51fanli\.net\/app\/images\/splash\/202\d{1}\/\d{2}\/.*.jpg url reject-200
 
 # > 房天下 (Soufun)
-# [filter_local]
 host-suffix, click1n.soufun.com, reject
 host-suffix, countubn.light.soufun.com, reject
 
@@ -1762,7 +1679,6 @@ host, adv-adlog.variflight.com, reject
 host, adv-ads.variflight.com, reject
 host, app-ad.variflight.com, reject
 
-# [rewrite_local]
 ^https?:\/\/app\.variflight\.com\/ad\/ url reject
 ^https?:\/\/app\.variflight\.com\/v\d\/advert\/ url reject
 
@@ -1810,7 +1726,6 @@ host, app-ad.variflight.com, reject
 ^https?:\/\/consumer\.fcbox\.com\/v\d\/ad\/ url reject
 
 # > 风行网
-# [filter_local]
 host-suffix, pb.funshion.net.cn, reject
 host-suffix, ad.funshion.org.cn, reject
 host-suffix, adk.funshion.com, reject
@@ -1844,7 +1759,6 @@ host-suffix, c1.ifengimg.com, reject
 
 # > 凤凰秀
 # hostname = dsa-mfp.fengshows.cn, api.fengshows.com
-# [rewrite_local]
 ^https?:\/\/dsa-mfp\.fengshows\.cn\/mfp\/mfpMultipleDelivery\.do\?.+?adunitid url reject
 ^https?:\/\/api\.fengshows\.com\/api\/launchAD url reject-img
 
@@ -1869,7 +1783,6 @@ host-suffix, c1.ifengimg.com, reject
 ^https?:\/\/api\.futunn\.com\/treasure-chest\/box-data url reject
 
 # > Facebook
-# [filter_local]
 host-suffix, facebookma.cn, reject
 host-suffix, atdmt.com, reject
 host-suffix, staticxx.facebook.com, reject
@@ -1884,11 +1797,9 @@ host-suffix, staticxx.facebook.com, reject
 
 # > 盖得排行
 # hostname = zone.guiderank-app.com
-# [rewrite_local]
 ^https?:\/\/zone\.guiderank-app\.com\/guiderank-web\/app\/ad\/listLaunchADByCity\.do url reject
 
 # > 赶集网
-# [filter_local]
 host-suffix, jiaoben.ganji.cn, reject
 host-suffix, wuliao.ganji.cn, reject
 host-suffix, ad.ganji.com, reject
@@ -1914,7 +1825,6 @@ host-suffix, shouji.sougou.com, reject
 host, u51.me, reject
 host-suffix, u51.me, reject
 
-# [rewrite_local]
 ^https?:\/\/m5\.amap\.com\/ws\/shield\/dsp\/app\/startup\/init\? url reject-dict
 ^https?:\/\/m5\.amap\.com\/ws\/valueadded\/ url reject
 ^https?:\/\/optimus-ads\.amap\.com\/uploadimg\/[a-zA-Z0-9]+.gif url reject-200
@@ -1955,7 +1865,6 @@ host-suffix, u51.me, reject
 
 # > 勾正数据（GozenData）
 # https://www.v2ex.com/t/772523
-# [filter_local]
 host-suffix, gozendata.com, reject
 host-suffix, gzads.com, reject
 host-suffix, gz-data.com, reject
@@ -1967,7 +1876,6 @@ host-suffix, router.gwdang.com, reject
 # > 故宫博物馆小程序
 # hostname = gugongmini.dpm.org.cn
 # 开屏广告
-# [rewrite_local]
 ^https?:\/\/gugongmini\.dpm\.org\.cn\/gugong_applet\/open-screen url reject-dict
 
 # > 挂号网（微医）
@@ -1992,10 +1900,8 @@ https?:\/\/awg\.enmonster\.com\/apa\/(advert\/demand\/home\/poster|index\/advert
 ^https?:\/\/mobile\.cebbank\.com\/cebclient\/ClientNoticeList url reject-200
 
 # > 光大银行 阳光惠生活
-# [filter_local]
 host-keyword, talk.bz.getui.com, reject
 
-# [rewrite_local]
 ^https?:\/\/yghsh\.cebbank\.com\/static\/picture\/.*.jpg url reject-200
 
 # > 广发银行
@@ -2006,7 +1912,6 @@ host-keyword, talk.bz.getui.com, reject
 
 # > 广告联盟
 # 若有问题自行设置白名单
-# [filter_local]
 host-suffix, miaozhen.com, reject
 host-suffix, ad-sign.byteimg.com, reject
 host-suffix, tos.pstatp.com, reject
@@ -2518,19 +2423,16 @@ host-suffix, z1.zedo.com, reject
 # > 广汽传祺
 # hostname = gsp.gacmotor.com
 # 开屏广告 感谢【Charlie】分享
-# [rewrite_local]
 ^https?:\/\/gsp\.gacmotor\.com\/gateway\/webapi\/baseinfo\/advertise\/getAdvertiseByPositionCode\?positionCode=1 url reject-dict
 # 更新弹窗  感谢【企鹅】分享
 ^https?:\/\/gsp\.gacmotor\.com\/gateway\/app-api\/app\/version\/latestupdate\?flatform=2&innerVersion= url reject-dict
 
 # > 广州地铁乘车码
 # 多个广告 感谢CtrlMusic🐓分享
-# [filter_local]
 host, apis.alenable.com, reject
 
 # > 广州农商银行
 # hostname = mbank.grcbank.com
-# [rewrite_local]
 ^https?:\/\/mbank\.grcbank\.com\/ydyh\/resources\/startpage\/.*.(jpg|png) url reject-200
 
 # > 国家医保服务平台
@@ -2540,15 +2442,12 @@ host, apis.alenable.com, reject
 
 # > 国美电器
 # hostname = prom.mobile.gome.com.cn
-# [filter_local]
 host-suffix, prom.gome.com.cn, reject
 
-# [rewrite_local]
 ^https?:\/\/prom\.mobile\.gome\.com\.cn\/mobile\/promotion\/promscms\/\w+\.jsp url reject
 ^https?:\/\/prom\.mobile\.gome\.com\.cn\/mobile\/promotion\/promscms\/sale\w+\.jsp url reject
 
 # > 国双 (Gridsum)
-# [filter_local]
 host-suffix, gridsumdissector.cn, reject
 host-suffix, recv-vd.gridsumdissector.cn, reject
 host-suffix, gridsumdissector.com, reject
@@ -2564,12 +2463,10 @@ host-suffix, g.gridsum.com, reject
 
 # > 国泰君安
 # hostname = dl.app.gtja.com, dl*.app.gtja.com
-# [rewrite_local]
 ^https?:\/\/dl\.app\.gtja\.com\/dzswem\/kvController url reject-200
 #^https?:\/\/dl[0-9]{1}\.app\.gtja\.com\/dzswem\/kvController url reject-200
 
 # > Go.com
-# [filter_local]
 host-suffix, ad.go.com, reject
 host-suffix, adimages.go.com, reject
 host-suffix, ngads.go.com, reject
@@ -2635,7 +2532,6 @@ host-suffix, pgdt.ugdtimg.com, reject
 host-suffix, adclick.g.doublecklick.net, reject
 
 # 如开启可自行添加主机名，但似乎已不可MITM
-# [rewrite_local]
 ^https?:\/\/.+\.googleapis.com/.+ad_break url reject-img
 ^https?:\/\/.+\.googleapis.com/.+log_event url reject-img
 ^https?:\/\/.+\.googleapis.com/adsmeasurement url reject-img
@@ -2707,12 +2603,10 @@ host-suffix, adclick.g.doublecklick.net, reject
 ^https?:\/\/open\.fitdays\.cn\/uploads\/ad\/ url reject
 
 # > 好游快爆
-# [filter_local]
 host-suffix, ad.3839.com, reject
 
 # > 合利宝展业通
 # hostname = promote-trx.helipay.com
-# [rewrite_local]
 ^https?:\/\/promote-trx\.helipay\.com\/promote-business-client\/pos\/appAdvertisement\/appAdvertisementList url reject-200
 
 # > 和风天气
@@ -2721,7 +2615,6 @@ host-suffix, ad.3839.com, reject
 ^https?:\/\/hfapp-service\.qweather\.net\/v\d\.\d\/app\/ad\/list\? url reject-dict
 
 # > 和讯网
-# [filter_local]
 host-suffix, hxsame.hexun.com, reject
 host-suffix, itv.hexun.com, reject
 host-suffix, utrack.hexun.com, reject
@@ -2729,7 +2622,6 @@ host-suffix, hxjs.tool.hexun.com, reject
 
 # > 盒马
 # hostname = acs.m.taobao.com, acs-m.freshippo.com
-# [rewrite_local]
 ^https?:\/\/acs(\.|-)m\.(taobao|freshippo)\.com\/gw\/mtop\.wdk\.hippotown\.tabbar\.info url reject
 ^https?:\/\/acs(\.|-)m\.(taobao|freshippo)\.com\/gw\/mtop\.wdk\.sg\.querysinglescene url reject-dict
 ^https?:\/\/acs(\.|-)m\.(taobao|freshippo)\.com\/gw\/mtop\.wdk\.render\.querysinglepage url reject-200
@@ -2752,7 +2644,6 @@ host-suffix, hxjs.tool.hexun.com, reject
 ^https?:\/\/fbchina\.flipchina\.cn\/v\d\/ad\/query url reject
 
 # > 湖南卫视
-# [filter_local]
 host-suffix, da.hunantv.com, reject
 host-suffix, log.hunantv.com, reject
 host-suffix, v2.hunantv.com, reject
@@ -2773,7 +2664,6 @@ host-suffix, goblin.hupu.com, reject
 host-suffix, orz.hupu.com, reject
 host-suffix, cc.dace.hupu.com, reject
 
-# [rewrite_local]
 ^https?:\/\/games\.mobileapi\.hupu\.com\/.+?\/(interfaceAdMonitor|interfaceAd)\/ url reject
 ^https?:\/\/games\.mobileapi\.hupu\.com\/.+?\/(search|interfaceAdMonitor|status|hupuBbsPm)/(hotkey|init|hupuBbsPm)\. url reject-img
 ^https?:\/\/games\.mobileapi\.hupu\.com\/.+?\/status\/init url reject
@@ -2790,7 +2680,6 @@ host-suffix, cc.dace.hupu.com, reject
 # > 虎牙直播
 # hostname = cdn.wup.huya.com, business.msstatic.com, cdnfile1.msstatic.com, live-ads.huya.com
 # 开屏广告
-# [filter_local]
 host, pp-cdnfile2pcdn.msstatic.com, reject
 host, livewebbs2pcdn.msstatic.com, reject
 host, huyafile.msstatic.com, reject
@@ -2799,14 +2688,12 @@ host, business.msstatic.com, reject
 host-suffix, v1d.szbdyd.com, reject
 host-suffix, 3dm.huya.com, reject
 
-# [rewrite_local]
 ^https?:\/\/cdn\.wup\.huya\.com\/launch\/queryHttpDns$ url reject
 ^https?:\/\/business\.msstatic\.com\/advertiser\/material url reject
 ^https?:\/\/cdnfile1\.msstatic\.com\/cdnfile\/appad\/ url reject-img
 ^https?://live-ads\.huya\.com/live/getAllEntrance.*$ url reject-dict
 
 # > 互传
-# [filter_local]
 host-suffix, ad.apk.vivo.com.cn, reject
 
 # > 沪江网校
@@ -2814,7 +2701,6 @@ host-suffix, mc.hujiang.com, reject
 
 # > 花生地铁
 # hostname = cmsapi.wifi8.com, cmsfile.wifi8.com
-# [rewrite_local]
 ^https?:\/\/cmsapi\.wifi8\.com\/v\d\/(emptyAd|adNew)\/ url reject
 ^https?:\/\/cmsfile\.wifi8\.com\/uploads\/png\/ url reject-img
 
@@ -2844,7 +2730,6 @@ host-suffix, mc.hujiang.com, reject
 ^https:\/\/interface\.hstong\.com\/ad\/images\/v2 url reject-200
 
 # > 华数TV
-# [filter_local]
 host-suffix, acsystem.wasu.cn, reject
 host-suffix, afp.wasu.cn, reject
 host-suffix, afpcreative.wasu.cn, reject
@@ -2861,7 +2746,6 @@ host-suffix, ad.hicloud.com, reject
 # > 华住会
 # hostname = appapi.huazhu.com, hweb-hotel.huazhu.com, hweb-manager.huazhu.com
 # 开屏广告
-# [rewrite_local]
 ^https?:\/\/appapi\.huazhu\.com:\d+\/client\/app\/getAppStartPage\/ url reject
 # 推荐信息
 ^https?:\/\/hweb-hotel\.huazhu\.com\/home\/queryRecommond url reject-dict
@@ -2875,7 +2759,6 @@ host-suffix, ad.hicloud.com, reject
 ^https?:\/\/hweb-manager\.huazhu\.com\/hotels\/ad\/ url reject-dict
 
 # > 环球网
-# [filter_local]
 host-suffix, boardx.huanqiu.com, reject
 host-suffix, interactive.huanqiu.com, reject
 host-suffix, ipengtai.huanqiu.com, reject
@@ -2887,7 +2770,6 @@ host-suffix, anythinktech.com, reject
 host-suffix, adkwai.com, reject
 host-suffix, mob.com, reject
 
-# [rewrite_local]
 ^https?:\/\/api4\.bybutter\.com\/v\d\/app\/placements\/\d\/advertisements url reject
 
 # > 汇丰汇选
@@ -2902,19 +2784,16 @@ host-suffix, mob.com, reject
 ^https:\/\/saas-ad\.cloudpnr\.com\/huifuad-base-api\/api\/tactics\/ad url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/blockads/huifutianxia_ads.js
 
 # > 会声会影
-# [filter_local]
 host-suffix, huishenghuiying.com.cn, reject
 host-suffix, huishenghuiying.com, reject
 host-suffix, xia.huishenghuiying.com, reject
 
 # > 火猫
 # hostname = api.huomao.com
-# [rewrite_local]
 ^https?:\/\/api\.huomao\.com\/channels\/loginAd url reject
 
 # > Hao123
 # hao123上网导航
-# [filter_local]
 host-suffix, hao123rt.com, reject
 host-suffix, 1.hao123.com, reject
 host-suffix, mini.hao123.com, reject
@@ -2932,7 +2811,6 @@ ip-cidr, 114.119.160.0/21, reject
 # > i3
 # hostname = www.i3zh.com
 # 如开启可自行添加主机名
-# [rewrite_local]
 ^https?:\/\/www\.i3zh\.com url response-body cm-pop-up-banners response-body fmz200
 
 # > IT之家
@@ -2968,13 +2846,11 @@ ip-cidr, 114.119.160.0/21, reject
 
 # > 驾校一点通
 # hostname = richmanrules.ksedt.com, api.jxedt.com, richmanapi.jxedt.com
-# [filter_local]
 host, richmanapi.jxedt.com, reject
 host, richmanmain.jxedt.com, reject
 host, richmanrules.jxedt.com, reject
 
 # 开屏广告 感谢【jinlvei】分享
-# [rewrite_local]
 ^https?:\/\/richmanrules\.ksedt\.com\/intellectWaterfall(Bidding)?\/find url reject
 ^https?:\/\/richmanapi\.jxedt\.com\/api\/(ad|adplus|banadplus)\/ url reject-200
 ^https?:\/\/api\.jxedt\.com\/ad\/ url reject
@@ -2988,11 +2864,9 @@ host, richmanrules.jxedt.com, reject
 # > 建行生活
 # hostname = yunbusiness.ccb.com, g.alicdn.com, waimai-guide.ele.me
 # 内置饿了么外卖弹窗
-# [filter_local]
 host, o2o-ad-log-gateway.alibaba.com, reject
 
 # 全面广告净化
-# [rewrite_local]
 ^https?:\/\/yunbusiness\.ccb\.com\/(?>basic_service|clp_service)\/txCtrl\?txcode=A3341(?>SB16|C147|MB22|A009|A120|AB03|AB04|A068|A095|AB08) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/blockads/ccblife.js
 # 内置饿了么
 ^https?:\/\/g\.alicdn\.com\/.*o2o-ad url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/blockads/alicdn.js
@@ -3021,7 +2895,6 @@ host, o2o-ad-log-gateway.alibaba.com, reject
 
 # > 今日头条
 # hostname = p*.pstatp.com
-# [filter_local]
 host-keyword, clk.gentags.net, reject
 host-keyword, dm.pstatp.com, reject
 host-keyword, dm.bytedance.com, reject
@@ -3045,12 +2918,10 @@ host-suffix, pb3.pstatp.com, reject
 host-suffix, s3a.pstatp.com, reject
 
 # 感谢【Jörgen Frecht】分享
-# [rewrite_local]
 ^https?:\/\/p\d\.pstatp.com\/origin url reject
 ^https?:\/\/pb\d\.pstatp.com\/origin url reject
 
 # > 金立 (Gionee)
-# [filter_local]
 host-suffix, pdl.gionee.com, reject
 
 # > 金融界
@@ -3071,7 +2942,6 @@ host, mobad.ijinshan.com, reject
 host, ups.ksmobile.net, reject
 host, ws.ksmobile.net, reject
 
-# [rewrite_local]
 ^https?:\/\/dict-mobile\.iciba\.com\/interface\/index\.php\?.+(c=ad|collectFeedsAdShowCount|KSFeedsAdCardViewController) url reject
 ^https?:\/\/mobile-pic\.cache\.iciba\.com\/feeds_ad\/ url reject
 ^https?:\/\/service\.iciba\.com\/popo\/open\/screens\/v\d\?adjson url reject-200
@@ -3079,7 +2949,6 @@ host, ws.ksmobile.net, reject
 ^https?:\/\/.+?\.kingsoft-office-service\.com url reject
 
 # > 金山系 (Kingsoft)
-# [filter_local]
 host-suffix, an.m.liebao.cn, reject
 host-suffix, cr.m.liebao.cn, reject
 host-suffix, cms.an.m.liebao.cn, reject
@@ -3117,7 +2986,6 @@ host-suffix, iciba.com, reject
 # > 金十数据
 # hostname = jad-api.jin10.com
 # 开屏广告和应用内弹窗
-# [rewrite_local]
 ^https?:\/\/jad-api\.jin10\.com\/ad url reject
 
 # > 锦江荟APP
@@ -3126,7 +2994,6 @@ host-suffix, iciba.com, reject
 
 # > 京东
 # hostname = api.m.jd.com, dns.jd.com
-# [filter_local]
 host-suffix, jzt.jd.com, reject
 host-suffix, img-x.jd.com, reject
 host-suffix, du.jd.com, reject
@@ -3145,7 +3012,6 @@ host, dns.jd.com, reject
 ip-cidr, 101.124.19.122/32, reject
 ip6-cidr, 2402:db40:5100:1011::5/128, reject
 
-# [rewrite_local]
 ^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/blockads/jingdong.js
 # 禁京东直播小窗
 ^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=getWidgetV1052 url reject
@@ -3179,7 +3045,6 @@ ip6-cidr, 2402:db40:5100:1011::5/128, reject
 ^https?:\/\/api\.m\.jd\.com\/api\?functionId=delivery_show url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/blockads/jingxiAd.js
 
 # > 九游
-# [filter_local]
 host-suffix, ad.9game.cn, reject
 
 # > 韭菜公社
@@ -3197,7 +3062,6 @@ host-suffix, ad.cninfo.com.cn, reject
 
 # > 开源中国
 # hostname = www.oschina.net
-# [rewrite_local]
 ^https?:\/\/www\.oschina\.net\/action\/apiv2\/get_launcher url reject-img
 
 # > 看东方（百视TV）
@@ -3228,7 +3092,6 @@ host-suffix, ad.cninfo.com.cn, reject
 ^https?:\/\/pocketuni\.net\/\?app=api&mod=Message&act=ad url reject-200
 
 # > 酷6网
-# [filter_local]
 host-suffix, st.vq.ku6.cn, reject
 host-suffix, addata.ku6.com, reject
 host-suffix, pvdata.ku6.com, reject
@@ -3242,13 +3105,11 @@ host-suffix, vi2.ku6img.net, reject
 # 广告联盟已包含
 
 # ^https?:\/\/api\.coolapk\.com\/v6\/search\?.*type=hotSearch url reject-dict
-# [rewrite_local]
 ^https?:\/\/api\.coolapk\.com\/v6\/feed\/(detail|replyList)\? url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/blockads/coolapk.js
 ^https?:\/\/api\.coolapk\.com\/v6\/main\/(dataList|indexV8|init) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/blockads/coolapk.js
 ^https?:\/\/api\.coolapk\.com\/v6\/page\/dataList\? url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/blockads/coolapk.js
 
 # > 酷狗音乐
-# [filter_local]
 host, adserviceretry.kugou.com, reject
 host, ads.service.kugou.com, reject
 host, adsfile.bssdlbig.kugou.com, reject
@@ -3327,7 +3188,6 @@ host-suffix, rich.kuwo.cn, reject
 host-suffix, ad.kuwo.cn, reject
 
 # 广告
-# [rewrite_local]
 ^https?:\/\/audiobookpay\.kuwo\.cn\/a\.p\?op=get_advertright_endtime url reject-dict
 ^https?:\/\/(mgxhtj|nmobi|searchrecterm)\.kuwo\.cn\/(mgxh|mobi|recterm)\.s url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/blockads/kuwo.js
 # 会员
@@ -3346,18 +3206,15 @@ host-suffix, ad.kuwo.cn, reject
 ^https?:\/\/p\.kuaidi100\.com\/mobile\/mobileapi\.do url reject
 
 # > 快懂百科
-# [filter_local]
 host-suffix, ehd.baike.com, reject
 host-suffix, hdad.baike.com, reject
 
 # > 快看
 # hostname = api.kkmh.com
-# [rewrite_local]
 ^https?:\/\/api\.kkmh\.com\/v\d\/ad\/show url reject-200
 ^https?:\/\/api\.kkmh\.com\/v\d\/advertisement\/ url reject-200
 
 # > 快乐广播
-# [filter_local]
 host, ad.hpplay.cn, reject
 host, adc.hpplay.cn, reject
 host, adcdn.hpplay.cn, reject
@@ -3374,7 +3231,6 @@ host-suffix, cm.downloader.commercial.kuaishou.com, reject
 host-suffix, cm.ad.gifshow.com, reject
 host-suffix, cm.kwad.com, reject
 
-# [rewrite_local]
 ^https:\/\/(apissl|az2-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/system\/startup\? url jsonjq-response-body 'del(.reskinConfig.sidebarExSquareStyle.moreList, .reskinConfig.sidebarExSquareStyle.topList)'
 ^https:\/\/(apissl|az2-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/system\/startup\? url jsonjq-response-body '.sidebarExSquareStyle.commonlyUsedList |= map(select(.title == "设置" or .title == "历史记录" or .title == "草稿箱" or .title == "我的钱包" or .title == "小程序" or .title == "未成年人模式" or .title == "官方客服" or .title == "内容偏好" or .title == "离线模式" or .title == "稍后再看" or .title == "举报中心" or .title == "挂件"))'
 ^https:\/\/az2-live\.ksapisrv\.com\/rest\/n\/live\/feed\/square\/refresh\? url jsonjq-response-body 'del(.data.banners)'
@@ -3388,7 +3244,6 @@ host-suffix, cm.kwad.com, reject
 ^https:\/\/(api-access\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk\/get_ads|open\.e\.kuaishou\.com\/rest\/e\/v3\/open\/univ$|mi\.gdt\.qq\.com\/gdt_mview\.fcg\?) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/blockads/adsense.js
 
 # > 快速问医生
-# [filter_local]
 host-suffix, ax.120ask.com, reject
 host-suffix, eclick.120ask.com, reject
 host-suffix, x.120ask.com, reject
@@ -3404,7 +3259,6 @@ host, apm.gotokeep.com, reject
 host, kad.gotokeep.com, reject
 host, hc-ssp.sm.cn, reject
 
-# [rewrite_local]
 ^https?:\/\/static1\.keepcdn\.com\/ark_optimus\/202\d\/*\/*\/.*.(png|jpg) url reject-200
 # 屏蔽应用内弹窗
 ^https?:\/\/api\.gotokeep\.com\/guide-webapp\/v\d\/popup\/getPopUp url reject
@@ -3467,11 +3321,9 @@ host, hc-ssp.sm.cn, reject
 # > 蓝基因
 # hostname = tk.lanjiyin.com.cn
 # 弹窗还在，需要手动关闭
-# [filter_local]
 host-keyword, medicine.lanjiyin.com.cn, reject
 
 # 首页弹窗广告 OCc分享
-# [rewrite_local]
 ^https?:\/\/tk\.lanjiyin\.com\.cn\/ad\/getAdList url reject
 
 # > 懒人听书
@@ -3491,18 +3343,15 @@ host-keyword, medicine.lanjiyin.com.cn, reject
 ^https?:\/\/tbgapplet\.carlsberg\.asia\/tuborg\/banner\/(loading|index) url reject-dict
 
 # > 乐播投屏
-# [filter_local]
 host-suffix, ad.hpplay.cn, reject
 host-suffix, adeng.hpplay.cn, reject
 host-suffix, rp.hpplay.cn, reject
 
 # > 乐橙
 # hostname = dl-cu-hz.lechange.cn
-# [rewrite_local]
 ^https:\/\/dl-cu-hz\.lechange\.cn\/oms-online\/advertisementPush url reject
 
 # > 乐居
-# [filter_local]
 host-suffix, adm.leju.com, reject
 host-suffix, src.leju.com, reject
 host-suffix, staticadm.leju.com, reject
@@ -3510,13 +3359,11 @@ host-suffix, staticadm.leju.com, reject
 # > 乐刻
 # hostname = lens.leoao.com
 # 开屏广告
-# [rewrite_local]
 ^https?:\/\/lens\.leoao\.com\/lens\/conduct\/app\/rpc\/v2\/com\.lefit\.dubbo\.cms\.api\.front\.AppAdvertisingFrontService\/getAppAdvertisingNew url reject-dict
 ^https?:\/\/lens\.leoao\.com\/lens\/conduct\/app\/rpc\/v2\/com\.lefit\.dubbo\.cms\.api\.bff\.ClientFrontFacade\/queryHomeMiddleInfo url reject-dict
 ^https?:\/\/lens\.leoao\.com\/lens\/conduct\/app\/rpc\/v2\/com\.lefit\.dubbo\.cms\.api\.front\.AdvertiseConfigFrontService\/getAdvertiseConfigNew url reject-dict
 
 # > 乐视
-# [filter_local]
 host, emma-414870e223.huodonghezi.com, reject
 host-suffix, webp2p.letv.com, reject
 host-suffix, ark.letv.com, reject
@@ -3557,7 +3404,6 @@ host-suffix, uss-pid.lenovomm.com, reject
 host-suffix, wth.lenovomm.com, reject
 host-suffix, yx.lenovomm.com, reject
 
-# [rewrite_local]
 ^https?:\/\/api\.club\.lenovo\.cn\/common\/open_ad url reject
 
 # > 联想至像打印
@@ -3567,10 +3413,8 @@ host-suffix, yx.lenovomm.com, reject
 
 # > 两步路
 # hostname = helper.2bulu.com
-# [filter_local]
 host-suffix, admobile.top, reject
 
-# [rewrite_local]
 https?:\/\/helper\.2bulu\.com\/(greenPea\/queryTasks|proSpecial\/allData|saveSplashFrequencyStatistics|getPopInfo|getAppEntranceConfig|promote\/list|getSplash|outing\/reqFoundNewList|outing\/reqIndex) url reject
 
 # > 猎聘
@@ -3646,7 +3490,6 @@ https?:\/\/helper\.2bulu\.com\/(greenPea\/queryTasks|proSpecial\/allData|saveSpl
 ^https?:\/\/api\.00bang\.cn\/llb\/baseinfo\/advertise\/getAdvertiseByPageCode url reject-200
 
 # > LinkedIn
-# [filter_local]
 host-suffix, ads.linkedin.com, reject
 
 # > LinkWiFi
@@ -3656,7 +3499,6 @@ host, c1wx.lianwangtech.com, reject
 
 # > linxi
 # hostname = api.internetofcity.cn
-# [rewrite_local]
 ^https?:\/\/api\.internetofcity\.cn\/api\/resource\/anon\/popups\/(getSplashList|getList) url reject
 
 # > LocSim
@@ -3672,7 +3514,6 @@ host, c1wx.lianwangtech.com, reject
 ^https?:\/\/lofter\.lf127\.net\/ad\-material url reject-200
 
 # > Lycos
-# [filter_local]
 host-suffix, adbuyer3.lycos.com, reject
 host-suffix, cm8.lycos.com, reject
 host-suffix, oascentral.lycos.com, reject
@@ -3693,7 +3534,6 @@ host-suffix, ad.mama.cn, reject
 # > 妈妈网孕育
 # hostname = qimg.cdnmama.com
 # 开屏广告
-# [rewrite_local]
 ^https?:\/\/qimg\.cdnmama\.com\/rd url reject-dict
 
 # > 马达出行
@@ -3734,12 +3574,10 @@ host-suffix, ad.mama.cn, reject
 
 # > 买单吧
 # hostname = creditcardapp.bankcomm.cn, creditcardapp.bankcomm.com, creditcard.bankcomm.cn, creditcard.bankcomm.com
-# [filter_local]
 host-suffix, c-hzgt2.getui.com, reject
 host-suffix, c-hzgt2.getui.com, reject
 host-suffix, gs.getui.com, reject
 
-# [rewrite_local]
 ^https?:\/\/creditcard\.bankcomm\.(com|cn)\/tfimg\/public00\/M00\/[a-zA-Z0-9]{2}\/[a-zA-Z0-9]{2}\/[a-zA-Z0-9-]{30}\.(jpg|jpeg) url reject
 ^https?:\/\/creditcardapp\.bankcomm\.(com|cn)\/mappweb_interface\/common\/(qryPopAds|qryLaunchAds)\.do url reject-200
 ^https?:\/\/creditcardapp\.bankcomm\.(com|cn)\/rcg\/index\.html\?callbackurl=rcg\/index\.html&orclogin=1& url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/blockads/mdb.js
@@ -3771,7 +3609,6 @@ host-suffix, gs.getui.com, reject
 
 # > 芒果TV
 # hostname = *.mgtv.com
-# [filter_local]
 host, dflow.bz.mgtv.com, reject
 host, encounter.bz.mgtv.com, reject
 host, floor.bz.mgtv.com, reject
@@ -3803,7 +3640,6 @@ host-suffix, y.da.mgtv.com, reject
 host-suffix, da.mgtv.com, reject
 
 # 无用请求
-# [rewrite_local]
 ^https?:\/\/[\d\.]+:\d{5}\/\?cmd=indexes url reject
 # 首页左上角推广
 ^https?:\/\/[\d\.]+\/odin\/c1\/(channel\/ads|skin\/config)\? url reject-dict
@@ -3833,14 +3669,12 @@ host-suffix, da.mgtv.com, reject
 ^https?:\/\/app\.missevan\.com\/site\/launch\? url reject
 
 # > 猫扑 (Mop)
-# [filter_local]
 host-suffix, pub.mop.com, reject
 host-suffix, union.mop.com, reject
 
 # > 猫眼
 # hostname = p0.pipi.cn
 # 开屏广告
-# [rewrite_local]
 ^https:\/\/p0\.pipi\.cn\/adAdmin\/\w+\.jpg\?imageMogr2\/quality\/ url reject-dict
 ^https:\/\/p0\.pipi\.cn\/adAdmin\/\w+\.(jpg|png)\?imageMogr2\/thumbnail\/(860x0|!165x165|!1049x1169) url reject-dict
 
@@ -3860,7 +3694,6 @@ http:\/\/dili.sqcosmos.com\/jiekou\/endpage\/ad url reject-dict
 
 # > 美图秀秀
 # hostname = mea.meitudata.com, adui.tg.meitu.com
-# [filter_local]
 host-suffix, corp.meitu.com, reject
 host-suffix, gg.meitu.com, reject
 host-suffix, message.meitu.com, reject
@@ -3874,12 +3707,10 @@ host-suffix, dc.meitustat.com, reject
 host-suffix, mdc.meitustat.com, reject
 host-suffix, rabbit.meitustat.com, reject
 
-# [rewrite_local]
 ^https?:\/\/mea\.meitudata\.com\/kaiping url reject
 ^https?:\/\/adui\.tg\.meitu\.com url reject-dict
 
 # > 美团
-# [filter_local]
 host-suffix, meituan.xn, reject
 host-suffix, meituan.yoga, reject
 host-suffix, meituangov.cn, reject
@@ -3893,7 +3724,6 @@ host-suffix, d.meituan.net, reject
 
 # > 美团 & 美团外卖
 # hostname = img.meituan.net, s3plus.meituan.net, flowplus.meituan.net
-# [rewrite_local]
 ^https?:\/\/wmapi\.meituan\.com\/api\/v7\/(loadInfo|openscreen|startpicture)\? url reject-dict
 ^https?:\/\/(s3plus|flowplus)\.meituan\.net\/v\d\/\w+\/linglong\/\w+\.(gif|jpg|mp4) url reject-img
 ^https?:\/\/img\.meituan\.net\/bizad\/bizad_brandCpt_\d+\.jpg url reject-img
@@ -3916,7 +3746,6 @@ host-suffix, d.meituan.net, reject
 
 # > 美颜相机
 # 去首页和轮播广告
-# [filter_local]
 host, adui.tg.meitu.com, reject
 host, aaid.uyunad.com, reject
 
@@ -3924,7 +3753,6 @@ host, aaid.uyunad.com, reject
 # hostname = x.seeyouyima.com, axxd.xmseeyouyima.com
 host, ad.seeyouyima.com, reject
 
-# [rewrite_local]
 ^http:\/\/x\.seeyouyima\.com\/adx\/staticstics\? url reject
 ^https:\/\/axxd\.xmseeyouyima\.com\/ad\/ url reject
 ^https:\/\/axxd\.xmseeyouyima\.com\/ad_statistics\? url reject
@@ -3934,7 +3762,6 @@ host, ad.seeyouyima.com, reject
 ^https:\/\/config-service\.seeyouyima\.com\/api\/configs\? url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/blockads/meiyou_ads.js
 
 # > 魅族 (Meizu)
-# [filter_local]
 host-suffix, api-flow.flyme.cn, reject
 host-suffix, bro.flyme.cn, reject
 host-suffix, t-e.flyme.cn, reject
@@ -3968,7 +3795,6 @@ host, ggic03.miguvideo.com, reject
 host, ggmk.miguvideo.com, reject
 host, ggadoffline.miguvideo.com, reject
 
-# [rewrite_local]
 ^https?:\/\/ggc\.miguvideo\.com\/v1\/iflyad\/deliverysystem\/direct\/ url reject-img
 ^https?:\/\/public-deliver9\.miguvideo\.com\/deliver\/site\/batchMatch\/mergeSpot\/miguvideo\/ url reject-dict
 ^https?:\/\/recommend-dy\.miguvideo\.com\/recommend-dynamic\/dataSource\/v1\/recommend\/merge url reject-dict
@@ -3986,10 +3812,8 @@ host, ggadoffline.miguvideo.com, reject
 
 # > 米家
 # hostname = home.mi.com
-# [filter_local]
 host, sdkconfig.ad.xiaomi.com, reject
 
-# [rewrite_local]
 ^https?:\/\/home\.mi\.com\/cgi-op\/api\/v1\/recommendation\/(banner|carousel\/banners|myTab|openingBanner) url reject-dict
 ^https?:\/\/home\.mi\.com\/cgi-op\/api\/v1\/resource\/realtime\/openingBanner url reject-dict
 
@@ -4003,27 +3827,22 @@ host, sdkconfig.ad.xiaomi.com, reject
 
 # > 民生银行
 # hostname = www.cmbc.com.cn, rs.creditcard.cmbc.com.cn
-# [filter_local]
 host-keyword, cm-10-134.getui.com, reject
 host-keyword, sdk.open.talk.getui.com, reject
 host-keyword, cm-10-35.getui.com, reject
 host-keyword, c-hzgt2.getui.com, reject
 
-# [rewrite_local]
 ^https?:\/\/www\.cmbc\.com\.cn\/m\/image\/loadingpage\/ url reject-200
 ^https?:\/\/www\.cmbc\.com\.cn\/m\/image\/banner\/.*.png url reject-200
 
 # > 蘑菇街
-# [filter_local]
 host-suffix, traffic.mogujie.com, reject
 
 # > 蘑菇租房
 # hostname = api.mgzf.com
-# [rewrite_local]
 ^https?:\/\/api\.mgzf\.com\/renter-operation\/home\/startHomePage url reject
 
 # > 墨迹天气
-# [filter_local]
 host-keyword, me.api.moji.com, reject
 host-keyword, android.bugly.qq.com, reject
 host-keyword, av1.xdrig.com, reject
@@ -4092,7 +3911,6 @@ host-suffix, rads.msn.com, reject
 
 # > MIX
 # hostname = dispatcher.camera360.com
-# [rewrite_local]
 ^https?:\/\/dispatcher\.camera360\.com\/api\/v\d\/list$ url reject
 
 
@@ -4135,7 +3953,6 @@ host-suffix, rads.msn.com, reject
 ^https?:\/\/firefly\.abchina\.com\.cn\/firefly-collection\/Collect url reject-200
 
 # > Naver
-# [filter_local]
 host-suffix, ad.naver.com, reject
 host-suffix, adcr.naver.com, reject
 host-suffix, adcreative.naver.com, reject
@@ -4149,7 +3966,6 @@ host-suffix, bam.nr-data.net, reject
 # > NTPlay
 # hostname = blog.nilbt.com
 # 去升级弹窗 【Hua alex】分享
-# [rewrite_local]
 ^https?:\/\/blog\.nilbt\.com\/static\/api\/update url reject-200
 
 
@@ -4174,7 +3990,6 @@ host-suffix, bam.nr-data.net, reject
 ^https?:\/\/api\.21ec74\.com\/v2\.5\/ad url reject
 
 # > Openmultimedia
-# [filter_local]
 host-suffix, ad.openmultimedia.biz, reject
 
 # > OPPO
@@ -4190,12 +4005,10 @@ host-suffix, optimix.cn, reject
 
 # > Oray
 # hostname = slapi.oray.net
-# [rewrite_local]
 ^https?:\/\/slapi\.oray\.net\/client\/ad url reject
 ^https?:\/\/slapi\.oray\.net\/adver url reject
 
 # > Oupeng (欧朋)
-# [filter_local]
 host-suffix, ezine.oupeng.com, reject
 host-suffix, img-ad.oupeng.com, reject
 host-suffix, notify.oupeng.com, reject
@@ -4226,7 +4039,6 @@ host, imgadpai.thepaper.cn, reject
 host-suffix, ad.thepaper.cn, reject
 host-suffix, imgad.thepaper.cn, reject
 
-# [rewrite_local]
 ^https?:\/\/adpai\.thepaper\.cn\/.+&ad= url reject
 
 # > 皮皮搞笑
@@ -4236,7 +4048,6 @@ host-suffix, imgad.thepaper.cn, reject
 # > 皮皮虾
 # hostname = *.pipix.com
 # 推荐视频不能预览
-# [filter_local]
 host-keyword, log-api.pangolin-sdk-toutiao-b.com, reject
 host-keyword, log-api.pangolin-sdk-toutiao.com, reject
 host-keyword, api-access.pangolin-sdk-toutiao.com, reject
@@ -4256,7 +4067,6 @@ host-keyword, api-access.pangolin-sdk-toutiao.com, reject
 
 # > 票根
 # hostname = pss.txffp.com
-# [rewrite_local]
 ^https?:\/\/pss\.txffp\.com\/piaogen\/images\/launchScreen/ url reject-200
 
 # > 票星球
@@ -4337,7 +4147,6 @@ host-keyword, api-access.pangolin-sdk-toutiao.com, reject
 ^https?:\/\/wap\.spdb\.com\.cn\/mspmk-web-homeassist\/OpenScreenAdv\.ah$ url reject
 
 # > PeanutWiFi
-# [filter_local]
 host, adnew.wifi8.com, reject
 host, adfile.wifi8.com, reject
 
@@ -4347,11 +4156,9 @@ host, cdn.adapi.fotoable.com, reject
 
 # > pikpak
 # hostname = access.mypikpak.com
-# [rewrite_local]
 https://access.mypikpak.com/access_controller/v1/area_accessible url reject
 
 # > PPTV
-# [filter_local]
 host, ads.aplus.pptv.com, reject
 host, ads.aplusapi.pptv.com, reject
 host, asimgs.pplive.cn, reject
@@ -4372,7 +4179,6 @@ host-suffix, static.g.pptv.com, reject
 # 屏蔽图片广告，但是还有css空白模块, 如开启可自行添加主机名
 #^https?:\/\/image\.pushplus\.plus\/ad.* url reject-dict
 # 屏蔽广告推送模块，会把“打开小程序”也屏蔽
-# [rewrite_local]
 ^https?:\/\/www\.pushplus\.plus.* url response-body (<head>) response-body $1<style type="text/css">  div.container.py-3.text-center {display: none! important} </style />
 
 
@@ -4380,7 +4186,6 @@ host-suffix, static.g.pptv.com, reject
 
 # > 七猫小说
 # hostname = open.e.kuaishou.cn, api-access.pangolin-sdk-toutiao-b.com, api-access.pangolin-sdk-toutiao.com, api-access.pangolin-sdk-toutiao1.com, dsp-x.jd.com, api-cfg.wtzw.com, p1-lm.adukwai.com, lf-cdn-tos.bytescm.com
-# [filter_local]
 host, cdn-new-ad.wtzw.com, reject
 host, a-remad.qm989.com, reject
 host, mobads.baidu.com, reject
@@ -4390,7 +4195,6 @@ host, mobads-pre-config.cdn.bcebos.com, reject
 host, pgdt.ugdtimg.com, reject
 
 # 删除了域名lf-cdn-tos.bytescm.com，原因是无法MITM
-# [rewrite_local]
 ^https?:\/\/open\.e\.kuaishou\.cn\/rest\/e\/v3\/open\/univ url reject
 ^https?:\/\/api-access\.pangolin-sdk-toutiao-b\.com\/api\/ad\/union\/sdk\/get_ads url reject
 ^https?:\/\/api-access\.(pangolin-sdk-toutiao|pangolin-sdk-toutiao1)\.com\/api\/ad url reject
@@ -4400,13 +4204,11 @@ host, pgdt.ugdtimg.com, reject
 ^https?:\/\/lf\-cdn\-tos\.bytescm\.com\/obj\/static\/ad url reject
 
 # > 齐鲁网
-# [filter_local]
 host-suffix, g3.iqilu.com, reject
 host-suffix, g4.iqilu.com, reject
 
 # > 奇瑞汽车
 # 开屏广告
-# [rewrite_local]
 ^https:\/\/mobile-consumer-sapp\.chery\.cn\/web\/position\/getShowList\?displayPlatform=1&tabType=0& url reject-dict
 
 # > 企迈 - QMAI(包含: 挪瓦咖啡、林里柠檬茶、霸王茶姬、陈香贵)
@@ -4439,7 +4241,6 @@ host-suffix, g4.iqilu.com, reject
 
 # > 汽车之家
 # hostname = adproxy.autohome.com.cn, app2.autoimg.cn
-# [filter_local]
 host-keyword, adm3.autoimg.cn, reject
 ;host-keyword, audid-api.taobao.com, reject
 host-keyword, collectionpv.che168.com, reject
@@ -4475,7 +4276,6 @@ host-suffix, public.app.autohome.com.cn, reject
 host-suffix, push.app.autohome.com.cn, reject
 host-suffix, h.pcd.autohome.com.cn, reject
 
-# [rewrite_local]
 ^https?:\/\/adproxy\.autohome\.com\.cn\/AdvertiseService\/ url reject-img
 ^https?:\/\/app2\.autoimg\.cn\/apppdfs\/ url reject-img
 
@@ -4518,14 +4318,12 @@ host-suffix, h.pcd.autohome.com.cn, reject
 ^https?:\/\/api\.qbb6\.com\/ad\/ url reject
 
 # > 蜻蜓FM
-# [filter_local]
 host, ad.qingting.fm, reject
 host, adlaunch.qingting.fm, reject
 host, ad-cdn.qingting.fm, reject
 
 # > 穷游
 # hostname = open.qyer.com, media.qyer.com
-# [rewrite_local]
 ^https?:\/\/open\.qyer\.com\/qyer\/startpage\/ url reject-200
 ^https?:\/\/open\.qyer\.com\/qyer\/config\/get url reject
 ^https?:\/\/media\.qyer\.com\/ad\/ url reject
@@ -4582,7 +4380,6 @@ host, ad-cdn.qingting.fm, reject
 
 # > QQ音乐
 # hostname = us.l.qq.com, y.gtimg.cn
-# [filter_local]
 host, adstats.tencentmusic.com, reject
 host, ad.tencentmusic.com, reject
 host, adcdn.tencentmusic.com, reject
@@ -4617,7 +4414,6 @@ host, wallpaper-1258344696.file.myqcloud.com, reject
 host, xs.gdt.qq.com, reject
 ip-cidr, 120.222.240.171/32, reject
 
-# [rewrite_local]
 ^https?:\/\/us\.l\.qq\.com\/exapp url reject
 ^https?:\/\/y\.gtimg\.cn\/music\/common\/upload\/t_splash_info\/ url reject
 ^https?:\/\/.+?\/music\/common\/upload\/t_splash_info\/ url reject
@@ -4635,7 +4431,6 @@ ip-cidr, 120.222.240.171/32, reject
 ^https?:\/\/adstatic\.peopleapp\.com\/upload\/AppLoad\/.*.(jpg|png) url reject-200
 
 # > 人民网
-# [filter_local]
 host-suffix, pmm.people.com.cn, reject
 host-suffix, a1.peoplecdn.cn, reject
 
@@ -4650,7 +4445,6 @@ host-suffix, shaft.jebe.renren.com, reject
 host-suffix, xray.jebe.renren.com, reject
 
 # RRTV_level_info
-# [rewrite_local]
 ^https?:\/\/api\.rr\.tv\/\w{3}\/level\/info url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/blockads/rrtv_json.js
 # RRTV_屏蔽軟件更新
 ^https?:\/\/api\.rr\.tv\/.*?Version url reject
@@ -4741,12 +4535,10 @@ https://apis.lifeweek.com.cn/api/baseConfig/getIosNewConfig url reject
 ^https:\/\/zlsdk\.1rtb\.net\/sdk\/req_ad\?sdk_version=\d+\.\d+\.\d+\.\d+&device_os=iOS&accept_ad_type=\d+&app_id=\d+&pid=\d+&sdk_version_code=\d+ url reject-dict
 
 # > 闪萌
-# [filter_local]
 host-suffix, ad.weshineapp.com, reject
 
 # > 闪现一下
 # hostname = api.gameplus.qq.com
-# [rewrite_local]
 ^https?:\/\/api\.gameplus\.qq\.com\/community\.OnloadSrv\/GetPreloadScreenInfo url reject-200
 
 # > 上汽大众
@@ -4761,15 +4553,12 @@ https://ios.sspai.com/api/v3/recommend/page/get\?ad.*ios_home_modal url reject
 # > 深圳通
 # hostname = ecard.shenzhentong.com
 # 微信小程序
-# [filter_local]
 host-suffix, wxsnsdythumb.wxs.qq.com, reject
 
-# [rewrite_local]
 ^https?:\/\/ecard\.shenzhentong\.com\/wxweb\/bwxppub2\/QryAdvertList\.do url reject-200
 
 # > 什么值得买
 # hostname = homepage-api.smzdm.com, haojia-api.smzdm.com, app-api.smzdm.com, user-api.smzdm.com, article-api.smzdm.com, qianbao.smzdm.com, s-api.smzdm.com, haojia.m.smzdm.com
-# [filter_local]
 host, aaid.uyunad.com, reject
 host, acs4baichuan.m.taobao.com, reject
 host, adashxgc.ut.taobao.com, reject
@@ -4782,7 +4571,6 @@ host, ulogs.umeng.com, reject
 host, ynuf.aliapp.org, reject
 host-suffix, res-ga.smzdm.com, reject
 
-# [rewrite_local]
 ^https?:\/\/haojia\.m\.smzdm\.com\/detail_modul\/other_modul\? url reject-dict
 ^https?:\/\/haojia\.m\.smzdm\.com\/detail_modul\/user_related_modul\? url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/blockads/smzdm_ads.js
 ^https?:\/\/haojia-api\.smzdm\.com\/ranking_list\/articles\? url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/blockads/smzdm_ads.js
@@ -4814,10 +4602,8 @@ host-suffix, res-ga.smzdm.com, reject
 
 # > 盛趣游戏
 # hostname = daoyu.sdo.com
-# [filter_local]
 host-suffix, adrs.sdo.com, reject
 
-# [rewrite_local]
 ^https?:\/\/daoyu\.sdo\.com\/api\/userCommon\/getAppStartAd url reject
 
 # > 识货
@@ -4828,7 +4614,6 @@ host-suffix, adrs.sdo.com, reject
 ^https?:\/\/static\.shihuocdn\.cn\/admin\/imgs/202[0-9]{5}\/[a-z0-9]{32}_750x1624\.png url reject-200
 
 # > 世纪佳缘
-# [filter_local]
 host-suffix, ad.jiayuan.com, reject
 
 # > 收钱吧
@@ -4846,7 +4631,6 @@ host-suffix, js.cnmo.com, reject
 
 # > 首旅如家
 # hostname = app.homeinns.com
-# [rewrite_local]
 ^https?:\/\/app\.homeinns\.com\/api\/landing url reject
 
 # > 首汽约车
@@ -4858,10 +4642,8 @@ host-suffix, js.cnmo.com, reject
 
 # > 书旗小说
 # hostname = ut2.shuqistat.com, dsp.toutiao.com, sf3-be-pack.pglstatp-toutiao.com, api-access.pangolin-sdk-toutiao.com, sq.sljkj.com, ocean.shuqireader.com, img-tailor.11222.cn, message.shuqireader.com, feedback.uc.cn, *.shuqireader.com, 101.91.69.26
-# [filter_local]
 host-suffix, ut2.shuqistat.com, reject
 
-# [rewrite_local]
 ^https?:\/\/ut2\.shuqistat\.com\/.+\.gif url reject
 ^https?:\/\/dsp\.toutiao\.com\/api\/xunfei\/ads\/ url reject
 ^https?:\/\/sf3-be-pack\.pglstatp-toutiao\.com\/img\/ad\.union\.api url reject
@@ -4878,7 +4660,6 @@ host-suffix, ut2.shuqistat.com, reject
 ^https?:\/\/.+\.shuqireader\.com\/sapi\/.+ url reject
 
 # > 数盟 (Shuzilm)
-# [filter_local]
 host-suffix, shuzilm.cn, reject
 host-suffix, api.shuzilm.cn, reject
 host-suffix, daa.shuzilm.cn, reject
@@ -4888,7 +4669,6 @@ host-suffix, stream.shuzilm.cn, reject
 # > 顺丰快递
 # hostname = ccsp-egmas.sf-express.com, ucmp.sf-express.com
 # APP净化 感谢【怎么肥事】分享
-# [rewrite_local]
 ^https?:\/\/ucmp\.sf-express\.com\/proxy\/esgcempcore\/memberGoods\/pointMallService\/goodsList url reject-dict
 ^https?:\/\/ccsp-egmas\.sf-express\.com\/cx-app-video\/video\/app\/video\/labelClusterList url reject-dict
 ^https?:\/\/ccsp-egmas\.sf-express\.com\/cx-app-base\/base\/app\/ad\/queryInfoFlow url reject-dict
@@ -4922,7 +4702,6 @@ host-suffix, stream.shuzilm.cn, reject
 
 # > 搜狗
 ;host, indivi-cdn.shouji.sogou.com, reject
-# [filter_local]
 host-suffix, epro.sogou.com, reject
 host-suffix, golden1.sogou.com, reject
 host-suffix, inte.sogou.com, reject
@@ -5009,14 +4788,12 @@ host-suffix, push-service-ios.sginput.qq.com, reject
 
 #^https?:\/\/business-cdn\.shouji\.sogou\.com\/wapdl\/hole\/.+?\.jpg url reject-200
 # 开屏广告
-# [rewrite_local]
 ^https?://(ios|android)\.sogou\.com/[^/]+/sogou_input_[^/]+/[^/]+/index\.html url reject
 # 屏蔽游戏中心
 ^https?:\/\/h5api\.sginput\.qq\.com\/v1\/gcenter\/ios\/homepage url reject-dict
 
 # > 搜狐
 # hostname = *.souhu.com
-# [filter_local]
 host-suffix, ad.sohu.com, reject
 host-suffix, ads.sohu.com, reject
 host-suffix, aty.sohu.com, reject
@@ -5041,7 +4818,6 @@ host-suffix, ad.mail.sohu.com, reject
 host-suffix, 3rd.t.sohu.com, reject
 host-suffix, 888.tv.sohu.com, reject
 
-# [rewrite_local]
 ^https?:\/\/api\.k\.sohu\.com\/api\/news\/adsense url reject-200
 ^https?:\/\/pic\.k\.sohu\.com\/img8\/wb\/tj\/ url reject-200
 ^https?:\/\/s1\.api\.tv\.itc\.cn\/v4\/mobile\/control\/switch\.json url reject-200
@@ -5068,14 +4844,12 @@ host-suffix, 888.tv.sohu.com, reject
 
 # > 苏宁易购
 # hostname = mpcs.suning.com, image.suning.com, luckman.suning.com
-# [filter_local]
 host-suffix, show.suning.beer, reject
 host-suffix, apm.suning.cn, reject
 host-suffix, mads.suning.com, reject
 host-suffix, ssac.suning.com, reject
 host-suffix, tad.suning.com, reject
 
-# [rewrite_local]
 ^https?:\/\/mpcs\.suning\.com\/mpcs\/dm\/getDmInfo url reject
 ^https?:\/\/image\.suning\.cn\/uimg\/ma\/ad\/ url reject-200
 # 新人专享弹窗
@@ -5098,7 +4872,6 @@ host-suffix, tad.suning.com, reject
 ^https?:\/\/api\.bwton\.com\/bff\/app\/index\/recommend url reject-dict
 
 # > Sape
-# [filter_local]
 host-suffix, sape.ru, reject
 host-suffix, cdn-rtb.sape.ru, reject
 host-suffix, dispenser-rtb.sape.ru, reject
@@ -5121,7 +4894,6 @@ ip-cidr, 120.27.235.201/32, reject
 ip-cidr, 121.196.197.147/32, reject
 
 # 替换信息收集
-# [rewrite_local]
 ^https:\/\/data-collector\.soulapp\.cn\/api\/data\/report\/v\d url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/blockads/req_replace_body.js
 # 信息流，帖子详情页等各种广告
 ^https?:\/\/ssp\.soulapp\.cn\/api\/q url reject-dict
@@ -5169,7 +4941,6 @@ ip-cidr, 121.196.197.147/32, reject
 
 # > 太平洋电脑
 # hostname = mrobot.pconline.com.cn, mrobot.pcauto.com.cn, agent-count.pconline.com.cn
-# [filter_local]
 host-suffix, iad0ssl.pcauto.com.cn, reject
 host-suffix, imgad0.pcauto.com.cn, reject
 host-suffix, ivy.pcauto.com.cn, reject
@@ -5183,7 +4954,6 @@ host-suffix, iad0ssl.pconline.com.cn, reject
 host-suffix, imgad0.pconline.com.cn, reject
 host-suffix, ivy.pconline.com.cn, reject
 
-# [rewrite_local]
 ^https?:\/\/mrobot\.pconline\.com\.cn\/s\/onlineinfo\/ad\/ url reject-200
 ^https?:\/\/agent-count\.pconline\.com\.cn\/counter\/adAnalyse\/ url reject
 ^https?:\/\/mrobot\.(pcauto|pconline)\.com\.cn\/v\d\/ad\dp url reject
@@ -5195,7 +4965,6 @@ host-suffix, ivy.pconline.com.cn, reject
 
 # > 淘宝
 # hostname = acs.m.taobao.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com
-# [filter_local]
 host-suffix, apoll.m.taobao.com, reject
 host-suffix, h-adashx.ut.taobao.com, reject
 host-suffix, w.m.taobao.com, reject
@@ -5230,7 +4999,6 @@ host-suffix, stat.simba.taobao.com, reject
 host-suffix, m-adash.m.taobao.com, reject
 host-suffix, adashbc.m.taobao.com, reject
 
-# [rewrite_local]
 ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alibaba\.advertisementservice\.getadv url reject-dict
 ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alimama\.etao\.config\.query\/.+?etao_advertise url reject-dict
 ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alimusic\.common\.mobileservice\.startinit url reject-dict
@@ -5249,7 +5017,6 @@ host-suffix, adashbc.m.taobao.com, reject
 ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopadvertiseapi\.(queryadvertise|queryloadingbanner)\/ url reject
 
 # > 淘淘搜
-# [filter_local]
 host-suffix, img.taotaosou.cn, reject
 host-suffix, img01.taotaosou.cn, reject
 host-suffix, re.taotaosou.com, reject
@@ -5258,7 +5025,6 @@ host-suffix, show.kc.taotaosou.com, reject
 # > 淘淘阅读
 # hostname = bid.adview.cn
 # 感谢【Baby】分享
-# [rewrite_local]
 ^https?:\/\/bid\.adview\.cn\/agent\/getAd url reject
 
 # > 腾讯乘车码
@@ -5311,7 +5077,6 @@ host-suffix, show.kc.taotaosou.com, reject
 ^https?:\/\/sports3\.gtimg\.com\/community\/20cf93884470434eaf38b2e77ab7796a\.png url reject
 
 # > 腾讯系
-# [filter_local]
 host-suffix, activeqq.3g.qq.com, reject
 host-suffix, ad.qq.com, reject
 host-suffix, adping.qq.com, reject
@@ -5355,7 +5120,6 @@ host-suffix, wb.gtimg.com, reject
 # > 腾讯新闻
 # hostname = r.inews.qq.com, news.ssp.qq.com
 #^https?:\/\/r\.inews\.qq\.com\/getSplash\?apptype=ios&startarticleid=&__qnr= url reject-img
-# [rewrite_local]
 ^https?:\/\/r\.inews\.qq\.com\/(adsBlacklist|getFullScreenPic|getQQNewsRemoteConfig) url reject
 ^https?:\/\/r\.inews\.qq\.com\/(getBannerAds|getNewsRemoteConfig|getSplash|searchHotCatList|upLoadLoc) url reject
 ^https?:\/\/(news\.ssp\.qq\.com\/app|r\.inews\.qq\.com\/(get(QQNewsUnreadList|TagFeedList)|gw\/page\/event_detail|news_feed\/hot_module_list)) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/blockads/qq-news.js
@@ -5371,14 +5135,12 @@ host-suffix, wb.gtimg.com, reject
 ^https?:\/\/static\.gameplus\.qq\.com\/img\/\d{10}-\d{4}$ url reject
 
 # > 腾讯智慧
-# [filter_local]
 host-suffix, tencentmind.com, reject
 host-suffix, p.tencentmind.com, reject
 
 # > 天府市民云
 # hostname = tfsmy.chengdu.gov.cn, tft-app.cdtft.cn
 # 注意：生活圈,社区打不开 需要的自己添加主机名
-# [rewrite_local]
 ^https?:\/\/tfsmy\.chengdu\.gov\.cn\/api\/v5\/core\/version url reject-200
 ^https?:\/\/tft-app\.cdtft\.cn\/gateway-customer\/tftapp\/tft-ams\/api\/appAd url response-body officialAdvertResultVo response-body random-response
 
@@ -5417,7 +5179,6 @@ host-suffix, p.tencentmind.com, reject
 ^https?:\/\/www\.tsytv\.com\.cn\/api\/app\/ios\/ads url reject-img
 
 # > 天神
-# [filter_local]
 host, track.tenjin.com, reject
 host, track.tenjin.io, reject
 host, errlog.umeng.com, reject
@@ -5426,13 +5187,11 @@ host, novel.pangolin-sdk-toutiao.com, reject
 
 # > 天天基金
 # hostname = j5.dfcfw.com, appactive.1234567.com.cn
-# [rewrite_local]
 ^https?:\/\/j5\.dfcfw\.com\/WG\/conf\/202[0-9]{5}/.*.(jpg|png) url reject-200
 ^https?:\/\/j5\.dfcfw\.com\/WG\/appconf\/202[0-9]{5}/.*.(jpg|png) url reject-200
 ^https?:\/\/appactive\.1234567\.com\.cn\/AppoperationApi\/OperationService\/GetAppStartImg url reject
 
 # > 天天看看
-# [filter_local]
 host-suffix, biz5.kankan.com, reject
 host-suffix, distf.kankan.com, reject
 host-suffix, float.kankan.com, reject
@@ -5443,7 +5202,6 @@ host-suffix, count.cpm.cm.kankan.com, reject
 
 # > 天星金融
 # hostname = t1.market.xiaomi.com
-# [rewrite_local]
 ^https?:\/\/t1\.market\.xiaomi\.com\/thumbnail\/webp\/w1170q100\/ url reject
 
 # > 天翼云盘
@@ -5467,7 +5225,6 @@ host-suffix, count.cpm.cm.kankan.com, reject
 ^https:\/\/mobilehotelapi\.elong\.com\/appHotel\/adx\/advert\/getAdvert url reject-dict
 
 # > 同盾
-# [filter_local]
 host-suffix, fraudmetrix.cn, reject
 host-suffix, fp.fraudmetrix.cn, reject
 host-suffix, fptest.fraudmetrix.cn, reject
@@ -5479,7 +5236,6 @@ host, adm.10jqka.com.cn, reject
 host, stat.10jqka.com.cn, reject
 host-suffix, ad.thsi.cn, reject
 
-# [rewrite_local]
 ^https?:\/\/adm\.10jqka\.com\.cn\/interface\/ad\/recommend url reject-200
 ^https?:\/\/iphone\.ac\.qq\.com\/.*\/Support\/(getSystemConf|bootScreen) url reject
 # 同花顺至尊版 感谢【梭哈 All in】分享
@@ -5487,12 +5243,10 @@ host-suffix, ad.thsi.cn, reject
 
 # > 途虎养车
 # hostname = mkt-gateway.tuhu.cn, cl-gateway.tuhu.cn, gateway.tuhu.cn
-# [filter_local]
 host, analytics.tuhu.com, reject
 host, ta.tuhu.cn, reject
 
 # 包含途虎小程序和App净化
-# [rewrite_local]
 ^https?:\/\/(mkt-)?gateway\.tuhu\.cn(\/mkt)?\/mkt-cms\/circle\/recommend\/ url reject
 ^https?:\/\/(mkt-)?gateway\.tuhu\.cn(\/mkt)?\/[a-z-]+\/recommend url reject-dict
 ^https?:\/\/(mkt-)?gateway\.tuhu\.cn(\/mkt)?\/mkt-scene-marketing-service\/api\/scene\/queryScheme url reject
@@ -5517,18 +5271,15 @@ host, ta.tuhu.cn, reject
 ^https?:\/\/m\.tuniu\.com\/api\/operation\/splash\/ url reject-200
 
 # > 团油
-# [filter_local]
 host-keyword, img1.czb365.com, reject
 
 # > 推栏
 # hostname = m.pvp.xoyo.com
 # 去开屏广告 需要重装
-# [rewrite_local]
 ^https?:\/\/m\.pvp\.xoyo\.com\/conf\/server-mapping url reject-dict
 
 # > Talkatone
 # hostname = alt-r.my.com, imgx.jampp.com
-# [filter_local]
 host-suffix, tappx.com, reject
 host-suffix, impression.link, reject
 host-suffix, jampp.com, reject
@@ -5564,12 +5315,10 @@ host-suffix, inner-active.mobi, reject
 host-suffix, 4dvertible.com, reject
 host-suffix, smadex.com, reject
 
-# [rewrite_local]
 ^https?:\/\/alt-r\.my\.com\/mobile url reject-dict
 ^https?:\/\/imgx\.jampp\.com\/imgsrv\/tn url reject-img
 
 # > Tanwan (贪玩)
-# [filter_local]
 host-suffix, mytanwan.com, reject
 host-suffix, tanwanyx.com, reject
 host-suffix, app.tanwan.com, reject
@@ -5586,7 +5335,6 @@ host-suffix, xd.code.tanwanyx.com, reject
 # > TapTap
 # hostname = api.taptapdada.com
 # 开屏广告 感谢【TEXAS】分享
-# [rewrite_local]
 ^https?:\/\/api\.taptapdada\.com\/startup-logo\/v\d\/combo\? url reject-dict
 
 # > Top Widgets
@@ -5604,7 +5352,6 @@ host-suffix, xd.code.tanwanyx.com, reject
 
 # > TubeMax
 # hostname = *.i18n-pglstatp.com
-# [filter_local]
 host-suffix, adjust.com, reject
 host-suffix, applvn.com, reject
 host-suffix, app-measurement.com, reject
@@ -5615,11 +5362,9 @@ host-suffix, adsmoloco.com, reject
 host-suffix, adcanvas.com, reject
 
 # 感谢【可莉】分享
-# [rewrite_local]
 ^https?:\/\/.*\.i18n-pglstatp\.com\/obj\/ad-pattern-sg url reject
 
 # > Tumblr
-# [filter_local]
 host-suffix, 92x.tumblr.com, reject
 host-suffix, its-dori.tumblr.com, reject
 host-suffix, 31.media.tumblr.com, reject
@@ -5645,13 +5390,11 @@ host-suffix, urls.api.twitter.com, reject
 
 # > U净
 # hostname = api-marketing.zhinengxiyifang.cn, adsoss.zhinengxiyifang.cn, ads.zhinengxiyifang.cn
-# [rewrite_local]
 ^https?:\/\/api-marketing\.zhinengxiyifang\.cn\/api\/v2\/cloudcode\/wechat\/bid url reject
 ^https?:\/\/adsoss\.zhinengxiyifang\.cn\/ads url reject
 ^https?:\/\/ads\.zhinengxiyifang\.cn\/api\/v1\.1\/ads\/* url reject-200
 
 # > UC浏览器
-# [filter_local]
 host, safe.ucweb.com, reject
 host, px.ucweb.com, reject
 host, navigis.uc.cn, reject
@@ -5744,12 +5487,10 @@ host-suffix, slot.union.ucweb.com, reject
 
 # > udn news
 # hostname = pubads.g.doubleclick.net, pagead2.googleadservices.com
-# [rewrite_local]
 ^https?://pubads.g.doubleclick.net/gampad/ads url reject
 ^https?://pagead2.googleadservices.com/pagead/adview url reject
 
 # > Unity Ads
-# [filter_local]
 host-suffix, config.unityads.unity3d.com, reject
 
 # > Urban Airship
@@ -5762,7 +5503,6 @@ host-suffix, combine.urbanairship.com, reject
 # > vgTime
 # hostname = app02.vgtime.com
 # App去开屏广告(需全新应用). 若要去新闻列表广告需要搭配广告联盟模块
-# [rewrite_local]
 ^https?:\/\/app02\.vgtime\.com:8080\/vgtime-app\/api\/v2\/init\/ad\.json url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/blockads/vgtime.js
 
 # > Vista看天下
@@ -5770,7 +5510,6 @@ host-suffix, combine.urbanairship.com, reject
 ^https?:\/\/open3\.vistastory\.com\/v\d\/api\/inde/loading_ad url reject-200
 
 # > Vivo
-# [filter_local]
 host, adlog.vivo.com.cn, reject
 host, adreq.vivo.com.cn, reject
 host, ads-marketing-vivofs.vivo.com.cn, reject
@@ -5798,7 +5537,6 @@ host-suffix, push.wandoujia.com, reject
 # > 完美世界电竞
 # hostname = api.wmpvp.com
 # 开屏广告
-# [rewrite_local]
 ^https?:\/\/api\.wmpvp\.com\/api\/v\d\/config\/promote url reject
 
 # > 万词王
@@ -5830,7 +5568,6 @@ host-suffix, push.wandoujia.com, reject
 
 # > 网易
 # hostname = *.music.126.net, img1.126.net, www.icourse163.org, nex.163.com, g1.163.com, client.mail.163.com, c.m.163.com, interface*.music.163.com
-# [filter_local]
 host-suffix, dsp.youdao.com, reject
 host-suffix, union.youdao.com, reject
 host, ad.bn.netease.com, reject
@@ -5925,7 +5662,6 @@ host-suffix, clkservice.mail.youdao.com, reject
 host-suffix, clkservice.union.youdao.com, reject
 host-suffix, log.yex.youdao.com, reject
 
-# [rewrite_local]
 ^https?:\/\/p[^4](c)?\.music\.126\.net\/\w+==\/10995\d{13}\.jpg$ url reject-img
 ^https?:\/\/p\.c\.music\.126.net\/.*?jpg$ url reject
 ^https?:\/\/img1.126.net\/.+dpi=\w{7,8} url reject
@@ -6029,7 +5765,6 @@ https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/user\/follow\/users\/mix
 
 # > 微博去广告&净化
 # hostname = *.weibo.cn, *.weibo.com, weibo.com
-# [filter_local]
 host-suffix, fastimage.uve.weibo.com, reject
 host-suffix, adimg.vue.weibo.com, reject
 host-suffix, zymo.mps.weibo.com, reject
@@ -6071,7 +5806,6 @@ host, bootpreload.uve.weibo.com, reject
 # 热门视频 | 热推荐
 
 # 微博轻享版热搜词
-# [rewrite_local]
 ^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=get_searching_info WeiboOverseas url-and-header reject-dict
 # 微博轻享版banner广告
 ^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=trends& WeiboOverseas url-and-header jsonjq-response-body 'del(.data.banner)'
@@ -6168,12 +5902,10 @@ host, bootpreload.uve.weibo.com, reject
 
 # > 唯品会
 # hostname = b.appsimg.com, mapi.appvipshop.com
-# [filter_local]
 host-suffix, n-st.vip.com, reject
 host-suffix, api.union.vip.com, reject
 host-suffix, ms.vipstatic.com, reject
 
-# [rewrite_local]
 ^https?:\/\/b\.appsimg\.com\/upload\/momin url reject
 ^https?:\/\/mapi\.appvipshop\.com\/vips-mobile\/rest\/activity\/advertisement\/get url reject-200
 ^https?:\/\/mapi\.appvipshop\.com\/vips-mobile\/rest\/iosAdInfo\/report url reject
@@ -6207,7 +5939,6 @@ host-suffix, ms.vipstatic.com, reject
 ^https?:\/\/img\.wukongtv\.com\/wkremote\/AD\/iOS\/.*.(jpg|png|jpeg) url reject-200
 
 # > Waps（无线广告交易中心）
-# [filter_local]
 host-suffix, waps.cn, reject
 host-suffix, app.waps.cn, reject
 host-suffix, wapx.cn, reject
@@ -6220,11 +5951,9 @@ host-suffix, wapx.com, reject
 
 # > Weico(微博客户端)
 # hostname = overseas.weico.cc
-# [rewrite_local]
 ^https?:\/\/overseas\.weico\.cc\/portal\.php\?a=get_coopen_ads url reject-200
 
 # > Whale Cloud (鲸云)
-# [filter_local]
 host-suffix, whalecloud.com, reject
 host-suffix, feedback.whalecloud.com, reject
 
@@ -6255,11 +5984,9 @@ host-suffix, mi.gdt.qq.com, reject
 host, taichi.51y5.net, reject
 
 # 首页弹窗广告
-# [rewrite_local]
 ^https?:\/\/cds\.wifi188\.com\/feeds\.sec url reject-dict
 
 # > Wostore (联通沃商店)
-# [filter_local]
 host-suffix, appspromote.wostore.cn, reject
 host-suffix, secpay.wostore.cn, reject
 host-suffix, unilog.wostore.cn, reject
@@ -6268,7 +5995,6 @@ host-suffix, unipayupg.wostore.cn, reject
 
 # > WPS
 # hostname = ios.wps.cn, mobile-pic.cache.iciba.com
-# [rewrite_local]
 ^https?:\/\/ios\.wps\.cn\/ad-statistics-service url reject
 ^https?:\/\/mobile-pic\.cache\.iciba\.com\/feeds_ad\/ url reject-200
 
@@ -6305,7 +6031,6 @@ host-suffix, unipayupg.wostore.cn, reject
 
 # > 喜马拉雅
 # hostname = gslbali.ximalaya.com, search.ximalaya.com, searchwsa.ximalaya.com, mobile.ximalaya.com, mobilehera.ximalaya.com, mobwsa.ximalaya.com, m.ximalaya.com, mwsa.ximalaya.com
-# [filter_local]
 host, adsehera.ximalaya.com, reject
 host, adse.wsa.ximalaya.com, reject
 host, adbehavior.ximalaya.com, reject
@@ -6316,7 +6041,6 @@ host-suffix, adse-v2.ximalaya.com, reject
 host-suffix, open.ximalaya.com, reject
 host-suffix, upos-app.ximalaya.com, reject
 
-# [rewrite_local]
 ^https:\/\/(search|searchwsa)\.ximalaya\.com\/hub\/(guideWord|hotWord)V\d\/ url reject-dict
 ^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/discovery-feed\/v\d\/mix\/ url jsonjq-response-body '.heData |= map(select(.item.list[].bizType != "SceneListenCard"))'
 ^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/discovery-feed\/v\d\/scene\/listen\/refresh\? url reject-dict
@@ -6415,10 +6139,8 @@ host-suffix, upos-app.ximalaya.com, reject
 
 # > 小爱音箱
 # hostname = info.mina.xiaoaisound.com, marketing-aibox.v.mitvos.com
-# [filter_local]
 host, mistat.xiaomi.com, reject
 
-# [rewrite_local]
 ^https?:\/\/(info\.mina\.xiaoaisound|marketing-aibox\.v\.mitvos)\.com\/advertise(?!\/banner) url reject
 ^https?:\/\/(info\.mina\.xiaoaisound|marketing-aibox\.v\.mitvos)\.com\/payGuide\/userCenter url reject
 ^https?:\/\/(info\.mina\.xiaoaisound|marketing-aibox\.v\.mitvos)\.com\/popup url reject-dict
@@ -6455,7 +6177,6 @@ host, mistat.xiaomi.com, reject
 
 # > 小红书
 # hostname = edith.xiaohongshu.com, www.xiaohongshu.com, ci.xiaohongshu.com, rec.xiaohongshu.com, edith.rnote.com, www.rnote.com, ci.rnote.com, so.rnote.com, rec.rnote.com
-# [filter_local]
 host, ads-img-qc.xhscdn.com, reject
 host, ads-img-al.xhscdn.com, reject
 host, ads-video-al.xhscdn.com, reject
@@ -6463,7 +6184,6 @@ host, ads-video-qc.xhscdn.com, reject
 host, t-ads.xiaohongshu.com, reject
 
 # 惊喜弹窗
-# [rewrite_local]
 ^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/surprisebox\/(get_style|open|submit_action) url reject-dict
 ^https?:\/\/www\.(xiaohongshu|rnote)\.com\/api\/marketing\/box\/trigger\? url reject-dict
 # 信息流
@@ -6500,10 +6220,8 @@ host, t-ads.xiaohongshu.com, reject
 
 # > 小利生活
 # hostname = mpos-pic.helipay.com
-# [filter_local]
 host-keyword, mpos-pic.helipay.com, reject
 
-# [rewrite_local]
 ^https?:\/\/mpos-pic\.helipay\.com\/upload\/images\/advertisment\/image url reject
 
 # > 小芒
@@ -6521,7 +6239,6 @@ https://mgesq.api.mgtv.com/dsl/index.+ url script-response-body https://raw.gith
 ^https:\/\/mgesq\.api\.mgtv\.com\/user\/center\/config url reject-dict
 
 # > 小米
-# [filter_local]
 host-keyword, XiaoQiang, reject
 host-suffix, ad.mi.com, reject
 host-suffix, ad1.xiaomi.com, reject
@@ -6583,7 +6300,6 @@ host-suffix, a.union.mi.com, reject
 # > 小米打印
 # hostname = api-miprint.hannto.com, api.indeedpower.com
 # 去开屏 感谢【别怕我又不乱来】分享
-# [rewrite_local]
 ^https?:\/\/api-miprint\.hannto\.com\/v1\/c\/res\/app\/ad\/\?app_version url reject-dict
 # 主页上方广告
 ^https?:\/\/api\.indeedpower\.com\/v1\/m\/edu\/module\/homepage_banner\/\?randomStr url reject-dict
@@ -6637,13 +6353,11 @@ host-suffix, a.union.mi.com, reject
 ^https?:\/\/mall\.meituan\.com\/api\/c\/homepage\/bubble\/operate\/info url reject-dict
 
 # > 小小影视
-# [filter_local]
 host, 39d83s.com, reject
 
 # > 小熊拦截
 # hostname = spamblocker-api.zeekstudio.com
 # 去除更新弹窗
-# [rewrite_local]
 ^https:\/\/spamblocker-api\.zeekstudio\.com\/profile url reject-dict
 ^https:\/\/spamblocker-api\.zeekstudio\.com\/checkVersion url reject-dict
 
@@ -6677,7 +6391,6 @@ host, 39d83s.com, reject
 
 # > 晓晓优选
 # hostname = xxyx-client-api.xiaoxiaoyouxuan.com, statistic.live.126.net
-# [filter_local]
 host-suffix, adintl.cn, reject
 host-suffix, zhangyuyidong.cn, reject
 host-suffix, 1sapp.com, reject
@@ -6703,7 +6416,6 @@ ip-cidr, 114.132.165.205/32, reject
 
 # 多余模块
 # ^https:\/\/xxyx-client-api\.xiaoxiaoyouxuan\.com\/vajra url reject-dict
-# [rewrite_local]
 ^https?:\/\/xxyx-client-api\.xiaoxiaoyouxuan\.com\/get_big_module_bottom_ad url reject
 ^https:\/\/xxyx-client-api\.xiaoxiaoyouxuan\.com\/get_index_activity_list_ad url reject
 ^https:\/\/xxyx-client-api\.xiaoxiaoyouxuan\.com\/bottom_banner url reject
@@ -6745,7 +6457,6 @@ ip-cidr, 114.132.165.205/32, reject
 ^https?:\/\/bgw\.xinyue\.qq\.com\/xyapi\.PageService\/GetIndexPopFlash url reject-200
 
 # > 新华网
-# [filter_local]
 host-suffix, tmisc.home.news.cn, reject
 host-suffix, webd.home.news.cn, reject
 
@@ -6869,18 +6580,15 @@ host-suffix, dd.iask.cn, reject
 
 # > 新浪新闻
 # hostname = edit.sinaapp.com
-# [rewrite_local]
 ^https?:\/\/edit\.sinaapp\.com\/ua\?t=adv url reject-200
 
 # > 新民网
-# [filter_local]
 host-suffix, iads.xinmin.cn, reject
 host-suffix, total.xinmin.cn, reject
 host-suffix, www2.xinmin.cn, reject
 
 # > 新片场
 # hostname = app.xinpianchang.com
-# [rewrite_local]
 ^https?:\/\/app\.xinpianchang\.com\/open_screen\? url reject
 
 # > 星财富
@@ -6920,13 +6628,11 @@ host-suffix, www2.xinmin.cn, reject
 
 # > 雪球
 # hostname = api.xueqiu.com, open.xueqiu.com, stock.xueqiu.com, 39.103.79.14, 39.106.97.84, 47.95.49.75, 101.201.62.20, 101.201.62.26, 101.201.175.228, 124.250.48.3, 182.92.145.50, 182.92.251.113
-# [filter_local]
 host-suffix, ad.xueqiu.com, reject
 # 可以去掉倒计时，但是误杀很多图片，默认关闭
 # host-keyword, xqimg.imedao.com, reject
 
 # 感谢【可莉】分享
-# [rewrite_local]
 ^https:\/\/api\.xueqiu\.com\/snowpard\/launch_strategy\/query\.json\?channel=1&height=932 url reject-dict
 ^https:\/\/open\.xueqiu\.com\/mpaas\/config\/content\?.+home_visitor_relation_config url reject-dict
 ^https:\/\/api\.xueqiu\.com\/snowpard\/launch_strategy\/query\.json\?channel=1&location=0&model=6&page=4 url reject-dict
@@ -6941,7 +6647,6 @@ host-suffix, ad.xueqiu.com, reject
 ^https:\/\/api\.xueqiu\.com\/livestream\/structure\/live\/hotCard\.json url reject-dict
 
 # > 寻医问药
-# [filter_local]
 host-suffix, a.xywy.com, reject
 host-suffix, bdmjs.xywy.com, reject
 host-suffix, bdmm.xywy.com, reject
@@ -6953,11 +6658,9 @@ host-suffix, stat-z.xywy.com, reject
 
 # > 讯飞
 # hostname = imeclient.openspeech.cn
-# [rewrite_local]
 ^https?:\/\/imeclient\.openspeech\.cn\/adservice\/ url reject-200
 
 # > 讯飞输入法
-# [filter_local]
 host-keyword, ossp.voicecloud.cn, reject
 host-keyword, bj.imp.voiceads.cn, reject
 host-keyword, m.panda.voiceads.cn, reject
@@ -6982,7 +6685,6 @@ host-suffix, etl.xlmc.sandai.net, reject
 host-suffix, test.api.xlmc.sandai.net, reject
 host-suffix, pre.api.tw06.xlmc.sandai.net, reject
 
-# [rewrite_local]
 ^https?:\/\/images\.client\.vip\.xunlei\.com\/.+?\/advert\/ url reject-200
 ^https?:\/\/api-shoulei-ssl\.xunlei\.com\/flowhub\/v\d\/slots:batchGet url reject-200
 
@@ -7007,18 +6709,15 @@ host-suffix, pre.api.tw06.xlmc.sandai.net, reject
 ^https?:\/\/api2\.yaduo\.com\/atourlife\/activity\/appLaunch url reject-dict
 
 # > 亚信科技
-# [filter_local]
 host-suffix, ad.asiainfo.com, reject
 
 # > 央视频
 # hostname = cdn.cmgadx.com
-# [rewrite_local]
 ^https?:\/\/cdn\.cmgadx\.com\/sdk\/pool\/m8uTS50pt3DC0Xd6\.json url reject-200
 ^https?:\/\/cdn\.cmgadx\.com\/sdk\/pool\/\w+\.json url reject
 
 # > 央视网
 # hostname = www.cntv.cn
-# [filter_local]
 host, galaxy.bjcathay.com, reject
 host, mdrecv.app.cntvwb.cn, reject
 host, sdapprecv.app.cntvwb.cn, reject
@@ -7041,11 +6740,9 @@ host-suffix, mdrecv.app.cntvwb.cn, reject
 host-suffix, sdapprecv.app.cntvwb.cn, reject
 host-suffix, vdapprecv.app.cntvwb.cn, reject
 
-# [rewrite_local]
 ^https?:\/\/www\.cntv\.cn\/nettv\/adp\/ url reject-200
 
 # > 央视影音 (CBox)
-# [filter_local]
 host-suffix, adxserver.ad.cmvideo.cn, reject
 host-suffix, dspserver.ad.cmvideo.cn, reject
 host-suffix, openstorage.ad.cmvideo.cn, reject
@@ -7053,12 +6750,10 @@ host-suffix, openstorage.ad.cmvideo.cn, reject
 # > 曜影医疗
 # hostname = patient-api.suh.cn, userpms-api.suh.cn
 # 去开屏和弹窗广告
-# [rewrite_local]
 ^https:\/\/userpms-api\.suh\.cn\/apt\/api\/bannar\/PageList\?sysSearchKey=sysPat&showSearchKey=advertising&pageIndex=1&pagesize=100&lanSearchValue=1&locationSearchKey=&status=1& url reject-dict
 ^https:\/\/patient-api\.suh\.cn\/apt\/api\/userinfo\/GetNotice\?appname=pmsys&channel=6&device=ios&language=1&source=2&version= url reject-dict
 
 # > 一点资讯
-# [filter_local]
 host-suffix, imagelx.yidianzixun.com, reject
 host-suffix, l.yidianzixun.com, reject
 host-suffix, lx-upload-log.yidianzixun.com, reject
@@ -7067,7 +6762,6 @@ host-suffix, s.yidianzixun.com, reject
 
 # > 一号店
 # hostname = venus.yhd.com
-# [rewrite_local]
 ^https?:\/\/venus\.yhd\.com\/memhome\/launchConfig url reject
 
 # > 一刻相册
@@ -7105,19 +6799,16 @@ host-suffix, s.yidianzixun.com, reject
 ^https?:\/\/api\.yikaobang\.com\.cn\/index\.php\/version\/version\/check url reject
 
 # > 艺龙
-# [filter_local]
 host-suffix, d.elong.cn, reject
 host-suffix, mhuodong.elong.com, reject
 
 # > 艺龙旅行网
 # hostname = mobile-api2011.elong.com, webboot.zhangyue.com, saad.ms.zhangyue.net
-# [rewrite_local]
 ^https?:\/\/mobile-api2011\.elong\.com\/ad(?>v|gateway) url reject-200
 ^https?:\/\/webboot\.zhangyue\.com\/zycl\/api\/ad\/ url reject
 ^https?:\/\/saad\.ms\.zhangyue\.net\/ad url reject
 
 # > 易查
-# [filter_local]
 host-suffix, yicha.cn, reject
 host-suffix, adsmart.yicha.cn, reject
 host-suffix, tuiguang.yicha.cn, reject
@@ -7131,7 +6822,6 @@ host-suffix, g.bitauto.com, reject
 host-suffix, gimg.bitauto.com, reject
 host-suffix, gstat.bitauto.com, reject
 
-# [rewrite_local]
 ^https?:\/\/api\.ycapp\.yiche\.com\/appnews\/getadlist url reject-img
 ^https?:\/\/api\.ycapp\.yiche\.com\/yicheapp\/getadlist url reject-img
 ^https?:\/\/cheyouapi\.ycapp\.yiche\.com\/appforum\/getusermessagecount url reject-img
@@ -7156,7 +6846,6 @@ host-suffix, gstat.bitauto.com, reject
 ^https?:\/\/mapi-app\.bestpay\.com\.cn\/gapi\/appClient\/noEnc\/getHomePageAds url reject-dict
 
 # > 音悦Tai
-# [filter_local]
 host-suffix, shop.yinyuetai.com, reject
 host-suffix, statisticsv2.yinyuetai.com, reject
 host-suffix, shop.admin.yinyuetai.com, reject
@@ -7165,7 +6854,6 @@ host-suffix, client.stats.yinyuetai.com, reject
 
 # > 银盛通
 # hostname = ad.ysepay.com
-# [rewrite_local]
 ^https?:\/\/ad\.ysepay\.com\/yst-ad\/ST101001\/[0-9]{11}\.jpg url reject
 
 # > 银盛小Y管家
@@ -7206,7 +6894,6 @@ host-suffix, client.stats.yinyuetai.com, reject
 
 # > 优酷
 # hostname = acs.youku.com, push.m.youku.com, un-acs.youku.com
-# [filter_local]
 host-suffix, partner.uc.cn, reject
 host-suffix, ubixioe.com, reject
 host-suffix, uczzd.cn, reject
@@ -7274,7 +6961,6 @@ host-suffix, test.ott.youku.com, reject
 # host-suffix, ykrec.youku.com, reject
 
 # 播放详情页,首页信息流,顶部tab,我的页面,评论区
-# [rewrite_local]
 ^https?:\/\/acs\.youku\.com\/gw\/mtop\.youku\.columbus\.(gateway\.new\.execute|home\.feed|home\.query|uc\.query|ycp\.query) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/blockads/cnftp.js
 # 底部tab
 ^https?:\/\/acs\.youku\.com\/gw\/mtop\.youku\.haidai\.lantern\.appconfig\.get url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/blockads/cnftp.js
@@ -7294,7 +6980,6 @@ host-suffix, test.ott.youku.com, reject
 ^https?:\/\/gongdu\.youshu\.cc\/m\/open_screen\/list_by_udid url reject
 
 # > 悠视网
-# [filter_local]
 host-suffix, g.uusee.com, reject
 host-suffix, pop.uusee.com, reject
 host-suffix, traffic.uusee.com, reject
@@ -7302,7 +6987,6 @@ host-suffix, traffic.uusee.com, reject
 # > 悠洗APP
 # hostname = api.ulife.group
 # 净化 感谢【TEXAS】分享
-# [rewrite_local]
 ^https?:\/\/api\.ulife\.group\/signintask\/adServing url reject-dict
 ^https?:\/\/api\.ulife\.group\/auth\/account\/getUpgradeStrategy url reject-dict
 ^https?:\/\/api\.ulife\.group\/market\/frontEntrance\/getThirdAdvertising\?displayPort=1&type=15 url reject-dict
@@ -7311,7 +6995,6 @@ host-suffix, traffic.uusee.com, reject
 ^https?:\/\/api\.ulife\.group\/market\/homeIconDetail\/list\/v7 url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/blockads/yx.js
 
 # > 悠易互通
-# [filter_local]
 host-suffix, yoyi.com.cn, reject
 host-suffix, aim.yoyi.com.cn, reject
 host-suffix, air.yoyi.com.cn, reject
@@ -7335,7 +7018,6 @@ host-suffix, t.d.yoyi.tv, reject
 # > 邮储银行
 # hostname = static.psbc.com, mcc.psbc.com, static.mobile-bank.psbc.com, d.psbc.com
 # 添加主机名后影响APP正常运行
-# [rewrite_local]
 ^https?:\/\/static.psbc.com:8090\/mbank_f\/images\/[0-9]+\.png url reject-200
 ^https?:\/\/mcc.psbc.com:9090\/mcc\/resources\/[0-9]+\.(jpg|png) url reject-200
 # 邮储信用卡
@@ -7344,7 +7026,6 @@ host-suffix, t.d.yoyi.tv, reject
 ^https?:\/\/static\.mobile-bank\.psbc\.com\/mgs url reject
 
 # > 游久网
-# [filter_local]
 host-suffix, gg.uuu9.com, reject
 
 # > 游民星空
@@ -7353,7 +7034,6 @@ host-suffix, ja.gamersky.com, reject
 host-suffix, ja1.gamersky.com, reject
 
 # 移除开屏广告、列表广告
-# [rewrite_local]
 ^http:\/\/.+\.gamersky\.com\/.+\/adSystem\/ad\/.+ url reject-dict
 https://.+\.gamersky.com/v1/statisticAd url reject-dict
 http:\/\/.+\.gamersky.com/.+/lists/getListElements url jsonjq-response-body '.listElements |= map(select(has("adCategory") | not))'
@@ -7365,14 +7045,12 @@ http:\/\/.+\.gamersky.com/.+/lists/getListElements url jsonjq-response-body '.li
 ^(http:\/\/www\.vgtime\.com\/app\/topic\/\d+\.jhtml\?.*?&close_ad=)false(&page=\d&sign=\w+&timestamp=\d+&font_size=\d$) url 302 $1true$2
 
 # > 游迅网
-# [filter_local]
 host-suffix, ccr.yxdown.com, reject
 host-suffix, gg.yxdown.com, reject
 host-suffix, ggr.yxdown.com, reject
 
 # > 友邦
 # hostname = e-static.aia.com.cn
-# [rewrite_local]
 ^https?:\/\/e-static\.aia\.com\.cn\/kyh\/resourcefolder\/ads url reject-dict
 
 # > 友邻优课
@@ -7380,7 +7058,6 @@ host-suffix, ggr.yxdown.com, reject
 ^https?:\/\/new-app-api\.ylyk\.com\/v\d\/user\/myinfo\/adviser url reject
 
 # > 有米
-# [filter_local]
 host-suffix, wumii.cn, reject
 host-suffix, wumii.com, reject
 host-suffix, app.wumii.com, reject
@@ -7394,7 +7071,6 @@ host-suffix, aos.wall.youmi.net, reject
 
 # > 有兔阅读(米兔)
 # hostname = img.dailmo.com, img.allahall.com, app.zhoudamozi.com
-# [rewrite_local]
 ^https?:\/\/img\.dailmo\.com\/img\/61\/23c7125bfe6166d69f3bff5b0ca4d31e\.jpg url reject
 ^https?:\/\/img\.dailmo\.com\/img\/50\/edb40c6392f848df37f9c31d8a6f90f6\.jpg url reject
 ^https?:\/\/img\.dailmo\.com\/img\/6\/90585d9e96c73dd49644af57d8501624\.jpg url reject
@@ -7411,7 +7087,6 @@ host-suffix, aos.wall.youmi.net, reject
 ^https?:\/\/.*\.yuxueyuan\.cn\/yxy-api-gateway\/api\/json\/advert\/getsAdStartScreen url reject-200
 
 # > 元聚网络（漫画岛，追书神器，甜瓜小说）
-# [filter_local]
 host-suffix, d.1391.com, reject
 host-suffix, lyapi.1391.com, reject
 host-suffix, lyjk.1391.com, reject
@@ -7424,7 +7099,6 @@ host-suffix, sqtpks3.1391.com, reject
 
 # > 猿辅导
 # hostname = xyst.yuanfudao.com
-# [rewrite_local]
 ^https?:\/\/xyst\.yuanfudao\.com\/iphone\/splashesV\d url reject-200
 
 # > 云宝宝大数据
@@ -7445,7 +7119,6 @@ host-suffix, sqtpks3.1391.com, reject
 
 # > 云闪付
 # hostname = wallet.95516.com, tysdk.95516.com, ads.95516.com
-# [filter_local]
 host, ads.95516.com, reject
 host, tysdk.95516.com, reject
 host, cm-10-138.getui.com, reject
@@ -7505,7 +7178,6 @@ host, ads.finance.yahoo.com, reject
 host, ads.yahoo.com, reject
 host, ads.yahoo.de, reject
 
-# [rewrite_local]
 ^https?:\/\/m\.yap\.yahoo\.com\/v\d{2}\/getAds\.do url reject
 
 # > YouTube
@@ -7516,7 +7188,6 @@ host, ads.yahoo.de, reject
 ^https:\/\/rr[\w-]+\.googlevideo\.com\/initplayback\? url reject-dict
 
 # > YY直播平台
-# [filter_local]
 host-suffix, gt.yy.com, reject
 
 
@@ -7525,7 +7196,6 @@ host-suffix, gt.yy.com, reject
 # > 涨乐财富通
 # hostname = c.zhangle.com, live.inst-service.htsc.com, geetest.htsc.com, 119.29.29.98
 # 开屏广告 弹窗广告
-# [rewrite_local]
 ^https?:\/\/c\.zhangle\.com\/pic\/mktg\/diversity\/.+\.jpg$ url reject-dict
 ^https?:\/\/live\.inst-service\.htsc\.com\/live url reject-dict
 ^https?:\/\/geetest\.htsc\.com:8888\/pre_get_token url reject-200
@@ -7598,14 +7268,12 @@ host-suffix, gt.yy.com, reject
 ^https?:\/\/portal\.zjzwfw\.gov\.cn\/app_api\/appHome\/selectStartPic url response-body "data":\{.+\} response-body "data":{}
 
 # > 真不卡
-# [filter_local]
 host-suffix, ttayy.cn, reject
 host-suffix, zhengxiaoliu.top, reject
 
 # > 正气助手
 # hostname = apio.zhengqi100.com
 # 去主界面广告
-# [rewrite_local]
 ^https?:\/\/apio\.zhengqi100\.com\/forum\/thread\/listsHome url reject-dict
 
 # > 郑好办
@@ -7615,7 +7283,6 @@ host-suffix, zhengxiaoliu.top, reject
 
 # > 知乎
 # hostname = api.zhihu.com, www.zhihu.com, appcloud2.zhihu.com, m-cloud.zhihu.com, zhuanlan.zhihu.com, link.zhihu.com
-# [filter_local]
 user-agent, AVOS*, reject
 host, appcloud.zhihu.com, reject
 host, appcloud2.in.zhihu.com, reject
@@ -7626,7 +7293,6 @@ ip-cidr, 118.89.204.198/32, reject
 ip6-cidr, 2402:4e00:1200:ed00:0:9089:6dac:96b6/128, reject
 
 # 首页 悬浮图标,顶部横幅,开屏广告,关注页推荐,推荐信息流,热榜信息流,热榜直播,回答底部卡片
-# [rewrite_local]
 ^https:\/\/api\.zhihu\.com\/(answers|articles)\/v2\/\d+ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/blockads/zhihu.js
 ^https:\/\/api\.zhihu\.com\/commercial_api\/app_float_layer url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/fmz200/blockads/zhihu.js
 ^https:\/\/api\.zhihu\.com\/commercial_api\/(answer\/\d+\/bottom-v2|article\/\d+\/bottom-v2|banners_v3\/app_topstory_banner|launch_v2|real_time_launch_v2) url reject-dict
@@ -7685,7 +7351,6 @@ ip6-cidr, 2402:4e00:1200:ed00:0:9089:6dac:96b6/128, reject
 ^https?:\/\/m\.ctrip\.com\/restapi\/soa2\/13916\/scjson\/tripAds url reject-dict
 
 # > 中关村
-# [filter_local]
 host-suffix, apppv.zol.com.cn, reject
 host-suffix, cpro.zol.com.cn, reject
 host-suffix, dynamic.zol.com.cn, reject
@@ -7708,12 +7373,10 @@ host-suffix, api.zol.com, reject
 # > 中关村在线
 # hostname = apicloud.zol.com.cn
 # 需要重装
-# [rewrite_local]
 ^https?:\/\/apicloud\.zol\.com\.cn\/Article\/WapLaunchLogo url reject-dict
 
 # > 中国电信
 # hostname = cloud.189.cn, zt-app.go189.cn
-# [filter_local]
 host, ad.21cn.com, reject
 host, ad.k.21cn.com, reject
 host, admarket.21cn.com, reject
@@ -7721,7 +7384,6 @@ host, adshows.21cn.com, reject
 ip-cidr, 122.229.8.47/32, reject
 ip-cidr, 122.229.29.89/32, reject
 
-# [rewrite_local]
 ^https?:\/\/cloud\.189\.cn\/include\/splash\/ url reject
 ^https?:\/\/zt-app\.go189\.cn\/zt-app\/welcome\/.*?Animation url reject-img
 
@@ -7755,10 +7417,8 @@ ip-cidr, 122.229.29.89/32, reject
 
 # > 中国联通
 # hostname = m.client.10010.com, m1.ad.10010.com, res.mall.10010.cn
-# [filter_local]
 host-suffix, m1.ad.10010.com, reject
 
-# [rewrite_local]
 ^https?:\/\/m\.client\.10010\.com\/mobileService\/(activity|customer)\/(accountListData|get_client_adv|get_startadv) url reject-img
 ^https?:\/\/m\.client\.10010\.com\/mobileService\/customer\/getclientconfig\.htm url reject-dict
 ^https?:\/\/m\.client\.10010\.com\/uniAdmsInterface\/(getHomePageAd|getWelcomeAd) url reject-img
@@ -7767,13 +7427,11 @@ host-suffix, m1.ad.10010.com, reject
 ^https?:\/\/res\.mall\.10010\.cn\/mall\/common\/js\/fa\.js?referer= url reject-img
 
 # > 中国平安
-# [filter_local]
 host-suffix, events.pingan.com, reject
 
 # > 中国人保
 # hostname = zgrb.epicc.com.cn
 # 人保头条
-# [rewrite_local]
 ^https?:\/\/zgrb\.epicc\.com\.cn\/G-HAPP\/h\/headlines\/queryHeadlines url reject
 # 启动开屏
 ^https?:\/\/zgrb\.epicc\.com\.cn\/G-HAPP\/a\/update\/startupPage\/v url reject-dict
@@ -7790,22 +7448,18 @@ host-suffix, events.pingan.com, reject
 ^https:\/\/ecssmobile\.e-chinalife\.com:8082\/ecss\/web\/appupdate\/customization\/getFlashScreenInfo url reject-dict
 
 # > 中国日报
-# [filter_local]
 host-suffix, same.chinadaily.com.cn, reject
 host-suffix, usercollection.chinadaily.com.cn, reject
 
 # > 中国天气网小程序
 # hostname = e.weather.com.cn
 # 横幅广告
-# [rewrite_local]
 ^https?:\/\/e\.weather\.com\.cn\/weChat\/typhoonNull\.json url reject-dict
 
 # > 中国移动
 # hostname = client.app.coc.10086.cn, app.10086.cn
-# [filter_local]
 ip-cidr, 120.240.95.37/32, reject
 
-# [rewrite_local]
 ^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/startInit url reject
 ^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/explorePage\/getAdverList url reject
 # 多个悬浮窗
@@ -7828,7 +7482,6 @@ ip-cidr, 120.240.95.37/32, reject
 ^https?:\/\/xyz\.cnki\.net\/resourcev7\/api\/manualpush\/SlidsList$ url reject-200
 
 # > 中华万年历
-# [filter_local]
 host-keyword, lkme.cc, reject
 host-keyword, api.freed.so, reject
 host-keyword, log-dmp.suishenyun.cn, reject
@@ -7852,7 +7505,6 @@ host-suffix, rank.hit.china.com, reject
 # > 中通快递
 # hostname = hdgateway.zto.com
 # 微信小程序净化
-# [rewrite_local]
 ^https?:\/\/hdgateway\.zto\.com\/getApolloConfig url reject-dict
 ^https?:\/\/hdgateway\.zto\.com\/track url reject-dict
 ^https?:\/\/hdgateway\.zto\.com\/getAdInfo url reject-dict
@@ -7928,7 +7580,6 @@ host-suffix, rank.hit.china.com, reject
 
 # > 字节跳动
 # hostname = *.pstatp.com, amemv.com, musical.com, snssdk.com, tiktokv.com, dsp.toutiao.com
-# [filter_local]
 host, ad.zijieapi.com, reject
 host, applog.zijieapi.com, reject
 host-suffix, -normal-lq.zijieapi.com, reject
@@ -7951,7 +7602,6 @@ host-suffix, pb3.pstatp.com, reject
 host-suffix, s3a.pstatp.com, reject
 
 #^https?:\/\/.+\.pstatp\.com\/img\/ad url reject-200
-# [rewrite_local]
 ^https?:\/\/.+\.(amemv|musical|snssdk|tiktokv)\.com\/(api|motor)\/ad\/ url reject-200
 ^https?:\/\/.+\.snssdk\.com\/motor\/operation\/activity\/display\/config\/V2\/ url reject-200
 ^https?:\/\/dsp\.toutiao\.com\/api\/xunfei\/ads\/ url reject-200
@@ -7973,15 +7623,12 @@ host-suffix, s3a.pstatp.com, reject
 
 # > 作业帮
 # hostname = syh.zybang.com, www.zybang.com
-# [filter_local]
 host-suffix, bu01.zybang.com, reject
 host-suffix, bu02.zybang.com, reject
 
-# [rewrite_local]
 ^https?:\/\/(syh|www)\.zybang\.com\/adx\/ url reject-200
 
 # > ZAKER新闻
-# [filter_local]
 host-suffix, adm.myzaker.com, reject
 host-suffix, ggs.myzaker.com, reject
 host-suffix, push-android.myzaker.com, reject
@@ -7992,5 +7639,4 @@ host-suffix, push-android.myzaker.com, reject
 
 
 # 去重后的hostname，将对以下域名进行MITM（MAN-IN-THE-MIDDLE：中间人攻击）
-# [mitm]
 hostname = gab.122.gov.cn, ad.12306.cn, api.21jingji.com, tianqi.2345.com, ad.life.360.cn, gateway.36kr.com, evs.500.com, api.u51.com, vip7.fzwdyy.cn, *.qyfxgd.cn, *.weilai555.com, *.ecoliving168.com, *.58cdn.com.cn, app.58.com, aes.acfun.cn, api-new.app.acfun.cn, gw.aihuishou.com, api.bjxkhc.com, b2baifanfan.baidu.com, manager.aiqiangua.com, list-app-m.i4.cn, mapi.txcmapp.com, icc.one, acs.m.taobao.com, heic.alicdn.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, api.alipan.com, member.alipan.com, api-cslp-emt.amazon.cn, www.ahzs10000.com, interface.aomiapp.com, sso.ifanr.com, www.onstar.com.cn, api.shanghaionstar.com, -i.vip.iqiyi.com, *.iqiyi.com, cache.bydauto.com.cn, aimg.babytreeimg.com, plough.babytree.com, mapiweb.babytree.com, go.babytree.com, www.baidu.com, fcvbjbcebos.baidu.com, cover.baidu.com, baichuan.baidu.com, api*.tuisong.baidu.com, afd.baidu.com, mobads.baidu.com, issuecdn.baidupcs.com, update.pan.baidu.com, sa*.tuisong.baidu.com, m.baidu.com, sofire.baidu.com, r6.mo.baidu.com, res.mi.baidu.com, mime.baidu.com, mbd.baidu.com, dss0.bdstatic.com, tb1.bdstatic.com, tb2.bdstatic.com, ss0.bdstatic.com, gss0.bdstatic.com, newclient.map.baidu.com, pan.baidu.com, ndstatic.cdn.bcebos.com, staticsns.cdn.bcebos.com, fc-video.cdn.bcebos.com, rp.hpplay.cn, tiebac.baidu.com, appwk.baidu.com, mres.aibank.com, www.banyuetanapp.com, cdnmobibank.bankofbeijing.com.cn, apps.api.ke.com, gateway.shouqiev.com, img0*.benlailife.com, channel.beitaichufang.com, iapi.bishijie.com, pan-api.bitqiu.com, manga.bilibili.com, i*.hdslb.com, www.binance.info, www.yingwangtech.net, www.binance.com, social.blued.cn, bd-api.kuwo.cn, h5app.kuwo.cn, bodianimgcdn.kuwo.cn, api.boohee.com, bohe.sfo-tx-shanghai-01.saas.sensorsdata.cn, lego.boohee.com, status.boohee.com, api.sfacg.com, res.pizzahut.com.cn, app-gw.csdn.net, gw.csdn.net, api.caijingmobile.com, api3.cls.cn, cn-acs.m.cainiao.com, amdc.m.taobao.com, wrapper.cyapi.cn, api.caiyunapp.com, starplucker.cyapi.cn, gg.caixin.com, ptmpcap.caocaokeji.cn, cap.caocaokeji.cn, fintechappdr.cgws.com, 182.92.244.70, ad.myfriday.cn, ios-api.lucklyworld.com, learn.chaoxing.com, pic1.chelaile.net.cn, api.chelaile.net.cn, atrace.chelaile.net.cn, web.chelaile.net.cn, cdn.*.chelaileapp.cn, gw.chuangkit.com, app.hbooker.com, clubmed.bd.clubmedmnp.com, beta-api.crunchyroll.com, js-ad.ayximgs.com, ap.dongqiudi.com, app.ceair.com, se-api.djiits.com, dudian-oss.oss-cn-shenzhen.aliyuncs.com, imagepc.ctaiot.com, delivery-api.imdada.cn, sdk.alibaba.com.ailbaba.me, adservice.sigmob.cn, ssp.dzh.com.cn, e.dangdang.com, api.dangdang.com, mapi.dangdang.com, appdmkj.5idream.net, app.dewu.com, cdn.poizon.com, capis*.didapinche.com, adx-cn.anythinktech.com, www.didapinche.com, pt-starimg.didistatic.com, omgup*.xiaojukeji.com, res.xiaojukeji.com, common.diditaxi.com.cn, hd.xiaojukeji.com, freight.xiaojukeji.com, daijia.kuaidadi.com, ct.xiaojukeji.com, conf.diditaxi.com.cn, as.xiaojukeji.com, img.ddrk.me, ddrk.me, app.95598pay.com, 103.37.155.60, *.dianping.com, img.meituan.net, p.meituan.com, rms.meituan.com, www.dpfile.com, awp-assets.meituan.net, s3plus.meituan.net, p*.meituan.net, ddplus.meituan.net, api.gaoqingdianshi.com, cdn.dianshihome.com, app-v1.ecoliving168.com, img.admobile.top, webcdn.m.qq.com, *.pglstatp-toutiao.com, api.htp.ad-scope.com.cn, appgw.ddpai.com, init.sms.mob.com, apphw.ddpai.com, maicai.api.ddxq.mobi, gw.api.ddxq.mobi, user.api.ddxq.mobi, gw.alicdn.com, img.alicdn.com, dxy.com, dq.dxy.cn, emdcadvertise.eastmoney.com, api.gamer.com.tw, ump.sz.creditcard.ecitic.com, m.creditcard.ecitic.com, api.douban.com, daoyu.sdo.com, rtbapi.douyucdn.cn, staticlive.douyucdn.cn, capi.douyucdn.cn, douyucdn.cn, ec.ems.com.cn, ump.ems.com.cn, elemecdn.com, fuss10.elemecdn.com, cube.elemecdn.com, www1.elecfans.com, nr-op.elemecdn.com, cdn-evone-ceph.echargenet.com, pic.edaijia.cn, static.95508.com, gateway-api.dushu365.com, l*.51fanli.net, *.pangolin-sdk-toutiao.com, *.pangolin-sdk-toutiao.*, *.pstatp.com, *.pstatp.com.*, *.pglstatp-toutiao.com.*, gurd.snssdk.com, gurd.snssdk.com.*, i-lq.snssdk.com, i-lq.snssdk.com.*, *default.ixigua.com, api.flydigi.com, app.flymodem.com.cn, tiku.fenbi.com, fm.fenqile.com, external.fcbox.com, dsp.fcbox.com, consumer.fcbox.com, rtm.fcbox.com, dsa-mfp.fengshows.cn, api.fengshows.com, mobile.flightradar24.com, ecloud.tppension.cntaiping.com, apis.folidaymall.com, api*.futunn.com, app.variflight.com, m*.amap.com, optimus-ads.amap.com, amap-aos-info-nogw.amap.com, mobile.cebbank.com, yghsh.cebbank.com, mps.95508.com, gha.ghac.cn, gsp.gacmotor.com, zone.guiderank-app.com, qiye.gaoding.com, cdn.133.cn, jt.rsscc.com, jp.rsscc.com, prom.mobile.gome.com.cn, api.gongkaoleida.com, yun.tuitiger.com, mi.gdt.qq.com, open.e.kuaishou.com, pagead2.googlesyndication.com, kano.guahao.cn, app.wy.guahao.com, awg.enmonster.com, aag.enmonster.com, guanyu.longfor.com, mbank.grcbank.com, dl.app.gtja.com, dl*.app.gtja.com, v.icbc.com.cn, pv.elife.icbc.com.cn, elife.icbc.com.cn, fuwu.nhsa.gov.cn, gugongmini.dpm.org.cn, m.prod.app.hsbcfts.com.cn, emisdatacenteraws.hafoo.com, hmbaby.simshine.cn, *.townmalls.cn, www.haixue.com, service.haiersmarthomes.com, gfp.veta.naver.com, api.hanju.koudaibaobao.com, home.umetrip.com, discardrp.umetrip.com, startup.umetrip.com, oss.umetrip.com, m.ibuscloud.com, ads.iconntech.com, smkmp.96225.com, api.haohaozhu.cn, notch.qdaily.com, app3.qdaily.com, open.fitdays.cn, hfapp-service.qweather.net, promote-trx.helipay.com, acs-m.freshippo.com, api.hengdianfilm.com, fbchina.flipchina.cn, api.touker.com, static.creditcard.hxb.com.cn, cmsapi.wifi8.com, cmsfile.wifi8.com, interface.hstong.com, res.hongyibo.com.cn, api4.bybutter.com, appapi.huazhu.com, hweb-hotel.huazhu.com, hweb-manager.huazhu.com, mcsp.cloudpnr.com, saas-ad.cloudpnr.com, api.huomao.com, games.mobileapi.hupu.com, du.hupucdn.com, i*.hoopchina.com.cn, goblin.hupu.com, api-ad-product.huxiu.com, cdn.wup.huya.com, business.msstatic.com, cdnfile1.msstatic.com, live-ads.huya.com, api-one-wscn.awtmt.com, api.wallstreetcn.com, napi.ithome.com, www.i3zh.com, mbank5.jsbchina.cn, cdn.jlbank.com.cn, yunbusiness.ccb.com, g.alicdn.com, waimai-guide.ele.me, api.m.jd.com, dns.jd.com, router-app-api.jdcloud.com, m.360buyimg.com, bdsp-x.jd.com, dsp-x.jd.com, ms.jr.jd.com, appconf.mail.163.com, support.you.163.com, jdread-api.jd.com, www.gcores.com, explorer.tratao.com, *.kakamobi.cn, smart.789.image.mucang.cn, richmanrules.ksedt.com, api.jxedt.com, richmanapi.jxedt.com, img.gdoil.cn, api.tipsoon.com, s.jiediankeji.com, img.jiemian.com, booking.bestwehotel.com, api.sogaha.cn, p*.pstatp.com, jad-api.jin10.com, jiucaigongshe.oss-cn-beijing.aliyuncs.com, dict-mobile.iciba.com, mobile-pic.cache.iciba.com, service.iciba.com, *.kingsoft-office-service.com, api-access.pangolin-sdk-toutiao.com, api.coolapk.com, res.kfc.com.cn, bp-api.bestv.com.cn, bp-api.bestv.cn, api.vistopia.com.cn, open3.vistastory.com, api.gotokeep.com, kad.gotokeep.com, static1.keepcdn.com, pocketuni.net, cdn.kuaidi100.com, p.kuaidi100.com, api.kkmh.com, az4-api.ksapisrv.com, az4-api-idc.ksapisrv.com, az2-api.ksapisrv.com, az2-api-idc.ksapisrv.com, apissl.gifshow.com, apissl.ksapisrv.com, az2-api-js.gifshow.com, az2-live.ksapisrv.com, audiobookpay.kuwo.cn, mgxhtj.kuwo.cn, nmobi.kuwo.cn, searchrecterm.kuwo.cn, musicpay.kuwo.cn, vip1.kuwo.cn, www.oschina.net, open-cms-api.uc.cn, open-cms-api.quark.cn, cdn-oss.00bang.cn, api.00bang.cn, mobile.laichon.com, shop.laichon.com, mobile-api.imlaidian.com, api.laifeng.com, gmp.lakala.com, wallet.lakala.com, tk.lanjiyin.com.cn, tagit.hyhuo.com, 118.178.214.118, dapis.mting.info, display.wting.info, ios.lantouzi.com, tbgapplet.carlsberg.asia, dl-cu-hz.lechange.cn, lens.leoao.com, api.club.lenovo.cn, abcapi.lenovoimage.com, helper.2bulu.com, api-ac.liepin.com, api-wanda.liepin.com, a.line.me, ad.line-scdn.net, w.line.me, gw.line.naver.jp, lan.line.me, buy.line.me, crs-event.line.me, obs.line-scdn.net, d.line-scdn.net, scdn.line-apps.com, sch.line.me, static.line-scdn.net, nelo2-col.linecorp.com, uts-front.line-apps.com, cix.line-apps.com, legy.line-apps.com, ec-bot-obs.line-scdn.net, app.aa-ab.com, ad.lofter.com, images.pinduoduo.com, lofter.lf127.net, order-app-api.lbdj.com, plt.yorentown.com, lawsonapi.yorentown.com, www.iyingdi.cn, www.1314zhilv.com, api.internetofcity.cn, www.cmbc.com.cn, rs.creditcard.cmbc.com.cn, dispatcher.camera360.com, mada-travel.17u.cn, ebk.17u.cn, app.api.versa-ai.com, static01.versa-ai.com, qimg.cdnmama.com, mapi.mafengwo.cn, creditcardapp.bankcomm.cn, creditcardapp.bankcomm.com, creditcard.bankcomm.cn, creditcard.bankcomm.com, sfo.mddcloud.com.cn, mob.mddcloud.com.cn, toblog.ctobsnssdk.com, t-dsp.pinduoduo.com, mobads-pre-config.cdn.bcebos.com, sdk1xyajs.data.kuiniuca.com, conf-darwin.xycdn.com, *.ubixioe.com, open.taou.com, h3.open.taou.com, mangaapi.manhuaren.com, *mangaapi.manhuaren.*, *.mgtv.com, app.missevan.com, p0.pipi.cn, api.mcd.cn, api.bevol.com, j-image.missfresh.cn, capi.mwee.cn, mea.meitudata.com, adui.tg.meitu.com, flowplus.meituan.net, cdb.meituan.com, peisongapi.meituan.com, x.seeyouyima.com, axxd.xmseeyouyima.com, apiwz.midukanshu.com, upload-bbs.mihoyo.com, b-api.ins.miaopai.com, ggc.miguvideo.com, public-deliver9.miguvideo.com, display*-sc.miguvideo.com, recommend-dy.miguvideo.com, app-sc.miguvideo.com, common-sc.miguvideo.com, ggx*.miguvideo.com, ggic*.miguvideo.com, home.mi.com, api.mgzf.com, midc.cdn-static.abchina.com.cn, enjoy.cdn-static.abchina.com, 3g.csair.com, blog.nilbt.com, www.nfmovies.com, api.nj.nbtv.cn, gateway.benewtech.cn, ntt-app.benewtech.cn, oxadmin.cp.com.cn, v3.wufazhuce.com, app.api.d3yuiw4.com, api.21ec74.com, slapi.oray.net, supportda.ofo.com, ma.ofo.com, activity2.api.ofo.com, 103.91.210.141, adapi.izuiyou.com, *.pipix.com, pss.txffp.com, appapi.caiyicloud.com, api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, iobs.pingan.com.cn, hcz-member.pingan.com.cn, cdn.sdb.com.cn, pacdn.m.stock.pingan.com, mobile.1qianbao.com, image.spdbccc.com.cn, j1.pupuapi.com, image.pushplus.plus, www.pushplus.plus, lban.spdb.com.cn, wap.spdb.com.cn, adpai.thepaper.cn, access.mypikpak.com, img01.51jobcdn.com, appapi.51job*.com, cupid.51job*.com, adproxy.autohome.com.cn, app2.autoimg.cn, fmapp.chinafamilymart.com.cn, facade-api.black-unique.com, us.l.qq.com, y.gtimg.cn, m.qianbao.qq.com, qidian.qpic.cn, mage.if.qidian.com, magev6.if.qidian.com, webapi.qmai.cn, miniapp.qmai.cn, open.e.kuaishou.cn, api-access.pangolin-sdk-toutiao-b.com, api-access.pangolin-sdk-toutiao1.com, api-cfg.wtzw.com, p1-lm.adukwai.com, lf-cdn-tos.bytescm.com, webcast-open.douyin.com, ether-pack.pangolin-sdk-toutiao.com, api-access.pangolin-sdk-toutiao?.com, sf*-fe-tos.pglstatp-toutiao.com, api.qbb6.com, open.qyer.com, media.qyer.com, a.qiumibao.com, iqushangwang.8quan.com, qde.qunar.com, homefront.qunar.com, client.qunar.com, capi.lkcoffee.com, ecapi.lkcoffee.com, m.lkcoffee.com, img0*.luckincoffeecdn.com, oneapph5.dongfeng-nissan.com.cn, app.peopleapp.com, stat.peopleapp.com, adstatic.peopleapp.com, dyncdn.me, gql.reddit.com, gql-fed.reddit.com, api.rr.tv, cms.daydaycook.com.cn, api.daydaycook.com.cn, app.meruki.cn, app.homeinns.com, api.mos.csvw.com, mapi.sfbest.com, ccsp-egmas.sf-express.com, ucmp.sf-express.com, mcs-mimp-web.sf-express.com, homepage-api.smzdm.com, haojia-api.smzdm.com, app-api.smzdm.com, user-api.smzdm.com, article-api.smzdm.com, qianbao.smzdm.com, s-api.smzdm.com, haojia.m.smzdm.com, api-sams.walmartmobile.cn, apis.lifeweek.com.cn, api.huachenjie.com, ad.shunchangzhixing.com, zlsdk.1rtb.net, api.gameplus.qq.com, ios.sspai.com, editor.sm.cn, ecard.shenzhentong.com, img01.10101111cdn.com, www.ymm56.com, sh-gateway.shihuo.cn, static.shihuocdn.cn, gw-passenger.01zhuanche.com, img.yun.01zhuanche, ut2.shuqistat.com, dsp.toutiao.com, sf3-be-pack.pglstatp-toutiao.com, sq.sljkj.com, ocean.shuqireader.com, img-tailor.11222.cn, message.shuqireader.com, feedback.uc.cn, *.shuqireader.com, 101.91.69.26, service.4gtv.tv, mapi.sichuanair.com, business-cdn.shouji.sogou.com, ios.sogou.com, android.sogou.com, h5api.sginput.qq.com, *.souhu.com, wxs-weixin.sd.zhumanggroup.com, 47.110.187.87, ssp.soulapp.cn, chat-live.soulapp.cn, api-account.soulapp.cn, api-global.soulapp.me, api-a.soulapp.cn, api-pay.soulapp.cn, gateway-mobile-gray.soulapp.cn, api-chat.soulapp.cn, post.soulapp.cn, api-user.soulapp.cn, spclient.wg.spotify.com, *spclient.spotify.com, api.shenyin.name, api.sodalife.xyz, api.bwton.com, szdmobile.suzhou.gov.cn, mpcs.suning.com, image.suning.com, luckman.suning.com, mrobot.pconline.com.cn, mrobot.pcauto.com.cn, agent-count.pconline.com.cn, ga-album-cdnqn.52tt.com, www.tailgdd.com, alt-r.my.com, imgx.jampp.com, bid.adview.cn, api.taptapdada.com, btrace.qq.com, api2.helper.qq.com, *.beacon.qq.com, lives.l.qq.com, imgcache.qq.com, mtteve.beacon.qq.com, vv.video.qq.com, qt.qq.com, 3gimg.qq.com, splashqqlive.gtimg.com, qzonestyle.gtimg.cn, discuz.gtimg.cn, bla.gtimg.com, mmgr.gtimg.com, bk.bingo.qq.com, static.gameplus.qq.com, 4gimg.map.qq.com, otheve.beacon.qq.com, r.inews.qq.com, news.ssp.qq.com, ccmsupport-sz.tenpay.com, sports3.gtimg.com, chl.tf.cn, wechat.tf.cn, cgbank.oss-cn-shenzhen.aliyuncs.com, tfsmy.chengdu.gov.cn, tft-app.cdtft.cn, ams-cdn.cdtft.cn, www.tsytv.com.cn, j5.dfcfw.com, appactive.1234567.com.cn, t1.market.xiaomi.com, api.cloud.189.cn, api.ncarzone.com, ossgw.alicdn.com, zconfig.alibabausercontent.com, *.ly.com, *.17usoft.com, *.17u.cn, mobilehotelapi.elong.com, quic-tcmapi.elong.com, truthsocial.com, *.i18n-pglstatp.com, mkt-gateway.tuhu.cn, cl-gateway.tuhu.cn, gateway.tuhu.cn, m.pvp.xoyo.com, client.tujia.com, m.tuniu.com, adm.10jqka.com.cn, iphone.ac.qq.com, stat.10jqka.com.cn, top-widgets-api.xiaozujian.com, api-marketing.zhinengxiyifang.cn, adsoss.zhinengxiyifang.cn, ads.zhinengxiyifang.cn, pubads.g.doubleclick.net, pagead2.googleadservices.com, app02.vgtime.com, *.music.126.net, img1.126.net, www.icourse163.org, nex.163.com, g1.163.com, client.mail.163.com, c.m.163.com, interface*.music.163.com, interface.music.163.com, interface?.music.163.com, ipv4.music.163.com, god.gameyw.netease.com, ok.166.net, kaola-haitao.oss.kaolacdn.com, sp.kaola.com, gw.kaola.com, analytics.163.com, easyreadfs.nosdn.127.net, p.du.163.com, m.you.163.com, yanxuan.nosdn.127.net, dict.youdao.com, api-overmind.youdao.com, cdke.youdao.com, dictvip-business.youdao.com, dsp-impr2.youdao.com, impservice.dictapp.youdao.com, oral.youdao.com, oimage*.ydstatic.com, api.wmpvp.com, snailsleep.net, b.appsimg.com, mapi.appvipshop.com, ios.wps.cn, wanciwangdata.oss-cn-beijing.aliyuncs.com, recite.perfectlingo.com, misc-api-prd-mx.wandafilm.com, osg-static.sgcc.com.cn, osg-service.sgcc.com.cn, mp.weixin.qq.com, weixin110.qq.com, security.wechat.com, *.weibo.cn, *.weibo.com, weibo.com, api.wfdata.club, overseas.weico.cc, thor.weidian.com, cds.wifi188.com, vue3-api.zhixiny.cn, api.51credit.com, img.wukongtv.com, api-release.wuta-cam.com, res-release.wuta-cam.com, *.pipiapps.com, *.fuliapps.com, *.xiangjiaoapps.com, *.xiangxiangapps.com, m.ctrip.com, ma-adx.ctrip.com, wcprd.hilton.com.cn, images.cib.com.cn, cstore-en-public-tx.seewo.com, edit.sinaapp.com, app.chinahxzq.com.cn, client-api-v2.oray.com, images.client.vip.xunlei.com, api-shoulei-ssl.xunlei.com, x.com, lchttpapi.xczim.com, pzoap.moedot.net, vapp.tmuyun.com, res1.hubcloud.com.cn, api.xiachufang.com, mobileapi.xiamenair.com, acs.m.goofish.com, g-acs.m.goofish.com, info.mina.xiaoaisound.com, marketing-aibox.v.mitvos.com, api.xbxxhz.com, shcss.suning.com, web2.realtech-inc.com, sdk.1rtb.net, gw.xiaocantech.com, smarket.dian.so, file.dian.so, xhtz.oss-cn-guangzhou.aliyuncs.com, mpos-pic.helipay.com, mgesq.api.mgtv.com, *.hitv.com, app-api.niu.com, api.petkit.cn, myusmile.online, wemallh5.usmile.com, www.myusmile.online, api.psy-1.com, lcen.xiaote.net, ad.xiaotucc.com, mapi.xiaotucc.com, portal-portm.meituan.com, mall.meituan.com, xxyx-client-api.xiaoxiaoyouxuan.com, statistic.live.126.net, www.xiaoxiongmeishu.com, spamblocker-api.zeekstudio.com, api.xiaoyi.com, api.xiaoyuzhoufm.com, edith.xiaohongshu.com, www.xiaohongshu.com, ci.xiaohongshu.com, rec.xiaohongshu.com, edith.rnote.com, www.rnote.com, ci.rnote.com, so.rnote.com, rec.rnote.com, api.jr.mi.com, api.m.mi.com, api-miprint.hannto.com, api.indeedpower.com, api-mifit*.huami.com, shopapi.io.mi.com, gslbali.ximalaya.com, search.ximalaya.com, searchwsa.ximalaya.com, mobile.ximalaya.com, mobilehera.ximalaya.com, mobwsa.ximalaya.com, m.ximalaya.com, mwsa.ximalaya.com, app.xinpianchang.com, bgw.xinyue.qq.com, operationapi.fosunhanig.com, api*.sparke.cn, static.xyzq.cn, file.cibfintech.com, static.api.m.panda.tv, api.xueqiu.com, open.xueqiu.com, stock.xueqiu.com, 39.103.79.14, 39.106.97.84, 47.95.49.75, 101.201.62.20, 101.201.62.26, 101.201.175.228, 124.250.48.3, 182.92.145.50, 182.92.251.113, portal-xunyou.qingcdn.com, imeclient.openspeech.cn, e-static.aia.com.cn, api2.yaduo.com, www.cntv.cn, cdn.cmgadx.com, mobile-api2011.elong.com, webboot.zhangyue.com, saad.ms.zhangyue.net, app.yinxiang.com, i.ys7.com, oneapp-api.faw-vw.com, www.vgtime.com, *.gamersky.com, service.busi.inke.cn, static.psbc.com, mcc.psbc.com, static.mobile-bank.psbc.com, d.psbc.com, wallet.95516.com, tysdk.95516.com, ads.95516.com, pipi.4kya.com, m.yap.yahoo.com, patient-api.suh.cn, userpms-api.suh.cn, venus.yhd.com, a.sinopecsales.com, ocrifs.ejoy.sinopec.com, api.yikaobang.com.cn, api.17kjs.com, compus.xiaofubao.com, mapi-app.bestpay.com.cn, api.ycapp.yiche.com, cheyouapi.ycapp.yiche.com, ad.ysepay.com, ads.ysepay.com, api.winbull8.com, hz.yxzq.com, api5.youonbike.com, api.yonghuivip.com, new-app-api.ylyk.com, gongdu.youshu.cc, img.dailmo.com, img.allahall.com, app.zhoudamozi.com, rr*.googlevideo.com, youtubei.googleapis.com, api.ulife.group, acs.youku.com, push.m.youku.com, un-acs.youku.com, *.yuxueyuan.cn, xyst.yuanfudao.com, nnapp.cloudbae.cn, gw3.ykccn.com, restapi.iyunmai.com, m.airchina.com.cn, mlife.jf365.boc.cn, openapi.boc.cn, amemv.com, musical.com, snssdk.com, tiktokv.com, xyz.cnki.net, app.10099.com.cn, wap.bank.ecitic.com, imcs.citicbank.com, ecssmobile.e-chinalife.com, webappcfg.paas.cmbchina.com, mbmodule-openapi.paas.cmbchina.com, marketing.cmschina.com, client.app.coc.10086.cn, app.10086.cn, mcmm.caiyun.feixin.10086.cn, mrp.mcloud.139.com, ad.mcloud.139.com, middle.yun.139.com, cloud.189.cn, zt-app.go189.cn, m.client.10010.com, m1.ad.10010.com, res.mall.10010.cn, e.weather.com.cn, zgrb.epicc.com.cn, apicloud.zol.com.cn, c.zhangle.com, live.inst-service.htsc.com, geetest.htsc.com, 119.29.29.98, djcapp.game.qq.com, quanguo.mygolbs.com, wx.mygolbs.com, cdn-xyk-app.bankofbeijing.com.cn, ossweb-img.qq.com, mlol.qt.qq.com, mbasecc.bas.cmbchina.com, mbasecc.bcs.cmbchina.com, intellicc.bas.cmbchina.com, intellicc.bcs.cmbchina.com, beehiveapi.58.com, portal.zjzwfw.gov.cn, app-izz.zhengzhou.gov.cn, apio.zhengqi100.com, zua.zhidiantianxia.cn, preprod.cdzghome.com, api.zhihu.com, www.zhihu.com, appcloud2.zhihu.com, m-cloud.zhihu.com, zhuanlan.zhihu.com, link.zhihu.com, direct.z-bank.com, hdgateway.zto.com, minipro.95504.net, sichuan.95504.net, app.badmintoncn.com, fastbuyer.zbj.com, z.onewo.com, app.zhuanzhuan.com, zjdr666.com, ztoread.ziroom.com, api.izuiyou.com, syh.zybang.com, www.zybang.com, ih2.ireader.com, book.img.ireader.com

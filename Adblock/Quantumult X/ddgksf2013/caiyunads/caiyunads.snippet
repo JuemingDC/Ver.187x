@@ -21,11 +21,9 @@
 
 #若有彩云天气会员需求，请自行抓包旧版[ ≤ 7.20.2 ]使用，并添加MITM [ biz.cyapi.cn ]
 
-# [mitm]
 hostname = wrapper.cyapi.cn, api.caiyunapp.com, starplucker.cyapi.cn, ad.cyapi.cn
 
 # > 伪装VIP解锁48小时降水[需登录][新验证接口][需旧版≤ 7.20.2]@ddgksf2013
-# [rewrite_local]
 ^https?:\/\/biz\.cyapi\.cn\/api\/v\d\/user_detail url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/caiyunads/caiyun_json.js
 # > 伪装VIP解锁48小时降水[需登录][需旧版≤ 7.20.2]@ddgksf2013
 ^https?:\/\/biz\.cyapi\.cn\/v\d\/user url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/caiyunads/caiyun_json.js

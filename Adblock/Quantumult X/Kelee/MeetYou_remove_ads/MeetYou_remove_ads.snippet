@@ -1,23 +1,21 @@
 # Name: 美柚去广告
 # Category: Ver.187x
 # Description: 移除开屏广告、弹窗推广和信息流推广，移除青少年模式弹窗和我的页面推广。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/MeetYou.png
-# Source: https://kelee.one/Tool/Loon/Lpx/MeetYou_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/MeetYou.png
+# Source: https://hub.kelee.one/plugins/MeetYou_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id634896669
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
+# 广告接口
 host, ad.seeyouyima.com, reject
 host, axxd.xmseeyouyima.com, reject
 
-# [rewrite_local]
-(?i)^https:\/\/circle\.(xm)?seeyouyima\.com\/v\d\/article_recommend\? url reject
+{# 帖子底部 - 推荐阅读 #} (?i)^https:\/\/circle\.(xm)?seeyouyima\.com\/v\d\/article_recommend\? url reject
 
-(?i)^https:\/\/common\.seeyouyima\.com\/v2\/conf_list$ url jsonjq-response-body 'del(.data.confList.Minor_mode_card)'
+{# 青少年模式弹窗 #} (?i)^https:\/\/common\.seeyouyima\.com\/v2\/conf_list$ url jsonjq-response-body 'del(.data.confList.Minor_mode_card)'
 
-# [mitm]
 hostname = circle.seeyouyima.com, circle.xmseeyouyima.com, common.seeyouyima.com

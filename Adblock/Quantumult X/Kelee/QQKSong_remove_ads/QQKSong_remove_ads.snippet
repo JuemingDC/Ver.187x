@@ -1,16 +1,15 @@
 # Name: 全民K歌去广告
 # Category: Ver.187x
 # Description: 移除开屏广告、歌房页面弹窗广告、消息页广告和我的页面广告。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/QQKSong.png
-# Source: https://kelee.one/Tool/Loon/Lpx/QQKSong_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/QQKSong.png
+# Source: https://hub.kelee.one/plugins/QQKSong_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id910513149
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 host, adsmind.gdtimg.com, reject
 host, adsmind.ugdtimg.com, reject
 host, c2.gdt.qq.com, reject
@@ -19,10 +18,12 @@ host, info4.video.qq.com, reject
 host, info6.video.qq.com, reject
 host, ios.bugly.qq.com, reject
 host, ios.video.mpush.qq.com, reject
+# DOMAIN, mazu.m.qq.com, REJECT // 误杀
 host, mi.gdt.qq.com, reject
 host, otheve.beacon.qq.com, reject
 host, pgdt.gtimg.cn, reject
 host, pgdt.ugdtimg.com, reject
+# DOMAIN, qzonestyle.gtimg.cn, REJECT // 误杀
 host, qzs.gdtimg.com, reject
 host, qzs.qq.com, reject
 host, rmonitor.qq.com, reject
@@ -45,13 +46,11 @@ host-suffix, l.qq.com, reject
 host-suffix, ugdtimg.com, reject
 ip-cidr, 47.110.187.87/32, reject
 
-# [rewrite_local]
 ^http:\/\/y\.gtimg\.cn\/music\/common\/upload\/t_k_main_page_banner\/ url reject-200
 (?i)^https:\/\/wallpaper-\d+\.file\.myqcloud\.com\/dsl\/ url reject-dict
 (?i)^https?:\/\/wallpaper-\d+\.file\.myqcloud\.com\/hikari\/ url reject-dict
 (?i)^https:\/\/amsweb-cdn-\S+-\d+\.file\.myqcloud\.com\/video\/ad_profile\/ url reject-dict
 (?i)^https:\/\/tmeadkg\.y\.qq\.com\/maproxy\/getAd$ url reject
-(?i)^https:\/\/wnsaviator\.kg\.qq\.com\/wnsaviator\/api\/v1\/transMerge\?_webcgikey=get_activity_entry$ url reject-dict
+{# 右下角轮播动画 #} (?i)^https:\/\/wnsaviator\.kg\.qq\.com\/wnsaviator\/api\/v1\/transMerge\?_webcgikey=get_activity_entry$ url reject-dict
 
-# [mitm]
 hostname = wallpaper-1258344696.file.myqcloud.com, amsweb-cdn-*-1258344696.file.myqcloud.com, wnsaviator.kg.qq.com, tmeadkg.y.qq.com

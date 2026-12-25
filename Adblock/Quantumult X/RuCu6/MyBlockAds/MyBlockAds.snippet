@@ -5,7 +5,6 @@
 # Updated: 2026-12-25 10:41
 # Icon: https://rucu6.pages.dev/Icons/app/walalala.png
 # Source: https://rucu6.pages.dev/Plugins/myblockads.lpx
-# [filter_local]
 # ======= 0 ======= #
 # 12306
 host, ad.12306.cn, direct
@@ -331,7 +330,6 @@ host, switch.cup.com.cn, reject
 
 {# Yandex #} host, yandexmetrica.com, reject
 
-# [rewrite_local]
 ^https:\/\/[^\/]+\.bolinkpay\.com\/(unionapi\/ad\/(getadcommon|getPagePassWord|getZfdNewAd|pushZfbNewResult)|capp\/api\/information\/(getAnXinAd|clickad)|capp\/coupon\/getPasswd3)(\?|$) url reject-200
 ^http:\/\/\w{32}\.jddebug\.com\/diagnose\? url reject-200
 {# 爱思助手 //list-app-m.i4.cn #} (?i)^https:\/\/list-app-m\.i4\.cn\/(?:adclickcb|getHotSearchList|getopfstadinfo)\.xhtml url reject
@@ -497,5 +495,4 @@ host, switch.cup.com.cn, reject
 # cloud139_2
 (?i)^https:\/\/jzts\.cmpassport\.com\/personalized\/getPushContent url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/MyBlockAds/cloud139.js
 
-# [mitm]
 hostname = ad.12306.cn, mobile.12306.cn, acs.m.taobao.com, heic.alicdn.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, *api.alipan.com, member.alipan.com, *.bolinkpay.com, 2023.redircdn.com, www.washpayer.com, api.coolapk.com, adserviceretry.kglink.cn, gateway.kugou.com, weixin110.qq.com, security.wechat.com, api.m.mi.com, shop-api.retail.mi.com, api-gateway-pan.xunlei.com, mobilepaas.abchina.com.cn, client.app.coc.10086.cn, clientaccess.10086.cn, ad.mcloud.139.com, jzts.cmpassport.com, list-app-m.i4.cn, gw.alicdn.com, pan.baidu.com, oneapph5.dongfeng-nissan.com.cn, api.douban.com, img3.doubanio.com, qnmob3.doubanio.com, image.mybank.icbc.com.cn, hfapp-service.qweather.net, acs-m.freshippo.com, gab.122.gov.cn, p0.pipi.cn, mme.api.moji.com, sns.api.moji.com, flowplus.meituan.net, img.meituan.net, s3plus.meituan.net, home.mi.com, gql.reddit.com, gql-fed.reddit.com, a.cpiccdn.com, osg-service.sgcc.com.cn, api.xiachufang.com, mp.weixin.qq.com, marketing-aibox.v.mitvos.com, xiaomishop.retail.mi.com, gateway.sccncdn.com, gateway.starcharge.com, api-shoulei-ssl.xunlei.com, conf-m-ssl.xunlei.com, login-service.mobile-bank.psbc.com, wallet.95516.com

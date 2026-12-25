@@ -2,10 +2,10 @@
 #!category=Ver.187x
 #!desc=移除开屏广告、横幅广告，顶部推广、活动配置。
 #!requirement=CORE_VERSION>=20
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Wacai.png
-# Source: https://kelee.one/Tool/Loon/Lpx/Wacai_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/Wacai.png
+# Source: https://hub.kelee.one/plugins/Wacai_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id1544045905
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
@@ -13,13 +13,17 @@
 
 [URL Rewrite]
 
+# 活动配置
 (?i)^https:\/\/jz\.wacaijizhang\.com\/activity\/ _ reject
 
 [Map Local]
+# 配置修改
 (?i)^https:\/\/jz\.wacaijizhang\.com\/sensor\/config\/iOS\.conf\? data-type=text data="{\"v\":\"v2\",\"configs\":{\"disableSDK\":true,\"disableDebugMode\":true,\"supportTransportEncrypt\":false}}" status-code=200 header="Content-Type:application/json"
 
+# 开屏广告、横幅、首页挂件
 (?i)^https:\/\/jz\.wacaijizhang\.com\/api\/banners\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 账户 - 顶部“省”字推广入口
 (?i)^https:\/\/jz\.wacaijizhang\.com\/api\/resource\/universal\/fetch$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

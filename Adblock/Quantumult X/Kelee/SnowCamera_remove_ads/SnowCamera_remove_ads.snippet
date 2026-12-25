@@ -1,20 +1,17 @@
 # Name: B612咔叽去广告
 # Category: Ver.187x
 # Description: 移除开屏广告、弹窗及拍摄页面底部横幅广告。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/SnowCamera.png
-# Source: https://kelee.one/Tool/Loon/Lpx/SnowCamera_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/SnowCamera.png
+# Source: https://hub.kelee.one/plugins/SnowCamera_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id1125855154
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
-host, api-ad.kajicam.com, reject
-host, zjres-ad.kajicam.com, reject
-host, popup-api.b612kaji.com, reject
+{# 开屏广告 #} host, api-ad.kajicam.com, reject
+{# 底部广告 #} host, zjres-ad.kajicam.com, reject
+{# 弹窗 #} host, popup-api.b612kaji.com, reject
 
-# [rewrite_local]
 
-# [mitm]

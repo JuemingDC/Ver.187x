@@ -7,15 +7,12 @@
 # Homepage: https://t.me/XinG9102
 # Tags: 去广告
 
-# [filter_local]
 host-suffix, tanx.com, reject
 host, adashx.m.taobao.com, reject
 host, h-adashx.ut.taobao.com, reject
 host, adashbc.ut.taobao.com, reject
 host, adashxgc.ut.taobao.com, reject
 host, mtl.alibaba-inc.com, reject
-
-# [rewrite_local]
 ^http:\/\/(?:amdc\.(?:m|wapa)\.taobao\.com|\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?)\/amdc\/mobileDispatch\?.*appkey=12615387 url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/tmall/xingjiu29_tmall-request-rewrite-amdc-.-m-wapa-.taobao-.com-d-1-3-.-d-1-3-3-d-amdc-mobileDispatch-.-appkey-12615387.js
 ^http:\/\/(?:amdc\.(?:m|wapa)\.taobao\.com|\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?)\/amdc\/mobileDispatch\?.*appkey=12615387 url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/tmall/request-rewrite-amdc-.-m-wapa-.taobao-.com-d-1-3-.-d-1-3-3-d-amdc-mobileDispatch-.-appkey-12615387.js
 ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.(?:tmall\.(?:infinity\.gateway\.execute|recommend\.trade\.rec\.feeds)|tmallx\.search\.(?:placeholder|searchsign|hq|hotsalelist4xservice)|fc\.(?:resource\.(?:tacdata|data|float\.protocol)\.get|touch\.msgbox(?:frontfacade\.querymodulesconfig|\.topcard\.get)))\/ url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/tmall/xingjiu29_tmall-request-rewrite-acs-guide-acs-trade-acs-.m-.taobao-.com-gw-mtop-.-tmall-.-infinity-.gateway-.execute-recommend-.trade-.rec-.feeds-tmallx-.search-.-placeholder-searc.js
@@ -32,6 +29,4 @@ host, mtl.alibaba-inc.com, reject
 # 天猫精简
 # Quantumult X saved arguments: wayx.arguments.0d955ad1dd5bf4b7 (JSON object); saved values override defaults; remove this key to reset.
 ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.(?:tmall\.(?:infinity\.gateway\.execute|recommend\.trade\.rec\.feeds)|tmallx\.search\.(?:placeholder|searchsign|hq|hotsalelist4xservice)|fc\.(?:resource\.(?:tacdata|data|float\.protocol)\.get|touch\.msgbox(?:frontfacade\.querymodulesconfig|\.topcard\.get)))\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/tmall/Tmall.js#_rt_argument=%7B%22value%22%3A%7B%22home_hide_cash_icon%22%3Atrue%2C%22home_hide_hot_words%22%3Atrue%2C%22home_hide_icon_bar%22%3Atrue%2C%22home_hide_promo_cards%22%3Atrue%2C%22tab_hide_alihealth%22%3Atrue%2C%22tab_hide_guobu%22%3Atrue%2C%22tab_hide_baibu%22%3Atrue%2C%22mine_hide_coupon_card%22%3Atrue%2C%22mine_hide_icon_bar%22%3Atrue%7D%2C%22storeKey%22%3A%22wayx.arguments.0d955ad1dd5bf4b7%22%7D
-
-# [mitm]
 hostname = acs.m.taobao.com, guide-acs.m.taobao.com, trade-acs.m.taobao.com, waimai-guide.ele.me, poplayer.template.alibaba.com

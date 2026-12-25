@@ -3,16 +3,14 @@
 # Description: 移除虎扑开屏广告、首页顶部推广、我的页面多余模块及各类横幅推广。
 # Author: ZenmoFeiShi[https://github.com/ZenmoFeiShi]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/HUPU.png
-# Source: https://kelee.one/Tool/Loon/Lpx/HUPU_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/HUPU.png
+# Source: https://hub.kelee.one/plugins/HUPU_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id906632439
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
 (?i)^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bplapi\/reddot\/v1\/app\/getReddot url reject-dict
 (?i)^https:\/\/bbs\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/(bbsallapi\/tag\/v1\/heatTag|bbsrankapi\/v1\/rating\/list) url reject-dict
 (?i)^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/search\/v2\/(hintkeylist|hotkeylist) url reject-dict
@@ -30,5 +28,4 @@
 # 移除虎扑广告
 (?i)^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bplapi\/user\/v1\/more url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/HUPU_remove_ads/HUPU_remove_ads.js
 
-# [mitm]
 hostname = games.mobileapi.hupu.com, fairy.mobileapi.hupu.com, bbs.mobileapi.hupu.com, goblin.hupu.com

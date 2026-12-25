@@ -3,18 +3,15 @@
 # Description: 移除开屏互动广告、直播前贴片广告及视频广告
 # Author: C.Hiang
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/HongKongToolbar.png
-# Source: https://kelee.one/Tool/Loon/Lpx/HongKongToolbar_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/HongKongToolbar.png
+# Source: https://hub.kelee.one/plugins/HongKongToolbar_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id735754930
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
 ^https:\/\/a\.881903\.com\/live\/preroll\/.*\/.* url reject
 ^https:\/\/a\.881903\.com\/v\d\/app\/game\/.* url reject
 
-# [mitm]
 hostname = a.881903.com

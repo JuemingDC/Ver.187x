@@ -1,37 +1,34 @@
 # Name: 薄荷健康去广告
 # Category: Ver.187x
 # Description: 移除记录页大家都在看、移除各类弹窗，移除广场横幅推广，精简代谢中心页面。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/BooHee.png
-# Source: https://kelee.one/Tool/Loon/Lpx/BooHee_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/BooHee.png
+# Source: https://hub.kelee.one/plugins/BooHee_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id457856023
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/api\.boohee\.com\/meta-interface\/v2\/index\? url jsonjq-response-body 'del(.data.recom_cards, .data.recom_btns)'
+{# 记录 - 大家都在看data.recom_cards / 底部按钮data.recom_btns #} (?i)^https:\/\/api\.boohee\.com\/meta-interface\/v2\/index\? url jsonjq-response-body 'del(.data.recom_cards, .data.recom_btns)'
 
-(?i)^https:\/\/api\.boohee\.com\/meta-interface\/v1\/index\/page_float_bubbles\? url reject-dict
+{# 记录 - 悬浮部件 #} (?i)^https:\/\/api\.boohee\.com\/meta-interface\/v1\/index\/page_float_bubbles\? url reject-dict
 
-(?i)^https:\/\/api\.boohee\.com\/meta-interface\/v1\/index\/tool_buttons\? url reject-dict
+{# 记录 - 发布 #} (?i)^https:\/\/api\.boohee\.com\/meta-interface\/v1\/index\/tool_buttons\? url reject-dict
 
-(?i)^https:\/\/api\.boohee\.com\/app-interface\/v1\/search\/search\? url reject-dict
+{# 记录 - 搜索发现 #} (?i)^https:\/\/api\.boohee\.com\/app-interface\/v1\/search\/search\? url reject-dict
 
-(?i)^https:\/\/status\.boohee\.com\/api\/v1\/merged_messages$ url reject-dict
+{# 记录 - 消息 - 通知 - 横幅推广 #} (?i)^https:\/\/status\.boohee\.com\/api\/v1\/merged_messages$ url reject-dict
 
-(?i)^https:\/\/bohe\.sfo-tx-shanghai-01\.saas\.sensorsdata\.cn\/api\/v2\/sfo\/user_popup_configs\? url reject-dict
+{# 弹窗配置 #} (?i)^https:\/\/bohe\.sfo-tx-shanghai-01\.saas\.sensorsdata\.cn\/api\/v2\/sfo\/user_popup_configs\? url reject-dict
 
-(?i)^https:\/\/api\.boohee\.com\/meta-interface\/v1\/index\/plaza\? url jsonjq-response-body 'reduce [["data","tabs",1,"badge"],["data","recommend_ads"]][] as $p (.; delpaths([$p]))'
+{# 广场 - 推荐 - 红标data.tabs[1].badge /轮播图data.recommend_ads #} (?i)^https:\/\/api\.boohee\.com\/meta-interface\/v1\/index\/plaza\? url jsonjq-response-body 'reduce [["data","tabs",1,"badge"],["data","recommend_ads"]][] as $p (.; delpaths([$p]))'
 
-(?i)^https:\/\/api\.boohee\.com\/open-interface\/v1\/string\/market_page\?title=metabolism_config$ url jsonjq-response-body 'del(.top_banner, .diagnos_config, .partner_hospital, .question_answer, .product, .brand_story)'
+{# 代谢中心 - 顶部轮播图top_banner / 免费问诊推广diagnos_config / 合作医疗机构partner_hospital / 医患问答question_answer / 热门商品product / 品牌大事件brand_story #} (?i)^https:\/\/api\.boohee\.com\/open-interface\/v1\/string\/market_page\?title=metabolism_config$ url jsonjq-response-body 'del(.top_banner, .diagnos_config, .partner_hospital, .question_answer, .product, .brand_story)'
 
-(?i)^https:\/\/api\.boohee\.com\/meta-interface\/v1\/index\/sensor-banners\? url reject-dict
+{# 绑定设备 - 横幅推广 #} (?i)^https:\/\/api\.boohee\.com\/meta-interface\/v1\/index\/sensor-banners\? url reject-dict
 # 移除广场推荐页面横幅
-(?i)^https:\/\/api\.boohee\.com\/meta-interface\/v1\/index\/plaza-flow\? url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/BooHee_remove_ads/BooHee_remove_ads.js
+{# 广场 - 推荐 - 横幅 #} (?i)^https:\/\/api\.boohee\.com\/meta-interface\/v1\/index\/plaza-flow\? url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/BooHee_remove_ads/BooHee_remove_ads.js
 
-# [mitm]
 hostname = api.boohee.com, bohe.sfo-tx-shanghai-01.saas.sensorsdata.cn, lego.boohee.com, status.boohee.com

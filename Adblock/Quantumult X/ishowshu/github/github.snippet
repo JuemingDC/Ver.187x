@@ -4,9 +4,7 @@
 # Author: 树先生
 # Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/github.png
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/github.snippet
-# [rewrite_local]
 ^https:\/\/(raw|gist)\.githubusercontent\.com\/ url request-header (\r\n)Accept-Language:.+(\r\n) request-header $1Accept-Language: en-us$2
 ^https:\/\/github\.com\/ url request-header (\r\n)Accept-Language:.+(\r\n) request-header $1Accept-Language: en-us$2
 
-# [mitm]
 hostname = raw.githubusercontent.com, gist.githubusercontent.com, github.com

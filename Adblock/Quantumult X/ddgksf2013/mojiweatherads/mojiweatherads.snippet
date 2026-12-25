@@ -20,12 +20,10 @@
 // ==/UserScript==
 
 
-# [mitm]
 hostname = *.api.moji.com, tnc*-*.zijieapi.com
 
 
 # > 我的页面@ddgksf2013
-# [rewrite_local]
 ^https?:\/\/.*api\.moji\.com\/json\/entrance\/list url jsonjq-response-body '.entrance_region_res_list |= map(select(.region_name | IN("工具区", "我页面灯泡", "banner区") | not))'
 # > 首页顶部浮窗推广@ddgksf2013
 ^https?:\/\/.*api\.moji\.com\/flycard\/flyCard url reject-200
@@ -40,5 +38,4 @@ hostname = *.api.moji.com, tnc*-*.zijieapi.com
 # > DNS处理@ddgksf2013
 ^https:\/\/tnc.*zijieapi\.com\/get_domains url reject-200
 # > 开屏广告@ddgksf2013
-# [filter_local]
 host-suffix, adlaunch.moji.com, reject

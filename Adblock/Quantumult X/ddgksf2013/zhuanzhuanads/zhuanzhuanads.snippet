@@ -22,11 +22,9 @@
 
 
 
-# [mitm]
 hostname = app.zhuanzhuan.com, lego.zhuanzhuan.com, lego-tech.zhuanzhuan.com, sentry.zhuanzhuan.com, wkdcm1.tingyun.com, wkrt.tingyun.com
 
 # > 开屏广告
-# [rewrite_local]
 ^https:\/\/app\.zhuanzhuan\.com\/zz\/v\d\/zzlogic\/getOpenScreen url jsonjq-response-body '.respData=null'
 
 # > 弹窗 / 悬浮窗 / 气泡 / 顶部运营

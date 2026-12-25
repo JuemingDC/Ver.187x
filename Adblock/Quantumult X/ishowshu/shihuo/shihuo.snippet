@@ -5,7 +5,6 @@
 # Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/shihuo.png
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/shihuo.snippet
 # 开屏广告
-# [rewrite_local]
 ^https?:\/\/sh-gateway\.shihuo\.cn\/v\d\/services\/sh-adapi\/home\/(screen|ad) url reject
 ^https?:\/\/static\.shihuocdn\.cn\/admin\/imgs/202[0-9]{5}\/[a-z0-9]{32}_513x777\.png url reject-200
 ^https?:\/\/static\.shihuocdn\.cn\/admin\/imgs/202[0-9]{5}\/[a-z0-9]{32}_750x1624\.png url reject-200
@@ -37,5 +36,4 @@
 #^https:\/\/sh-gateway\.shihuo\.cn\/v4\/services\/sh-goodsapi\/public\/detail url script-response-body https://github.com/ishowshu/qx/raw/refs/heads/main/script/shihuo.js
 
 
-# [mitm]
 hostname = sh-gateway.shihuo.cn, static.shihuocdn.cn

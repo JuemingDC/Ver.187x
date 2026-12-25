@@ -2,24 +2,28 @@
 #!category=Ver.187x
 #!desc=移除开屏广告、弹窗广告、右上角推广。
 #!requirement=CORE_VERSION>=20
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/YoudaoDict.png
-# Source: https://kelee.one/Tool/Loon/Lpx/YoudaoDict_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/YoudaoDict.png
+# Source: https://hub.kelee.one/plugins/YoudaoDict_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id353115739
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
 [Rule]
+DOMAIN,ad-sdk-config.youdao.com,REJECT,extended-matching,pre-matching
 
 [Body Rewrite]
+# 首页右上角推广
 http-response-jq (?i)^https:\/\/dict\.youdao\.com\/homepage\/toolbar\/get\/ 'del(.data.vipTag)'
 
 [Map Local]
 
+# 弹窗
 (?i)^https:\/\/dict\.youdao\.com\/vip\/activity\/startup\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# VIP活动
 (?i)^https:\/\/dict\.youdao\.com\/vip\/activity\/retention\/configs\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/dict\.youdao\.com\/vip\/activity\/retention\/match\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/dict\.youdao\.com\/vip\/user\/paid\/guide\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"

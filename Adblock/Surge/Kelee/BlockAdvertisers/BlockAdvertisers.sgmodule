@@ -1,17 +1,19 @@
 #!name=广告平台拦截器
 #!category=Ver.187x
 #!desc=此插件是所有去广告插件的依赖，只针对广告平台处理。你依然需要安装其他去广告插件来搭配使用，并确保此插件始终排序在顶部。\n\n支持拦截腾讯、字节跳动、快手、百度、邑盟、倍孜、艾狄墨搏、袤博、极光、个推、友盟、阿里巴巴、阿里妈妈、阿里百川、超级汇川、优比客思、秒针、网易、美团、小米、京东、天目、讯飞、泛连、锐讯灵通、聚次方、美数、嗨量、维快网络、变现猫、章鱼、分秒、泰之菩、翼信、快易、数萤技术、方麟、益起、上量优选、新义互联、腾云天下、布里奇、塔酷、丽声、推啊、旺脉、新度博望、新多广告、快易科技、封狐信息、互裕科技、旺脉信息、佳量动力、享点科技、游昆信息、小川科技、旺脉科技、萃弈、泛为、米漫、易量跃动、秒针、贵士移动、星讯、倍业科技、创聚科技、硬核聚视、数因科技、芒拓网络、上海领页、神蓍科技、酷盈、凡提科技、亿帆、作业帮、畅行未来、华夏乐游、邑维、趣小猫、极准网络、元气智广、Google、SupersonicAds、APPSAD、Adjust、Sigmob、TradPlus、Fancy、MedPro、AppLovin、Unity3D、Tapjoy、Liftoff、Vungle、Moloco、Smadex、Tapad、Appier、InMobi、AppsFlyer、AppLovin、Moloco、RayJump、RixEngine、Amazon、Skarb、Amplitude、ToBid、UMS等广告平台的广告请求，更适合iOS平台的应用。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/Website_icon/120px/TencentAd.png
-# Source: https://kelee.one/Tool/Loon/Lpx/BlockAdvertisers.lpx
+# Icon: https://hub.kelee.one/icons/website/TencentAd.png
+# Source: https://hub.kelee.one/plugins/BlockAdvertisers.lpx
 # Tags: 去广告, 依赖
 # Homepage: https://hub.kelee.one
 
 
 [Rule]
+# 通用广告
 DOMAIN-KEYWORD,adstrategy,REJECT,extended-matching,pre-matching
 
+# 字节跳动广告
 AND,((DOMAIN-KEYWORD,tnc,extended-matching),(OR,((DOMAIN-SUFFIX,capcutapi.com,extended-matching),(DOMAIN-SUFFIX,zijieapi.com,extended-matching),(DOMAIN-SUFFIX,isnssdk.com,extended-matching),(DOMAIN-SUFFIX,toutiaoapi.com,extended-matching),(DOMAIN-SUFFIX,bytedance.com,extended-matching),(DOMAIN-SUFFIX,snssdk.com,extended-matching),(DOMAIN-SUFFIX,sgsnssdk.com,extended-matching)))),DIRECT
 
 AND,((DOMAIN-KEYWORD,-ad-,extended-matching),(DOMAIN-SUFFIX,byteimg.com,extended-matching)),REJECT,pre-matching
@@ -31,23 +33,31 @@ DOMAIN-KEYWORD,-ad-sign.byteimg.com,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,-ad.byteoversea.com,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,asiad.byteactivity,REJECT,extended-matching,pre-matching
 
+# 讯飞AI营销
 DOMAIN-KEYWORD,iflyad.bj.openstorage.cn,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,bjimp.voiceads.cn,REJECT,extended-matching,pre-matching
 
+# 美数科技
 DOMAIN-SUFFIX,1rtb.net,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,1rtb.com,REJECT,extended-matching,pre-matching
 
+# 亿帆
 DOMAIN-SUFFIX,yfanads.com,REJECT,extended-matching,pre-matching
 
+# 嗨量科技 - 海贝巨量
 DOMAIN-SUFFIX,halomobi.com,REJECT,extended-matching,pre-matching
 
+# 维快网络 - ADHUB
 DOMAIN-SUFFIX,hubcloud.com.cn,REJECT,extended-matching,pre-matching
 
+# InMobi - 邑盟信息技术（上海）有限公司
 DOMAIN-SUFFIX,inmobi.cn,REJECT,extended-matching,pre-matching
 
+# 北京锐讯灵通科技有限公司
 DOMAIN-SUFFIX,uyunad.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,puata.info,REJECT,extended-matching,pre-matching
 
+# 快手联盟 - 广告服务商
 DOMAIN,gdfp.gifshow.com,REJECT,extended-matching,pre-matching
 DOMAIN,open.e.kuaishou.com,REJECT,extended-matching,pre-matching
 DOMAIN,open.e.kuaishou.cn,REJECT,extended-matching,pre-matching
@@ -56,10 +66,13 @@ DOMAIN-SUFFIX,partner.gifshow.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,adukwai.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,adkwai.com,REJECT,extended-matching,pre-matching
 
+# SupersonicAds
 DOMAIN-SUFFIX,supersonicads.com,REJECT,extended-matching,pre-matching
 
+# APPSAD
 DOMAIN-SUFFIX,appsad.cn,REJECT,extended-matching,pre-matching
 
+# 上海倍孜
 DOMAIN-SUFFIX,beizi.biz,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,ad-scope.com.cn,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,adn-plus.com.cn,REJECT,extended-matching,pre-matching
@@ -71,8 +84,10 @@ DOMAIN-SUFFIX,adscope.xyz,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,beizi.info,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,beizi.online,REJECT,extended-matching,pre-matching
 
+# 秒针系统 - 广告服务商
 DOMAIN-SUFFIX,miaozhen.com,REJECT,extended-matching,pre-matching
 
+# 艾狄墨搏 - 广告服务商
 DOMAIN-SUFFIX,admobile.top,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,tianmu.mobi,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,admobile.mobi,REJECT,extended-matching,pre-matching
@@ -80,20 +95,24 @@ DOMAIN-SUFFIX,admobile.net.cn,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,popadshop.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,admobile.vip,REJECT,extended-matching,pre-matching
 
+# 上海游昆信息技术有限公司
 DOMAIN-SUFFIX,yksdks.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,dutils.com,REJECT,extended-matching,pre-matching
 
+# 袤博 - 广告服务商
 DOMAIN,init.sms.mob.com,DIRECT,extended-matching
 DOMAIN,sdkapi.sms.mob.com,DIRECT,extended-matching
 DOMAIN,code.sms.mob.com,DIRECT,extended-matching
 DOMAIN-SUFFIX,mob.com,REJECT,extended-matching,pre-matching
 
+# 极光 - 广告服务商
 DOMAIN,smartop-sdkapi.jiguang.cn,DIRECT,extended-matching
 DOMAIN,sdk.verification.jiguang.cn,DIRECT,extended-matching
 DOMAIN-SUFFIX,jiguang.cn,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,jpush.cn,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,jpush.io,REJECT,extended-matching,pre-matching
 
+# 百度联盟 - 广告服务商
 DOMAIN,afd.baidu.com,REJECT,extended-matching,pre-matching
 DOMAIN,als.baidu.com,REJECT,extended-matching,pre-matching
 DOMAIN,bgg.baidu.com,REJECT,extended-matching,pre-matching
@@ -113,6 +132,7 @@ DOMAIN,miao.baidu.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,union.baidu.cn,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,union.baidu.com,REJECT,extended-matching,pre-matching
 
+# 腾讯
 DOMAIN,tdid.m.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,adsmind.gdtimg.com,REJECT,extended-matching,pre-matching
 DOMAIN,adsmind.ugdtimg.com,REJECT,extended-matching,pre-matching
@@ -123,9 +143,11 @@ DOMAIN,info6.video.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,ios.bugly.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,pro.bugly.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,ios.video.mpush.qq.com,REJECT,extended-matching,pre-matching
+# DOMAIN, mazu.m.qq.com, REJECT // 误杀
 DOMAIN,otheve.beacon.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,pgdt.gtimg.cn,REJECT,extended-matching,pre-matching
 DOMAIN,pgdt.ugdtimg.com,REJECT,extended-matching,pre-matching
+# DOMAIN, qzonestyle.gtimg.cn, REJECT // 误杀
 DOMAIN,qzs.gdtimg.com,REJECT,extended-matching,pre-matching
 DOMAIN,qzs.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,rmonitor.qq.com,REJECT,extended-matching,pre-matching
@@ -152,6 +174,7 @@ DOMAIN-SUFFIX,gdtimg.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,ugdtimg.com,REJECT,extended-matching,pre-matching
 IP-CIDR,47.110.187.87/32,REJECT,no-resolve,pre-matching
 
+# 分秒网络
 DOMAIN-SUFFIX,opadlink.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,staevent.work,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,openinstall.online,REJECT,extended-matching,pre-matching
@@ -171,10 +194,12 @@ DOMAIN-SUFFIX,openinstall.io,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,statsinstall.xyz,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,statchannel.top,REJECT,extended-matching,pre-matching
 
+# 个推
 DOMAIN-SUFFIX,getui.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,getui.net,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,igexin.com,REJECT,extended-matching,pre-matching
 
+# 友盟
 DOMAIN-SUFFIX,umtrack.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,umeng.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,umsns.com,REJECT,extended-matching,pre-matching
@@ -202,10 +227,15 @@ DOMAIN-SUFFIX,umtrack2.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,umengcloud.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,um1.cn,REJECT,extended-matching,pre-matching
 
+# FUNLINK - 北京泛连科技
 DOMAIN-SUFFIX,adfunlink.com,REJECT,extended-matching,pre-matching
 
+# 天目 - 广告服务商
+
+# 上海优比客思科技有限公司 - 广告服务商
 DOMAIN-SUFFIX,ubixioe.com,REJECT,extended-matching,pre-matching
 
+# 阿里巴巴
 DOMAIN,ossgw.alicdn.com,REJECT,extended-matching,pre-matching
 DOMAIN,ems.youku.com,REJECT,extended-matching,pre-matching
 DOMAIN,hudong.alicdn.com,REJECT,extended-matching,pre-matching
@@ -219,10 +249,12 @@ DOMAIN,applog.uc.cn,REJECT,extended-matching,pre-matching
 DOMAIN,atoken.m.taobao.com,REJECT,extended-matching,pre-matching
 AND,((DOMAIN-KEYWORD,adash,extended-matching),(DOMAIN-SUFFIX,ut.taobao.com,extended-matching)),REJECT,pre-matching
 
+# 阿里百川
 DOMAIN,baichuan-sdk.alicdn.com,REJECT,extended-matching,pre-matching
 DOMAIN,acs4baichuan.m.taobao.com,REJECT,extended-matching,pre-matching
 DOMAIN,nbsdk-baichuan.alicdn.com,REJECT,extended-matching,pre-matching
 
+# 阿里妈妈
 DOMAIN,api.sm.cn,REJECT,extended-matching,pre-matching
 DOMAIN,c.sm.cn,REJECT,extended-matching,pre-matching
 DOMAIN,content-understand-strategy.sm.cn,REJECT,extended-matching,pre-matching
@@ -234,68 +266,93 @@ DOMAIN,logrcv.aiclk.com,REJECT,extended-matching,pre-matching
 DOMAIN,acjs.aliyun.com,REJECT,extended-matching,pre-matching
 DOMAIN,retcode.alicdn.com,REJECT,extended-matching,pre-matching
 DOMAIN,arms-retcode.aliyuncs.com,REJECT,extended-matching,pre-matching
+# DOMAIN, at.alicdn.com, REJECT // 误杀
 
+# 凡提科技（阿里系） - OneAD
 DOMAIN-SUFFIX,iytcdn.com,REJECT,extended-matching,pre-matching
 
+# 超级汇川
 DOMAIN,huichuan.sm.cn,REJECT,extended-matching,pre-matching
 DOMAIN,huichuan-mc.sm.cn,REJECT,extended-matching,pre-matching
 
+# 网易
 DOMAIN,nex.163.com,REJECT,extended-matching,pre-matching
 DOMAIN,iad.g.163.com,REJECT,extended-matching,pre-matching
 DOMAIN,gorgon.youdao.com,REJECT,extended-matching,pre-matching
 
+# 小米
 DOMAIN-SUFFIX,ad.xiaomi.com,REJECT,extended-matching,pre-matching
 
+# 美团
 DOMAIN,al-log.d.meituan.net,REJECT,extended-matching,pre-matching
 DOMAIN,babel-statistics-android.d.meituan.net,REJECT,extended-matching,pre-matching
 DOMAIN,maplocatesdksnapshot.d.meituan.net,REJECT,extended-matching,pre-matching
 DOMAIN,metrics-picture.d.meituan.net,REJECT,extended-matching,pre-matching
 DOMAIN,route-stats.d.meituan.net,REJECT,extended-matching,pre-matching
 
+# 京东
 DOMAIN,dsp-x.jd.com,REJECT,extended-matching,pre-matching
 DOMAIN,im-x.jd.com,REJECT,extended-matching,pre-matching
 DOMAIN,xlog.jd.com,REJECT,extended-matching,pre-matching
 DOMAIN,janapi.jd.com,REJECT,extended-matching,pre-matching
+# DOMAIN, dg.k.jd.com, REJECT
 
+# 聚次方 - TopOn
 DOMAIN-SUFFIX,toponadss.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,toponad.com,REJECT,extended-matching,pre-matching
 
+# 塔酷信息
 DOMAIN-SUFFIX,motowoo.com,REJECT,extended-matching,pre-matching
 
+# 变现猫
 DOMAIN,guide2.bianxianmao.com,REJECT,extended-matching,pre-matching
 
+# 章鱼移动
 DOMAIN,sdk.zhangyuyidong.cn,REJECT,extended-matching,pre-matching
 DOMAIN,sdklog.zhangyuyidong.cn,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,adintl.cn,REJECT,extended-matching,pre-matching
 
+# 上海泰之菩信息科技有限公司
 DOMAIN-SUFFIX,adtaipo.com,REJECT,extended-matching,pre-matching
 
+# 浙江翼信科技有限公司
 DOMAIN-SUFFIX,adx.yixin.im,REJECT,extended-matching,pre-matching
 
+# 天津快易科技有限公司
 DOMAIN-SUFFIX,kuaiyiad.com,REJECT,extended-matching,pre-matching
 
+# 天脉移动广告平台
 DOMAIN-SUFFIX,adtianmai.com,REJECT,extended-matching,pre-matching
 
+# 数萤技术
 DOMAIN-SUFFIX,readgps.com,REJECT,extended-matching,pre-matching
 
+# 方麟数字营销
 DOMAIN-SUFFIX,fanglinad.com,REJECT,extended-matching,pre-matching
 
+# 益起广告
 DOMAIN-SUFFIX,17admob.com,REJECT,extended-matching,pre-matching
 
+# 北京上量优选科技有限公司
 DOMAIN-SUFFIX,slyxmobi.com,REJECT,extended-matching,pre-matching
 
+# 新义互联
 DOMAIN-SUFFIX,mobrtb.com,REJECT,extended-matching,pre-matching
 
+# 枫岚互联
 DOMAIN-SUFFIX,maplehaze.cn,REJECT,extended-matching,pre-matching
 
+# 北京腾云天下科技有限公司
 DOMAIN-SUFFIX,lnk0.com,REJECT,extended-matching,pre-matching
 
+# 布里奇信息科技有限公司
 DOMAIN-SUFFIX,bridgeoos.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,anythinktech.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,birdgesdk.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,anyrtb.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,combocn.com,REJECT,extended-matching,pre-matching
 
+# 北京数因科技有限公司
 DOMAIN-SUFFIX,beanxin.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,letway.cn,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,newitai.com,REJECT,extended-matching,pre-matching
@@ -305,20 +362,27 @@ DOMAIN-SUFFIX,artcto.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,wayio.cn,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,iaddata.com,REJECT,extended-matching,pre-matching
 
+# 海南丽声影视文化传播有限公司
 DOMAIN,ad-evods.tianya.tv,REJECT,extended-matching,pre-matching
 
+# 杭州推啊网络科技有限公司
 DOMAIN-SUFFIX,tuia.cn,REJECT,extended-matching,pre-matching
 
+# 上海旺脉信息科技集团有限公司
 DOMAIN-SUFFIX,66mobi.com,REJECT,extended-matching,pre-matching
 
+# 深圳新度博望科技有限公司
 DOMAIN-SUFFIX,xdplt.com,REJECT,extended-matching,pre-matching
 
+# 中国银联
 DOMAIN,ads.cup.com.cn,REJECT,extended-matching,pre-matching
 
+# Adjust
 DOMAIN-SUFFIX,adjust.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,adjust.io,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,adjust.net.in,REJECT,extended-matching,pre-matching
 
+# Google
 DOMAIN,app-analytics-services.com,REJECT,extended-matching,pre-matching
 DOMAIN,odm.app-ads-services.com,REJECT,extended-matching,pre-matching
 DOMAIN,firebaselogging-pa.googleapis.com,REJECT,extended-matching,pre-matching
@@ -329,133 +393,196 @@ DOMAIN-SUFFIX,doubleclick-cn.net,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,googlesyndication.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,googlesyndication-cn.com,REJECT,extended-matching,pre-matching
 
+# 新多广告
 DOMAIN-SUFFIX,xinduoad.com,REJECT,extended-matching,pre-matching
 
+# 快易科技
+
+# 封狐信息
 DOMAIN,statis.miwuad.com,REJECT,extended-matching,pre-matching
 
+# Sigmob
 DOMAIN-SUFFIX,sigmob.cn,REJECT,extended-matching,pre-matching
 
+# 互裕科技
 DOMAIN-SUFFIX,richmob.cn,REJECT,extended-matching,pre-matching
 
+# 旺脉信息
+
+# 佳量动力
 DOMAIN,ad.shunchangzhixing.com,REJECT,extended-matching,pre-matching
 DOMAIN,redirect.shunchangzhixing.com,REJECT,extended-matching,pre-matching
 
+# 北京享点科技有限公司
 DOMAIN,api.touch-moblie.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,api.touch-moblie.com,REJECT,extended-matching,pre-matching
 
+# 北京小川科技有限公司
 DOMAIN,mercury-gateway.ixiaochuan.cn,REJECT,extended-matching,pre-matching
 DOMAIN,adapi.izuiyou.com,REJECT,extended-matching,pre-matching
 
+# 多盟
 DOMAIN-SUFFIX,domob.cn,REJECT,extended-matching,pre-matching
 
+# 旺脉科技
 DOMAIN-SUFFIX,adwangmai.com,REJECT,extended-matching,pre-matching
 
+# 亿典
 DOMAIN-SUFFIX,bxsnews.com,REJECT,extended-matching,pre-matching
 
+# 易量跃动
 DOMAIN-SUFFIX,ranfenghd.com,REJECT,extended-matching,pre-matching
 
+# 秒针
+
+# 贵士移动
 DOMAIN-SUFFIX,qchannel01.cn,REJECT,extended-matching,pre-matching
 
+# 米漫Mix-Mind
 DOMAIN-SUFFIX,ad.xelements.cn,REJECT,extended-matching,pre-matching
 
+# 萃弈TradeDesk
 DOMAIN-SUFFIX,adsrvr.cn,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,adsrvr.org,REJECT,extended-matching,pre-matching
 
+# 泛为Fancy
 DOMAIN-SUFFIX,fancydsp.com,REJECT,extended-matching,pre-matching
 
+# 星讯 - 星讯互动（北京）科技有限公司、轩辰文化传媒有限公司
 DOMAIN-SUFFIX,xcultur.com,REJECT,extended-matching,pre-matching
 
+# 倍业科技
 DOMAIN-SUFFIX,bayescom.com,REJECT,extended-matching,pre-matching
 
+# 北京创聚科技有限公司
 DOMAIN-SUFFIX,etoolads.cn,REJECT,extended-matching,pre-matching
 
+# 北京硬核聚视科技有限公司
 DOMAIN,ad.aggrxinc.com,REJECT,extended-matching,pre-matching
 
+# 芒拓网络 - Menta
 DOMAIN-SUFFIX,mentamob.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,advlion.com,REJECT,extended-matching,pre-matching
 
+# 上海领页
 DOMAIN-SUFFIX,shanghailingye.cn,REJECT,extended-matching,pre-matching
 
+# 神蓍科技 - AdSet
 DOMAIN-SUFFIX,shenshiads.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,adshenshi.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,qidianad.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,kuaichuanad.com,REJECT,extended-matching,pre-matching
 
+# 酷盈广告 - 广州数链通信息技术有限公司
 DOMAIN-SUFFIX,statisticslinks.com,REJECT,extended-matching,pre-matching
 
+# 作业帮
 DOMAIN,adx.zuoyebang.com,REJECT,extended-matching,pre-matching
 
+# 畅行未来
 DOMAIN-SUFFIX,cxwlad.com,REJECT,extended-matching,pre-matching
 
+# 华夏乐游 - BeetleMob / X-Mob
 DOMAIN-SUFFIX,ad.gameley.com,REJECT,extended-matching,pre-matching
 
+# 邑维广告
 DOMAIN-SUFFIX,yiweiads.com,REJECT,extended-matching,pre-matching
 
+# 趣小猫
 DOMAIN-SUFFIX,adx.52qumao.com,REJECT,extended-matching,pre-matching
 
+# 杭州极准网络科技有限公司
 DOMAIN-SUFFIX,hzjizhun.cn,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,hzjizhun.com,REJECT,extended-matching,pre-matching
 
+# 武汉元气智广科技有限公司 - 南瓜SDK
 DOMAIN-SUFFIX,sogaha.cn,REJECT,extended-matching,pre-matching
 
+# 统一移动基础服务平台 - UMS
 DOMAIN,zxid-m.mobileservice.cn,REJECT,extended-matching,pre-matching
 
+# 数字悦动 - AdGain
 DOMAIN,xadsmartget.adgain.cn,REJECT,extended-matching,pre-matching
 
+# TradPlus
 DOMAIN-SUFFIX,tradplusad.com,REJECT,extended-matching,pre-matching
 
+# Fancy
 DOMAIN-SUFFIX,fancyapi.com,REJECT,extended-matching,pre-matching
 
+# MedPro
 DOMAIN-SUFFIX,medproad.com,REJECT,extended-matching,pre-matching
 
+# AppLovin
 DOMAIN-SUFFIX,applovin.com,REJECT,extended-matching,pre-matching
 
+# Unity3D
 DOMAIN-SUFFIX,iads.unity3d.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,unityads.unity3d.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,unityads.unitychina.cn,REJECT,extended-matching,pre-matching
 
+# Tapjoy
 DOMAIN-SUFFIX,tapjoy.com,REJECT,extended-matching,pre-matching
 
+# Liftoff & Vungle
 DOMAIN-SUFFIX,vungle.com,REJECT,extended-matching,pre-matching
 
+# Moloco Ads
 DOMAIN-SUFFIX,adsmoloco.com,REJECT,extended-matching,pre-matching
 
+# Smadex Ads
 DOMAIN-SUFFIX,smadex.com,REJECT,extended-matching,pre-matching
 
+# Tapad
 DOMAIN-SUFFIX,tapad.com,REJECT,extended-matching,pre-matching
 
+# Appier
 DOMAIN-SUFFIX,adsappier.com,REJECT,extended-matching,pre-matching
 
+# InMobi
 DOMAIN-SUFFIX,inmobi.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,inmobicdn.net,REJECT,extended-matching,pre-matching
 
+# AppsFlyer
 DOMAIN-SUFFIX,appsflyersdk.com,REJECT,extended-matching,pre-matching
 
+# AppLovin
 DOMAIN-SUFFIX,applvn.com,REJECT,extended-matching,pre-matching
 
+# Moloco
 DOMAIN-SUFFIX,moloco.com,REJECT,extended-matching,pre-matching
 
+# RayJump
 DOMAIN-SUFFIX,rayjump.com,REJECT,extended-matching,pre-matching
 
+# RixEngine
 DOMAIN-SUFFIX,rixengine.com,REJECT,extended-matching,pre-matching
 
+# Amazon
 DOMAIN-SUFFIX,amazon-adsystem.com,REJECT,extended-matching,pre-matching
 
+# Skarb
 DOMAIN-SUFFIX,skarb.club,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,skarb.work,REJECT,extended-matching,pre-matching
 
+# Amplitude
 DOMAIN-SUFFIX,amplitude.com,REJECT,extended-matching,pre-matching
 
+# FIVE
 DOMAIN-SUFFIX,fivecdm.com,REJECT,extended-matching,pre-matching
 
+# DoubleVerify
 DOMAIN-SUFFIX,doubleverify.com,REJECT,extended-matching,pre-matching
 
+# ToBid
 DOMAIN-SUFFIX,tobidad.cn,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,tobidad.com,REJECT,extended-matching,pre-matching
 
+# Meta
 DOMAIN,ep7.facebook.com,REJECT,extended-matching,pre-matching
 
 [URL Rewrite]
+# 拼多多广告平台
 (?i)^https:\/\/video-dsp\.pddpic\.com\/market-dsp-video\/ _ reject
 (?i)^https:\/\/t-dsp\.pinduoduo\.com\/dspcb\/i\/mrk_ _ reject
 (?i)^https:\/\/images\.pinduoduo\.com\/mrk\/ _ reject

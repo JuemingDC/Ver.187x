@@ -2,10 +2,10 @@
 #!category=Ver.187x
 #!desc=移除开屏广告、活动及发现页面，精简我的页面。
 #!requirement=CORE_VERSION>=20
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/EasyCharge.png
-# Source: https://kelee.one/Tool/Loon/Lpx/EasyCharge_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/EasyCharge.png
+# Source: https://hub.kelee.one/plugins/EasyCharge_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id1054941362
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
@@ -15,14 +15,19 @@
 DOMAIN,adash-evone.echargenet.com,REJECT,extended-matching,pre-matching
 
 [Map Local]
+# 广告配置
 (?i)^https:\/\/aserver-evone\.echargenet\.com\/orange\/datacenter\/snapshot-meta\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 我的 - 横幅
 (?i)^https:\/\/api-evone\.echargenet\.com\/gw\/evone\.echargeapi\.open\.ad\.getadmaterials\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 弹窗
 (?i)^https:\/\/api-evone\.echargenet\.com\/gw\/evone\.appsns\.open\.efriend\.topic\.listrecommenttopic\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 发现
 (?i)^https:\/\/api-evone\.echargenet\.com\/gw\/evone\.appsns\.open\.efriend\.post\.listapppost\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 活动 - 商户号
 (?i)^https:\/\/api-evone\.echargenet\.com\/gw\/evone\.appsns\.open\.merchant\.merchant\.list\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/api-evone\.echargenet\.com\/gw\/evone\.appsns\.open\.merchant\.news\.pagelistapp\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 

@@ -1,22 +1,20 @@
 # Name: 萝卜快跑去广告
 # Category: Ver.187x
 # Description: 移除开屏广告、弹窗广告、横幅广告、新用户活动皮肤，保留优惠活动。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/RoboTaxi.png
-# Source: https://kelee.one/Tool/Loon/Lpx/RoboTaxi_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/RoboTaxi.png
+# Source: https://hub.kelee.one/plugins/RoboTaxi_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id1512367546
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
+# 开屏广告、各类横幅推广
 (?i)^https:\/\/idgdata\.baidu\.com\/mc\/app\/api\/listterminal\? url reject-dict
 (?i)^https:\/\/idgdata\.baidu\.com\/operation\/api\/announce\/screen\/image_manage\? url reject-dict
 
-(?i)^https:\/\/idgdata\.baidu\.com\/idgactivity\/api\/newuser\/info\? url reject-dict
+{# 新用户活动皮肤 #} (?i)^https:\/\/idgdata\.baidu\.com\/idgactivity\/api\/newuser\/info\? url reject-dict
 
-# [mitm]
 hostname = idgdata.baidu.com

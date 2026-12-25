@@ -1,244 +1,281 @@
 # Name: 微信小程序去广告
 # Category: Ver.187x
 # Description: 收录常用小程序的去广告，作者署名在插件内。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/WeixinMiniPrograms.png
-# Source: https://kelee.one/Tool/Loon/Lpx/WexinMiniPrograms_Remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/WeixinMiniPrograms.png
+# Source: https://hub.kelee.one/plugins/WexinMiniPrograms_Remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id414478124
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
+# 微信小程序通用规则
 host, wxsnsdy.wxs.qq.com, reject
 host, wxsmsdy.video.qq.com, reject
 host, wxsnsdythumb.wxs.qq.com, reject
 
-host, ads-shopping.shouqianba.com, reject
+{# 收钱吧广告 #} host, ads-shopping.shouqianba.com, reject
 
-host, ad.maoyan.com, reject
+{# 猫眼电影 #} host, ad.maoyan.com, reject
 
-host, e.jparking.cn, reject
+{# 捷停车 @怎么肥事 #} host, e.jparking.cn, reject
 
-# [rewrite_local]
+# 企迈点单系统
 (?i)^https:\/\/webapi\.qmai\.cn\/web\/catering\/advertising\/ url reject-dict
 (?i)^https:\/\/webapi\.qmai\.cn\/web\/cmk-center\/marketing\/canvas\/advert-reach url reject
-(?i)^https:\/\/images\.qmai\.cn\/s214925\/2023 url reject-dict
+{# 挪瓦咖啡 webapi.qmai.cn #} (?i)^https:\/\/images\.qmai\.cn\/s214925\/2023 url reject-dict
 
-(?i)^https:\/\/creditcardapp\.bankcomm\.com\/cnsvPmpaMdbcardWeb\/page\/getGuidePageAds url reject
+{# 交通银行小程序开屏广告 @张军 #} (?i)^https:\/\/creditcardapp\.bankcomm\.com\/cnsvPmpaMdbcardWeb\/page\/getGuidePageAds url reject
 
-(?i)^https:\/\/mbmodule-openapi\.paas\.cmbchina\.com\/graphic\/v2\/module\/graphic url reject
+{# 招行首页横幅广告 @ArthasYZ #} (?i)^https:\/\/mbmodule-openapi\.paas\.cmbchina\.com\/graphic\/v2\/module\/graphic url reject
 
-(?i)^https:\/\/webchatapp\.fcbox\.com\/fcboxactivityweb\/api\/v2\/clientPage\/modulesAggregated\? url reject-dict
-(?i)^https:\/\/webchatapp\.fcbox\.com\/fcboxactivityweb\/api\/v2\/clientPage\/getHomeLiveInfo$ url reject-dict
-(?i)^https:\/\/dsp\.fcbox\.com\/adSearch\/ url reject-dict
-(?i)^https:\/\/webchatapp\.fcbox\.com\/post\/suggestion\/query$ url reject-dict
-(?i)^https:\/\/webchatapp\.fcbox\.com\/fcboxactivityweb\/marketingEntrance\/v2\/infoWithItems$ url reject-dict
-(?i)^https:\/\/webchatapp\.fcbox\.com\/fcboxactivityweb\/marketingEntrance\/info$ url reject-dict
+{# 丰巢 - 首页服务推广 #} (?i)^https:\/\/webchatapp\.fcbox\.com\/fcboxactivityweb\/api\/v2\/clientPage\/modulesAggregated\? url reject-dict
+{# 丰巢 - 首页丰巢直播 #} (?i)^https:\/\/webchatapp\.fcbox\.com\/fcboxactivityweb\/api\/v2\/clientPage\/getHomeLiveInfo$ url reject-dict
+{# 丰巢 - 横幅和广告配置 #} (?i)^https:\/\/dsp\.fcbox\.com\/adSearch\/ url reject-dict
+{# 丰巢 - 订单页面 - 邀请开通会员横幅 #} (?i)^https:\/\/webchatapp\.fcbox\.com\/post\/suggestion\/query$ url reject-dict
+{# 丰巢 - 订单页面 - 好友助力 #} (?i)^https:\/\/webchatapp\.fcbox\.com\/fcboxactivityweb\/marketingEntrance\/v2\/infoWithItems$ url reject-dict
+{# 丰巢 - 订单页面 - 悬浮窗 #} (?i)^https:\/\/webchatapp\.fcbox\.com\/fcboxactivityweb\/marketingEntrance\/info$ url reject-dict
 
+# 中国石油去广告 @张军
+# 中石油去开屏广告发现
 (?i)^https:\/\/app\.95504\.net\/app\/json\/page_ad\/initPageAd\?ver= url reject
-(?i)^https:\/\/minipro\.95504\.net\/app\/json\/ad\/getPopAdData url reject
-(?i)^https:\/\/minipro\.95504\.net\/app\/json\/ad\/getIndexAdData url reject
+{# 中油好客e站小程序弹窗广告 #} (?i)^https:\/\/minipro\.95504\.net\/app\/json\/ad\/getPopAdData url reject
+{# 中油好客e站小程序底部横幅广告 #} (?i)^https:\/\/minipro\.95504\.net\/app\/json\/ad\/getIndexAdData url reject
 
-(?i)^https:\/\/flow\.dmall\.com\/app\/home\/pops url reject
+{# 多点 @ArthasYZ #} (?i)^https:\/\/flow\.dmall\.com\/app\/home\/pops url reject
 
+# 永辉 @ArthasYZ
 (?i)^https:\/\/api\.yonghuivip\.com\/api\/fp\/homepage\/pop url reject
 (?i)^https:\/\/activity\.yonghuivip\.com\/api\/app\/fp\/homepage\/pop url reject
 (?i)^https:\/\/activity\.yonghuivip\.com\/api\/\/web\/shensuan\/ad url reject
 (?i)^https:\/\/sauron-report\.yonghuivip\.com\/collect url reject
 
-(?i)^https:\/\/res\.pizzahut\.com\.cn\/CRM url reject-dict
+{# 必胜客 res.pizzahut.com.cn #} (?i)^https:\/\/res\.pizzahut\.com\.cn\/CRM url reject-dict
 
-(?i)^https:\/\/api\.mcd\.cn\/bff\/portal\/home\/hotActivity url reject-dict
+# 肯德基 orders.kfc.com.cn,dynamicad.kfc.com.cn,res.kfc.com.cn
+# ^https:\/\/orders\.kfc\.com\.cn\/preorder-portal\/api\/v2\/coupon reject-dict
+# ^https:\/\/dynamicad\.kfc\.com\.cn\/api reject-dict
+# ^https:\/\/res\.kfc\.com\.cn\/CRM\/kfcad\/custom_v2\/wxapp reject-dict
+# ^https:\/\/orders\.kfc\.com\.cn\/preorder-portal\/api\/v2\/activity reject-dict
 
+{# 麦当劳 api.mcd.cn #} (?i)^https:\/\/api\.mcd\.cn\/bff\/portal\/home\/hotActivity url reject-dict
+
+# 星巴克 3pp.starbucks.com.cn
 (?i)^https:\/\/3pp\.starbucks\.com\.cn\/wxmem\/popup url reject-dict
 (?i)^https:\/\/3pp\.starbucks\.com\.cn\/wxmem\/index\/banner url reject-dict
 (?i)^https:\/\/3pp\.starbucks\.com\.cn\/wxmem\/index\/global url reject-dict
 
-(?i)^https:\/\/wechat-api\.i-xiaoma\.com\.cn\/app\/v1\/bus\/wechat\/content url reject-dict
+{# 石家庄公交乘车码 wechat-api.i-xiaoma.com.cn #} (?i)^https:\/\/wechat-api\.i-xiaoma\.com\.cn\/app\/v1\/bus\/wechat\/content url reject-dict
 
+# 神州租车 apiproxy.zuche.com
 (?i)^https:\/\/apiproxy\.zuche\.com\/resource\/carrctapi\/home\/marketing url reject-dict
 (?i)^https:\/\/apiproxy\.zuche\.com\/resource\/carrctapi\/home\/page\/advertising url reject-dict
 
+# 闪送 miniprogram.ishansong.com,ads.ishansong.com
 (?i)^https:\/\/miniprogram\.ishansong\.com\/cms\/faq\/query url reject-dict
 (?i)^https:\/\/ads\.ishansong\.com\/advert url reject-dict
 
-(?i)^https:\/\/ump\.ems\.com\.cn\/mailAd$ url reject
+# 霸王茶姬 @ArthasYZ
 
-(?i)^https:\/\/minicap\.caocaokeji\.cn\/advert-bss\/pullAdvert url reject-dict
+{# EMS @ArthasYZ #} (?i)^https:\/\/ump\.ems\.com\.cn\/mailAd$ url reject
 
-(?i)^https:\/\/r2\.gzyct\.com\/qrcode\/advert url reject-dict
+{# 曹操出行 minicap.caocaokeji.cn #} (?i)^https:\/\/minicap\.caocaokeji\.cn\/advert-bss\/pullAdvert url reject-dict
 
-(?i)^https:\/\/applets\.jtexpress\.com\.cn url reject-dict
+{# 羊城通 r2.gzyct.com #} (?i)^https:\/\/r2\.gzyct\.com\/qrcode\/advert url reject-dict
 
-(?i)^https:\/\/api\.hellobike\.com\/api\?adx url reject-dict
+{# 极兔快递 applets.jtexpress.com.cn #} (?i)^https:\/\/applets\.jtexpress\.com\.cn url reject-dict
 
-(?i)^https:\/\/api\.kuaidihelp\.com\/g_order_core\/v2\/mina\/User\/getBannerList url reject-dict
+{# 哈啰 api.hellobike.com #} (?i)^https:\/\/api\.hellobike\.com\/api\?adx url reject-dict
 
-(?i)^https:\/\/wxproj\.seeyouyima\.com\/data\/today_tips url reject-dict
+{# 微快递 api.kuaidihelp.com #} (?i)^https:\/\/api\.kuaidihelp\.com\/g_order_core\/v2\/mina\/User\/getBannerList url reject-dict
 
-(?i)^https:\/\/suyun-guest\.daojia\.com\/api\/kuaigou\/banjia\/review url reject-dict
+{# 美柚 wxproj.seeyouyima.com #} (?i)^https:\/\/wxproj\.seeyouyima\.com\/data\/today_tips url reject-dict
 
-(?i)^https:\/\/ne\.gdsz\.sinopec\.com\/gateway\/api\/omp\/mt\/appAdvertising url reject-dict
+{# 快狗打车搬家 suyun-user.daojia.com #} (?i)^https:\/\/suyun-guest\.daojia\.com\/api\/kuaigou\/banjia\/review url reject-dict
 
+{# 易捷加油、石化易电 - 红包弹窗 @张军 #} (?i)^https:\/\/ne\.gdsz\.sinopec\.com\/gateway\/api\/omp\/mt\/appAdvertising url reject-dict
+
+# 货拉拉 qapi.huolala.cn,appuser-static.huolala.cn
 (?i)^https:\/\/qapi\.huolala\.cn\/ads url reject-dict
 (?i)^https:\/\/qapi\.huolala\.cn\/home_new_user url reject-dict
 (?i)^https:\/\/qapi\.huolala\.cn\/get_service_list url reject-dict
 (?i)^https:\/\/appuser-static\.huolala\.cn\/imgs url reject-dict
 
+# 广州地铁乘车码 apis.alenable.com
 (?i)^https:\/\/apis\.alenable\.com\/mall\/v1\/api\/mall\/skin\/user\/get url reject-dict
 (?i)^https:\/\/apis\.alenable\.com\/ycx\/v1\/api\/adPut url reject-dict
 
-(?i)^https:\/\/dock\.tenchii\.com\/DockCard\/api\/mini\/card\/list url reject-dict
+{# 上海地铁Metro大都会乘车码 dock.tenchii.com #} (?i)^https:\/\/dock\.tenchii\.com\/DockCard\/api\/mini\/card\/list url reject-dict
 
+# 申通快递 customer-app.sto.cn,sto-customer-app.oss-cn-shanghai.aliyuncs.co
 (?i)^https:\/\/customer-app\.sto\.cn\/api\/app\/banner\/banner url reject-dict
 (?i)^https:\/\/sto-customer-app\.oss-cn-shanghai\.aliyuncs\.com\/images url reject-dict
 
-(?i)^https:\/\/supplier-api\.imdada\.cn\/fe\/public\/ad\/spot\?forwardServiceName=growth-activity url reject-dict
+{# 达达快送 supplier-api.imdada.cn #} (?i)^https:\/\/supplier-api\.imdada\.cn\/fe\/public\/ad\/spot\?forwardServiceName=growth-activity url reject-dict
 
+# 中通快递 @ArthasYZ
 (?i)^https:\/\/hdgateway\.zto\.com\/getApolloConfig url reject
 (?i)^https:\/\/hdgateway\.zto\.com\/track url reject
 (?i)^https:\/\/hdgateway\.zto\.com\/getAdInfo url reject
 (?i)^https:\/\/hdgateway\.zto\.com\/listJumperShow url reject
 (?i)^https:\/\/fscdn\.zto\.com\/fs1 url reject
 
-(?i)^https:\/\/mobile-api\.imlaidian\.com\/api\/args url reject-dict
+{# 来电 mobile-api.imlaidian.com #} (?i)^https:\/\/mobile-api\.imlaidian\.com\/api\/args url reject-dict
 
-(?i)^https:\/\/wxs-weixin\.sd\.zhumanggroup\.com\/api\/v2\/ad url reject-dict
+{# 搜电充电 wxs-weixin.sd.zhumanggroup.com #} (?i)^https:\/\/wxs-weixin\.sd\.zhumanggroup\.com\/api\/v2\/ad url reject-dict
 
-(?i)^https:\/\/s\.jiediankeji\.com\/adv url reject-dict
+{# 街电 s.jiediankeji.com #} (?i)^https:\/\/s\.jiediankeji\.com\/adv url reject-dict
 
+# 小电充电 smarket.dian.so,file.dian.so
 (?i)^https:\/\/smarket\.dian\.so url reject-dict
 (?i)^https:\/\/file\.dian\.so\/c\/leto url reject-dict
 
-(?i)^https:\/\/aag\.enmonster\.com\/apa\/index\/advert\/skin url reject
+{# 怪兽充电 aag.enmonster.com #} (?i)^https:\/\/aag\.enmonster\.com\/apa\/index\/advert\/skin url reject
 
-(?i)^https:\/\/ad\.xiaotucc\.com\/advert url reject
+{# 小兔充充 ad.xiaotucc.com,mapi.xiaotucc.com #} (?i)^https:\/\/ad\.xiaotucc\.com\/advert url reject
 
-(?i)^https:\/\/api-marketing\.zhinengxiyifang\.cn\/api\/v2\/cloudcode\/wechat\/bid url reject
+{# U净 api-marketing.zhinengxiyifang.cn #} (?i)^https:\/\/api-marketing\.zhinengxiyifang\.cn\/api\/v2\/cloudcode\/wechat\/bid url reject
 
-(?i)^https:\/\/api\.songguo7\.com\/(\w{3})?mp\/v2\/misc\/(toast|user_operate_info|unlock_without_order|unlock_operate_info) url reject-dict
+{# 松果出行 @Keywos api.songguo7.com #} (?i)^https:\/\/api\.songguo7\.com\/(\w{3})?mp\/v2\/misc\/(toast|user_operate_info|unlock_without_order|unlock_operate_info) url reject-dict
 
-(?i)^https:\/\/ccmsupport-sz\.tenpay\.com\/cgi-bin\/common\/ccm_page_element.cgi url reject
+# 花小猪打车 api.hongyibo.com.cn,res.hongyibo.com.cn
+# ^https:\/\/api\.hongyibo\.com\.cn reject-dict
+# ^https:\/\/res\.hongyibo\.com\.cn\/os\/gs\/resapi\/activity reject-dict
 
+{# 乘车码 @jinlvei ccmsupport-sz.tenpay.com #} (?i)^https:\/\/ccmsupport-sz\.tenpay\.com\/cgi-bin\/common\/ccm_page_element.cgi url reject
+
+# 奈雪 tm-api.pin-dao.cn
 (?i)^https:\/\/tm-api\.pin-dao\.cn\/home\/api\/index\/activeConfig\/v2 url reject-dict
 (?i)^https:\/\/tm-api\.pin-dao\.cn\/home\/api\/resource\/config\/homeBannerNodes url reject-dict
 
-(?i)^https:\/\/api-fouth-mem\.huazhu\.com\/api\/rights\/bannerList url reject-dict
+{# 华住会 api-fouth-mem.huazhu.com #} (?i)^https:\/\/api-fouth-mem\.huazhu\.com\/api\/rights\/bannerList url reject-dict
 
-(?i)^https:\/\/wxapp\.bestwehotel\.com\/gw3\/app-mini\/trip-hotel-banner\/activity\/getActivityInfo url reject-dict
+{# 锦江酒店 wxapp.bestwehotel.com #} (?i)^https:\/\/wxapp\.bestwehotel\.com\/gw3\/app-mini\/trip-hotel-banner\/activity\/getActivityInfo url reject-dict
 
+# 首旅如家 app.homeinns.com,wx.bthhotels.com
 (?i)^https:\/\/wx\.bthhotels\.com\/miniapp\/weixin\/v1\/home\/index_banner url reject-dict
 (?i)^https:\/\/app\.homeinns\.com\/api\/v6\/indexs url reject-dict
 (?i)^https:\/\/app\.homeinns\.com\/api\/v5\/local url reject-dict
 (?i)^https:\/\/app\.homeinns\.com\/api\/v5\/index url reject-dict
 
-(?i)^https:\/\/mxsa\.mxbc\.net\/api\/v1\/adinfo\/adplace\/query url reject-dict
+{# 蜜雪冰城 mxsa.mxbc.net #} (?i)^https:\/\/mxsa\.mxbc\.net\/api\/v1\/adinfo\/adplace\/query url reject-dict
 
+# 滴滴青桔 htwkop.xiaojukeji.com
 (?i)^https:\/\/htwkop\.xiaojukeji\.com\/gateway\?api=cms\.htw\.delivery url reject-dict
 (?i)^https:\/\/htwkop\.xiaojukeji\.com\/gateway\?api=hm\.fa\.combineHomepageInfo url reject-dict
 (?i)^https:\/\/htwkop\.xiaojukeji\.com\/gateway\?api=hm\.fa\.mallRecommend url reject-dict
 
+# 罗森点点 lawsonapi.yorentown.com,plt.yorentown.com
 (?i)^https:\/\/lawsonapi\.yorentown\.com\/area\/sh-lawson\/app\/v1\/mina\/systemSetting url reject-dict
 (?i)^https:\/\/plt\.yorentown\.com\/pltapp\/v1\/banner url reject-dict
 
-(?i)^https:\/\/member\.lxjchina\.com\.cn\/mini-server\/home\/page\/banner url reject-dict
+{# 老乡鸡 member.lxjchina.com.cn #} (?i)^https:\/\/member\.lxjchina\.com\.cn\/mini-server\/home\/page\/banner url reject-dict
 
-(?i)^https:\/\/cbd-gateway-service-applets\.hualala\.com\/arch\/api\/banner\/QueryBannerImgList url reject-dict
+{# 茶百道 cbd-gateway-service-applets.hualala.com #} (?i)^https:\/\/cbd-gateway-service-applets\.hualala\.com\/arch\/api\/banner\/QueryBannerImgList url reject-dict
 
-(?i)^https:\/\/alittle-tea\.oss-cn-shanghai\.aliyuncs\.com\/images\/platform\/alittle url reject-dict
+{# 一点点 cappapi.alittle-tea.com,alittle-tea.oss-cn-shanghai.aliyuncs.com #} (?i)^https:\/\/alittle-tea\.oss-cn-shanghai\.aliyuncs\.com\/images\/platform\/alittle url reject-dict
 
-(?i)^https:\/\/api\.prod\.dj\.mstand\.cn\/scrm\/app\/mdm\/index\/listAdv\?types url reject-dict
+# Manner triangle.wearemanner.com
+# ^https:\/\/triangle\.wearemanner\.com\/mp-api\/v1\/ads reject-dict
 
-(?i)^https:\/\/gw-passenger-wap\.01zhuanche\.com\/gw-passenger-wap\/zhuanche-passenger-token\/commonSkipToken\/common\/getAdList url reject-dict
+{# M Stand api.prod.dj.mstand.cn,api.prod.dj.mstand.cn #} (?i)^https:\/\/api\.prod\.dj\.mstand\.cn\/scrm\/app\/mdm\/index\/listAdv\?types url reject-dict
 
-(?i)^https:\/\/www\.deppon\.com\/gwapi\/memberService\/eco\/member\/grade\/commonInterface url reject-dict
+{# 首汽约车 gw-passenger-wap.01zhuanche.com #} (?i)^https:\/\/gw-passenger-wap\.01zhuanche\.com\/gw-passenger-wap\/zhuanche-passenger-token\/commonSkipToken\/common\/getAdList url reject-dict
 
-(?i)^https:\/\/passengerapi\.saicmobility\.com\/(ad\/requestAd|pay\/v1\/queryOpenedCouponPackages) url reject-dict
+{# 德邦快递 www.deppon.com #} (?i)^https:\/\/www\.deppon\.com\/gwapi\/memberService\/eco\/member\/grade\/commonInterface url reject-dict
 
-(?i)^https:\/\/passenger\.t3go\.cn\/passenger-activity-api\/notoken\/api\/v1\/resource\/getSource url reject-dict
+{# 享道出行 passengerapi.saicmobility.com #} (?i)^https:\/\/passengerapi\.saicmobility\.com\/(ad\/requestAd|pay\/v1\/queryOpenedCouponPackages) url reject-dict
 
+{# T3出行 passenger.t3go.cn #} (?i)^https:\/\/passenger\.t3go\.cn\/passenger-activity-api\/notoken\/api\/v1\/resource\/getSource url reject-dict
+
+# 携程旅行 m.ctrip.com
 (?i)^https:\/\/m\.ctrip\.com\/restapi\/soa2\/13916\/tripAds url reject-dict
 (?i)^https:\/\/m\.ctrip\.com\/restapi\/soa2\/12673\/queryWeChatHotEvent url reject-dict
 
+# 猫眼电影
+# 弹窗广告+横幅广告 # 主机名ad.maoyan.com
 (?i)^https:\/\/ad\.maoyan\.com\/api\/position\/detail url reject-dict
-(?i)^https:\/\/wx\.maoyan\.com\/maoyansh\/api\/mobile\/(hotMatchList|eSportsIps) url reject-dict
-(?i)^https:\/\/vod-movie\.maoyan\.com\/vod\/video\/onlineMovies\.json url reject-dict
-(?i)^https:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/movie\/wonderShow url reject-dict
-(?i)^https:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/performances\/calendar\/0 url reject-dict
-(?i)^https:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/performances\/rob\/main url reject-dict
-(?i)^https:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/celebrityBasicList\/query url reject-dict
-(?i)^https:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/recommend\/performances url reject-dict
-(?i)^https:\/\/api\.maoyan\.com\/sns\/common\/feed\/channel\/v2\/list\.json url reject-dict
-(?i)^https:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/ad\/detail url reject-dict
+{# 电竞赛事+热门赛事 # 主机名wx.maoyan.com #} (?i)^https:\/\/wx\.maoyan\.com\/maoyansh\/api\/mobile\/(hotMatchList|eSportsIps) url reject-dict
+{# 猫眼放映厅 # 主机名vod-movie.maoyan.com #} (?i)^https:\/\/vod-movie\.maoyan\.com\/vod\/video\/onlineMovies\.json url reject-dict
+{# 精彩演出 #} (?i)^https:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/movie\/wonderShow url reject-dict
+{# 七日精选 #} (?i)^https:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/performances\/calendar\/0 url reject-dict
+{# 今日必抢 #} (?i)^https:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/performances\/rob\/main url reject-dict
+{# 大咖新动态 #} (?i)^https:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/celebrityBasicList\/query url reject-dict
+{# 为你推荐 #} (?i)^https:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/recommend\/performances url reject-dict
+{# 首页底部推荐 # 主机名api.maoyan.com #} (?i)^https:\/\/api\.maoyan\.com\/sns\/common\/feed\/channel\/v2\/list\.json url reject-dict
+{# 演出页面全部拦截 #} (?i)^https:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/ad\/detail url reject-dict
 
-(?i)^https:\/\/mkt-gateway\.tuhu\.cn\/mkt-scene-marketing-service\/api\/scene\/queryScheme url reject-dict
+{# 途虎养车小程序 @张军 #} (?i)^https:\/\/mkt-gateway\.tuhu\.cn\/mkt-scene-marketing-service\/api\/scene\/queryScheme url reject-dict
 
+# 横店电影小程序 @张军
 (?i)^https:\/\/api\.hengdianfilm\.com\/\/cinema\/queryAvailableBannerInfo\/2\?cid= url reject-dict
 (?i)^https:\/\/api\.hengdianfilm\.com\/\/cinema\/queryAvailableBannerInfo\/4\?cid= url reject-dict
 
-(?i)^https:\/\/tbgapplet\.carlsberg\.asia\/tuborg\/banner\/(loading|index) url reject-dict
+{# 乐堡潮玩馆小程序 #} (?i)^https:\/\/tbgapplet\.carlsberg\.asia\/tuborg\/banner\/(loading|index) url reject-dict
 
-(?i)^https:\/\/api\.pinduoduo\.com\/api\/ktt_gateway\/activity\/feeds\/personal_home_page\/ url reject
+{# 收钱吧小程序 @可莉🅥 #} (?i)^https:\/\/api\.pinduoduo\.com\/api\/ktt_gateway\/activity\/feeds\/personal_home_page\/ url reject
 
+# 顺丰速运+ @可莉🅥
 (?i)^https:\/\/ucmp\.sf-express\.com\/proxy\/operation-platform\/info-flow-adver\/query url reject-dict
 (?i)^https:\/\/ucmp\.sf-express\.com\/proxy\/esgcempcore\/memberGoods\/pointMallService\/goodsList url reject-dict
 
+# 滴滴代驾 daijia.kuaidadi.com,as.xiaojukeji.com
 (?i)^https:\/\/as\.xiaojukeji\.com\/ep\/as\/conf\?ns=daijia-front&name= url reject-dict
 (?i)^https:\/\/daijia\.kuaidadi\.com\/gateway\?api=prado\.cms\.delivery\.batch&apiVe url reject-dict
 
+# 汇付天下 mcsp.cloudpnr.com
 (?i)^https:\/\/mcsp\.cloudpnr\.com\/api\/miniapp\/popular\/T_MINIAPP$ url jsonjq-response-body 'del(.data)'
 (?i)^https:\/\/saas-ad\.cloudpnr\.com\/huifuad-base-api\/api\/tactics\/ad$ url jsonjq-response-body 'reduce [["data",0],["data",1],["data",2]][] as $p (.; delpaths([$p]))'
 
-(?i)^https:\/\/api\.szbgcx\.cn\/account\/adv\/ url reject
+{# 纷果出行 api.szbgcx.cn #} (?i)^https:\/\/api\.szbgcx\.cn\/account\/adv\/ url reject
 
-(?i)^https:\/\/mobile\.12306\.cn\/wxxcx\/openplatform-inner\/miniprogram\/wifiapps\/appFrontEnd\/v2\/lounge\/open-smooth-common\/qrCode\/getAdvInfo$ url reject-dict
-(?i)^https:\/\/mobile\.12306\.cn\/wxxcx\/openplatform-inner\/miniprogram\/wifiapps\/tourism\/tourismBase\/api\/scenic\/getThemeProduct? url reject-dict
-(?i)^https:\/\/mobile\.12306\.cn\/wxxcx\/openplatform-inner\/miniprogram\/wifiapps\/appFrontEnd\/v2\/lounge\/open-smooth-common\/carService\/getCivilzedSlogan url reject-dict
+{# 12306 - 广告 #} (?i)^https:\/\/mobile\.12306\.cn\/wxxcx\/openplatform-inner\/miniprogram\/wifiapps\/appFrontEnd\/v2\/lounge\/open-smooth-common\/qrCode\/getAdvInfo$ url reject-dict
+{# 12306 - 旅游·热门产品 #} (?i)^https:\/\/mobile\.12306\.cn\/wxxcx\/openplatform-inner\/miniprogram\/wifiapps\/tourism\/tourismBase\/api\/scenic\/getThemeProduct? url reject-dict
+{# 12306 - 弹窗广告 #} (?i)^https:\/\/mobile\.12306\.cn\/wxxcx\/openplatform-inner\/miniprogram\/wifiapps\/appFrontEnd\/v2\/lounge\/open-smooth-common\/carService\/getCivilzedSlogan url reject-dict
 
-(?i)^https:\/\/rms\.meituan\.com\/api\/v1\/rmsmina\/c\/queryShopPortalInfo\? url jsonjq-response-body 'del(.data.popUpWindows)'
+{# 美团点餐 #} (?i)^https:\/\/rms\.meituan\.com\/api\/v1\/rmsmina\/c\/queryShopPortalInfo\? url jsonjq-response-body 'del(.data.popUpWindows)'
 
+# 腾讯手机充值 - 充值选择页面推广
 (?i)^https:\/\/chong\.qq\.com\/tws\/wxmobile\/GetProduct4App\? url jsonjq-response-body 'del(.respInfo.reserveProductList) | .respInfo.shortcut |= map(select(.name != "充流量" and .name != "领话费券"))'
 (?i)^https:\/\/chong\.qq\.com\/tws\/wxmobile4app\/GetSecondProduct\? url jsonjq-response-body 'del(.respInfo.productList) | .respInfo.shortcut |= map(select(.name != "充流量" and .name != "领话费券"))'
-(?i)^https:\/\/chong\.qq\.com\/tws\/usernumberinfo\/GetUserInfo\? url jsonjq-response-body 'del(.data.request.number.markSeat.servicehallOperList, .data.request.number.servicehallOperList, .data.request.number.markSeat.servicehallFuncList, .data.request.number.servicehallFuncList)'
-(?i)^https:\/\/wx\.online-cmcc\.cn\/contactpoint\/customer\/api\/list\? url reject-dict
-(?i)^https:\/\/wx\.10086\.cn\/qwhdhub\/activity\/info url reject-dict
+{# 腾讯手机充值 - 余额查询页面 - 特惠流量包推广 #} (?i)^https:\/\/chong\.qq\.com\/tws\/usernumberinfo\/GetUserInfo\? url jsonjq-response-body 'del(.data.request.number.markSeat.servicehallOperList, .data.request.number.servicehallOperList, .data.request.number.markSeat.servicehallFuncList, .data.request.number.servicehallFuncList)'
+{# 腾讯手机充值 - 充值付款页面推广 - 中国移动 #} (?i)^https:\/\/wx\.online-cmcc\.cn\/contactpoint\/customer\/api\/list\? url reject-dict
+{# 腾讯手机充值 - 付款成功页面推广 - 中国移动 #} (?i)^https:\/\/wx\.10086\.cn\/qwhdhub\/activity\/info url reject-dict
 # 企迈点单系统去广告
-(?i)^https:\/\/webapi\.qmai\.cn\/web\/catering\/design\/homePage-Config url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/WexinMiniPrograms_Remove_ads/kff.js
+{# 企迈点单系统 webapi.qmai.cn,images.qmai.cn #} (?i)^https:\/\/webapi\.qmai\.cn\/web\/catering\/design\/homePage-Config url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/WexinMiniPrograms_Remove_ads/kff.js
 
 # EMS中国邮政物流速递去广告
-(?i)^https:\/\/ump\.ems\.com\.cn\/new-generation-extend\/redis\/pageInfoByChannel url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/WexinMiniPrograms_Remove_ads/ems.js
+{# EMS中国邮政物流速递 @TEAXS ump.ems.com.cn #} (?i)^https:\/\/ump\.ems\.com\.cn\/new-generation-extend\/redis\/pageInfoByChannel url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/WexinMiniPrograms_Remove_ads/ems.js
 
 # 小兔充充去广告
-(?i)^https:\/\/mapi\.xiaotucc\.com\/(mall\/main|main_page\/index\/getActivity) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/WexinMiniPrograms_Remove_ads/xiaotucc.js
+{# 小兔充充 @TEAXS mapi.xiaotucc.com #} (?i)^https:\/\/mapi\.xiaotucc\.com\/(mall\/main|main_page\/index\/getActivity) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/WexinMiniPrograms_Remove_ads/xiaotucc.js
 
 # 全家微会员去广告
-(?i)^https:\/\/minifm\.maxxipoint\.com\/banner\/list url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/WexinMiniPrograms_Remove_ads/FamilyMart.js
+{# 全家微会员 minifm.maxxipoint.com #} (?i)^https:\/\/minifm\.maxxipoint\.com\/banner\/list url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/WexinMiniPrograms_Remove_ads/FamilyMart.js
 
 # 罗森点点去广告
-(?i)^https:\/\/lawsonapi\.yorentown\.com\/area\/sh-lawson\/app\/v1\/home url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/WexinMiniPrograms_Remove_ads/lawson.js
+{# 罗森点点 lawsonapi.yorentown.com,plt.yorentown.com #} (?i)^https:\/\/lawsonapi\.yorentown\.com\/area\/sh-lawson\/app\/v1\/home url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/WexinMiniPrograms_Remove_ads/lawson.js
 
 # 茶颜悦色去广告
-(?i)^https:\/\/miniapp\.sexytea2013\.com\/cms\/slot\/queryByCodes\?codes=INDEX_TOP_BANNER url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/WexinMiniPrograms_Remove_ads/chayanyuese_remove_ads.js
+{# 茶颜悦色 miniapp.sexytea2013.com #} (?i)^https:\/\/miniapp\.sexytea2013\.com\/cms\/slot\/queryByCodes\?codes=INDEX_TOP_BANNER url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/WexinMiniPrograms_Remove_ads/chayanyuese_remove_ads.js
 
 # COCO点单去广告
-(?i)^https:\/\/coco-com\.e\.verystar\.net\/v1\/home\/info url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/WexinMiniPrograms_Remove_ads/coco.js
+{# COCO点单 coco-com.e.verystar.net #} (?i)^https:\/\/coco-com\.e\.verystar\.net\/v1\/home\/info url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/WexinMiniPrograms_Remove_ads/coco.js
 
 # 滴滴青桔去广告
-(?i)^https:\/\/htwkop\.xiaojukeji\.com\/gateway\?api=hm\.fa\.homeConfig url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/WexinMiniPrograms_Remove_ads/qingju.js
+{# 滴滴青桔 htwkop.xiaojukeji.com #} (?i)^https:\/\/htwkop\.xiaojukeji\.com\/gateway\?api=hm\.fa\.homeConfig url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/WexinMiniPrograms_Remove_ads/qingju.js
 
 # 一点点+去广告
-(?i)^https:\/\/cappapi\.alittle-tea\.com\/open\?method=catering\.set\.ad url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/WexinMiniPrograms_Remove_ads/alittle-tea.js
+{# 一点点+ cappapi.alittle-tea.com,alittle-tea.oss-cn-shanghai.aliyuncs.com #} (?i)^https:\/\/cappapi\.alittle-tea\.com\/open\?method=catering\.set\.ad url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/WexinMiniPrograms_Remove_ads/alittle-tea.js
 
 # M Stand去广告
-(?i)^https:\/\/api\.prod\.dj\.mstand\.cn\/scrm\/mini\/app\/index\/info url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/WexinMiniPrograms_Remove_ads/M_Stand.js
+{# M Stand api.prod.dj.mstand.cn,api.prod.dj.mstand.cn #} (?i)^https:\/\/api\.prod\.dj\.mstand\.cn\/scrm\/mini\/app\/index\/info url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/WexinMiniPrograms_Remove_ads/M_Stand.js
 
 # T3出行去广告
-(?i)^https:\/\/passenger\.t3go\.cn\/(solution\-|common\-)?(passenger\-)?(activity\-|app\-)?api\/notoken\/(trip\/)?api\/(home\/|common\/)?(v[1-3]\/)?(ad\/getNegativescreen|solution\/passenger\/open\/getHomeMenu|leftmenu|getHomeInfoGlobal) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/WexinMiniPrograms_Remove_ads/T3.js
+{# T3出行 passenger.t3go.cn #} (?i)^https:\/\/passenger\.t3go\.cn\/(solution\-|common\-)?(passenger\-)?(activity\-|app\-)?api\/notoken\/(trip\/)?api\/(home\/|common\/)?(v[1-3]\/)?(ad\/getNegativescreen|solution\/passenger\/open\/getHomeMenu|leftmenu|getHomeInfoGlobal) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/WexinMiniPrograms_Remove_ads/T3.js
 
 # 古茗去广告
-(?i)^https:\/\/newton\.gumingnc\.com\/newton-buyer\/newton\/buyer\/(ump|touch|external\/front) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/WexinMiniPrograms_Remove_ads/ming.js
+{# 古茗 newton.gumingnc.com #} (?i)^https:\/\/newton\.gumingnc\.com\/newton-buyer\/newton\/buyer\/(ump|touch|external\/front) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/WexinMiniPrograms_Remove_ads/ming.js
 
-# [mitm]
 hostname = 3pp.starbucks.com.cn, aag.enmonster.com, activity.yonghuivip.com, ad.maoyan.com, ad.xiaotucc.com, ads.ishansong.com, alittle-tea.oss-cn-shanghai.aliyuncs.com, api-fouth-mem.huazhu.com, api-marketing.zhinengxiyifang.cn, api.hellobike.com, api.hengdianfilm.com, api.hongyibo.com.cn, api.kuaidihelp.com, api.maoyan.com, api.mcd.cn, api.pinduoduo.com, api.prod.dj.mstand.cn, api.songguo7.com, api.yonghuivip.com, apiproxy.zuche.com, apis.alenable.com, app.95504.net, app.homeinns.com, applets.jtexpress.com.cn, appuser-static.huolala.cn, as.xiaojukeji.com, capis*.didapinche.com, cappapi.alittle-tea.com, cbd-gateway-service-applets.hualala.com, ccmsupport-sz.tenpay.com, coco-com.e.verystar.net, creditcardapp.bankcomm.com, customer-app.sto.cn, daijia.kuaidadi.com, dock.tenchii.com, dsp.fcbox.com, file.dian.so, flow.dmall.com, fscdn.zto.com, gw-passenger-wap.01zhuanche.com, hdgateway.zto.com, htwkop.xiaojukeji.com, images.qmai.cn, lawsonapi.yorentown.com, m.ctrip.com, mapi.xiaotucc.com, mbmodule-openapi.paas.cmbchina.com, member.lxjchina.com.cn, miniapp.sexytea2013.com, minicap.caocaokeji.cn, minifm.maxxipoint.com, minipro.95504.net, miniprogram.ishansong.com, mkt-gateway.tuhu.cn, mobile-api.imlaidian.com, mxsa.mxbc.net, newton.gumingnc.com, passenger.t3go.cn, passengerapi.saicmobility.com, plt.yorentown.com, qapi.huolala.cn, r2.gzyct.com, res.hongyibo.com.cn, res.pizzahut.com.cn, s.jiediankeji.com, saas-ad.cloudpnr.com, sauron-report.yonghuivip.com, smarket.dian.so, sto-customer-app.oss-cn-shanghai.aliyuncs.com, supplier-api.imdada.cn, suyun-guest.daojia.com, tbgapplet.carlsberg.asia, tm-api.pin-dao.cn, ucmp.sf-express.com, ump.ems.com.cn, vod-movie.maoyan.com, webapi.qmai.cn, webchatapp.fcbox.com, wechat-api.i-xiaoma.com.cn, www.deppon.com, wx.bthhotels.com, wx.maoyan.com, wxapp.bestwehotel.com, wxproj.seeyouyima.com, wxs-weixin.sd.zhumanggroup.com, mcsp.cloudpnr.com, api.szbgcx.cn, rms.meituan.com, chong.qq.com, wx.online-cmcc.cn, wx.10086.cn, ne.gdsz.sinopec.com, mobile.12306.cn

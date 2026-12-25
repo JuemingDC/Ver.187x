@@ -1,20 +1,17 @@
 # Name: 微脉圈去广告
 # Category: Ver.187x
 # Description: 移除开屏广告、聊天页横幅提示及发现页面的横幅广告。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Weimai.png
-# Source: https://kelee.one/Tool/Loon/Lpx/Weimai_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/Weimai.png
+# Source: https://hub.kelee.one/plugins/Weimai_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id1427096901
 # Tags: 去广告
 # Platform: iOS, iPadOS
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
 (?i)^https:\/\/confssl\d?\.iweimai\.cn\/wm_ios_update\.json\? url jsonjq-response-body '(setpath(["isShowCJAd"]; 0)) | (del(.launchAd, .adBanners, .ad))'
 
-# [mitm]
 hostname = confssl*.iweimai.cn

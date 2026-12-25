@@ -8,12 +8,7 @@
 # Source: https://zenmofeishi.github.io/Qx/#rule/wytc
 # 定时开关：将任务行加入 [task_local]，用 enabled=true/false 控制。 捕获开关：单独启停本任务的重写。
 
-# [rewrite_local]
 ^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/ url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/wytc/wytc.js
 ^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/.*(?:[Ll]ogin|thirdLogin).* url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/wytc/wytc.js
-
-# [mitm]
 hostname = parking.whcsbc.com
-
-# [task_local]
 5 9 * * * https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/wytc/wytc.js, tag=芜优停车签到与积分任务, enabled=true

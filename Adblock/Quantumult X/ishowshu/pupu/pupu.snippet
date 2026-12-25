@@ -5,7 +5,6 @@
 # Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f6e1.png
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/pupu.snippet
 # 广告下发
-# [rewrite_local]
 ^http:\/\/139\.196\.12\.179:8053\/httpdns\/ url reject
 ^http:\/\/106\.55\.220\.18:8053\/httpdns\/ url reject
 ^http:\/\/54\.222\.159\.138:8053\/httpdns\/ url reject
@@ -37,5 +36,4 @@
 # 订单列表骑手反馈问题推荐
 ^https:\/\/j1\.pupuapi\.com\/client\/order\/orders\/list\/v4 url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ishowshu/pupu/pp.js
 
-# [mitm]
 hostname = j1.pupuapi.com

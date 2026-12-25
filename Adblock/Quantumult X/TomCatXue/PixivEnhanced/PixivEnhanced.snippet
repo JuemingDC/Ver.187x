@@ -13,9 +13,7 @@
 # Version: 4.5.12
 
 
-# [filter_local]
 
-# [rewrite_local]
 # 1. 劫持 Pixiv App 内「帮助中心」与「服务条款」，一键直达增强设置中心
 ^https?:\/\/app\.pixiv\.help(?:\/.*)?$ url 302 https://app-api.pixiv.net/settings/Enhanced
 ^https?:\/\/policies\.pixiv\.net(?:\/.*)?$ url 302 https://app-api.pixiv.net/settings/Enhanced
@@ -38,5 +36,4 @@
 (?i)^https:\/\/(app-api|www)\.pixiv\.net\/pxtrans(?=.*(?-i:action=vision)) url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/TomCatXue/PixivEnhanced/pixiv_enhanced.js
 (?i)^https:\/\/(app-api|www)\.pixiv\.net\/pxtrans(?!.*(?-i:action=vision)) url script-analyze-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/TomCatXue/PixivEnhanced/pixiv_enhanced.js
 
-# [mitm]
 hostname = app-api.pixiv.net, app.pixiv.help, policies.pixiv.net, www.pixiv.net

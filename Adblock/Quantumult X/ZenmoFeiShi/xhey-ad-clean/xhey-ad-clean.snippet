@@ -4,7 +4,6 @@
 # Author: 怎么肥事
 # Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/Jinrishuiyinxiangji.png
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/xhey-ad-clean.snippet
-# [rewrite_local]
 ^https?:\/\/abtest-tx-beijing-01\.saas\.sensorsdata\.cn\/api\/v2\/abtest\/online\/results\?project-key=(?:0E6053C30A799D63EFA48959776B2EE2EDC81359|EE39C73914ED208E6EBE24A7333CAF5C3FE2E89D) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ZenmoFeiShi/xhey-ad-clean/xhey-ad-clean.js
 ^https?:\/\/(?:api|da|tk|adx)\.anythinktech\.com\/ url reject
 ^https?:\/\/api\.toponadss\.com\/ url reject
@@ -22,5 +21,4 @@
 ^https?:\/\/sdkquic\.e\.qq\.com\/launch(?:\?.*)?$ url reject
 ^https?:\/\/als\.baidu\.com\/clog\/glog(?:\?.*)?$ url reject
 ^https?:\/\/jt-sdk-ios\.oss-cn-beijing\.aliyuncs\.com\/iOSConfig\.txt(?:\?.*)?$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ZenmoFeiShi/xhey-ad-clean/xhey-ad-clean.js
-# [mitm]
 hostname = abtest-tx-beijing-01.saas.sensorsdata.cn, api.anythinktech.com, da.anythinktech.com, tk.anythinktech.com, adx.anythinktech.com, api.toponadss.com, mobads.baidu.com, mobads-logs.baidu.com, mobads-pre-config.bj.bcebos.com, mobads-pre-config.cdn.bcebos.com, open.e.kuaishou.com, open.e.kuaishou.cn, stage2.chelaile.net.cn, ad.xhey.top, 39.108.85.131, sdk.1rtb.net, adx-strategy-api-cn.statisticslinks.com, adx-micro.statisticslinks.com, da.statisticslinks.com, tk.statisticslinks.com, sdkquic.e.qq.com, als.baidu.com, jt-sdk-ios.oss-cn-beijing.aliyuncs.com

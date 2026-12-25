@@ -1,24 +1,24 @@
 # Name: 驾校一点通去广告
 # Category: Ver.187x
 # Description: 移除开屏广告、各页面广告横幅、弹窗广告，移除社区广告。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/JiaXiaoDrive.png
-# Source: https://kelee.one/Tool/Loon/Lpx/JiaXiaoDrive_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/JiaXiaoDrive.png
+# Source: https://hub.kelee.one/plugins/JiaXiaoDrive_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id620262310
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/richmanrules\.ksedt\.com\/serverConfig\/3\/adConfig\.json url reject-dict
-(?i)^https:\/\/gouche\.ksedt\.com\/config\/popup\/info$ url reject-dict
+{# 广告配置 #} (?i)^https:\/\/richmanrules\.ksedt\.com\/serverConfig\/3\/adConfig\.json url reject-dict
+{# 弹窗广告 #} (?i)^https:\/\/gouche\.ksedt\.com\/config\/popup\/info$ url reject-dict
+# 直播课
+# ^https:\/\/muses\.ksedt\.com\/jxedtLiving\/ reject
+# 考试 - 信息流广告、右上角免费领秘籍入口
 (?i)^https:\/\/richmanrules\.ksedt\.com\/intellectWaterfallBidding\/find$ url reject-dict
-(?i)^https:\/\/op\.ksedt\.com\/jxedtLive\/liveIntroduceResource url reject-dict
-(?i)^https:\/\/richmanrules\.ksedt\.com\/intellectWaterfall\/find$ url reject-dict
-(?i)http-response url jsonjq-response-body 'del(.["^https:\\/\\/api\\"]["ksedt\\"]["com\\/api\\/config\\/"])'
+{# 考试 - 满分通关技巧直播课入口 #} (?i)^https:\/\/op\.ksedt\.com\/jxedtLive\/liveIntroduceResource url reject-dict
+{# 我的页面广告 #} (?i)^https:\/\/richmanrules\.ksedt\.com\/intellectWaterfall\/find$ url reject-dict
+{# 清理应用配置 - 首页广告result.homead / 推广页面result.h5_promotion_page / 广告间隔配置result.advert_interval / 二手车信息流result.abtest_h5url / 懂车帝信息流result.launchApp / 购车页面配置result.goucheConfig / 购车页面result.gouche / 直播页面配置result.mainLiveConfig / 发现result.discover / 广告SDK视频result.adSdkSwitch4testPointVideo / 广告SDK视频result.adSdkSwitch4simulationExam / 考试页面加载广告切换result.examPageLoadADSwitch #} (?i)^https:\/\/api\.ksedt\.com\/api\/config\/ url jsonjq-response-body 'del(.result.homead, .result.h5_promotion_page, .result.advert_interval, .result.abtest_h5url, .result.launchApp, .result.goucheConfig, .result.gouche, .result.mainLiveConfig, .result.discover, .result.adSdkSwitch4testPointVideo, .result.adSdkSwitch4simulationExam, .result.examPageLoadADSwitch)'
 
-# [mitm]
 hostname = richmanrules.ksedt.com, gouche.ksedt.com, muses.ksedt.com, op.ksedt.com, api.ksedt.com

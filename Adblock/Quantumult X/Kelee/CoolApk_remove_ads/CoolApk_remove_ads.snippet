@@ -1,18 +1,16 @@
 # Name: 酷安去广告
 # Category: Ver.187x
 # Description: 过滤酷安广告
-# Author: RuCu6[https://github.com/RuCu6], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: RuCu6[https://github.com/RuCu6], 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/CoolApk.png
-# Source: https://kelee.one/Tool/Loon/Lpx/CoolApk_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/CoolApk.png
+# Source: https://hub.kelee.one/plugins/CoolApk_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id1422581869
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
 (?i)^https:\/\/api\.coolapk\.com\/v6\/search\?.*type=hotSearch url reject-dict
 
 (?i)^https:\/\/api\.coolapk\.com\/v6\/feed\/detail\? url jsonjq-response-body '.data.hotReplyRows |= if . then map(select(.id?)) else . end | .data.topReplyRows |= if . then map(select(.id?)) else . end | reduce ("detailSponsorCard", "include_goods", "include_goods_ids") as $key (.; .data[$key]=[])'
@@ -27,5 +25,4 @@
 
 (?i)^https:\/\/api\.coolapk\.com\/v6\/main\/init url jsonjq-response-body '.data |= map(select(.entityId? | [944,945,6390] | index(.) | not) | if .entityId == 20131 then .entities |= map(select(.title != "酷品")) else . end)'
 
-# [mitm]
 hostname = api.coolapk.com

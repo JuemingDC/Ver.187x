@@ -1,21 +1,18 @@
 # Name: 迅雷去广告
 # Category: Ver.187x
 # Description: 移除开屏广告、首页横幅广告、左上角广告入口，精简我的页面。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/XunLei.png
-# Source: https://kelee.one/Tool/Loon/Lpx/XunLei_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/XunLei.png
+# Source: https://hub.kelee.one/plugins/XunLei_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id1503466530
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/conf-m-ssl\.xunlei\.com\/external\/ url jsonjq-response-body 'del(.values.me_config.entrance_list_vertical_enable, .values.me_config.common_service_list, .values.me_config.banner_service_list)'
+{# 清理冗余配置 #} (?i)^https:\/\/conf-m-ssl\.xunlei\.com\/external\/ url jsonjq-response-body 'del(.values.me_config.entrance_list_vertical_enable, .values.me_config.common_service_list, .values.me_config.banner_service_list)'
 
-(?i)^https:\/\/api-shoulei-ssl\.xunlei\.com\/flowhub\/v1\/slots:batchGet$ url jsonjq-response-body '.slots |= map(select(.id == "xl_ios_mytab_vipicon" or (.native.assets.title.text.value? and (.native.assets.title.text.value | . == "清理助手" or . == "云盘容量" or . == "远程设备"))))'
+{# 首页 - 横幅推广、左上角借钱入口、弹窗，我的页面 - 精简 #} (?i)^https:\/\/api-shoulei-ssl\.xunlei\.com\/flowhub\/v1\/slots:batchGet$ url jsonjq-response-body '.slots |= map(select(.id == "xl_ios_mytab_vipicon" or (.native.assets.title.text.value? and (.native.assets.title.text.value | . == "清理助手" or . == "云盘容量" or . == "远程设备"))))'
 
-# [mitm]
 hostname = conf-m-ssl.xunlei.com, api-shoulei-ssl.xunlei.com

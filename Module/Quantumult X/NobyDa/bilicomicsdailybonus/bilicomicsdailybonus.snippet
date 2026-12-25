@@ -9,11 +9,6 @@
 # 配置脚本后打开哔哩哔哩漫画(AppStore中国区)，点击"我的"可完成获取
 # 定时开关：将任务行加入 [task_local]，用 enabled=true/false 控制。 捕获开关：单独启停本任务的重写。
 
-# [rewrite_local]
 ^https:\/\/app\.bilibili\.com\/x\/v2\/account\/myinfo url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/NobyDa/bilicomicsdailybonus/Manga.js
-
-# [mitm]
 hostname = app.bilibili.com
-
-# [task_local]
 10 8 * * * https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/NobyDa/bilicomicsdailybonus/Manga.js, tag=哔哩漫画签到, img-url=https://raw.githubusercontent.com/NobyDa/mini/master/Color/manga.png, enabled=true

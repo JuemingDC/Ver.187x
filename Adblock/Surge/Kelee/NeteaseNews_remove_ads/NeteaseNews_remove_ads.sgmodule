@@ -3,14 +3,15 @@
 #!desc=移除开屏广告、置顶新闻、热搜列表和搜索栏填充词。
 # Author: RuCu6[https://github.com/RuCu6]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/NeteaseNews.png
-# Source: https://kelee.one/Tool/Loon/Lpx/NeteaseNews_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/NeteaseNews.png
+# Source: https://hub.kelee.one/plugins/NeteaseNews_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id425349261
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
 [Rule]
+# 放行规则
 DOMAIN,nex.163.com,DIRECT,extended-matching
 DOMAIN,gw.m.163.com,DIRECT,extended-matching
 

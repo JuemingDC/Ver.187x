@@ -1,10 +1,10 @@
 #!name=QQ链接解锁
 #!category=Ver.187x
 #!desc=解除QQ内访问非白名单之外的地址提示停止访问该页面的限制，并移除跟踪参数，使用前需要清除QQ的缓存数据。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/QQ.png
-# Source: https://kelee.one/Tool/Loon/Lpx/QQ_Redirect.lpx
+# Icon: https://hub.kelee.one/icons/app/QQ.png
+# Source: https://hub.kelee.one/plugins/QQ_Redirect.lpx
 # Open URL: https://apps.apple.com/app/id444934666
 # Tags: 去广告
 # Homepage: https://hub.kelee.one

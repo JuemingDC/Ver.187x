@@ -2,10 +2,10 @@
 #!category=Ver.187x
 #!desc=移除开屏广告、横幅广告，精简首页，拦截优惠购页面。
 #!requirement=CORE_VERSION>=20
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/OKOK.png
-# Source: https://kelee.one/Tool/Loon/Lpx/OKOK_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/OKOK.png
+# Source: https://hub.kelee.one/plugins/OKOK_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id999308991
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
@@ -13,13 +13,17 @@
 
 [URL Rewrite]
 
+# 优惠购
 (?i)^https:\/\/shop171777386\.m\.youzan\.com\/v2\/showcase\/homepage\? _ reject
 
 [Map Local]
+# 首页、发现、绑定设备 - 横幅
 (?i)^https:\/\/api\.chips-cloud\.com\/v\d\/home\/collection\/smartv\d\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 首页 - 大家都在看
 (?i)^https:\/\/api\.chips-cloud\.com\/v\d\/communityManage\/list\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 首页 - 发现实惠好物
 (?i)^https:\/\/api\.chips-cloud\.com\/v\d\/good\/list\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

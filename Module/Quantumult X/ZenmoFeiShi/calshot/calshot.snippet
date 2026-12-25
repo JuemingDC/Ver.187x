@@ -8,11 +8,6 @@
 # Source: https://zenmofeishi.github.io/Qx/#rule/calshot
 # 定时开关：将任务行加入 [task_local]，用 enabled=true/false 控制。 捕获开关：单独启停本任务的重写。
 
-# [rewrite_local]
 ^https:\/\/calshotapi\.sdtsdt\.net\/api\/v1\/(check-ins\/statistics|co-builder\/profile) url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/calshot/CalShot.js
-
-# [mitm]
 hostname = calshotapi.sdtsdt.net
-
-# [task_local]
 1 8 * * * https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/calshot/CalShot.js, tag=CalShot每日打卡, enabled=true

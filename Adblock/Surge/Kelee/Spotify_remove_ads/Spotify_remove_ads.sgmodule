@@ -6,8 +6,8 @@
 #!arguments-desc=tab: 移除底栏创建按钮 — true/false — 此开关控制是否移除底栏创建按钮\nuseractivity: 启用Apple设备接力 — true/false — 此开关控制是否使用Apple设备接力
 # Author: 001ProMax[https://github.com/001ProMax]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Spotify.png
-# Source: https://kelee.one/Tool/Loon/Lpx/Spotify_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/Spotify.png
+# Source: https://hub.kelee.one/plugins/Spotify_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id324684580
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
@@ -18,9 +18,11 @@ AND,((DOMAIN-SUFFIX,spotify.com,extended-matching),(PROTOCOL,QUIC)),REJECT
 
 [URL Rewrite]
 
+# 恢复歌手和专辑列表的正常展示
 (?i)^https:\/\/(?:\w+-spclient|spclient\.wg)\.spotify\.com(?::443)?\/artistview\/v1\/artist\/(.*)&platform=iphone https://spclient.wg.spotify.com/artistview/v1/artist/$1&platform=ipad header
 
 [Map Local]
+# 播放广告
 (?i)^https:\/\/(?:\w+-spclient|spclient\.wg)\.spotify\.com(?::443)?\/pendragon\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]

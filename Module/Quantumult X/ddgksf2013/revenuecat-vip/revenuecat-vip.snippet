@@ -19,12 +19,9 @@
 # > ScriptURL         https://ddgksf2013.top/scripts/revenuecat.vip.js
 # ========解锁列表======== #
 # https://appraven.net/collection/77299969
-
-# [rewrite_local]
 # ～ RevenueCat@ddgksf2013
+
 ^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts$|subscribers\/[^/]+$) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ddgksf2013/revenuecat-vip/revenuecat.vip.js
 ^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts|subscribers) url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ddgksf2013/revenuecat-vip/deleteHeader.js
-
-# [mitm]
 hostname=api.revenuecat.com, api.rc-backup.com
 # *********************************

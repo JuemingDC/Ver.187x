@@ -5,12 +5,10 @@
 # Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/baidutieba.png
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/TB.snippet
 // 分流
-# [filter_local]
 host, afd.baidu.com, reject
 host, mobads.baidu.com, reject
 
 // 聊天订阅 & 搜索发现 & 吧引导
-# [rewrite_local]
 ^https:\/\/tiebac\.baidu\.com\/c\/u\/chat\/getChatSubscriptionList url reject-dict
 ^https:\/\/tiebac\.baidu\.com\/c\/f\/search\/discover url reject-dict
 ^https:\/\/tiebac\.baidu\.com\/c\/f\/forum\/forumGuide url reject-dict
@@ -33,5 +31,4 @@ host, mobads.baidu.com, reject
 ^http(s:\/\/tiebac|:\/\/c\.tieba)\.baidu\.com\/c\/f\/(frs\/(page|threadlist|generalTabList)|pb\/page|excellent\/personalized)\?cmd url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ZenmoFeiShi/tb/tieba-proto.js
 
 
-# [mitm]
 hostname = tieba.baidu.com, tiebac.baidu.com

@@ -2,45 +2,216 @@
 #!category=Ver.187x
 #!desc=此插件是所有去广告插件的依赖，拦截常见的HTTPDNS服务，以确保这些请求都能够在Surge的DNS框架下工作。
 #!requirement=CORE_VERSION>=20
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md], VirgilClyne[https://github.com/VirgilClyne]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md], VirgilClyne[https://github.com/VirgilClyne]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120px/HTTPDNS.png
-# Source: https://kelee.one/Tool/Loon/Lpx/Block_HTTPDNS.lpx
+# Icon: https://hub.kelee.one/icons/other/HTTPDNS.png
+# Source: https://hub.kelee.one/plugins/Block_HTTPDNS.lpx
 # Tags: 去广告, 依赖
 # Homepage: https://hub.kelee.one
 
 
 [Rule]
+# 常见的HTTPDNS查询
 DOMAIN-KEYWORD,httpdns,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,httpsdns,REJECT,extended-matching,pre-matching
 
+# HTTPDNS USER-AGENT
 USER-AGENT,"httpdns*",REJECT
 USER-AGENT,"httpsdns*",REJECT
 USER-AGENT,"Httpdns*",REJECT
 USER-AGENT,"Httpsdns*",REJECT
 
+# 白名单
 AND,((URL-REGEX,^http:\/\/119\.29\.29\.90\/d\?,extended-matching),(USER-AGENT,%E5%98%80%E5%97%92%E5%87%BA%E8%A1%8C*)),DIRECT
 AND,((URL-REGEX,^http:\/\/119\.28\.28\.90\/d\?,extended-matching),(USER-AGENT,%E5%98%80%E5%97%92%E5%87%BA%E8%A1%8C*)),DIRECT
 
+# IPv4匹配的地址示例
+# http://186.76.76.200/d?
+# http://186.76.76.200/d4?
+# http://186.76.76.200/d6?
+#
+# http://186.76.76.200/sign_d?
+# http://186.76.76.200/sign_d4?
+# http://186.76.76.200/sign_d6?
+#
+# http://186.76.76.200/ss?
+# http://186.76.76.200/ss4?
+# http://186.76.76.200/ss6?
+#
+# http://186.76.76.200/sign_ss?
+# http://186.76.76.200/sign_ss4?
+# http://186.76.76.200/sign_ss6?
+#
+# http://186.76.76.200/resolve?
+# http://186.76.76.200/sign_resolve?
+#
+# http://186.76.76.200/v4/d?
+# http://186.76.76.200/v4/d4?
+# http://186.76.76.200/v4/d6?
+#
+# http://186.76.76.200/v4/sign_d?
+# http://186.76.76.200/v4/sign_d4?
+# http://186.76.76.200/v4/sign_d6?
+#
+# http://186.76.76.200/v4/ss?
+# http://186.76.76.200/v4/ss4?
+# http://186.76.76.200/v4/ss6?
+#
+# http://186.76.76.200/v4/sign_ss?
+# http://186.76.76.200/v4/sign_ss4?
+# http://186.76.76.200/v4/sign_ss6?
+#
+# http://186.76.76.200/v4/resolve?
+# http://186.76.76.200/v4/sign_resolve?
+#
+# http://186.76.76.200/v6/d?
+# http://186.76.76.200/v6/d4?
+# http://186.76.76.200/v6/d6?
+#
+# http://186.76.76.200/v6/sign_d?
+# http://186.76.76.200/v6/sign_d4?
+# http://186.76.76.200/v6/sign_d6?
+#
+# http://186.76.76.200/v6/ss?
+# http://186.76.76.200/v6/ss4?
+# http://186.76.76.200/v6/ss6?
+#
+# http://186.76.76.200/v6/sign_ss?
+# http://186.76.76.200/v6/sign_ss4?
+# http://186.76.76.200/v6/sign_ss6?
+#
+# http://186.76.76.200/v6/resolve?
+# http://186.76.76.200/v6/sign_resolve?
+#
+# http://186.76.76.200/185196/d?
+# http://186.76.76.200/185196/d4?
+# http://186.76.76.200/185196/d6?
+#
+# http://186.76.76.200/185196/sign_d?
+# http://186.76.76.200/185196/sign_d4?
+# http://186.76.76.200/185196/sign_d6?
+#
+# http://186.76.76.200/185196/ss?
+# http://186.76.76.200/185196/ss4?
+# http://186.76.76.200/185196/ss6?
+#
+# http://186.76.76.200/185196/sign_ss?
+# http://186.76.76.200/185196/sign_ss4?
+# http://186.76.76.200/185196/sign_ss6?
+#
+# http://186.76.76.200/185196/resolve?
+# http://186.76.76.200/185196/sign_resolve?
+# URL中的“http://186.76.76.200”正则表达式“^http:\/\/\[[0-9a-fA-F:]+\]”，"v4"和"v6"中的数字是"0-9"的组合，"185196"是不确定位数的数字，它不是版本号。
+
 URL-REGEX,^http:\/\/((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)(?:\/v?[0-9]+)?\/(?:sign_)?(?:(?:d|ss)[46]?|resolve)\?,REJECT,extended-matching
+
+# IPv6匹配的地址示例
+# http://[240e:928:1400:10::25]/d?
+# http://[240e:928:1400:10::25]/d4?
+# http://[240e:928:1400:10::25]/d6?
+#
+# http://[240e:928:1400:10::25]/sign_d?
+# http://[240e:928:1400:10::25]/sign_d4?
+# http://[240e:928:1400:10::25]/sign_d6?
+#
+# http://[240e:928:1400:10::25]/ss?
+# http://[240e:928:1400:10::25]/ss4?
+# http://[240e:928:1400:10::25]/ss6?
+#
+# http://[240e:928:1400:10::25]/sign_ss?
+# http://[240e:928:1400:10::25]/sign_ss4?
+# http://[240e:928:1400:10::25]/sign_ss6?
+#
+# http://[240e:928:1400:10::25]/resolve?
+# http://[240e:928:1400:10::25]/sign_resolve?
+#
+# http://[240e:928:1400:10::25]/v4/d?
+# http://[240e:928:1400:10::25]/v4/d4?
+# http://[240e:928:1400:10::25]/v4/d6?
+#
+# http://[240e:928:1400:10::25]/v4/sign_d?
+# http://[240e:928:1400:10::25]/v4/sign_d4?
+# http://[240e:928:1400:10::25]/v4/sign_d6?
+#
+# http://[240e:928:1400:10::25]/v4/ss?
+# http://[240e:928:1400:10::25]/v4/ss4?
+# http://[240e:928:1400:10::25]/v4/ss6?
+#
+# http://[240e:928:1400:10::25]/v4/sign_ss?
+# http://[240e:928:1400:10::25]/v4/sign_ss4?
+# http://[240e:928:1400:10::25]/v4/sign_ss6?
+#
+# http://[240e:928:1400:10::25]/v4/resolve?
+# http://[240e:928:1400:10::25]/v4/sign_resolve?
+#
+# http://[240e:928:1400:10::25]/v6/d?
+# http://[240e:928:1400:10::25]/v6/d4?
+# http://[240e:928:1400:10::25]/v6/d6?
+#
+# http://[240e:928:1400:10::25]/v6/sign_d?
+# http://[240e:928:1400:10::25]/v6/sign_d4?
+# http://[240e:928:1400:10::25]/v6/sign_d6?
+#
+# http://[240e:928:1400:10::25]/v6/ss?
+# http://[240e:928:1400:10::25]/v6/ss4?
+# http://[240e:928:1400:10::25]/v6/ss6?
+#
+# http://[240e:928:1400:10::25]/v6/sign_ss?
+# http://[240e:928:1400:10::25]/v6/sign_ss4?
+# http://[240e:928:1400:10::25]/v6/sign_ss6?
+#
+# http://[240e:928:1400:10::25]/v6/resolve?
+# http://[240e:928:1400:10::25]/v6/sign_resolve?
+#
+# http://[240e:928:1400:10::25]/185196/d?
+# http://[240e:928:1400:10::25]/185196/d4?
+# http://[240e:928:1400:10::25]/185196/d6?
+#
+# http://[240e:928:1400:10::25]/185196/sign_d?
+# http://[240e:928:1400:10::25]/185196/sign_d4?
+# http://[240e:928:1400:10::25]/185196/sign_d6?
+#
+# http://[240e:928:1400:10::25]/185196/ss?
+# http://[240e:928:1400:10::25]/185196/ss4?
+# http://[240e:928:1400:10::25]/185196/ss6?
+#
+# http://[240e:928:1400:10::25]/185196/sign_ss?
+# http://[240e:928:1400:10::25]/185196/sign_ss4?
+# http://[240e:928:1400:10::25]/185196/sign_ss6?
+#
+# http://[240e:928:1400:10::25]/185196/resolve?
+# http://[240e:928:1400:10::25]/185196/sign_resolve?
+# URL中的“http://[240e:928:1400:10::25]”正则表达式“^http:\/\/\[[0-9a-fA-F:]+\]”，"v4"和"v6"中的数字是"0-9"的组合，"185196"是不确定位数的数字，它不是版本号。
 
 URL-REGEX,^http:\/\/\[[0-9a-fA-F:]+\](?:\/v?[0-9]+)?\/(?:sign_)?(?:(?:d|ss)[46]?|resolve)\?,REJECT,extended-matching
 
+# YY语音
 DOMAIN,yyapp-httpdns.gslb.yy.com,REJECT,extended-matching,pre-matching
 DOMAIN,union-httpdns.gslb.yy.com,REJECT,extended-matching,pre-matching
 DOMAIN,yuyin-httpdns.gslb.yy.com,REJECT,extended-matching,pre-matching
 DOMAIN,httpdns-v6.gslb.yy.com,REJECT,extended-matching,pre-matching
 
+# 爱奇艺
 URL-REGEX,^http:\/\/103\.44\.58\.64\/md\?,REJECT,extended-matching
 
+# 虎牙
 URL-REGEX,^http:\/\/cdn\.wup\.huya\.com\/launch\/queryHttpDns,REJECT,extended-matching
 
+# 喜马拉雅
 DOMAIN,dns2.q2cdn.com,REJECT,extended-matching,pre-matching
 URL-REGEX,^http:\/\/xmc\.ximalaya\.com\/xmlymain-login-web\/login\/,REJECT,extended-matching
 
+# 字节跳动
+# IP-CIDR, 8.134.241.67/32, REJECT, no-resolve
+# DOMAIN, httpdns.volcengineapi.com, REJECT
+# DOMAIN, dig.bdurl.net, REJECT
+# DOMAIN, dig.zjurl.cn, REJECT
+
+# 微信
 DOMAIN,dns.weixin.qq.com,DIRECT,extended-matching
 DOMAIN,dns.weixin.qq.com.cn,DIRECT,extended-matching
 DOMAIN,aedns.weixin.qq.com,REJECT,extended-matching,pre-matching
+# DOMAIN, paydns.wechatpay.cn, REJECT
 IP-CIDR,39.156.140.30/32,REJECT,no-resolve,pre-matching
 IP-CIDR,39.156.140.47/32,REJECT,no-resolve,pre-matching
 IP-CIDR,39.156.140.245/32,REJECT,no-resolve,pre-matching
@@ -85,25 +256,34 @@ IP-CIDR6,2402:4e00:1900:1700:0:9554:1ad9:c3a/128,REJECT,no-resolve,pre-matching
 IP-CIDR6,2408:8711:10:10::20/128,REJECT,no-resolve,pre-matching
 IP-CIDR6,2409:8702:4860:10::4d/128,REJECT,no-resolve,pre-matching
 
+# QQ音乐
 DOMAIN,httpdns.kg.qq.com,REJECT,extended-matching,pre-matching
 
+# 哔哩哔哩
 DOMAIN,httpdns.bilivideo.com,REJECT,extended-matching,pre-matching
 
+# 小米
 DOMAIN,httpdns.browser.miui.com,REJECT,extended-matching,pre-matching
 DOMAIN,resolver.msg.xiaomi.net,REJECT,extended-matching,pre-matching
 
+# 阿里巴巴
 DOMAIN,httpdns.alicdn.com,REJECT,extended-matching,pre-matching
 
+# 阿里云
 DOMAIN,httpdns-api.aliyuncs.com,REJECT,extended-matching,pre-matching
 DOMAIN,httpdns-sc.aliyuncs.com,REJECT,extended-matching,pre-matching
 IP-CIDR,203.107.1.0/24,REJECT,no-resolve,pre-matching
 
+# 支付宝
 DOMAIN,amdc.alipay.com,REJECT,extended-matching,pre-matching
 
+# 夸克
 DOMAIN,ucdc.upaas.quark.cn,REJECT,extended-matching,pre-matching
 
+# 淘宝
 DOMAIN,httpdns.danuoyi.tbcache.com,REJECT,extended-matching,pre-matching
 
+# 阿里系
 URL-REGEX,^http:\/\/amdc\.m\.taobao\.com\/amdc\/mobileDispatch,REJECT,extended-matching
 URL-REGEX,^http:\/\/47\.246\.103\.9\/amdc\/mobileDispatch,REJECT,extended-matching
 URL-REGEX,^http:\/\/47\.246\.103\.10\/amdc\/mobileDispatch,REJECT,extended-matching
@@ -114,8 +294,10 @@ DOMAIN,pre-xpis-xcdn.youku.com,REJECT,extended-matching,pre-matching
 DOMAIN,xpis-tel-xcdn.youku.com,REJECT,extended-matching,pre-matching
 DOMAIN,xpis-mob-xcdn.youku.com,REJECT,extended-matching,pre-matching
 
+# CCTV - 中央电视台
 DOMAIN,httpdns.cctv.com,REJECT,extended-matching,pre-matching
 
+# 华为云
 DOMAIN,httpdns-browser.platform.dbankcloud.cn,REJECT,extended-matching,pre-matching
 DOMAIN,httpdns.huaweicloud.com,REJECT,extended-matching,pre-matching
 DOMAIN,httpdns.c.cdnhwc2.com,REJECT,extended-matching,pre-matching
@@ -123,8 +305,10 @@ DOMAIN,httpdns.platform.dbankcloud.cn,REJECT,extended-matching,pre-matching
 DOMAIN,httpdns.platform.dbankcloud.com,REJECT,extended-matching,pre-matching
 DOMAIN,httpdns1.cc.cdnhwc5.com,REJECT,extended-matching,pre-matching
 
+# GITV银河互联网电视
 DOMAIN,doh.ptqy.gitv.tv,REJECT,extended-matching,pre-matching
 
+# 百度
 DOMAIN,httpdns.baidu.com,REJECT,extended-matching,pre-matching
 DOMAIN,httpsdns.baidu.com,REJECT,extended-matching,pre-matching
 DOMAIN,httpdns.bcelive.com,REJECT,extended-matching,pre-matching
@@ -135,26 +319,34 @@ DOMAIN,dns.qiyipic.iqiyi.com,REJECT,extended-matching,pre-matching
 DOMAIN,httpdns.n.shifen.com,REJECT,extended-matching,pre-matching
 IP-CIDR,186.76.76.200/32,REJECT,no-resolve,pre-matching
 
+# 百度网盘
 IP-CIDR,180.76.76.200/32,REJECT,no-resolve,pre-matching
 
+# 欢太
 DOMAIN,httpdns.ocloud.heytapmobi.com,REJECT,extended-matching,pre-matching
 DOMAIN,httpdns.push.heytapmobi.com,REJECT,extended-matching,pre-matching
 
+# 京东
 DOMAIN,dns.jd.com,REJECT,extended-matching,pre-matching
 IP-CIDR,101.124.19.122/32,REJECT,no-resolve,pre-matching
 IP-CIDR6,2402:db40:5100:1011::5/128,REJECT,no-resolve,pre-matching
 IP-CIDR,103.224.222.208/32,REJECT,no-resolve,pre-matching
 
+# 腾讯云
 IP-CIDR,119.29.29.98/32,REJECT,no-resolve,pre-matching
 IP-CIDR,119.29.29.99/32,REJECT,no-resolve,pre-matching
 
+# 斗鱼
 DOMAIN,dotserver.douyucdn.cn,REJECT,extended-matching,pre-matching
 
+# 金山云
 DOMAIN,hdns.ksyun.com,REJECT,extended-matching,pre-matching
 
+# OPPO
 DOMAIN,httpdns.push.oppomobile.com,REJECT,extended-matching,pre-matching
 DOMAIN,httpdns.ocloud.oppomobile.com,REJECT,extended-matching,pre-matching
 
+# 快手
 DOMAIN,cdndns.kwd.inkuai.com,REJECT,extended-matching,pre-matching
 DOMAIN,hdns.k-dyn.com,REJECT,extended-matching,pre-matching
 DOMAIN,kuaishou.httpdns.pro,REJECT,extended-matching,pre-matching
@@ -162,11 +354,13 @@ DOMAIN,httpdns.kwd.inkuai.com,REJECT,extended-matching,pre-matching
 DOMAIN,apidns.kwd.inkuai.com,REJECT,extended-matching,pre-matching
 DOMAIN,apidns-js.kwd.inkuai.com,REJECT,extended-matching,pre-matching
 
+# 美团
 DOMAIN,httpdns.meituan.com,REJECT,extended-matching,pre-matching
 DOMAIN,httpdnsmultiapi.meituan.com,REJECT,extended-matching,pre-matching
 DOMAIN,httpdnsmultiapivip.meituan.com,REJECT,extended-matching,pre-matching
 URL-REGEX,^http:\/\/103\.37\.155\.60\/fetch,REJECT,extended-matching
 
+# 网易
 DOMAIN,httpdns.music.163.com,REJECT,extended-matching,pre-matching
 DOMAIN,httpdns.n.netease.com,REJECT,extended-matching,pre-matching
 DOMAIN,httpdns-sdk.n.netease.com,REJECT,extended-matching,pre-matching
@@ -178,16 +372,20 @@ IP-CIDR,59.111.239.62/32,REJECT,no-resolve,pre-matching
 IP-CIDR,115.236.121.51/32,REJECT,no-resolve,pre-matching
 IP-CIDR,115.236.121.195/32,REJECT,no-resolve,pre-matching
 
+# 极目未来
 DOMAIN,httpdns.zybang.com,REJECT,extended-matching,pre-matching
 
+# Keep
 DOMAIN,httpdns.calorietech.com,REJECT,extended-matching,pre-matching
 
+# 微博
 DOMAIN,dns.weibo.cn,REJECT,extended-matching,pre-matching
 IP-CIDR,39.97.130.51/32,REJECT,no-resolve,pre-matching
 IP-CIDR,39.97.128.148/32,REJECT,no-resolve,pre-matching
 URL-REGEX,^http:\/\/api\.weibo\.cn\/\d+\/httpdns\/config,REJECT,extended-matching
 URL-REGEX,^http:\/\/api\.weibo\.cn\/httpdns\/config,REJECT,extended-matching
 
+# 知乎
 URL-REGEX,^http:\/\/((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\/v\d\/resolv\?,REJECT,extended-matching
 IP-CIDR,103.41.167.237/32,REJECT,no-resolve,pre-matching
 IP-CIDR,118.89.204.198/32,REJECT,no-resolve,pre-matching
@@ -195,36 +393,52 @@ IP-CIDR,182.61.194.7/32,REJECT,no-resolve,pre-matching
 IP-CIDR6,2402:4e00:1200:ed00:0:9089:6dac:96b6/128,REJECT,no-resolve,pre-matching
 IP-CIDR6,240c:409f:1000::/128,REJECT,no-resolve,pre-matching
 
+# 滴滴
 DOMAIN,hd.xiaojukeji.com,REJECT,extended-matching,pre-matching
 IP-CIDR,116.85.2.41/32,REJECT,no-resolve,pre-matching
 IP-CIDR,116.85.3.39/32,REJECT,no-resolve,pre-matching
 IP-CIDR,123.207.209.142/32,REJECT,no-resolve,pre-matching
 IP-CIDR,139.199.240.84/32,REJECT,no-resolve,pre-matching
 
+# 作业帮
+
+# 酷我音乐
 DOMAIN,serveraddr.service.kugou.com,REJECT,extended-matching,pre-matching
 DOMAIN,twns.p2ptun.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,tp2p.kg.qq.com,REJECT,extended-matching,pre-matching
 IP-CIDR,81.71.61.216/32,REJECT,no-resolve,pre-matching
 
+# 陌陌
 DOMAIN,httpdns.immomo.com,REJECT,extended-matching,pre-matching
 
+# 朴朴超市
+# http://54.222.159.138:8053/httpdns/
 URL-REGEX,^http:\/\/((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?):\d+\/httpdns\/,REJECT,extended-matching
 
+# http://[240e:928:1400:10::25]:8053/httpdns/
 URL-REGEX,^http:\/\/\[[0-9a-fA-F:]+\]:\d+\/httpdns\/,REJECT,extended-matching
+
+# 作业帮
 
 [URL Rewrite]
 
+# 虎牙
 (?i)^https?:\/\/cdn\.wup\.huya\.com\/monitor\/monitor\.jsp _ reject
 
+# 喜马拉雅
 (?i)^https:\/\/gslbali\.ximalaya\.com\/linkeye-cloud\/httpdns\/ _ reject
 
 [Map Local]
+# 网易邮箱
 (?i)^https?:\/\/appconf\.mail\.163\.com\/mailmaster\/api\/http\/urlConfig\.do$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 健康160
 (?i)^https:\/\/msglb\.91160\.com\/msg\/outer\/broker\/get$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 夸克
 (?i)^https:\/\/ucdc\d?-upaas\.uc\.cn\/api\/v\d\/dns_query\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 他趣
 (?i)^https:\/\/gw-cn\.jiaoliuqu\.com\/taqu-im-broadcast-srv\/v\d\/Comet\/get\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

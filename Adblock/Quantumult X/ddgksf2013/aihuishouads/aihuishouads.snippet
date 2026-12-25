@@ -23,11 +23,9 @@
 
 
 
-# [mitm]
 hostname = dubai-app.aihuishou.com, dubai.aihuishou.com, bi-log.aihuishou.com, ahs-sentry.aihuishou.com, wirelessgate.aihuishou.com
 
 # > 开屏广告配置
-# [rewrite_local]
 ^https:\/\/(?:dubai-app|dubai)\.aihuishou\.com\/dubai-gateway\/config\/search-config url jsonjq-response-body '.data=[]'
 
 # > 首页 / 我的页场景弹窗

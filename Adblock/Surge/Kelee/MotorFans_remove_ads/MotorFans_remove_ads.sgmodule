@@ -2,10 +2,10 @@
 #!category=Ver.187x
 #!desc=移除开屏广告、弹窗广告、横幅广告、文末广告及相关文章推荐、广告下发，移除我的页面商品推荐，精简搜索页面。
 #!requirement=CORE_VERSION>=20
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/MotorFans.png
-# Source: https://kelee.one/Tool/Loon/Lpx/MotorFans_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/MotorFans.png
+# Source: https://hub.kelee.one/plugins/MotorFans_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id1234889389
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
@@ -13,23 +13,31 @@
 
 [Body Rewrite]
 
+# 正文 - 文末商品推荐
 http-response-jq (?i)^https:\/\/api\.58moto\.com\/forum\/public\/businessEssayController\.do\?action=22004 'del(.data.link)'
 
 [Map Local]
+# 广告下发
 (?i)^https:\/\/api\.58moto\.com\/advert\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 商品推荐
 (?i)^https:\/\/api\.58moto\.com\/mall\/goods\/self\/list\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/api\.58moto\.com\/mall\/goods\/self\/homeList\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 正文 - 底部阅读提示
 (?i)^https:\/\/api\.58moto\.com\/forum\/public\/businessEssayController\.do$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 首页 - 关注 - 作者推荐
 (?i)^https:\/\/api\.58moto\.com\/forum\/public\/businessEssayController\.do\?action=22025 data-type=text data="{\"code\":0,\"msg\":\"success\"}" status-code=200 header="Content-Type:application/json"
 
+# 首页 - 关注 - 精选内容
 (?i)^https:\/\/api\.58moto\.com\/forum\/public\/businessEssayController\.do\?action=22038 data-type=text data="{\"code\":0,\"msg\":\"success\"}" status-code=200 header="Content-Type:application/json"
 
+# 正文 - 文末文章推荐
 (?i)^https:\/\/api\.58moto\.com\/forum\/public\/labelController\.do\?action=20112 data-type=text data="{\"code\":0,\"msg\":\"success\"}" status-code=200 header="Content-Type:application/json"
 
 [Script]
+# 修改配置
 修改配置 = type=http-response,pattern=(?i)^https:\/\/api\.58moto\.com\/expands\/config\/appWholeConfig\?key=app_whole_config$,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/MotorFans_remove_ads/MotorFans_remove_ads.js,requires-body=true
 
 [MITM]

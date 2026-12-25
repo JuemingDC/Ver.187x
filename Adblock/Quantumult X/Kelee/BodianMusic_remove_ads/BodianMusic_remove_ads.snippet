@@ -1,48 +1,54 @@
 # Name: 波点音乐去广告
 # Category: Ver.187x
 # Description: 精简应用配置，禁用P2P传输。移除开屏广告、横幅推广、悬浮广告、歌曲广告、商城入口、搜索推广、评论区推广、试听语音提醒。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/BodianMusic.png
-# Source: https://kelee.one/Tool/Loon/Lpx/BodianMusic_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/BodianMusic.png
+# Source: https://hub.kelee.one/plugins/BodianMusic_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id1541981555
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/bd-api\.kuwo\.cn\/api\/(play|service|advert)\/advert\/ url reject-dict
+{# 广告下发 #} (?i)^https:\/\/bd-api\.kuwo\.cn\/api\/(play|service|advert)\/advert\/ url reject-dict
 
-(?i)^https:\/\/bd-api\.kuwo\.cn\/api\/service\/conf\/all\? url jsonjq-response-body '(del(.data.groupSign.adStartAppDialog, .data.groupSign.adGuideTest, .data.groupSign.playTips, .data.groupSign.adExitChange, .data.conf.adGuidePopCount, .data.conf.adDownListOpen)) | (setpath(["data","conf","flowControlConfig","uploadEnable"]; false) | setpath(["data","conf","flowControlConfig","p2pEnable"]; false))'
+{# 修改配置 - 移除广告相关 #} (?i)^https:\/\/bd-api\.kuwo\.cn\/api\/service\/conf\/all\? url jsonjq-response-body '(del(.data.groupSign.adStartAppDialog, .data.groupSign.adGuideTest, .data.groupSign.playTips, .data.groupSign.adExitChange, .data.conf.adGuidePopCount, .data.conf.adDownListOpen)) | (setpath(["data","conf","flowControlConfig","uploadEnable"]; false) | setpath(["data","conf","flowControlConfig","p2pEnable"]; false))'
 
-(?i)^https:\/\/ab-bodian\.kuwo\.cn\/abtest\/ui\/info\? url jsonjq-response-body 'del(.data.mapTestInfo.CommentADPosition, .data.mapTestInfo.DiscoverADPosition, .data.mapTestInfo.DownloadAd, .data.mapTestInfo.FreeModVoiceReminder, .data.mapTestInfo.GamesTrans, .data.mapTestInfo.bodianmvdialog, .data.mapTestInfo.MvTryShowAds, .data.mapTestInfo.insert)'
+# 修改配置 - 禁用P2P相关
 
-(?i)^https:\/\/bd-api\.kuwo\.cn\/api\/service\/global\/config\/scene\? url jsonjq-response-body '(del(.data.iosP2PCacheEnable, .data.warmStartDialog, .data.adsNotFinishVipPop4DayInterval)) | (setpath(["data","showShopEntry"]; false) | setpath(["data","iosP2pEnableSendDataLimit"]; 1))'
+{# 界面配置 - 评论区广告位、发现页广告位、下载专区广告控制、试听语音提醒、游戏跳转或Hippy模块、MV播放弹窗、MV试听广告、插屏广告 #} (?i)^https:\/\/ab-bodian\.kuwo\.cn\/abtest\/ui\/info\? url jsonjq-response-body 'del(.data.mapTestInfo.CommentADPosition, .data.mapTestInfo.DiscoverADPosition, .data.mapTestInfo.DownloadAd, .data.mapTestInfo.FreeModVoiceReminder, .data.mapTestInfo.GamesTrans, .data.mapTestInfo.bodianmvdialog, .data.mapTestInfo.MvTryShowAds, .data.mapTestInfo.insert)'
 
-(?i)^https:\/\/bd-api\.kuwo\.cn\/api\/service\/banner\/ url reject-dict
+{# 控制iOS P2P缓存功能是否启用、启动弹窗策略、VIP广告弹窗未完成时的再提醒天数间 #} (?i)^https:\/\/bd-api\.kuwo\.cn\/api\/service\/global\/config\/scene\? url jsonjq-response-body '(del(.data.iosP2PCacheEnable, .data.warmStartDialog, .data.adsNotFinishVipPop4DayInterval)) | (setpath(["data","showShopEntry"]; false) | setpath(["data","iosP2pEnableSendDataLimit"]; 1))'
 
-(?i)^https:\/\/bd-api\.kuwo\.cn\/api\/ucenter\/vip\/give\/config\? url reject-dict
+# 商城入口、是否限制发送P2P数据
 
-(?i)^https:\/\/bd-api\.kuwo\.cn\/api\/search\/topic\/word\/list\? url jsonjq-response-body 'del(.data.hotTopic, .data.searchFind, .data.globalJumpInfo, .data.hotWord)'
+{# 个人中心 - 横幅广告 #} (?i)^https:\/\/bd-api\.kuwo\.cn\/api\/service\/banner\/ url reject-dict
 
-(?i)^https:\/\/bd-api\.kuwo\.cn\/api\/service\/home\/index\? url jsonjq-response-body '.data.moduleList |= map(select(.type | tostring | (. != "8" and . != "1")))'
+{# 个人中心 - 听歌送VIP #} (?i)^https:\/\/bd-api\.kuwo\.cn\/api\/ucenter\/vip\/give\/config\? url reject-dict
 
-(?i)^https:\/\/bd-api\.kuwo\.cn\/api\/service\/home\/module\?.*&moduleId=6 url reject-dict
+# 搜索 - 仅移除搜索发现里的广告内容
+# ^https:\/\/bd-api\.kuwo\.cn\/api\/search\/topic\/word\/list\? response-body-json-jq '.data.searchFind |= map(if .sourceType == 4 then . else empty end)'
 
-(?i)^https:\/\/bd-api\.kuwo\.cn\/api\/service\/music\/recommendList\? url jsonjq-response-body '.data.musicList[] |= del(.showAd)'
+{# 搜索 - 移除搜索页面的全部内容 #} (?i)^https:\/\/bd-api\.kuwo\.cn\/api\/search\/topic\/word\/list\? url jsonjq-response-body 'del(.data.hotTopic, .data.searchFind, .data.globalJumpInfo, .data.hotWord)'
 
-(?i)^https:\/\/bd-api\.kuwo\.cn\/api\/comments\/v3\/topInfo\? url jsonjq-response-body 'del(.data.putao, .data.bannerVos)'
+{# 首页 - 广告、横幅 #} (?i)^https:\/\/bd-api\.kuwo\.cn\/api\/service\/home\/index\? url jsonjq-response-body '.data.moduleList |= map(select(.type | tostring | (. != "8" and . != "1")))'
 
+{# 首页 - 横幅推广 #} (?i)^https:\/\/bd-api\.kuwo\.cn\/api\/service\/home\/module\?.*&moduleId=6 url reject-dict
+
+{# 歌曲广告 #} (?i)^https:\/\/bd-api\.kuwo\.cn\/api\/service\/music\/recommendList\? url jsonjq-response-body '.data.musicList[] |= del(.showAd)'
+
+{# 评论区 #} (?i)^https:\/\/bd-api\.kuwo\.cn\/api\/comments\/v3\/topInfo\? url jsonjq-response-body 'del(.data.putao, .data.bannerVos)'
+
+# 低价会员推广文本
 (?i)^https:\/\/bd-api\.kuwo\.cn\/api\/pay\/vip\/lowPriceText\? url reject-dict
 (?i)^https:\/\/bd-api\.kuwo\.cn\/api\/service\/global\/config\/vipEnter\? url reject-dict
 
+# 弹窗
 (?i)^https:\/\/bd-api\.kuwo\.cn\/api\/popup\/ url reject-dict
 (?i)^https:\/\/bd-api\.kuwo\.cn\/api\/pay\/vip\/invitation\/swell\/popup\? url reject-dict
 (?i)^https:\/\/bd-api\.kuwo\.cn\/api\/service\/version\/popup\? url reject-dict
 (?i)^https:\/\/bd-api\.kuwo\.cn\/api\/pay\/vip\/invitation\/assist\/popup\? url reject-dict
 (?i)^https:\/\/bd-api\.kuwo\.cn\/api\/pay\/h5\/common\/popup\? url reject-dict
 
-# [mitm]
 hostname = bd-api.kuwo.cn

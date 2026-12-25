@@ -23,13 +23,10 @@
 
 
 
-# [mitm]
 hostname= mob.mddcloud.com.cn,maiduidui.*.saas.sensorsdata.cn
 
-# [filter_local]
 host-suffix, ubixioe.com, reject
 
-# [rewrite_local]
 ^https?:\/\/mob\.mddcloud\.com\.cn\/api\/app\/getConfigList396\.action url jsonjq-response-body '.data.appOprConfigs=[]'
 
 ^https?:\/\/mob\.mddcloud\.com\.cn\/api\/module\/listTabModules\.action url jsonjq-response-body '.data |= map(select(.moduleType!=16)) | .data |= map(if .moduleType==21 then .moduleData |= map(select(.redirectType == 2)) else . end)'

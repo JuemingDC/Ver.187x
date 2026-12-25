@@ -2,24 +2,28 @@
 #!category=Ver.187x
 #!desc=移除开屏广告、弹窗广告，精简我的页面。
 #!requirement=CORE_VERSION>=20
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/2bulu.png
-# Source: https://kelee.one/Tool/Loon/Lpx/2bulu_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/2bulu.png
+# Source: https://hub.kelee.one/plugins/2bulu_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id646277024
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
 [Body Rewrite]
+# 广告配置
 http-response-jq (?i)^https:\/\/helper\.2bulu\.com\/getAppEntranceConfig\? '.configData=(.configData|fromjson|del(.adPlatform,.adIntertitialShowType,.adsConfig,.adIntertitialDisplayedLimit,.adSplashShowTypeWhenHotStart,.adIntertitialDayDisplayedMaxCount,.od_adsType,.showMeBaiHeAdView)|tojson)'
 
 [Map Local]
 
+# 搜索榜
 (?i)^https:\/\/helper\.2bulu\.com\/search\/searchHotKeyList\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 我的 - 我的小程序
 (?i)^https:\/\/helper\.2bulu\.com\/promote\/getAppUserModule\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 我的 - 专区
 (?i)^https:\/\/helper\.2bulu\.com\/proSpecial\/allData\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

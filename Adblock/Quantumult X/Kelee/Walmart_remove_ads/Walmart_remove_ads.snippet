@@ -1,25 +1,22 @@
 # Name: 沃尔玛去广告
 # Category: Ver.187x
 # Description: 移除操作引导、商品详情页用户调研、搜索填充词和搜索发现，精简我的页面。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Walmart.png
-# Source: https://kelee.one/Tool/Loon/Lpx/Walmart_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/Walmart.png
+# Source: https://hub.kelee.one/plugins/Walmart_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id6737541723
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/api-hyper\.walmartmobile\.cn\/search\/ad\/ url reject-dict
+{# 首页 - 操作引导、商品详情页用户调研 #} (?i)^https:\/\/api-hyper\.walmartmobile\.cn\/search\/ad\/ url reject-dict
 
-(?i)^https:\/\/api-hyper\.walmartmobile\.cn\/cms-web\/frontapi\/shadedWords\/list\? url reject-dict
+{# 搜索 - 填充词 #} (?i)^https:\/\/api-hyper\.walmartmobile\.cn\/cms-web\/frontapi\/shadedWords\/list\? url reject-dict
 
-(?i)^https:\/\/api-hyper\.walmartmobile\.cn\/search\/frontapi\/discovery-words\/list$ url reject-dict
+{# 搜索 - 搜索发现 #} (?i)^https:\/\/api-hyper\.walmartmobile\.cn\/search\/frontapi\/discovery-words\/list$ url reject-dict
 
-(?i)^https:\/\/api-hyper\.walmartmobile\.cn\/cms-web\/frontapi\/common\/page\/get\?.*&type=26$ url jsonjq-response-body '.data |= (.moduleList | map(select(.templateCode == "nav-bar-title" or .templateCode == "member-info" or .templateCode == "distribution-center" or .templateCode == "wallet" or .templateCode == "swiper" or .templateCode == "my-order")))'
+{# 我的 - 横幅 #} (?i)^https:\/\/api-hyper\.walmartmobile\.cn\/cms-web\/frontapi\/common\/page\/get\?.*&type=26$ url jsonjq-response-body '.data |= (.moduleList | map(select(.templateCode == "nav-bar-title" or .templateCode == "member-info" or .templateCode == "distribution-center" or .templateCode == "wallet" or .templateCode == "swiper" or .templateCode == "my-order")))'
 
-# [mitm]
 hostname = api-hyper.walmartmobile.cn

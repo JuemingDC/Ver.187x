@@ -5,7 +5,6 @@
 # Updated: 2026-12-19 15:57
 # Icon: https://rucu6.pages.dev/Icons/app/pinduoduo.png
 # Source: https://rucu6.pages.dev/Plugins/pinduoduo.lpx
-# [filter_local]
 # 拦截HTTPDNS
 
 #DOMAIN, apm-a.pinduoduo.com, REJECT
@@ -18,7 +17,6 @@ host, th-b.pinduoduo.com, reject
 host, th.pinduoduo.com, reject
 host, titan.pinduoduo.com, reject
 
-# [rewrite_local]
 (?i)^https:\/\/api\.(?:pinduoduo|yangkeduo)\.com\/api\/cappuccino\/splash\? url reject-dict
 (?i)^https:\/\/api\.pinduoduo\.com\/api\/alexa\/(?:cells\/hub|goods\/back_up) url reject-dict
 (?i)^https:\/\/api\.pinduoduo\.com\/api\/aquarius\/hungary\/global\/homepage\? url reject-dict
@@ -42,5 +40,4 @@ host, titan.pinduoduo.com, reject
 # 精简取件页
 (?i)^https:\/\/m\.pinduoduo\.net\/mdkd\/package\? url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/pinduoduo/pinduoduo.js
 
-# [mitm]
 hostname = api.pinduoduo.com, api.yangkeduo.com, m.pinduoduo.net

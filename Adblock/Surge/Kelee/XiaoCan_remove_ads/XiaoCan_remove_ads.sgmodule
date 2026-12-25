@@ -2,24 +2,28 @@
 #!category=Ver.187x
 #!desc=移除开屏广告、首页横幅推广、红包推广、更新弹窗。
 #!requirement=CORE_VERSION>=20
-# Author: Sliverkiss[https://github.com/Sliverkiss], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: Sliverkiss[https://github.com/Sliverkiss], 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/XiaoCan.png
-# Source: https://kelee.one/Tool/Loon/Lpx/XiaoCan_remove_ads.lpx
-# Open: https://apps.apple.com/app/id1618414236
+# Icon: https://hub.kelee.one/icons/app/XiaoCan.png
+# Source: https://hub.kelee.one/plugins/XiaoCan_remove_ads.lpx
+# Open URL: https://apps.apple.com/app/id1618414236
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
 [Header Rewrite]
+# 红包推广
 http-request (?i)^https:\/\/gw\.xiaocantech\.com\/rpc header-replace-regex methodname .*(GetBannerList|IsShowOrderAwardPopup|UserLifeShopList|BrandBannerList|GetPromotionGlobalCfg) null
 
 [Map Local]
 
+# 首页横幅推广
 (?i)^https:\/\/web2\.realtech-inc\.com\/oss\/xc-app-assets\/configs\/common\/theme\.json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 开屏广告
 (?i)^https:\/\/sdk\.1rtb\.net\/sdk\/req_ad\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 更新弹窗
 (?i)^https:\/\/gw\.xiaocantech\.com\/g\/pa data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

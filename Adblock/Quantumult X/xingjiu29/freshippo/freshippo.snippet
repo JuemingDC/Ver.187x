@@ -7,10 +7,7 @@
 # Upstream homepage = https://t.me/XinG9102
 # Upstream tag = 去广告
 
-# [rewrite_local]
 ^https?:\/\/acs-m\.freshippo\.com\/ url request-header (\r\n)Accept-Encoding:.+(\r\n) request-header $1Accept-Encoding: gzip$2
 ^https?:\/\/acs-m\.freshippo\.com\/ url request-header (\r\n)(?:available-dictionary|x-zstd):.+(\r\n) request-header $1$2
 ^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.(?:render\.(?:querysinglepage|queryindexpage|querysearchpage|querymypage|querytabfeedstream|queryChannelPage|querychannelfeedstream|querynoshopbanner)|sg\.querysinglescene)\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/freshippo/Freeshippo.js
-
-# [mitm]
 hostname = acs-m.freshippo.com

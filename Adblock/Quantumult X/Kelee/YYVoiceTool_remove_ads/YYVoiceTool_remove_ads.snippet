@@ -1,27 +1,24 @@
 # Name: YY语音去广告
 # Category: Ver.187x
 # Description: 移除开屏广告、应用内弹窗、任务推广、频道横幅推广，精简广场顶部标签。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/YYVoiceTool.png
-# Source: https://kelee.one/Tool/Loon/Lpx/YYVoiceTool_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/YYVoiceTool.png
+# Source: https://hub.kelee.one/plugins/YYVoiceTool_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id6738899698
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/yuyin-api\.baizhanlive\.com\/homepage\/flashscreen\/get\? url reject-dict
+{# 开屏广告 #} (?i)^https:\/\/yuyin-api\.baizhanlive\.com\/homepage\/flashscreen\/get\? url reject-dict
 
-(?i)^https:\/\/yuyin-api\.baizhanlive\.com\/homepage\/homepage\/banner\? url reject-dict
+{# 频道 - 横幅推广 #} (?i)^https:\/\/yuyin-api\.baizhanlive\.com\/homepage\/homepage\/banner\? url reject-dict
 
-(?i)^https:\/\/web\.yy\.com\/yyvoice_task_sys\/bar\.html\? url reject
+{# 任务 #} (?i)^https:\/\/web\.yy\.com\/yyvoice_task_sys\/bar\.html\? url reject
 
-(?i)^https:\/\/yuyin-api\.baizhanlive\.com\/postsquare\/college\/page\/tabsV3\? url jsonjq-response-body '.data.tabList |= map(select(.code == "post" or .code == "teamup" or .code == "college" or .code == "aiSecretRoom"))'
+{# 广场 - 顶部标签 #} (?i)^https:\/\/yuyin-api\.baizhanlive\.com\/postsquare\/college\/page\/tabsV3\? url jsonjq-response-body '.data.tabList |= map(select(.code == "post" or .code == "teamup" or .code == "college" or .code == "aiSecretRoom"))'
 
-(?i)^https:\/\/yuyin-api\.baizhanlive\.com\/search\/search\/hotword\? url reject-dict
+{# 搜索 - 搜索填充词、热门搜索 #} (?i)^https:\/\/yuyin-api\.baizhanlive\.com\/search\/search\/hotword\? url reject-dict
 
-# [mitm]
 hostname = yuyin-api.baizhanlive.com, web.yy.com

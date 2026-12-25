@@ -7,7 +7,6 @@
 # Homepage: https://t.me/XinG9102
 # Tags: 去广告
 
-# [rewrite_local]
 ^https?:\/\/app\.dewu\.com\/api\/v1\/app\/advertisement\/ url reject-dict
 ^https?:\/\/app\.dewu\.com\/hacking-newbie\/v1\/common\/home\/new-activate\/adv\/layer url reject-dict
 ^https?:\/\/app\.dewu\.com\/api\/v1\/app\/userConfig-biz\/popUpWindowApi\/queryPopUpWindows url reject-dict
@@ -15,6 +14,4 @@
 ^https?:\/\/app\.dewu\.com\/hacking-activity\/v1\/landing-page\/adv-bar url reject-dict
 ^https?:\/\/app\.dewu\.com\/sns-act\/v1\/h5\/slidebar\/home url reject-dict
 ^https?:\/\/app\.dewu\.com\/(identify-discovery\/v1\/discovery\/index|api\/v1\/app\/index\/ice\/purchase-tab\/list|sns-rec\/v1\/(search\/word-skip\/new-list|search\/content-tabs|search\/hotword-list|du-tab)|api\/v1\/app\/biz-aggregate\/(me\/user-index|order\/buyerOrderList\/agg)|api\/v1\/app\/search\/lexicon\/(v3\/background_words|v1\/)|sns-dp\/v1\/order\/info-agg) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/poizon/Poizon.js
-
-# [mitm]
 hostname = app.dewu.com

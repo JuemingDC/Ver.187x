@@ -2,16 +2,17 @@
 #!category=Ver.187x
 #!desc=移除开屏广告、应用内弹窗，精简首页和我的页面。
 #!requirement=CORE_VERSION>=20
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/MeituMYXJ.png
-# Source: https://kelee.one/Tool/Loon/Lpx/MeituMYXJ_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/MeituMYXJ.png
+# Source: https://hub.kelee.one/plugins/MeituMYXJ_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id592331499
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
 [Rule]
+# 广告下发
 DOMAIN,adui.tg.meitu.com,REJECT,extended-matching,pre-matching
 
 [Body Rewrite]
@@ -19,11 +20,14 @@ http-response-jq (?i)^https:\/\/api\.meiyan\.com\/operation\/get_config\.json\? 
 http-response-jq (?i)^https:\/\/api\.meiyan\.com\/operation\/get_config\.json\? 'setpath(["response","function_pop","meiyan_style","is_pop"]; false) | setpath(["response","onoff","vip_half_window_exit_remain_popup","open"]; 0) | setpath(["response","onoff","vip_home_exit_remain_popup"]; 0)'
 
 [Map Local]
+# 首页轮播图
 (?i)^https:\/\/api\.meiyan\.com\/operation\/home_banner\.json\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 弹窗和首页红点词
 (?i)^https:\/\/api\.meiyan\.com\/vip\/permission_update_popup\.json\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
+# 首页功能栏目和美颜推荐
 精简首页功能栏目并移除美颜推荐 = type=http-response,pattern=(?i)^https:\/\/api\.meiyan\.com\/operation\/home\.json\?,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/MeituMYXJ_remove_ads/MeituMYXJ_remove_ads.js,requires-body=true
 
 [MITM]

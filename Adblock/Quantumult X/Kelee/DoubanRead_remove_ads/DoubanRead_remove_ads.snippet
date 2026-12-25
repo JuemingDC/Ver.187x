@@ -1,27 +1,24 @@
 # Name: 豆瓣阅读去广告
 # Category: Ver.187x
 # Description: 移除开屏广告、弹窗广告、热门搜索、热搜榜。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/DoubanRead.png
-# Source: https://kelee.one/Tool/Loon/Lpx/DoubanRead_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/DoubanRead.png
+# Source: https://hub.kelee.one/plugins/DoubanRead_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id560068813
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/read\.douban\.com\/api\/v2\/ads\/ url reject-dict
+{# 开屏广告 #} (?i)^https:\/\/read\.douban\.com\/api\/v2\/ads\/ url reject-dict
 
-(?i)^https:\/\/read\.douban\.com\/api\/v2\/popup$ url reject-dict
+{# 弹窗 #} (?i)^https:\/\/read\.douban\.com\/api\/v2\/popup$ url reject-dict
 
-(?i)^https:\/\/read\.douban\.com\/api\/v2\/search\/hot_words$ url reject-dict
+{# 搜索 - 热门搜索 #} (?i)^https:\/\/read\.douban\.com\/api\/v2\/search\/hot_words$ url reject-dict
 
-(?i)^https:\/\/read\.douban\.com\/api\/v2\/search\/hot_charts$ url reject-dict
+{# 搜索 - 热搜榜 #} (?i)^https:\/\/read\.douban\.com\/api\/v2\/search\/hot_charts$ url reject-dict
 
-(?i)^https:\/\/read\.douban\.com\/api\/v2\/search\/rec_urls$ url reject-dict
+{# 搜索 - 为你推荐 #} (?i)^https:\/\/read\.douban\.com\/api\/v2\/search\/rec_urls$ url reject-dict
 
-# [mitm]
 hostname = read.douban.com

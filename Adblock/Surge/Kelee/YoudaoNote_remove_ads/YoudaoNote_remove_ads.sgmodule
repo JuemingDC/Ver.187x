@@ -2,16 +2,17 @@
 #!category=Ver.187x
 #!desc=移除开屏广告、弹窗广告及横幅广告。
 #!requirement=CORE_VERSION>=20
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/YoudaoNote.png
-# Source: https://kelee.one/Tool/Loon/Lpx/YoudaoNote_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/YoudaoNote.png
+# Source: https://hub.kelee.one/plugins/YoudaoNote_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id353115739
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
 [Map Local]
+# 广告下发
 (?i)^https:\/\/silk\.lx\.netease\.com\/api\/open\/advertOpen\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

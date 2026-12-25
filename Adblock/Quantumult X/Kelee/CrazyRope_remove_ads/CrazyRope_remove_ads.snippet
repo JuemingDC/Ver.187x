@@ -1,34 +1,32 @@
 # Name: 天天跳绳去广告
 # Category: Ver.187x
 # Description: 移除开屏广告、横幅广告、弹窗广告、活动推广，精简首页标签和搜索页面。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/CrazyRope.png
-# Source: https://kelee.one/Tool/Loon/Lpx/CrazyRope_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/CrazyRope.png
+# Source: https://hub.kelee.one/plugins/CrazyRope_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id1531440648
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
+# 广告配置
 (?i)^https:\/\/api\.tiantiantiaosheng\.com\/api\d\/abtest\/ads_v\d\? url reject-dict
 (?i)^https:\/\/cdn\.tiantiantiaosheng\.com\/props_config_prod\/ad_position_config\/ url reject-dict
 (?i)^https:\/\/api\.tiantiantiaosheng\.com\/api\d\/adolescent_mode\/ url reject-dict
 (?i)^https:\/\/api\.tiantiantiaosheng\.com\/api\d\/ad_sys\/ url reject-dict
 
-(?i)^https:\/\/api\.tiantiantiaosheng\.com\/api\/user\/home_page\/activities$ url reject-dict
+{# 活动 #} (?i)^https:\/\/api\.tiantiantiaosheng\.com\/api\/user\/home_page\/activities$ url reject-dict
 
-(?i)^https:\/\/api\.tiantiantiaosheng\.com\/api\d\/search\/base_info$ url reject-dict
+{# 搜索 #} (?i)^https:\/\/api\.tiantiantiaosheng\.com\/api\d\/search\/base_info$ url reject-dict
 
-(?i)^https:\/\/api\.tiantiantiaosheng\.com\/api2\/medal_challenge_activity\/page_switch\? url reject-dict
+{# 首页 - 频道 #} (?i)^https:\/\/api\.tiantiantiaosheng\.com\/api2\/medal_challenge_activity\/page_switch\? url reject-dict
 
-(?i)^https:\/\/api\.tiantiantiaosheng\.com\/api2\/training_plan\/recommended_list$ url reject-dict
+{# 计划 - 会员精选 #} (?i)^https:\/\/api\.tiantiantiaosheng\.com\/api2\/training_plan\/recommended_list$ url reject-dict
 
-(?i)^https:\/\/api\.tiantiantiaosheng\.com\/api2\/user\/new_register_info$ url reject-dict
+{# 新用户试用 #} (?i)^https:\/\/api\.tiantiantiaosheng\.com\/api2\/user\/new_register_info$ url reject-dict
 
-(?i)^https:\/\/api\.tiantiantiaosheng\.com\/api2\/popup\/list\? url reject-dict
+{# 弹窗 #} (?i)^https:\/\/api\.tiantiantiaosheng\.com\/api2\/popup\/list\? url reject-dict
 
-# [mitm]
 hostname = api.tiantiantiaosheng.com, cdn.tiantiantiaosheng.com

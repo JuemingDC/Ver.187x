@@ -4,7 +4,6 @@
 # Author: Auto-001(电报@SOLO灵魂), 001ProMax, 树先生
 # Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/spotify.png
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/spotify.snippet
-# [rewrite_local]
 ^https:\/\/(?:\w+-spclient|spclient\.wg)\.spotify\.com(?::443)?\/pendragon\/ url reject-dict
 ^https:\/\/(?:\w+-spclient|spclient\.wg)\.spotify\.com(?::443)?\/artistview\/v1\/artist\/(.*)&platform=iphone url 302 https://spclient.wg.spotify.com/artistview/v1/artist/$1&platform=ipad
 ^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/(?:bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize)(?:\?.*)?$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ishowshu/spotify/spotify-qx.js
@@ -14,5 +13,4 @@
 ^https:\/\/(?:[\w-]+-)?spclient\.(?:wg\.)?spotify\.com(?::443)?\/scrollsita\/v1\/scroll\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ishowshu/spotify/spotify-scroll.js
 ^https:\/\/[^\/]+\.spotify\.com(:443)?\/casita\/v1\/home\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ishowshu/spotify/spotify_home_noad.js
 
-# [mitm]
 hostname = *-spclient.spotify.com, spclient.wg.spotify.com 

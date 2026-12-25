@@ -20,12 +20,10 @@
 // @ScriptURL         https://ddgksf2013.top/rewrite/TwoStepsAds.conf
 // ==/UserScript==
 
-# [mitm]
 hostname = helper.2bulu.com, shop45920354.youzan.com, shop45920354.m.youzan.com
 
 
 # ===== 腾讯广告 / 优量汇 =====
-# [filter_local]
 host, mi.gdt.qq.com, reject
 
 # ===== 百度联盟 / BaiduMobAdSDK 官方二进制 =====
@@ -133,7 +131,6 @@ host, cdn-adn-https-new.mtgglobals.com, reject
 host, d1tru86qrby720.cloudfront.net, reject
 
 # > 原生开屏广告
-# [rewrite_local]
 ^https:\/\/helper\.2bulu\.com\/getSplash url jsonjq-response-body '.infos = []'
 
 # > 通用广告位

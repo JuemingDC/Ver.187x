@@ -5,7 +5,6 @@
 # Updated: 2026-12-19 15:57
 # Icon: https://rucu6.pages.dev/Icons/app/zhihu.png
 # Source: https://rucu6.pages.dev/Plugins/zhihu.lpx
-# [filter_local]
 # 知乎
 host, appcloud.zhihu.com, reject
 host, appcloud2.in.zhihu.com, reject
@@ -19,7 +18,6 @@ ip-cidr, 118.89.204.198/32, reject
 ip-cidr, 182.61.194.7/32, reject
 ip6-cidr, 2402:4e00:1200:ed00:0:9089:6dac:96b6/128, reject
 
-# [rewrite_local]
 # 回答详情页 - 评论区顶部、下一个回答
 (?i)^https:\/\/api\.zhihu\.com\/comment_v5\/(?:articles|answers)\/\d+\/list-headers url reject-dict
 (?i)^https:\/\/api\.zhihu\.com\/prague\/related_suggestion_native\/feed\? url reject-dict
@@ -84,5 +82,4 @@ ip6-cidr, 2402:4e00:1200:ed00:0:9089:6dac:96b6/128, reject
 # 移除回答详情页推广
 (?i)^https:\/\/www\.zhihu\.com\/api\/v4\/(?:articles|answers)\/\d+\/recommendations?\? url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/Zhihu/zhihu.js
 
-# [mitm]
 hostname = *.zhihu.com

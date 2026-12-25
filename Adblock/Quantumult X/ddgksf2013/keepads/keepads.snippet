@@ -18,11 +18,9 @@
 // ==/UserScript==
 
 
-# [mitm]
 hostname=hc-ssp.sm.cn, api.gotokeep.com, 42.187.199.248, kad.gotokeep.com
 
 # > 屏蔽应用内弹窗
-# [rewrite_local]
 ^https?:\/\/api\.gotokeep\.com\/guide-webapp\/v\d\/popup\/getPopUp url reject-200
 ^https?:\/\/api\.gotokeep\.com\/running\/v\d\/home\/dialog url reject-200
 # > 屏蔽部分启动弹窗

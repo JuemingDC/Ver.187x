@@ -4,14 +4,15 @@
 #!requirement=CORE_VERSION>=20
 # Author: MoonYuki[https://github.com/MoonYuki]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Jump.png
-# Source: https://kelee.one/Tool/Loon/Lpx/Jump_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/Jump.png
+# Source: https://hub.kelee.one/plugins/Jump_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id1529434108
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
 [Rule]
+# 开屏广告
 DOMAIN,zlsdk.1rtb.net,REJECT,extended-matching,pre-matching
 DOMAIN,jp.ad.gameley.com,REJECT,extended-matching,pre-matching
 DOMAIN,toblog.ctobsnssdk.com,REJECT,extended-matching,pre-matching
@@ -21,6 +22,7 @@ DOMAIN,qh-material.taobao.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,admobile.top,REJECT,extended-matching,pre-matching
 
 [Body Rewrite]
+# 开屏广告
 http-response-jq (?i)^https:?\/\/switch.jumpvg.com\/jump\/getlaunchad\/v2$ 'del(.data.adList)|.data.launchAd.showType=0'
 http-response-jq (?i)^https:?\/\/switch.jumpvg.com\/jump\/recommend\/ad_conf$ '.data=[]'
 

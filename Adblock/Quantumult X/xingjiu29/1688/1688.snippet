@@ -6,7 +6,6 @@
 # Source: https://raw.githubusercontent.com/xingjiu29/1688/main/1688.sgmodule
 # Homepage: https://t.me/XinG9102
 
-# [filter_local]
 host, dj.1688.com, reject
 host, gm.mmstat.com, reject
 host, s-gm.mmstat.com, reject
@@ -21,8 +20,6 @@ host, adashx.m.taobao.com, reject
 host, h-adashx.ut.taobao.com, reject
 host, adashbc.ut.taobao.com, reject
 host, adashxgc.ut.taobao.com, reject
-
-# [rewrite_local]
 ^https?:\/\/(?:amdc\.(?:m|wapa)\.taobao\.com|\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?)\/amdc\/mobileDispatch\?.*appkey=21622010 url reject
 ^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/(?:mtop\.(?:1688|alibaba\.(?:cbu|wcs|cybert)|cbu|relationrecommend\.wirelessrecommend|taobao\.upp\.service\.gateway)\.|com\.alibaba\.china\.zgc\.) url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/1688/xingjiu29_1688-request-rewrite-acs-.m-.taobao-.com-.-A-Za-z0-9.--gw-mtop-.-1688-alibaba-.-cbu-wcs-cybert-cbu-relationrecommend-.wirelessrecommend-taobao-.upp-.service-.gateway-.-co-c81e2582a3.js
 ^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/(?:mtop\.(?:1688|alibaba\.(?:cbu|wcs|cybert)|cbu|relationrecommend\.wirelessrecommend|taobao\.upp\.service\.gateway)\.|com\.alibaba\.china\.zgc\.) url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/1688/xingjiu29_1688-request-rewrite-acs-.m-.taobao-.com-.-A-Za-z0-9.--gw-mtop-.-1688-alibaba-.-cbu-wcs-cybert-cbu-relationrecommend-.wirelessrecommend-taobao-.upp-.service-.gateway-.-co.js
@@ -30,6 +27,4 @@ host, adashxgc.ut.taobao.com, reject
 ^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.cbu\.(?:global\.ads\.skan\.query|user\.movingline\.gateway)\/ url reject-dict
 # Quantumult X saved arguments: wayx.arguments.2a3f8ae1d60a77e4 (JSON string); saved values override defaults; remove this key to reset.
 ^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.(?:taobao\.upp\.service\.gateway\/2\.0|alibaba\.cbu\.(?:rehoboam\.(?:getprotocol|taskinstance\.makedecision)|app\.(?:homepage\.(?:protocol|startup)|page\.protocol\.ssrgateway\/(?:1|2)\.0|workbench\.tpp))|alibaba\.(?:cybert\.getlayoutprotocols|wcs\.getpurecomponentdata)|1688\.(?:wirelesscenter\.recommend\.getpokerirecomcard|buyerservice\.promotion\.qomolangma\.card\.build|industry\.app\.homepage\.v5\.topcontrol)|relationrecommend\.wirelessrecommend\.recommend\/(?:1|2)\.0)\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/1688/1688.js#_rt_argument=%7B%22value%22%3A%22home_hide_zgc%3Dtrue%26home_hide_gyp%3Dtrue%26tab_hide_maozi%3Dtrue%26tab_hide_shoushi%3Dtrue%26tab_hide_gongzai%3Dtrue%26tab_hide_chufang%3Dtrue%26tab_hide_jujia%3Dtrue%26tab_hide_jiajufu%3Dtrue%26tab_hide_gaodian%3Dtrue%26tab_hide_shipin%3Dtrue%26tab_hide_zhuomian%3Dtrue%26tab_hide_qingjie%3Dtrue%26tab_hide_zhipin%3Dtrue%26tab_hide_nvxie%3Dtrue%26tab_hide_fashi%3Dtrue%26tab_hide_shouna%3Dtrue%26tab_hide_baodai%3Dtrue%26tab_hide_other%3Dtrue%26home_hide_newuser_card%3Dtrue%26home_hide_doorway%3Dtrue%26home_hide_maybe_like%3Dtrue%26search_hide_hotword%3Dtrue%26search_hide_discovery%3Dtrue%26search_hide_hotrank%3Dtrue%26mine_hide_newuser_card%3Dtrue%26zgc_hide_modules%3Dtrue%26gyp_hide_modules%3Dtrue%22%2C%22storeKey%22%3A%22wayx.arguments.2a3f8ae1d60a77e4%22%7D
-
-# [mitm]
 hostname = *.gds.alibabadns.com, acs.m.taobao.com, amdc.m.taobao.com

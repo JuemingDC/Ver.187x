@@ -1,32 +1,33 @@
 # Name: 胖乖生活去广告
 # Category: Ver.187x
 # Description: 移除开屏广告、横幅轮播图、网格广告、信息流广告、浮窗广告，精简我的页面。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/PangguaiLife.png
-# Source: https://kelee.one/Tool/Loon/Lpx/PangguaiLife_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/PangguaiLife.png
+# Source: https://hub.kelee.one/plugins/PangguaiLife_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id1597902801
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/userapi\.qiekj\.com\/slot\/get$ url reject-dict
+{# 首页 - 顶部横幅轮播图、网格广告、信息流广告、浮窗广告 #} (?i)^https:\/\/userapi\.qiekj\.com\/slot\/get$ url reject-dict
 
-(?i)^https:\/\/userapi\.qiekj\.com\/appTitle\/get$ url reject-dict
+{# 首页 - 顶部功能入口、我的页面 - 互动娱乐 #} (?i)^https:\/\/userapi\.qiekj\.com\/appTitle\/get$ url reject-dict
 
+# 首页 - 好物推荐
 (?i)^https:\/\/userapi\.qiekj\.com\/local-life\/tab-order$ url jsonjq-response-body 'setpath(["data"]; "[]")'
 (?i)^https:\/\/userapi\.qiekj\.com\/integralGoods\/queryIntegralGoodsCategoryList$ url jsonjq-response-body 'setpath(["data"]; "[]")'
 
-(?i)^https:\/\/userapi\.qiekj\.com\/integralRecord\/integralDailStatistics$ url reject-dict
+{# 首页 - 积分推广语 #} (?i)^https:\/\/userapi\.qiekj\.com\/integralRecord\/integralDailStatistics$ url reject-dict
 
-(?i)^https:\/\/userapi\.qiekj\.com\/local-life\/category$ url reject-dict
+# 底栏 - 精简（有硬编码无法处理）
+# ^https:\/\/userapi\.qiekj\.com\/bottomBar\/get$ response-body-json-jq '.data |= map(select((.barName | type == "string") and (.barName | IN("首页", "消息", "我的")))) | .data |= map(if .barName == "首页" then .sort = 1 elif .barName == "消息" then .sort = 2 elif .barName == "我的" then .sort = 3 else . end)'
 
-(?i)^https:\/\/userapi\.qiekj\.com\/integralGoods\/queryIntegralGoodsPage$ url reject-dict
+{# 本地生活 #} (?i)^https:\/\/userapi\.qiekj\.com\/local-life\/category$ url reject-dict
 
-(?i)^https:\/\/userapi\.qiekj\.com\/task\/list$ url reject-dict
+{# 积分相关 #} (?i)^https:\/\/userapi\.qiekj\.com\/integralGoods\/queryIntegralGoodsPage$ url reject-dict
 
-# [mitm]
+{# 任务列表 #} (?i)^https:\/\/userapi\.qiekj\.com\/task\/list$ url reject-dict
+
 hostname = userapi.qiekj.com

@@ -2,38 +2,48 @@
 #!category=Ver.187x
 #!desc=清洗配置，移除开屏广告、首页金刚位、文章推荐，精简我的页面。
 #!requirement=CORE_VERSION>=20
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Chelaile.png
-# Source: https://kelee.one/Tool/Loon/Lpx/Chelaile_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/Chelaile.png
+# Source: https://hub.kelee.one/plugins/Chelaile_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id667831823
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
 [Rule]
+# 首页 - 活动推广页面拦截
 DOMAIN,ad.chelaile.net.cn,REJECT,extended-matching,pre-matching
 
 [URL Rewrite]
 
+# 发现页面、线路规划 - 为你推荐
 (?i)^https:\/\/cdn\.web\.chelaile\.net\.cn\/info-flow\/index\.html\? _ reject
 
 [Map Local]
+# 首页 - 金刚位
 (?i)^https:\/\/api\.chelaile\.net\.cn\/goocity\/flowPos\/home\? data-type=text data="**YGKJ{\"jsonr\":{\"status\":\"00\",\"data\":{\"advertList\":[{\"id\":106,\"title\":\"站点地图\",\"iconUrl\":\"https://image3.chelaile.net.cn/89iIqxaM.png\",\"linkUrl\":\"\",\"adType\":5,\"showRedDot\":0,\"updateTime\":0,\"appId\":\"\",\"appPath\":\"\",\"bubbleOrder\":0,\"h5Type\":0},{\"id\":1,\"title\":\"地铁\",\"iconUrl\":\"https://image3.chelaile.net.cn/rewrLCWY.png\",\"linkUrl\":\"https://web.chelaile.net.cn/metro/index.html?h5_stats_referer=icon\",\"adType\":2,\"showRedDot\":0,\"updateTime\":0,\"appId\":\"\",\"appPath\":\"\",\"bubbleOrder\":0,\"h5Type\":0}]}}}YGKJ##" status-code=200 header="Content-Type:application/json"
 
+# 我的
 (?i)^https:\/\/api\.chelaile\.net\.cn\/goocity\/flowPos\/listByPos\? data-type=text data="**YGKJ{}YGKJ##" status-code=200 header="Content-Type:application/json"
 
+# 发现页面、线路规划 - 扩展信息
 (?i)^https:\/\/web\.chelaile\.net\.cn\/api\/operative_position\/infoflow\/getInfo\? data-type=text data="**YGKJ{}YGKJ##" status-code=200 header="Content-Type:application/json"
 
+# 首页 - 横幅
 (?i)^https:\/\/image3\.chelaile\.net\.cn\/hw6u6LYY\.png$ data-type=tiny-gif status-code=200
 
+# 首页 - 天气
 (?i)^https:\/\/api\.chelaile\.net\.cn\/led-weather\/v\d\/condition_brief\? data-type=text data="**YGKJ{}YGKJ##" status-code=200 header="Content-Type:application/json"
 
+# 通知配置
 (?i)^https:\/\/api\.chelaile\.net\.cn\/goocity\/config\/notices\? data-type=text data="**YGKJ{}YGKJ##" status-code=200 header="Content-Type:application/json"
 
+# 活动配置
 (?i)^https:\/\/api\.chelaile\.net\.cn\/encourage\/activity\/control\? data-type=text data="**YGKJ{}YGKJ##" status-code=200 header="Content-Type:application/json"
 
 [Script]
+# 配置修改
 清洗配置 = type=http-response,pattern=(?i)^https:\/\/api\.chelaile\.net\.cn\/bus-side\/appToggle\/getStatus\?,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Chelaile_remove_ads/Chelaile_remove_ads.js,requires-body=true
 
 [MITM]

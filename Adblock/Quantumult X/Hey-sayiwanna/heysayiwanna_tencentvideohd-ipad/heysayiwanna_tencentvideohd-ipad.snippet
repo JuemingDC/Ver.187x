@@ -8,10 +8,9 @@
 # Homepage: https://github.com/Hey-sayiwanna/Surge-Modules
 # Platform: iPadOS
 # Tags: 去广告
-
-# [filter_local]
 # 阻断需解密接口的 QUIC（防止 HTTP/3 绕过 MitM，同时显式豁免 fairplay.l.qq.com 会员视频 DRM 授权）
 # 腾讯视频核心接口、鉴权起播与流媒体 CDN 直连快速通道（置顶于下方裸 IP 规则前）
+
 host, i.video.qq.com, direct
 host, iacc.qq.com, direct
 host, pbaccess.video.qq.com, direct
@@ -68,8 +67,6 @@ host, review.gdtimg.com, reject
 host, amsweb-cdn-gz-1258344696.file.myqcloud.com, reject
 host-suffix, tanx.com, reject
 host-suffix, miaozhen.com, reject
-
-# [rewrite_local]
 # 明文 HTTPDNS 直接断开连接；暂停/贴片广告 HTTP 兜底域名本地 0ms 返回空 JSON（严格豁免 fairplay.l.qq.com）
 ^http:\/\/119\.29\.29\.98(?::[0-9]+)?\/ url reject
 ^https?:\/\/(?!fairplay\.)[^\/]+\.l\.qq\.com\/ url reject-dict
@@ -78,6 +75,4 @@ host-suffix, miaozhen.com, reject
 # 腾讯视频HD二进制去广告
 # Quantumult X saved arguments: wayx.arguments.cb4858742aa1dbe4 (JSON object); saved values override defaults; remove this key to reset.
 ^https?:\/\/(?:i\.video\.qq\.com\/|(?:t?pbaccess)\.video\.qq\.com\/(?:$|trpc\.[^?]*)|iacc\.qq\.com\/|bypass\.video\.qq\.com\/[^?]*|config\.ab\.qq\.com\/tab\/(?:GetTabRemoteConfig|GetTabToggle))(?:\?.*)?$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_tencentvideohd-ipad/Txvideoad.ipad.v1.25.js#_rt_argument=%7B%22value%22%3A%7B%22drop_more%22%3Atrue%7D%2C%22storeKey%22%3A%22wayx.arguments.cb4858742aa1dbe4%22%7D
-
-# [mitm]
 hostname = i.video.qq.com, pbaccess.video.qq.com, tpbaccess.video.qq.com, iacc.qq.com, bypass.video.qq.com, config.ab.qq.com, *.l.qq.com, -fairplay.l.qq.com, ossgw.alicdn.com, video-mobile-tech-1258344701.shiply-cdn.qq.com, video-public-1258344701.shiply-cdn.qq.com

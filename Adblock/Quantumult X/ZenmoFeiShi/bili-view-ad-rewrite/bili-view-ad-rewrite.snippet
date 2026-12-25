@@ -13,7 +13,6 @@
 #   7. 广告数据上报
 #   8. 番剧/影视播放页底部"超大会员限时秒杀 一份价格两份权益"会员推广
 
-# [rewrite_local]
 ^https:\/\/app\.bilibili\.com\/bilibili\.app\.viewunite\.v1\.View\/View$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ZenmoFeiShi/bili-view-ad-rewrite/bili_view_ad.js
 ^https:\/\/app\.bilibili\.com\/bilibili\.app\.playerunite\.v1\.Player\/PlayViewUnite$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ZenmoFeiShi/bili-view-ad-rewrite/bili_view_ad.js
 ^https:\/\/app\.bilibili\.com\/bilibili\.app\.interface\.v1\.Search\/DefaultWords$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ZenmoFeiShi/bili-view-ad-rewrite/bili_view_ad.js
@@ -25,5 +24,4 @@
 ^https?:\/\/api\.bilibili\.com\/x\/vip\/window\/list\? url jsonjq-response-body '.data.list = []'
 ^https?:\/\/api\.bilibili\.com\/x\/vip\/web\/vip_center\/(v2|modules) url jsonjq-response-body '.data.benefits = [] | .data.welfare = null | .data.free_welfare = null | .data.draw_cards_welfare = null | .data.draw_cards_welfare_v2 = null'
 
-# [mitm]
 hostname = *bili*,api-pt.chuangyuejoy.com

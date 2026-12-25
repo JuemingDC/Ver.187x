@@ -1,27 +1,27 @@
 # Name: PICOOC去广告
 # Category: Ver.187x
 # Description: 移除开屏广告、悬浮广告，拦截发现页，精简我的页面。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/PICOOC.png
-# Source: https://kelee.one/Tool/Loon/Lpx/PICOOC_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/PICOOC.png
+# Source: https://hub.kelee.one/plugins/PICOOC_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id729928969
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/api2\.picooc\.com\/v\d\/api\/focus\/strategy\/execute\? url reject-dict
+{# 悬浮广告 #} (?i)^https:\/\/api2\.picooc\.com\/v\d\/api\/focus\/strategy\/execute\? url reject-dict
 
-(?i)^https:\/\/api2\.picooc\.com\/v\d\/api\/dietGuide\/query\? url reject-dict
+{# 首页 - 左上角悬浮窗 #} (?i)^https:\/\/api2\.picooc\.com\/v\d\/api\/dietGuide\/query\? url reject-dict
 
-(?i)^https:\/\/api2\.picooc\.com\/program\/listMainProgram\? url reject-dict
+# 首页 - 提示语
+# request if ${url} ~= /^https:\/\/api2\.picooc\.com\/v\d\/api\/bodyIndex\/getBigTag\?/i then reject_dict(200)
 
-(?i)^https:\/\/a\.picooc\.com\/v\d\/api\/camp\/sys\/config\/coupon\/pattern\? url reject-dict
+{# 我的 - 商城入口 #} (?i)^https:\/\/api2\.picooc\.com\/program\/listMainProgram\? url reject-dict
 
-(?i)^https:\/\/api2\.picooc\.com\/v\d\/api\/account\/getTabsInfo\? url reject-dict
+{# 弹窗 #} (?i)^https:\/\/a\.picooc\.com\/v\d\/api\/camp\/sys\/config\/coupon\/pattern\? url reject-dict
 
-# [mitm]
+{# 首页 - 燃脂营 #} (?i)^https:\/\/api2\.picooc\.com\/v\d\/api\/account\/getTabsInfo\? url reject-dict
+
 hostname = api2.picooc.com, a.picooc.com

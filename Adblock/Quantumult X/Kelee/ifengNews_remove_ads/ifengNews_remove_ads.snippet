@@ -1,55 +1,60 @@
 # Name: 凤凰新闻去广告
 # Category: Ver.187x
 # Description: 移除皮肤、开屏广告、信息流广告、文末广告、视频流广告、评论区广告，移除信息流订阅号文章、文末推荐阅读，精简我的页面。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ifengNews.png
-# Source: https://kelee.one/Tool/Loon/Lpx/ifengNews_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/ifengNews.png
+# Source: https://hub.kelee.one/plugins/ifengNews_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id395133418
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/nine\.ifeng\.com\/adPreload\? url reject-dict
+{# 广告预加载 #} (?i)^https:\/\/nine\.ifeng\.com\/adPreload\? url reject-dict
 
+# 开屏广告      
 (?i)^https:\/\/nine\.ifeng\.com\/startUpAdPrestrainList\? url reject-dict
 (?i)^https:\/\/nine\.ifeng\.com\/startUpAddAd\? url reject-dict
 
-(?i)^https:\/\/config\.nine\.ifeng\.com\/news\/cow\? url jsonjq-response-body '(.bottomNav|=map(select(.NavId=="bottomNavNews" or .NavId=="bottomNavMine"))) | (del(.zip_url))'
+{# 底栏 #} (?i)^https:\/\/config\.nine\.ifeng\.com\/news\/cow\? url jsonjq-response-body '(.bottomNav|=map(select(.NavId=="bottomNavNews" or .NavId=="bottomNavMine"))) | (del(.zip_url))'
 
-(?i)^https:\/\/config\.nine\.ifeng\.com\/news\/h5prepublish\? url reject
+# 皮肤
 
+{# H5预发布页面 #} (?i)^https:\/\/config\.nine\.ifeng\.com\/news\/h5prepublish\? url reject
+
+# 搜索 - 填充词
 (?i)^https:\/\/nine\.ifeng\.com\/searchhotwordsrollv\d\? url reject-dict
 (?i)^https:\/\/nine\.ifeng\.com\/searchvideohotwordsroll\? url reject-dict
 
-(?i)^https:\/\/nine\.ifeng\.com\/searchHotwordsReact\? url reject-dict
+{# 搜索 - 凤凰热榜、独家推荐 #} (?i)^https:\/\/nine\.ifeng\.com\/searchHotwordsReact\? url reject-dict
 
-(?i)^https:\/\/user\.iclient\.ifeng\.com\/active_task\/channel\? url reject-dict
+{# 活动任务 #} (?i)^https:\/\/user\.iclient\.ifeng\.com\/active_task\/channel\? url reject-dict
 
+# 首页- 顶部频道
 (?i)^https:\/\/config\.nine\.ifeng\.com\/news\/channel\? url jsonjq-response-body '(.defaultChannel |= map(select(.id == "commenterch" or .id == "sy" or .id == "vipchannel" or .id == "rank_hot_merge" or .id == "rtnews" or .id == "sp" or .id == "mil" or .id == "finance" or .id == "history" or .id == "momentsnew" or .id == "taihai" or .id == "focusnews" or .id == "rcmd" or .id == "tw" or .id == "HK" or .id == "dawanqu1"))) | (del(.more, .youngChannel))'
 
-(?i)^https:\/\/nine\.ifeng\.com\/headline\? url jsonjq-response-body 'walk(if type == "object" and has("item") and (.item | type == "array") then .item |= map(select(.type == "phvideo" or .type == "doc" or .type == "phreclist")) else . end)'
+{# 信息流 #} (?i)^https:\/\/nine\.ifeng\.com\/headline\? url jsonjq-response-body 'walk(if type == "object" and has("item") and (.item | type == "array") then .item |= map(select(.type == "phvideo" or .type == "doc" or .type == "phreclist")) else . end)'
 
-(?i)^https:\/\/nine\.ifeng\.com\/getNewsDocs\? url jsonjq-response-body 'del(.body.showAdvert, .body.adData)'
+{# 文末广告 #} (?i)^https:\/\/nine\.ifeng\.com\/getNewsDocs\? url jsonjq-response-body 'del(.body.showAdvert, .body.adData)'
 
-(?i)^https:\/\/nine\.ifeng\.com\/newRelatedDocs\? url reject-dict
+# 文末推荐 - 仅移除广告
+# ^https:\/\/nine\.ifeng\.com\/newRelatedDocs\? response-body-json-jq 'walk(if type == "object" and has("item") and (.item | type == "array") then .item |= map(select(.type == "phvideo" or .type == "doc" or .type == "phreclist" or .type == "short")) else . end)'
 
-(?i)^https:\/\/nine\.ifeng\.com\/getdocbackinfo\? url reject-dict
+{# 文末推荐 #} (?i)^https:\/\/nine\.ifeng\.com\/newRelatedDocs\? url reject-dict
 
-(?i)^https:\/\/user\.iclient\.ifeng\.com\/event_protal\/list_lite\? url reject-dict
+{# 文末 - 阅读调查 #} (?i)^https:\/\/nine\.ifeng\.com\/getdocbackinfo\? url reject-dict
 
-(?i)^https:\/\/nine\.ifeng\.com\/phoenixTvChannel\? url jsonjq-response-body 'map(if has("item") then .item|=map(select(.type=="columnfastmessagescroll" or .type=="phvideo" or .type=="videoseriesrecommendmarquee" or .type=="short")) else . end)'
+{# 个人中心 #} (?i)^https:\/\/user\.iclient\.ifeng\.com\/event_protal\/list_lite\? url reject-dict
 
-(?i)^https:\/\/nine\.ifeng\.com\/adVideoImmersionWindow\? url reject-dict
+{# 凤凰资讯流 #} (?i)^https:\/\/nine\.ifeng\.com\/phoenixTvChannel\? url jsonjq-response-body 'map(if has("item") then .item|=map(select(.type=="columnfastmessagescroll" or .type=="phvideo" or .type=="videoseriesrecommendmarquee" or .type=="short")) else . end)'
 
-(?i)^https:\/\/nine\.ifeng\.com\/videoimmersionlistv\d\? url jsonjq-response-body 'map(if has("item") then .item|=map(select(.type=="miniVideo" or .type=="phvideo")) else . end)'
+{# 视频流 - 悬浮挂件 #} (?i)^https:\/\/nine\.ifeng\.com\/adVideoImmersionWindow\? url reject-dict
 
-(?i)^https:\/\/nine\.ifeng\.com\/shortList\? url jsonjq-response-body 'map(.item|=map(select(.type=="short")))'
+{# 视频流 #} (?i)^https:\/\/nine\.ifeng\.com\/videoimmersionlistv\d\? url jsonjq-response-body 'map(if has("item") then .item|=map(select(.type=="miniVideo" or .type=="phvideo")) else . end)'
 
-(?i)^https:\/\/comment\.ifeng\.com\/v\d\/get\/commentlist\? url jsonjq-response-body 'del(.comments[] | select(.type == "advert"))'
+{# 订阅号列表 #} (?i)^https:\/\/nine\.ifeng\.com\/shortList\? url jsonjq-response-body 'map(.item|=map(select(.type=="short")))'
 
-# [mitm]
+{# 评论区 #} (?i)^https:\/\/comment\.ifeng\.com\/v\d\/get\/commentlist\? url jsonjq-response-body 'del(.comments[] | select(.type == "advert"))'
+
 hostname = nine.ifeng.com, config.nine.ifeng.com, user.iclient.ifeng.com, comment.ifeng.com

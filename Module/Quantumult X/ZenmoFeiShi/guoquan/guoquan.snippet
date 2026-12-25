@@ -8,11 +8,6 @@
 # Source: https://zenmofeishi.github.io/Qx/#rule/guoquan
 # 定时开关：将任务行加入 [task_local]，用 enabled=true/false 控制。 捕获开关：单独启停本任务的重写。
 
-# [rewrite_local]
 ^https:\/\/apigw\.zzgqsh\.com\/mapp\/req\/customer\.(signInList|taskGroup) url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/guoquan/GQSH.js
-
-# [mitm]
 hostname = apigw.zzgqsh.com
-
-# [task_local]
 20 8 * * * https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/guoquan/GQSH.js, tag=锅圈签到与积分任务, enabled=true

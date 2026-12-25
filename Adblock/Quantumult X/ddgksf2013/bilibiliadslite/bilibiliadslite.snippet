@@ -19,10 +19,8 @@
 // ==/UserScript==
 
 
-# [mitm]
 hostname = app.bilibili.com
 
-# [rewrite_local]
 ^https?:\/\/app\.bilibili\.com\/x\/v2\/splash\/show url reject-200
 ^https:\/\/app\.bilibili\.com\/x\/v2\/splash\/list url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/bilibiliadslite/bilibili.ads.js
 ^https?:\/\/app\.bilibili\.com\/x\/v2\/account\/myinfo\? url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/bilibiliadslite/bilibili.ads.js

@@ -21,12 +21,10 @@
 // ==/UserScript==
 
 
-# [mitm]
 hostname = app.badmintoncn.com, www.badmintoncn.com, pc-mon.snssdk.com
 
 
 # > 开屏 / 首页浮窗 / 轮播 Banner / 弹窗
-# [rewrite_local]
 ^https:\/\/app\.badmintoncn\.com\/mag\/operative\/v1\/ad\/listNotEndByPlace url jsonjq-response-body '.list=[]'
 # > 首页轮播组件
 ^https:\/\/app\.badmintoncn\.com\/mag\/info\/v\d+\/channel\/channelConfigById url jsonjq-response-body '.data.operative_config=((.data.operative_config // []) | map(select(._type!="pic_slide")))'

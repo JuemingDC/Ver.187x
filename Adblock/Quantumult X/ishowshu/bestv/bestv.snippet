@@ -5,7 +5,6 @@
 # Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f6e1.png
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/bestv.snippet
 # 开屏广告
-# [rewrite_local]
 ^https:\/\/bp-api\.bestv\.com\.cn\/cms\/api\/free\/open\/advertisingV2 url reject-dict
 # 首页弹窗广告
 ^https:\/\/bp-api\.bestv\.cn\/cms\/api\/advertise\/project\/advertise\/popup\/scene$ url reject
@@ -23,5 +22,4 @@
 # Disabled: upstream resource unavailable
 # ^https?:\/\/360\.com\/(?:video|nba\.m3u|dianshi\.m3u)$ url script-response-body [private archive URL omitted]
 
-# [mitm]
 hostname = bp-api.bestv.com.cn, bp-api.bestv.cn, 360.com

@@ -2,10 +2,10 @@
 #!category=Ver.187x
 #!desc=移除开屏广告、应用内弹窗、任务推广、频道横幅推广，精简广场顶部标签。
 #!requirement=CORE_VERSION>=20
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/YYVoiceTool.png
-# Source: https://kelee.one/Tool/Loon/Lpx/YYVoiceTool_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/YYVoiceTool.png
+# Source: https://hub.kelee.one/plugins/YYVoiceTool_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id6738899698
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
@@ -13,17 +13,22 @@
 
 [URL Rewrite]
 
+# 任务
 (?i)^https:\/\/web\.yy\.com\/yyvoice_task_sys\/bar\.html\? _ reject
 
 [Body Rewrite]
 
+# 广场 - 顶部标签
 http-response-jq (?i)^https:\/\/yuyin-api\.baizhanlive\.com\/postsquare\/college\/page\/tabsV3\? '.data.tabList |= map(select(.code == "post" or .code == "teamup" or .code == "college" or .code == "aiSecretRoom"))'
 
 [Map Local]
+# 开屏广告
 (?i)^https:\/\/yuyin-api\.baizhanlive\.com\/homepage\/flashscreen\/get\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 频道 - 横幅推广
 (?i)^https:\/\/yuyin-api\.baizhanlive\.com\/homepage\/homepage\/banner\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 搜索 - 搜索填充词、热门搜索
 (?i)^https:\/\/yuyin-api\.baizhanlive\.com\/search\/search\/hotword\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

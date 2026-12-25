@@ -3,22 +3,20 @@
 # Description: 移除播放广告，恢复歌手和专辑列表的正常展示。修改插件自定义配置项需要重新登陆方可生效。
 # Author: 001ProMax[https://github.com/001ProMax]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Spotify.png
-# Source: https://kelee.one/Tool/Loon/Lpx/Spotify_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/Spotify.png
+# Source: https://hub.kelee.one/plugins/Spotify_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id324684580
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
 
+# 恢复歌手和专辑列表的正常展示
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/(?:\w+-spclient|spclient\.wg)\.spotify\.com(?::443)?\/pendragon\/ url reject-dict
+{# 播放广告 #} (?i)^https:\/\/(?:\w+-spclient|spclient\.wg)\.spotify\.com(?::443)?\/pendragon\/ url reject-dict
 # Protobuf处理
-# Quantumult X saved arguments: wayx.arguments.4e8dba2035f28ce7 (JSON object); saved values override defaults; remove this key to reset.
-(?i)^https:\/\/(?:\w+-spclient|spclient\.wg)\.spotify\.com(?::443)?\/(?:bootstrap|user-customization-service) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Spotify_remove_ads/Spotify_remove_ads.js#_rt_argument=%7B%22value%22%3A%7B%22tab%22%3Afalse%2C%22useractivity%22%3Atrue%7D%2C%22storeKey%22%3A%22wayx.arguments.4e8dba2035f28ce7%22%7D
+# Quantumult X saved arguments: wayx.arguments.dae5cdd06143e1a6 (JSON object); saved values override defaults; remove this key to reset.
+(?i)^https:\/\/(?:\w+-spclient|spclient\.wg)\.spotify\.com(?::443)?\/(?:bootstrap|user-customization-service) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Spotify_remove_ads/Spotify_remove_ads.js#_rt_argument=%7B%22value%22%3A%7B%22tab%22%3Afalse%2C%22useractivity%22%3Atrue%7D%2C%22storeKey%22%3A%22wayx.arguments.dae5cdd06143e1a6%22%7D
 
-# [mitm]
 hostname = *-spclient.spotify.com, spclient.wg.spotify.com
