@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Inventory, remove artifacts older than one day, and verify
+      - name: Inventory, remove superseded resource bundles, and verify
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -21,9 +21,9 @@ jobs:
             awk -F '\t' '{b+=$2} END{printf "INVENTORY %s count=%d bytes=%.0f\n",FILENAME,NR,b}' "$1"
           }
           inventory before.tsv
-          cutoff=$(date -u -d '24 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          grep -q '^17837558110\s' before.tsv
           while IFS=$'\t' read -r id size created name; do
-            if [[ "$created" < "$cutoff" ]]; then
+            if [[ "$name" == "Ver.187x-resources" && "$id" =~ ^(17832323967|17826630303|17822594041|17822468068|17818732930|17817267418)$ ]]; then
               gh api -X DELETE "$endpoint/$id"
               echo "REMOVED $id $size $created"
             fi
