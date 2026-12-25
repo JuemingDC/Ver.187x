@@ -3,8 +3,8 @@
 # Description: 移除开屏广告、信息流广告和帖内广告，精简侧拉抽屉及我的页面。
 # Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md], app2smile[https://github.com/app2smile]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://hub.kelee.one/icons/app/Tieba.png
-# Source: https://hub.kelee.one/plugins/Tieba_remove_ads.lpx
+# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Tieba.png
+# Source: https://kelee.one/Tool/Loon/Lpx/Tieba_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id477927812
 # Tags: 去广告
 # System Version: 15
@@ -38,7 +38,7 @@ ip-cidr, 180.76.76.200/32, reject
 
 {# 侧边抽屉 #} (?i)^https?:\/\/tiebac\.baidu\.com\/c\/f\/sidebar\/home$ url jsonjq-response-body '. as $r|try del(.game_center,.tools,.task_list,.vip_banner)catch $r'
 # ProtoBuf处理
-# Quantumult X saved arguments: wayx.arguments.19c5fe6d1a8a0bd7 (JSON object); saved values override defaults; remove this key to reset.
-(?i)^https?:\/\/tieba(?:c)?\.baidu\.com\/c\/(f\/excellent\/personalized|f\/frs\/page|b\/ad\/adBid|f\/ad\/getFeedAd|f\/pb\/page|f\/frs\/generalTabList)\?cmd=\d+&format=protobuf url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Tieba_remove_ads/tieba-proto.js#_rt_argument=%7B%22value%22%3A%7B%22per_filter_video_thread%22%3A%22true%22%7D%2C%22storeKey%22%3A%22wayx.arguments.19c5fe6d1a8a0bd7%22%7D
+# Quantumult X saved arguments: wayx.arguments.3a02881f13f2cc05 (JSON object); saved values override defaults; remove this key to reset.
+(?i)^https?:\/\/tieba(?:c)?\.baidu\.com\/c\/(f\/excellent\/personalized|f\/frs\/page|b\/ad\/adBid|f\/ad\/getFeedAd|f\/pb\/page|f\/frs\/generalTabList)\?cmd=\d+&format=protobuf url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Tieba_remove_ads/tieba-proto.js#_rt_argument=%7B%22value%22%3A%7B%22per_filter_video_thread%22%3A%22true%22%7D%2C%22storeKey%22%3A%22wayx.arguments.3a02881f13f2cc05%22%7D
 
 hostname = tiebac.baidu.com, tieba.baidu.com

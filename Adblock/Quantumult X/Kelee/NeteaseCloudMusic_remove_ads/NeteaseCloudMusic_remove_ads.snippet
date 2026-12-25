@@ -3,8 +3,8 @@
 # Description: 过滤网易云音乐广告，并允许自定义界面。
 # Author: RuCu6[https://github.com/RuCu6], Keywos[https://github.com/Keywos]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://hub.kelee.one/icons/app/NeteaseCloudMusic.png
-# Source: https://hub.kelee.one/plugins/NeteaseCloudMusic_remove_ads.lpx
+# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/NeteaseCloudMusic.png
+# Source: https://kelee.one/Tool/Loon/Lpx/NeteaseCloudMusic_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id590338362
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
@@ -33,14 +33,14 @@ host, ipv6.music.163.com, reject
 # 评论区、热推、有话想说、分享一下、歌曲下的祝福等小提示
 (?i)^https?:\/\/interface\d?\.music\.163\.com\/eapi\/(?:batch|v2\/resource\/comment\/floor\/get) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/NeteaseCloudMusic_remove_ads/NeteaseCloudMusic_remove_ads.js
 # 推荐、home、主页
-# Quantumult X saved arguments: wayx.arguments.928c8c2877263b2a (JSON object); saved values override defaults; remove this key to reset.
-(?i)^https?:\/\/interface\d?\.music\.163\.com\/eapi\/(?:homepage\/block\/page|link\/page\/rcmd\/(?:block\/resource\/multi\/refresh|resource\/show)) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/NeteaseCloudMusic_remove_ads/NeteaseCloudMusic_remove_ads.js#_rt_argument=%7B%22value%22%3A%7B%22PRGG%22%3Afalse%2C%22PRRK%22%3Afalse%2C%22PRDRD%22%3Afalse%2C%22PRSCVPT%22%3Afalse%2C%22PRST%22%3Afalse%2C%22PRRR%22%3Afalse%2C%22HMPR%22%3Afalse%2C%22PRMST%22%3Afalse%2C%22PRCN%22%3Afalse%7D%2C%22storeKey%22%3A%22wayx.arguments.928c8c2877263b2a%22%7D
+# Quantumult X saved arguments: wayx.arguments.ca76a0fcc7d8aab8 (JSON object); saved values override defaults; remove this key to reset.
+(?i)^https?:\/\/interface\d?\.music\.163\.com\/eapi\/(?:homepage\/block\/page|link\/page\/rcmd\/(?:block\/resource\/multi\/refresh|resource\/show)) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/NeteaseCloudMusic_remove_ads/NeteaseCloudMusic_remove_ads.js#_rt_argument=%7B%22value%22%3A%7B%22PRGG%22%3Afalse%2C%22PRRK%22%3Afalse%2C%22PRDRD%22%3Afalse%2C%22PRSCVPT%22%3Afalse%2C%22PRST%22%3Afalse%2C%22PRRR%22%3Afalse%2C%22HMPR%22%3Afalse%2C%22PRMST%22%3Afalse%2C%22PRCN%22%3Afalse%7D%2C%22storeKey%22%3A%22wayx.arguments.ca76a0fcc7d8aab8%22%7D
 # 底部选项卡
-# Quantumult X saved arguments: wayx.arguments.928c8c2877263b2a (JSON object); saved values override defaults; remove this key to reset.
-(?i)^https?:\/\/interface\d?\.music\.163\.com\/eapi\/link\/home\/framework\/tab url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/NeteaseCloudMusic_remove_ads/NeteaseCloudMusic_remove_ads.js#_rt_argument=%7B%22value%22%3A%7B%22MY%22%3Afalse%2C%22DT%22%3Afalse%2C%22FX%22%3Afalse%7D%2C%22storeKey%22%3A%22wayx.arguments.928c8c2877263b2a%22%7D
+# Quantumult X saved arguments: wayx.arguments.ca76a0fcc7d8aab8 (JSON object); saved values override defaults; remove this key to reset.
+(?i)^https?:\/\/interface\d?\.music\.163\.com\/eapi\/link\/home\/framework\/tab url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/NeteaseCloudMusic_remove_ads/NeteaseCloudMusic_remove_ads.js#_rt_argument=%7B%22value%22%3A%7B%22MY%22%3Afalse%2C%22DT%22%3Afalse%2C%22FX%22%3Afalse%7D%2C%22storeKey%22%3A%22wayx.arguments.ca76a0fcc7d8aab8%22%7D
 # 发现页
 (?i)^https?:\/\/interface\d?\.music\.163\.com\/eapi\/link\/page\/discovery\/resource\/show url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/NeteaseCloudMusic_remove_ads/NeteaseCloudMusic_remove_ads.js
-# http-response ^https?:\/\/interface\d?\.music\.163\.com\/eapi\/song\/play\/more\/list\/ script-path=https://hub.kelee.one/plugins/js/NeteaseCloudMusic/NeteaseCloudMusic_remove_ads.js, requires-body=true, binary-body-mode=true, timeout=20, tag=播放音效
+# http-response ^https?:\/\/interface\d?\.music\.163\.com\/eapi\/song\/play\/more\/list\/ script-path=https://kelee.one/Resource/JavaScript/NeteaseCloudMusic/NeteaseCloudMusic_remove_ads.js, requires-body=true, binary-body-mode=true, timeout=20, tag=播放音效
 # 我的页面
 (?i)^https?:\/\/interface\d?\.music\.163\.com\/eapi\/link\/position\/show\/resource url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/NeteaseCloudMusic_remove_ads/NeteaseCloudMusic_remove_ads.js
 # 显示未关注你的人
