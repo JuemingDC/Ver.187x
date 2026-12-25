@@ -4,11 +4,11 @@
 #!requirement=CORE_VERSION>=20
 #!arguments=option:1,option_1:0,option_2:0
 #!arguments-desc=1. 顶栏保留特价：1=首页顶栏保留「特价」（默认），0=去掉，就没有特价页\n2. 顶栏保留新品：1=首页顶栏加上「新品」，0=不要（默认）\n3. 我的保留钱包：1=京东和京东外卖「我的」页保留钱包栏（白条 / 金条 / 银行卡 / 钱包），0=去掉（默认）\n「首页」「秒送」一直保留；也可以在京东「我的 → 设置 → 去广告设置」里改
-# Upstream author=Hey-sayiwanna
-# Upstream category=Surge去广告
-# Upstream date=2026-12-17
-# Upstream version=22
+# Author: Hey-sayiwanna
+# Updated: 2026-12-17
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f9e9.png
 # Source: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.sgmodule
+# Upstream version=22
 
 [Rule]
 # v9：api-ai.jd.com 不再拦（搜索要用，且它从不退回普通 HTTPS）。仅在已纳入 MITM 的核心 API 网关上阻断 443 私有非 TLS 长连接（Surge 未解密的普通子域在日常关抓包时协议均为 TCP，严禁扩大到整个 jd.com，否则会误杀 h5.m / item.m / u.jd / waapdg 等 155+ 正常网页与加购风控子域）

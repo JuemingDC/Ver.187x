@@ -1,18 +1,13 @@
 #!name=特来电签到
 #!category=Ver.187x
-#!desc=Native QX conversion
 #!arguments=Capture:true,Schedule:true
 #!arguments-desc=Capture 捕获 · Schedule 定时。true 开启，false 关闭。
 #!requirement=CORE_VERSION>=22
-# Name: 特来电签到
-# Author: 怎么肥事
 # Module group: 定时任务
-# Converted by: chance
-# Conversion time: 2026-12-24 13:05:18 +08:00
+# Author: TG@ZenMoFiShi
+# Updated: 2026-12-24
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/23f0.png
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/teld.snippet
-# Upstream name = 特来电签到
-# Upstream author = TG@ZenMoFiShi
-# Upstream update = 2026-12-24
 # Source: https://zenmofeishi.github.io/Qx/#rule/teld
 
 [Script]

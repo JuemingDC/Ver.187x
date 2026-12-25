@@ -1,10 +1,8 @@
 #!name=SubStore
 #!category=Ver.187x
-# Icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/SubStore.png
-#!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-# Name: SubStore
 # Author: Peng-YM
+# Icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/SubStore.png
 # Source: https://raw.githubusercontent.com/sub-store-org/Sub-Store/master/config/QX.snippet
 
 [Script]

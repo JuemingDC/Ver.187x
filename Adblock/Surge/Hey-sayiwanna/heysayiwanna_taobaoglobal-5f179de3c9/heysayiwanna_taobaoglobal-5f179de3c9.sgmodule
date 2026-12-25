@@ -1,12 +1,12 @@
 #!name=Hey淘宝Global！
 #!category=Ver.187x
 #!desc=v14：支持淘宝 10.69.16，使用前必须在淘宝「我的淘宝 → 设置 → 国家与地区/语言/货币」把地区改成「全球」。优化：撤除国内大网段拦截，并将全球版图片裸 IP CDN（155.102/163.181）与 tao.co 直连防绕行代理慢节点，仅精准拦截关键单点裸 IP 与 AMDC 调度。自定义：「我的淘宝」订单下方「去广告设置」或「设置」最上方。
-# Upstream author=Hey-sayiwanna
-# Upstream homepage=https://github.com/Hey-sayiwanna/Surge-Modules
-# Upstream category=Surge去广告
-# Upstream date=2026-12-19
-# Upstream version=14
+# Author: Hey-sayiwanna
+# Updated: 2026-12-19
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f9e9.png
 # Source: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoGlobal/TaobaoGlobal.sgmodule
+# Upstream homepage=https://github.com/Hey-sayiwanna/Surge-Modules
+# Upstream version=14
 
 [Rule]
 # 1. 逼淘宝核心接口走 HTTPS（只拦 taobao.com 的 QUIC，不碰图片 CDN）

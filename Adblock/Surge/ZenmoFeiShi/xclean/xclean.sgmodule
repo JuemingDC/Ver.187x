@@ -1,14 +1,10 @@
 #!name=XClean
 #!category=Ver.187x
-#!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-# Name: XClean
-# Author: 怎么肥事
+# Author: TG@ZenMoFiShi
+# Updated: 2026-12-18
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f6e1.png
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/XClean.snippet
-# Upstream name = XClean
-# Upstream author = TG@ZenMoFiShi
-# Upstream update = 2026-12-18
-
 [Script]
 zenmofeishi_xclean_1 = type=http-response,pattern=^https?:\/\/x\.com\/i\/api\/graphql\/[^\/]+\/(HomeTimeline|HomeLatestTimeline|TweetDetail|UserTweets|UserTweetsAndReplies|UserMedia|UserOriginalsTimeline|UserRepliesTimeline|UserRepostsTimeline|UserPhotoTimeline|UserVideoTimeline|UserHighlightsTweets|UserArticlesTweets|UserSuperFollowTweets|UserLiveTimeline|SearchTimeline|ListLatestTweetsTimeline|ListRankedTweetsTimeline|CommunityTweetsTimeline|ExplorePage|GenericTimelineById|Bookmarks|BookmarkFolderTimeline|Likes),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ZenmoFeiShi/xclean/XClean.js,requires-body=true
 zenmofeishi_xclean_2 = type=http-response,pattern=^https:\/\/x\.com\/(?!i\/api\/|sw\.js|manifest\.json),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/ZenmoFeiShi/xclean/XClean.js,requires-body=true

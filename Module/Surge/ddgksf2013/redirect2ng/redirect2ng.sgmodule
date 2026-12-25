@@ -1,12 +1,13 @@
 #!name=Redirect2Ng
 #!category=Ver.187x
 #!desc=TG外链接跳转Nagram
-# Upstream author=ddgksf2013
+# Author: ddgksf2013
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f9e9.png
+# Source: https://ddgksf2013.top/module/Redirect2Ng.sgmodule
 # Upstream attention=url scheme from@sooyaaabo
 # Upstream tgchannel=https://t.me/ddgksf2021
 # Upstream moduleUrl=https://ddgksf2013.top/module/Redirect2Ng.sgmodule
 # Upstream howtouse=小火箭、Surge用户直接添加模块，QuantumultX用户添加重写时打开解析器
-# Source: https://ddgksf2013.top/module/Redirect2Ng.sgmodule
 
 [URL Rewrite]
 ^https?:\/\/t.me\/(.+) tg://resolve?domain=$1 307 

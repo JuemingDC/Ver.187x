@@ -2,15 +2,14 @@
 #!category=Ver.187x
 #!desc=移除开屏广告、首页横幅广告、左上角广告入口，精简我的页面。
 #!requirement=CORE_VERSION>=20
-
-# Open URL: https://apps.apple.com/app/id1503466530
 # Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Updated: 2026-10-02 13:57:49
+# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/XunLei.png
+# Source: https://kelee.one/Tool/Loon/Lpx/XunLei_remove_ads.lpx
+# Open URL: https://apps.apple.com/app/id1503466530
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/XunLei.png
-# Updated: 2026-10-02 13:57:49
 
-# Source: https://kelee.one/Tool/Loon/Lpx/XunLei_remove_ads.lpx
 
 [Body Rewrite]
 http-response-jq (?i)^https:\/\/conf-m-ssl\.xunlei\.com\/external\/ 'del(.values.me_config.entrance_list_vertical_enable, .values.me_config.common_service_list, .values.me_config.banner_service_list)'

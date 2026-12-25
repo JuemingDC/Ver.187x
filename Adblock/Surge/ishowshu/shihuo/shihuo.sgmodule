@@ -1,14 +1,10 @@
 #!name=识货
 #!category=Ver.187x
-# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/shihuo.png
-#!desc=Native QX conversion
+#!desc=识货简化、开屏来源：https://github.com/fmz200/wool_scripts/raw/main/QuantumultX/rewrite/chongxie.txt
 #!requirement=CORE_VERSION>=20
-# Name: 识货
 # Author: 树先生
+# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/shihuo.png
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/shihuo.snippet
-# Upstream name = 识货
-# Upstream desc = 识货简化、开屏来源：https://github.com/fmz200/wool_scripts/raw/main/QuantumultX/rewrite/chongxie.txt
-# Upstream author = 树先生
 # 开屏广告
 
 [URL Rewrite]

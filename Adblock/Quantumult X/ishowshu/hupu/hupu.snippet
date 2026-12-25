@@ -1,12 +1,9 @@
 # Name: 虎扑
 # Category: Ver.187x
+# Description: 移除广告
 # Author: 树先生
-
+# Icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Hupu.png
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/hupu.snippet
-# Upstream name = 虎扑
-# Upstream desc = 移除广告
-# Upstream author = 树先生
-
 # 我的页面游戏栏目
 # [rewrite_local]
 ^https:\/\/fairy\.mobileapi\.hupu\.com\/gallery\/getmod2 url reject-dict
@@ -37,7 +34,7 @@
 # 虎扑广场顶部话题
 ^https:\/\/bbs\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bbsallapi\/tab\/cardModule url jsonjq-response-body '.data = {}'
 # 顶部频道净化
-^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bpldeviceapi\/device\/v1\/nav\/detail url jsonjq-response-body '.result.topNav.navs |= map(select(.en != "videofeed"))'
+#^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bpldeviceapi\/device\/v1\/nav\/detail url jsonjq-response-body .result.topNav.navs |= map(select(.en != "videofeed"))
 # NBA新闻流AI推广
 ^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/basketballapi\/news\/newsCommonList url jsonjq-response-body '.result.newsCommonItems |= map(select(.data.newsContentType != "LINK"))'
 

@@ -1,14 +1,10 @@
 #!name=什么值得买净化
 #!category=Ver.187x
-# Icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/smzdm.png
-#!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-# Name: 什么值得买净化
 # Author: 怎么肥事
+# Updated: 2026-4-14
+# Icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/smzdm.png
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Smzdm.snippet
-# Upstream name = 什么值得买净化
-# Upstream author = 怎么肥事
-# Upstream update = 2026-4-14
 // 广告拦截
 
 [Map Local]

@@ -1,0 +1,19 @@
+# Name: 茉莉奶白
+# Category: Ver.187x
+# Module group: 定时任务
+# Author: TG@ZenMoFiShi
+# Updated: 2026-12-25
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/23f0.png
+# Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/mlnb.snippet
+# Source: https://zenmofeishi.github.io/Qx/#rule/mlnb
+# 定时开关：将任务行加入 [task_local]，用 enabled=true/false 控制。 捕获开关：单独启停本任务的重写。
+
+# [rewrite_local]
+^https?:\/\/webapi\.qmai\.cn\/web\/account-center\/oauth\/(?:mini-app-login|bind-mobile) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/mlnb/mlnb.js
+^https?:\/\/webapi\.qmai\.cn\/web\/.* url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/mlnb/mlnb.js
+
+# [mitm]
+hostname = webapi.qmai.cn
+
+# [task_local]
+25 8,12,20 * * * https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/mlnb/mlnb.js, tag=茉莉奶白, enabled=true

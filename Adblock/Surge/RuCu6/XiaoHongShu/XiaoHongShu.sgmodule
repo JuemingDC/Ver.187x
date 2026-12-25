@@ -2,13 +2,10 @@
 #!category=Ver.187x
 #!desc=集美们都在这里当女菩萨。
 #!requirement=CORE_VERSION>=20
-
 # Author: RuCu6[https://github.com/RuCu6], fmz200[https://github.com/fmz200]
-# Icon: https://rucu6.pages.dev/Icons/app/xiaohongshu.png
 # Updated: 2026-12-23 03:24
-
+# Icon: https://rucu6.pages.dev/Icons/app/xiaohongshu.png
 # Source: https://rucu6.pages.dev/Plugins/xiaohongshu.lpx
-
 [Rule]
 DOMAIN,ads-img-qc.xhscdn.com,REJECT,extended-matching,pre-matching
 DOMAIN,ads-video-al.xhscdn.com,REJECT,extended-matching,pre-matching

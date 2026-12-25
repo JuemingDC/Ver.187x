@@ -1,10 +1,8 @@
 #!name=wxpuredominion
 #!category=Ver.187x
-# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/wechat.png
-#!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-# Name: wxpuredominion
 # Author: 怎么肥事
+# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/wechat.png
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/WxPureDominion.snippet
 //          2025/9/29
 //小桔充电

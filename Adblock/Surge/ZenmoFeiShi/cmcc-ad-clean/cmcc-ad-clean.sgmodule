@@ -1,15 +1,11 @@
 #!name=中国移动 App 净化
 #!category=Ver.187x
-#!desc=Native QX conversion
+#!desc=去除开屏广告、首页弹窗与悬浮广告、推荐区块，精简底部导航与我的页，清除红点角标、推送、Toast 与搜索热词
 #!requirement=CORE_VERSION>=20
-# Name: 中国移动 App 净化
-# Author: 怎么肥事
+# Author: TG@ZenMoFiShi
+# Updated: 2026-12-19
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f6e1.png
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/cmcc-ad-clean.snippet
-# Upstream name = 中国移动 App 净化
-# Upstream author = TG@ZenMoFiShi
-# Upstream update = 2026-12-19
-# Upstream desc = 去除开屏广告、首页弹窗与悬浮广告、推荐区块，精简底部导航与我的页，清除红点角标、推送、Toast 与搜索热词
-
 [URL Rewrite]
 ^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/startInit _ reject
 

@@ -1,9 +1,9 @@
 #!name=和风天气净化[墨鱼版]
 #!category=Ver.187x
-#!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-# Name: 和风天气净化[墨鱼版]
 # Author: ddgksf2013
+# Updated: 2026-01-19
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f6e1.png
 # Source: https://ddgksf2013.top/rewrite/HeFengWeatherAds.conf
 // ==UserScript==
 // @ScriptName        和风天气净化[墨鱼版]

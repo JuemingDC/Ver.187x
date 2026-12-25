@@ -1,9 +1,8 @@
 #!name=皮皮虾
 #!category=Ver.187x
-#!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-# Name: 皮皮虾
 # Author: ddgksf2013
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f6e1.png
 # Source: https://gist.githubusercontent.com/ddgksf2013/bb1dadbd32f67c68772caebcc70b0a33/raw/pipixia.adblock.js
 # *********************************
 # > 应用名称：皮皮虾我们走

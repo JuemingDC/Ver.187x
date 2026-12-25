@@ -1,16 +1,11 @@
 #!name=YouTube 自动增强
 #!category=Ver.187x
-# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/Youtube.png
-#!desc=Native QX conversion
+#!desc=去广告、自动最高画质、Shorts 与首页推荐过滤、原生简体字幕与独立翻译
 #!requirement=CORE_VERSION>=20
-# Name: YouTube 自动增强
-# Author: 怎么肥事
+# Author: TG@ZenMoFiShi
+# Updated: 2026-12-16
+# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/Youtube.png
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Youtube.snippet
-# Upstream name = YouTube 自动增强
-# Upstream author = TG@ZenMoFiShi
-# Upstream update = 2026-12-16
-# Upstream desc = 去广告、自动最高画质、Shorts 与首页推荐过滤、原生简体字幕与独立翻译
-
 [URL Rewrite]
 ^https?:\/\/[\w-]+\.googlevideo\.com\/(?!dclk_video_ads).+?&ctier=L(&.+?),ctier,(.+) https://$1$2$3 302
 

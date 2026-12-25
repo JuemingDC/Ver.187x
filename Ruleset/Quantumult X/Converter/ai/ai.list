@@ -1,13 +1,13 @@
 # Name: ai
-# Updated: 2026-12-22 02:19:54 UTC
-# Converted by: chance
+# Updated: 2026-12-25 02:02:46 UTC
 # Source Authors: ACL4SSR, Centralmatrix3, QuixoticHeart, Sukka, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Claude.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Gemini.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/GlobalMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/OpenAI.list ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/apple-proxy.list ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/microsoft.list ; https://ruleset.skk.moe/List/ip/ai.conf ; https://ruleset.skk.moe/List/non_ip/ai.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 1117
-# Managed by: Ver.187x Rule Aggregator
+# Rules: 1119
 
+host,alkalimakersuiteapplets.pa.clients.google.com,ssid
+host,alkalimakersuiteapplets.pa.clients6.google.com,ssid
 host,anthropic.com.cdn.cloudflare.net,ssid
 host,copilotprodattachments.blob.core.windows.net,ssid
 host,http-intake.logs.us5.datadoghq.com,ssid
@@ -30,6 +30,7 @@ host,daily-cloudcode-pa.sandbox.googleapis.com,ssid
 host,geminiweb-pa.clients.google.com,ssid
 host,geminiweb-pa.clients6.google.com,ssid
 host,gspe1-ssl.ls.apple.com,ssid
+host,labstailwind.pa.googleapis.com,ssid
 host,o207216.ingest.sentry.io,ssid
 host,o33249.ingest.sentry.io,ssid
 host,o4504926511693824.ingest.sentry.io,ssid
@@ -38,7 +39,9 @@ host,ppl-ai-file-upload.s3.amazonaws.com,ssid
 host,production-copilot-host-westus.webpubsub.azure.com,ssid
 host,webchannel-alkalimakersuite-pa.clients.google.com,ssid
 host,webchannel-alkalimakersuite-pa.clients6.google.com,ssid
-host,ai.google.dev,ssid
+host,aicode.googleapis.com,ssid
+host,aida.googleapis.com,ssid
+host,aisandbox-pa.googleapis.com,ssid
 host,anthropic-com.ghost.io,ssid
 host,antigravity-pa.googleapis.com,ssid
 host,antigravity.googleapis.com,ssid
@@ -60,18 +63,16 @@ host,openai.qualtrics.com,ssid
 host,openaicom.imgix.net,ssid
 host,pplx-res.cloudinary.com,ssid
 host,production-openaicom-storage.azureedge.net,ssid
+host,robinfrontend-pa.googleapis.com,ssid
 host,servd-anthropic-website.b-cdn.net,ssid
 host,browser-intake-datadoghq.com,ssid
 host-suffix,openai.com.cdn.cloudflare.net,ssid
 host-suffix,coderabbit.gallery.vsassets.io,ssid
 host-suffix,gateway.ai.cloudflare.com,ssid
 host-suffix,grazie.aws.intellij.net,ssid
-host-suffix,labstailwind.pa.googleapis.com,ssid
+host-suffix,ai.google.dev,ssid
 host-suffix,ai.meta.com,ssid
-host-suffix,aicode.googleapis.com,ssid
-host-suffix,aida.googleapis.com,ssid
 host-suffix,aidemos.meta.com,ssid
-host-suffix,aisandbox-pa.googleapis.com,ssid
 host-suffix,aistudio.google.com,ssid
 host-suffix,antigravity.google.com,ssid
 host-suffix,apis.google.com,ssid
@@ -97,11 +98,11 @@ host-suffix,notebooklm.google.com,ssid
 host-suffix,opal.google.com,ssid
 host-suffix,openaiapi-site.azureedge.net,ssid
 host-suffix,proactivebackend-pa.googleapis.com,ssid
-host-suffix,robinfrontend-pa.googleapis.com,ssid
 host-suffix,stitch.withgoogle.com,ssid
 host-suffix,turn.livekit.cloud,ssid
 host-suffix,agentclientprotocol.com,ssid
 host-suffix,ai.com,ssid
+host-suffix,ai.dev,ssid
 host-suffix,ai.studio,ssid
 host-suffix,ant.dev,ssid
 host-suffix,anthropic.com,ssid
@@ -207,7 +208,6 @@ host-suffix,lmstudio.ai,ssid
 host-suffix,lovable.app,ssid
 host-suffix,lovable.dev,ssid
 host-suffix,lovableproject.com,ssid
-host-suffix,lovart.ai,ssid
 host-suffix,lpsnmedia.net,ssid
 host-suffix,magnific.com,ssid
 host-suffix,manus.im,ssid

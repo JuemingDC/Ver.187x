@@ -2,11 +2,10 @@
 #!category=Ver.187x
 #!desc=移除开屏广告
 # Author: 杏九
+# Icon: https://raw.githubusercontent.com/xingjiu29/McDonalds/main/McDonalds.jpg
+# Source: https://raw.githubusercontent.com/xingjiu29/McDonalds/main/McDonalds.plugin
 # Homepage: https://t.me/XinG9102
 # Tags: 去广告
-# Icon: https://raw.githubusercontent.com/xingjiu29/McDonalds/main/McDonalds.jpg
-# Conversion time: 2026-12-22 20:58:34 +08:00
-# Source: https://raw.githubusercontent.com/xingjiu29/McDonalds/main/McDonalds.plugin
 
 [Script]
 麦当劳开屏 = type=http-response,pattern=^https:\/\/api\.mcd\.cn\/bff\/portal\/home\/splash,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/mcdonalds/McDonalds.js,requires-body=true,timeout=10

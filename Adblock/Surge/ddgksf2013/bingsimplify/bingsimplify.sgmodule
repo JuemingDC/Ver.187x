@@ -1,9 +1,9 @@
 #!name=Bing首页简化[墨鱼版]
 #!category=Ver.187x
-#!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-# Name: Bing首页简化[墨鱼版]
 # Author: 墨鱼 / ddgksf2013
+# Updated: 2023-12-18
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f6e1.png
 # Source: https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/BingSimplify.conf
 // ==UserScript==
 // @ScriptName        Bing首页简化[墨鱼版]

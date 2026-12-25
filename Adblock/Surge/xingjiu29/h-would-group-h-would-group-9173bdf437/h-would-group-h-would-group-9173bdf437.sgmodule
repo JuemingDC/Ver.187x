@@ -3,11 +3,10 @@
 #!desc=移除华住会弹窗广告、搜索推荐词、酒店详情页附近推荐 精简首页/我的页/会员页 支持自定义部分底栏 支持自定义首页/我的页
 #!arguments=removeTabMall:true,removeTabService:true,removeTabMember:true,removeSearchWord:true,removeHomeNewGuest:true,removeHomeQuickEntry:true,removeHomeMember:true,removeHomeActivity:true,removeHomeBrand:true,removeHomeAbout:true,removeMeTools:true,removeDetailRecommend:true
 #!arguments-desc=removeTabMall: 去除底栏商城，true 为去除，false 为保留\nremoveTabService: 去除底栏服务，true 为去除，false 为保留\nremoveTabMember: 去除底栏会员，true 为去除，false 为保留\nremoveSearchWord: 去除搜索框推荐词，true 为去除，false 为保留\nremoveHomeNewGuest: 去除首页新客专享，true 为去除，false 为保留\nremoveHomeQuickEntry: 去除首页快捷入口，true 为去除，false 为保留\nremoveHomeMember: 去除首页星会员特权，true 为去除，false 为保留\nremoveHomeActivity: 去除首页活动优惠，true 为去除，false 为保留\nremoveHomeBrand: 去除首页华住品牌，true 为去除，false 为保留\nremoveHomeAbout: 去除首页了解华住会，true 为去除，false 为保留\nremoveMeTools: 去除我的常用工具，true 为去除，false 为保留\nremoveDetailRecommend: 去除附近推荐酒店，true 为去除，false 为保留
-# Upstream author=杏九
-# Upstream homepage=https://github.com/xingjiu29/H-Would-Group
-# Upstream icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f9/29/b7/f929b755-1557-1574-6109-6cc4b48e8b3e/AppIcon-0-1x_U007ephone-0-11-0-85-220-0.png/512x512bb.jpg
-# Upstream category=去广告
+# Author: 杏九
+# Icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f9/29/b7/f929b755-1557-1574-6109-6cc4b48e8b3e/AppIcon-0-1x_U007ephone-0-11-0-85-220-0.png/512x512bb.jpg
 # Source: https://raw.githubusercontent.com/xingjiu29/H-Would-Group/main/H%20Would%20Group.sgmodule
+# Upstream homepage=https://github.com/xingjiu29/H-Would-Group
 
 [Script]
 华住会-静态配置同步 = type=http-request,pattern=^https:\/\/hweb-manager\.huazhu\.com\/config\/getStaticConfig,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/h-would-group-h-would-group-9173bdf437/H_20Would_20Group-Surge.js,requires-body=true,timeout=20,argument=removeTabMall={{{removeTabMall}}}&removeTabService={{{removeTabService}}}&removeTabMember={{{removeTabMember}}}&removeSearchWord={{{removeSearchWord}}}&removeHomeNewGuest={{{removeHomeNewGuest}}}&removeHomeQuickEntry={{{removeHomeQuickEntry}}}&removeHomeMember={{{removeHomeMember}}}&removeHomeActivity={{{removeHomeActivity}}}&removeHomeBrand={{{removeHomeBrand}}}&removeHomeAbout={{{removeHomeAbout}}}&removeMeTools={{{removeMeTools}}}&removeDetailRecommend={{{removeDetailRecommend}}}

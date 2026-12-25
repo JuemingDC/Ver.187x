@@ -3,10 +3,10 @@
 #!desc=移除必胜客开屏广告、弹窗广告（含福利群/券提醒/互联互通/集团卡升级/点餐领券弹窗）、底部福利群推广横条、右下角悬浮广告球 精简首页 精简我的页 精简搜索页 支持自定义首页/我的页
 #!arguments=homeAssetsGuide:true,homeMarketingBanner:true,homePromoZone:true,homeFeeds:true,mineBenefits:true,mineFeeds:true
 #!arguments-desc=homeAssetsGuide:首页-资产卡优惠条\nhomeMarketingBanner:首页-活动横幅\nhomePromoZone:首页-今日热卖与领券区\nhomeFeeds:首页-底部活动与商品瀑布流\nmineBenefits:我的-套餐立即领取与权益卡\nmineFeeds:我的-底部推荐活动
-# Upstream author=杏九
-# Upstream homepage=https://t.me/XinG9102
-# Upstream icon=https://raw.githubusercontent.com/xingjiu29/PizzaHut/main/PizzaHut.png
+# Author: 杏九
+# Icon: https://raw.githubusercontent.com/xingjiu29/PizzaHut/main/PizzaHut.png
 # Source: https://raw.githubusercontent.com/xingjiu29/PizzaHut/main/PizzaHut.sgmodule
+# Upstream homepage=https://t.me/XinG9102
 
 [Rule]
 DOMAIN,adttrackingprd.hwwt8.com,REJECT

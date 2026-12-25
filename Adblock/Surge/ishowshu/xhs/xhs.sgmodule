@@ -1,16 +1,11 @@
 #!name=小红书
 #!category=Ver.187x
-# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/xiaohongshu.png
-#!desc=Native QX conversion
+#!desc=移除广告
 #!requirement=CORE_VERSION>=20
-# Name: 小红书
-# Author: 树先生
+# Author: 树先生, 奶思
+# Updated: 2026-09-11
+# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/xiaohongshu.png
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/xhs.snippet
-# Upstream name = 小红书
-# Upstream author = 树先生, 奶思
-# Upstream desc = 移除广告
-# Upstream date = 2026-09-11
-
 [Rule]
 DOMAIN,ads-img-qc.xhscdn.com,REJECT
 DOMAIN,ads-video-al.xhscdn.com,REJECT

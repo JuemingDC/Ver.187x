@@ -1,15 +1,10 @@
 #!name=豆瓣
 #!category=Ver.187x
-# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/douban.png
-#!desc=Native QX conversion
+#!desc=仅去除开屏广告
 #!requirement=CORE_VERSION>=20
-# Name: 豆瓣
-# Author: 树先生
+# Author: 树先生、奶思
+# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/douban.png
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/douban.snippet
-# Upstream name = 豆瓣
-# Upstream desc = 仅去除开屏广告
-# Upstream author = 树先生、奶思
-
 [Map Local]
 ^https:\/\/storage\.360buyimg\.com\/material-video\/video\/[a-f0-9]{32}\.mp4$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https:\/\/img\d+\.360buyimg\.com\/pop\/jfs\/t\d+\/\d+\/\d+\/\d+\/\d+\/[A-Za-z0-9]{10,40}\/[A-Za-z0-9]{10,40}\.jpg$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"

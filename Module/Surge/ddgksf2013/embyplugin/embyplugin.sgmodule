@@ -1,9 +1,9 @@
 #!name=Emby增强[墨鱼整理版]
 #!category=Ver.187x
-#!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-# Name: Emby增强[墨鱼整理版]
 # Author: renzhipeng
+# Updated: 2024-01-24
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f9e9.png
 # Source: https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/Function/EmbyPlugin.conf
 // ==UserScript==
 // @ScriptName        Emby增强[墨鱼整理版]

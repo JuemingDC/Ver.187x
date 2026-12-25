@@ -2,12 +2,12 @@
 #!category=Ver.187x
 #!desc=v7：支持闲鱼 7.29.60。优化：撤除全部大网段拦截以恢复全机图片刷新与启动速度，仅精准拦截抓包实锤的单点裸 IP 与 AMDC 调度。自定义：我的 → 去广告设置。
 #!requirement=CORE_VERSION>=20
-# Upstream author=Hey-sayiwanna
-# Upstream homepage=https://github.com/Hey-sayiwanna/Surge-Modules
-# Upstream category=Surge去广告
-# Upstream date=2026-12-19
-# Upstream version=7
+# Author: Hey-sayiwanna
+# Updated: 2026-12-19
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f9e9.png
 # Source: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.sgmodule
+# Upstream homepage=https://github.com/Hey-sayiwanna/Surge-Modules
+# Upstream version=7
 
 [Rule]
 # 1. 逼闲鱼核心 MTOP 网关走标准 HTTPS（仅限 goofish.com，不碰图片通道）

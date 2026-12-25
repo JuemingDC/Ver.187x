@@ -1,15 +1,10 @@
 #!name=滴滴出行
 #!category=Ver.187x
-# Icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/didi.png
-#!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-# Name: 滴滴出行
 # Author: 怎么肥事
+# Updated: 2026-12-17
+# Icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/didi.png
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Didichuxing.snippet
-# Upstream name = 滴滴出行
-# Upstream author = 怎么肥事
-# Upstream update = 2026-12-17
-
 [Rule]
 DOMAIN,gwp.xiaojukeji.com,REJECT
 IP-CIDR,139.199.244.6/32,REJECT,no-resolve

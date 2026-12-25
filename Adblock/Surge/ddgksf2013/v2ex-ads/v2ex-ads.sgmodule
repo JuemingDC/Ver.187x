@@ -1,9 +1,8 @@
 #!name=V2ex网页
 #!category=Ver.187x
-#!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-# Name: V2ex网页
 # Author: ddgksf2013
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f6e1.png
 # Source: https://ddgksf2013.top/scripts/v2ex.ads.js
 # *********************************
 # 墨鱼自用V2EX网页去广告

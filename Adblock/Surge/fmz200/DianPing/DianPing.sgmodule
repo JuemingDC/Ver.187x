@@ -4,17 +4,16 @@
 #!requirement=CORE_VERSION>=22
 #!arguments=davsdmpk_enable:true
 #!arguments-desc=davsdmpk_enable: 大众点评-脚本开关 — true/false
-
 # Author: 奶思
-# Homepage: https://github.com/fmz200/wool_scripts
+# Updated: 2026-11-11 21:17:23
 # Icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/DianPing.png
+# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partD/DianPing.lpx
+# Homepage: https://github.com/fmz200/wool_scripts
 # Upstream: https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partD/DianPing.lpx
 # Channel: https://t.me/inaisi
-# Updated: 2026-11-11 21:17:23
 
 #############################################
 
-# Source: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partD/DianPing.lpx
 
 [URL Rewrite]
 # 开屏广告

@@ -1,13 +1,10 @@
 #!name=朴朴超市
 #!category=Ver.187x
-#!desc=Native QX conversion
+#!desc=移除广告，沉浸买菜
 #!requirement=CORE_VERSION>=20
-# Name: 朴朴超市
-# Author: 树先生
+# Author: 树先生, 可莉
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f6e1.png
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/pupu.snippet
-# Upstream name = 朴朴超市
-# Upstream author = 树先生, 可莉
-# Upstream desc = 移除广告，沉浸买菜
 # 广告下发
 
 [URL Rewrite]

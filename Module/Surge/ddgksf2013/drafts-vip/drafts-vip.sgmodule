@@ -1,10 +1,8 @@
 #!name=drafts
 #!category=Ver.187x
-# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/Drafts.png
-#!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-# Name: drafts
 # Author: ddgksf2013
+# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/Drafts.png
 # Source: https://ddgksf2013.top/scripts/drafts.vip.js
 # *************
 # Drafts Pro

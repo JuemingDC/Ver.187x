@@ -2,13 +2,10 @@
 #!category=Ver.187x
 #!desc=缺德地图有治了。
 #!requirement=CORE_VERSION>=20
-
 # Author: RuCu6[https://github.com/RuCu6], kokoryh[https://github.com/kokoryh]
-# Icon: https://rucu6.pages.dev/Icons/app/amap.png
 # Updated: 2026-12-19 15:57
-
+# Icon: https://rucu6.pages.dev/Icons/app/amap.png
 # Source: https://rucu6.pages.dev/Plugins/amap.lpx
-
 [Rule]
 # 移除广告下发请求
 AND,((URL-REGEX,^http:\/\/.+\/amdc\/mobileDispatch,extended-matching),(USER-AGENT,"AMapiPhone*")),REJECT

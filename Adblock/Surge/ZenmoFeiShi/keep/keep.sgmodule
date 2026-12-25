@@ -1,14 +1,10 @@
 #!name=Keep净化
 #!category=Ver.187x
-# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/keep.png
-#!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-# Name: Keep净化
 # Author: 怎么肥事
+# Updated: 2026-4-14
+# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/keep.png
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Keep.snippet
-# Upstream name = Keep净化
-# Upstream author = 怎么肥事
-# Upstream update = 2026-4-14
 # Keep分流
 
 [Rule]

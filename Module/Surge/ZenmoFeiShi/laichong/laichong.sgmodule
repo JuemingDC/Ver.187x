@@ -1,19 +1,13 @@
 #!name=莱充 签到与视频任务
 #!category=Ver.187x
-#!desc=Native QX conversion
 #!arguments=Capture:true,Schedule:true
 #!arguments-desc=Capture 捕获 · Schedule 定时。true 开启，false 关闭。
 #!requirement=CORE_VERSION>=22
-# Icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/LaiChong.png
-# Name: 莱充 签到与视频任务
-# Author: 怎么肥事
 # Module group: 定时任务
-# Converted by: chance
-# Conversion time: 2026-12-22 13:46:09 +08:00
+# Author: TG@ZenMoFiShi
+# Updated: 2026-12-15
+# Icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/LaiChong.png
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/laichong.snippet
-# Upstream name = 莱充 签到与视频任务
-# Upstream author = TG@ZenMoFiShi
-# Upstream update = 2026-12-15
 # Source: https://zenmofeishi.github.io/Qx/#rule/laichong
 
 [Script]

@@ -2,15 +2,14 @@
 #!category=Ver.187x
 #!desc=精简左右侧边栏、移除底栏切换，其余内容后续再完善。
 #!requirement=CORE_VERSION>=20
-
-# Open URL: https://apps.apple.com/app/id1142110895
 # Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Updated: 2026-10-02 13:57:49
+# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/TikTok.png
+# Source: https://kelee.one/Tool/Loon/Lpx/HKDouYin_remove_ads.lpx
+# Open URL: https://apps.apple.com/app/id1142110895
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/TikTok.png
-# Updated: 2026-10-02 13:57:49
 
-# Source: https://kelee.one/Tool/Loon/Lpx/HKDouYin_remove_ads.lpx
 
 [Rule]
 AND,((IP-CIDR,101.126.58.201/32,no-resolve),(DEST-PORT,6443)),REJECT,pre-matching

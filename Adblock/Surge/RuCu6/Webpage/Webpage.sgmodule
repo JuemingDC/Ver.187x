@@ -4,13 +4,10 @@
 #!requirement=CORE_VERSION>=20
 #!arguments=rt_proxy_policy:DIRECT
 #!arguments-desc=rt_proxy_policy: Loon PROXY policy binding — default DIRECT; set to the desired Surge proxy policy or policy group
-
 # Author: RuCu6[https://github.com/RuCu6]
-# Icon: https://rucu6.pages.dev/Icons/app/webpage.png
 # Updated: 2026-12-13 23:42
-
+# Icon: https://rucu6.pages.dev/Icons/app/webpage.png
 # Source: https://rucu6.pages.dev/Plugins/webpage.lpx
-
 [Rule]
 # 黑料网
 DOMAIN,18hlw.com,{{{rt_proxy_policy}}},extended-matching

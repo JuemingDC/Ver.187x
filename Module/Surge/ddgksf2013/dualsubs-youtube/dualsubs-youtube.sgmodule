@@ -1,18 +1,13 @@
 #!name=🍿️ DualSubs: ▶️ YouTube
 #!category=Ver.187x
-#!desc=Native QX conversion
+#!desc=YouTube 增强及双语字幕(歌词)
 #!requirement=CORE_VERSION>=20
-# Name: 🍿️ DualSubs: ▶️ YouTube
-# Author: DualSubs
+# Author: VirgilClyne[https://github.com/VirgilClyne]
+# Updated: 2026-12-12 09:30:01
+# Icon: https://github.com/DualSubs/YouTube/raw/main/src/assets/icon_rounded.png
 # Source: https://github.com/DualSubs/YouTube/releases/latest/download/DualSubs.YouTube.snippet
-# Upstream name = 🍿️ DualSubs: ▶️ YouTube
-# Upstream desc = YouTube 增强及双语字幕(歌词)
 # Upstream openUrl = https://dualsubs.github.io/preferences/
-# Upstream author = VirgilClyne[https://github.com/VirgilClyne]
 # Upstream homepage = https://DualSubs.github.io/guide/youtube
-# Upstream icon = https://github.com/DualSubs/YouTube/raw/main/src/assets/icon_rounded.png
-# Upstream category = 🍿️ DualSubs
-# Upstream date = 2026-12-12 09:30:01
 # Upstream version = 1.6.1
 
 [Map Local]

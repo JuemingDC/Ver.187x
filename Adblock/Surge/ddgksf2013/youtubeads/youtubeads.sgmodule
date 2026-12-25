@@ -1,10 +1,9 @@
 #!name=Youtube
 #!category=Ver.187x
-# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/Youtube.png
-#!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-# Name: Youtube
 # Author: Maasea
+# Updated: 2025-03-09
+# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/Youtube.png
 # Source: https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/YoutubeAds.conf
 ########################################
 #应用名称：  Youtube Block AD

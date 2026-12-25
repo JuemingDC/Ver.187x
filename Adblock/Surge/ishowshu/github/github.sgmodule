@@ -1,15 +1,10 @@
 #!name=Github
 #!category=Ver.187x
-# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/github.png
-#!desc=Native QX conversion
+#!desc=raw文件拉取
 #!requirement=CORE_VERSION>=20
-# Name: Github
 # Author: 树先生
+# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/github.png
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/github.snippet
-# Upstream name = Github
-# Upstream desc = raw文件拉取
-# Upstream author = 树先生
-
 [Header Rewrite]
 http-request ^https:\/\/(raw|gist)\.githubusercontent\.com\/ header-replace Accept-Language en-us
 http-request ^https:\/\/github\.com\/ header-replace Accept-Language en-us

@@ -1,12 +1,10 @@
 # Name: lan
 # Updated: 2026-12-05 10:50:17 UTC
-# Converted by: chance
 # Source Authors: Ver.187x
 # Category: Ver.187x
 # Sources: https://manual.nssurge.com/rules/ruleset.html#lan
 # Licenses: See .github/sources/rules.json and original source repositories
 # Rules: 14
-# Managed by: Ver.187x Rule Aggregator
 
 host-suffix,local,direct
 ip-cidr,0.0.0.0/8,direct

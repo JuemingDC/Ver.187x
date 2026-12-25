@@ -1,10 +1,9 @@
 #!name=豆瓣网页
 #!category=Ver.187x
-# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/douban.png
-#!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-# Name: 豆瓣网页
 # Author: ddgksf2013
+# Updated: 2024-01-31
+# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/douban.png
 # Source: https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/Html/Douban.conf
 // ==UserScript==
 // @Name              豆瓣移动网页版去广告+快捷观影[墨鱼版]

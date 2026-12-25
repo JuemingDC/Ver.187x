@@ -2,13 +2,10 @@
 #!category=Ver.187x
 #!desc=广告就不用拼着看了吧。
 #!requirement=CORE_VERSION>=20
-
 # Author: RuCu6[https://github.com/RuCu6], ZenmoFeiShi[https://github.com/ZenmoFeiShi], 可莉🅥[https://gitlab.com/lodepuly/vpn_tool]
-# Icon: https://rucu6.pages.dev/Icons/app/pinduoduo.png
 # Updated: 2026-12-19 15:57
-
+# Icon: https://rucu6.pages.dev/Icons/app/pinduoduo.png
 # Source: https://rucu6.pages.dev/Plugins/pinduoduo.lpx
-
 [Rule]
 # 拦截HTTPDNS
 AND,((URL-REGEX,^http:\/\/((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)(http:\/\/[\d\.]+)?\/d4?\?,extended-matching),(USER-AGENT,"*com.xunmeng.pinduoduo*")),REJECT

@@ -1,10 +1,8 @@
 #!name=酷安
 #!category=Ver.187x
-# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/kuancoolapk.png
-#!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-# Name: 酷安
 # Author: ddgksf2013
+# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/kuancoolapk.png
 # Source: https://raw.githubusercontent.com/ddgksf2013/Scripts/master/coolapk.js
 # *********************************
 # > 应用名称：酷安净化[墨鱼版]

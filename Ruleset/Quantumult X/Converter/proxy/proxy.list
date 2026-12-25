@@ -1,12 +1,10 @@
 # Name: proxy
-# Updated: 2026-12-24 05:04:52 UTC
-# Converted by: chance
+# Updated: 2026-12-25 02:02:46 UTC
 # Source Authors: MetaCubeX
 # Category: Ver.187x
 # Sources: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/gfw.json
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 3790
-# Managed by: Ver.187x Rule Aggregator
+# Rules: 3784
 
 host-suffix,library.usc.cuhk.edu.hk,ssid
 host-suffix,mjlsh.usc.cuhk.edu.hk,ssid
@@ -88,7 +86,6 @@ host-suffix,bbs.hanminzu.org,ssid
 host-suffix,bbs.junglobal.net,ssid
 host-suffix,bbs.mikocon.com,ssid
 host-suffix,bbs.mychat.to,ssid
-host-suffix,bbs.naixi.net,ssid
 host-suffix,bbs.nyinfor.com,ssid
 host-suffix,blog.cryptographyengineering.com,ssid
 host-suffix,blog.expofutures.com,ssid
@@ -108,6 +105,7 @@ host-suffix,books.com.tw,ssid
 host-suffix,booktopia.com.au,ssid
 host-suffix,bookwalker.com.tw,ssid
 host-suffix,businesstoday.com.tw,ssid
+host-suffix,bx.in.th,ssid
 host-suffix,bynet.co.il,ssid
 host-suffix,cap.org.hk,ssid
 host-suffix,cari.com.my,ssid
@@ -597,7 +595,6 @@ host-suffix,afreecatv.com,ssid
 host-suffix,agnesb.fr,ssid
 host-suffix,agoogleaday.com,ssid
 host-suffix,agro.hk,ssid
-host-suffix,ai.dev,ssid
 host-suffix,aicu.cc,ssid
 host-suffix,aihub.top,ssid
 host-suffix,aiosearch.com,ssid
@@ -1940,7 +1937,6 @@ host-suffix,isupportuyghurs.org,ssid
 host-suffix,italiatibet.org,ssid
 host-suffix,itch.io,ssid
 host-suffix,itemfix.com,ssid
-host-suffix,itiger.com,ssid
 host-suffix,itsacg.com,ssid
 host-suffix,itshidden.com,ssid
 host-suffix,itweet.net,ssid
@@ -2130,8 +2126,6 @@ host-suffix,longbridge.com,ssid
 host-suffix,longbridge.global,ssid
 host-suffix,longbridge.hk,ssid
 host-suffix,longbridge.sg,ssid
-host-suffix,longbridgeapp.com,ssid
-host-suffix,longbridgehk.com,ssid
 host-suffix,longportapp.com,ssid
 host-suffix,longtermly.net,ssid
 host-suffix,longtoes.com,ssid
@@ -2391,9 +2385,6 @@ host-suffix,nhentai.com,ssid
 host-suffix,nhentai.net,ssid
 host-suffix,nic.gov,ssid
 host-suffix,nightswatch.top,ssid
-host-suffix,nikke-en.com,ssid
-host-suffix,nikke-jp.com,ssid
-host-suffix,nikke-kr.com,ssid
 host-suffix,nikkei.com,ssid
 host-suffix,ninjaproxy.ninja,ssid
 host-suffix,nirsoft.net,ssid
@@ -2443,6 +2434,7 @@ host-suffix,nypost.com,ssid
 host-suffix,nyt.com,ssid
 host-suffix,nytcn.me,ssid
 host-suffix,nytco.com,ssid
+host-suffix,nyti.ms,ssid
 host-suffix,nytimes.com,ssid
 host-suffix,nytimg.com,ssid
 host-suffix,nytstyle.com,ssid

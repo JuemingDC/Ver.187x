@@ -2,13 +2,12 @@
 #!category=Ver.187x
 #!desc=v29：支持淘宝闪购（饿了么）12.11.68。主要功能：去除开屏广告及各类弹窗广告，精简首页、搜索页、订单页、爆品团和我的页面；淘宝里的「闪购」频道同样生效，并在顶部加「搜索」入口。自定义：淘宝闪购「我的 → 更多功能 / 全部功能 → 去广告设置」；淘宝里是「闪购 → 我的闪购 → 全部功能 → 去广告设置」。
 #!requirement=CORE_VERSION>=20
-# Upstream author=Hey-sayiwanna
-# Upstream homepage=https://github.com/Hey-sayiwanna/Surge-Modules
-# Upstream icon=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/icon.png
-# Upstream category=Surge去广告
-# Upstream date=2026-12-17
-# Upstream version=29
+# Author: Hey-sayiwanna
+# Updated: 2026-12-17
+# Icon: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/icon.png
 # Source: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.sgmodule
+# Upstream homepage=https://github.com/Hey-sayiwanna/Surge-Modules
+# Upstream version=29
 
 [Rule]
 # 私有长连接与 QUIC：逼核心网关走 HTTPS（只拦这几个网关，不一刀切 ele.me）

@@ -2,15 +2,14 @@
 #!category=Ver.187x
 #!desc=过滤财新广告
 #!requirement=CORE_VERSION>=20
-
-# Open URL: https://apps.apple.com/app/id356023612
 # Author: RuCu6[https://github.com/RuCu6]
+# Updated: 2026-10-02 13:57:49
+# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/CaixinMedia.png
+# Source: https://kelee.one/Tool/Loon/Lpx/CaixinMedia_remove_ads.lpx
+# Open URL: https://apps.apple.com/app/id356023612
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/CaixinMedia.png
-# Updated: 2026-10-02 13:57:49
 
-# Source: https://kelee.one/Tool/Loon/Lpx/CaixinMedia_remove_ads.lpx
 
 [Map Local]
 (?i)^https:\/\/entities\.caixin\.com\/api\/(dataplus\/promotionHints|public\/push\/appIndex|public\/recommendNews) data-type=text data="{}" status-code=200 header="Content-Type:application/json"

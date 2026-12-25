@@ -1,10 +1,8 @@
 #!name=boxjs
 #!category=Ver.187x
-# Icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/BoxJS.png
-#!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-# Name: boxjs
 # Author: chavyleung
+# Icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/BoxJS.png
 # Source: https://raw.githubusercontent.com/chavyleung/scripts/master/box/rewrite/boxjs.rewrite.quanx.conf
 
 [Script]

@@ -1,19 +1,13 @@
 #!name=PingMe 签到+视频奖励
 #!category=Ver.187x
-#!desc=Native QX conversion
 #!arguments=Capture:true,Schedule:true
 #!arguments-desc=Capture 捕获 · Schedule 定时。true 开启，false 关闭。
 #!requirement=CORE_VERSION>=22
-# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/pingme.png
-# Name: PingMe 签到+视频奖励
-# Author: 怎么肥事
 # Module group: 定时任务
-# Converted by: chance
-# Conversion time: 2026-12-22 13:46:09 +08:00
+# Author: TG@ZenMoFiShi
+# Updated: 2026-12-22
+# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/pingme.png
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/pingme.snippet
-# Upstream name = PingMe 签到+视频奖励
-# Upstream author = TG@ZenMoFiShi
-# Upstream update = 2026-12-22
 # Source: https://zenmofeishi.github.io/Qx/#rule/pingme
 
 [Script]

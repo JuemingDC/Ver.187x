@@ -1,0 +1,18 @@
+#!name=一点点奶茶签到
+#!category=Ver.187x
+#!arguments=Capture:true,Schedule:true
+#!arguments-desc=Capture 捕获 · Schedule 定时。true 开启，false 关闭。
+#!requirement=CORE_VERSION>=22
+# Module group: 定时任务
+# Author: TG@ZenMoFiShi
+# Updated: 2026-12-24
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/23f0.png
+# Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/docs/qx/alittle.snippet
+# Source: https://zenmofeishi.github.io/Qx/#rule/alittle
+
+[Script]
+#!REQUIREMENT "'{{{Capture}}}'=='true'" zenmofeishi_alittle_1 = type=http-request,pattern=^https:\/\/crmapi\.alittle-group\.cn\/,script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/alittle/alittle_sign.js,requires-body=false
+#!REQUIREMENT "'{{{Schedule}}}'=='true'" zenmofeishi_alittle_2 = type=cron,cronexp="38 8 * * *",script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Surge/ZenmoFeiShi/alittle/alittle_sign.js
+
+[MITM]
+#!REQUIREMENT "'{{{Capture}}}'=='true'" hostname = %APPEND% crmapi.alittle-group.cn

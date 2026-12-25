@@ -1,6 +1,8 @@
 #!name=微信阅读精简
 #!category=Ver.187x
 #!desc=去除微信阅读扰人提示(beta)
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f6e1.png
+# Source: https://raw.githubusercontent.com/Maasea/sgmodule/master/WeRead.sgmodule
 # 测试环境： 1.关闭微信阅读通知；2.禁止微信阅读获取微信好友权限
 # 功能：1.去除底部小红点提示；2.去除阅读页面小圈子提示；3.去除阅读页面评论、分享等数字
 
@@ -9,4 +11,3 @@ WeRead = type=http-response,pattern=https:\/\/i\.weread\.qq\.com\/(book\/(readin
 
 [MITM]
 hostname = %APPEND% i.weread.qq.com
-# Source: https://raw.githubusercontent.com/Maasea/sgmodule/master/WeRead.sgmodule

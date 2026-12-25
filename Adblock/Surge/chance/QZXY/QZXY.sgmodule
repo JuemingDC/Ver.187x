@@ -3,9 +3,9 @@
 #!desc=净化广告链、SDK 广告位、推广频道与口令跳转；保留支付、钱包、用水、报修和学校通知。
 #!requirement=SYSTEM=='iOS'
 # Author: chance
-# Original Author: Magdalena
-# Converted: 2026-09-27
 # Updated: 2026-10-29
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f6e1.png
+# Original Author: Magdalena
 # Basis: qzxy抓包.har
 # Modified: 2026-10-29 (chance). 同步 QX 广告域名，新增广告标语及精确素材拦截。
 

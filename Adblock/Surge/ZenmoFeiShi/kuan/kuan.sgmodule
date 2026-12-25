@@ -1,15 +1,10 @@
 #!name=酷安全面净化
 #!category=Ver.187x
-# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/kuancoolapk.png
-#!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-# Name: 酷安全面净化
-# Author: 怎么肥事
+# Author: 怎么肥事、walala
+# Updated: 2025-11-01
+# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/kuancoolapk.png
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/KuAn.snippet
-# Upstream name = 酷安全面净化
-# Upstream author = 怎么肥事、walala
-# Upstream update = 2025-11-01
-
 [Map Local]
 https:\/\/api\.coolapk\.com\/v6\/search\?.*type=hotSearch data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 

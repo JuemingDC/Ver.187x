@@ -1,12 +1,10 @@
 # Name: proxy
-# Updated: 2026-12-24 05:04:52 UTC
-# Converted by: chance
+# Updated: 2026-12-25 02:02:46 UTC
 # Source Authors: MetaCubeX
 # Category: Ver.187x
 # Sources: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/gfw.json
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 3790
-# Managed by: Ver.187x Rule Aggregator
+# Rules: 3784
 
 DOMAIN-SUFFIX,library.usc.cuhk.edu.hk
 DOMAIN-SUFFIX,mjlsh.usc.cuhk.edu.hk
@@ -88,7 +86,6 @@ DOMAIN-SUFFIX,bbs.hanminzu.org
 DOMAIN-SUFFIX,bbs.junglobal.net
 DOMAIN-SUFFIX,bbs.mikocon.com
 DOMAIN-SUFFIX,bbs.mychat.to
-DOMAIN-SUFFIX,bbs.naixi.net
 DOMAIN-SUFFIX,bbs.nyinfor.com
 DOMAIN-SUFFIX,blog.cryptographyengineering.com
 DOMAIN-SUFFIX,blog.expofutures.com
@@ -108,6 +105,7 @@ DOMAIN-SUFFIX,books.com.tw
 DOMAIN-SUFFIX,booktopia.com.au
 DOMAIN-SUFFIX,bookwalker.com.tw
 DOMAIN-SUFFIX,businesstoday.com.tw
+DOMAIN-SUFFIX,bx.in.th
 DOMAIN-SUFFIX,bynet.co.il
 DOMAIN-SUFFIX,cap.org.hk
 DOMAIN-SUFFIX,cari.com.my
@@ -597,7 +595,6 @@ DOMAIN-SUFFIX,afreecatv.com
 DOMAIN-SUFFIX,agnesb.fr
 DOMAIN-SUFFIX,agoogleaday.com
 DOMAIN-SUFFIX,agro.hk
-DOMAIN-SUFFIX,ai.dev
 DOMAIN-SUFFIX,aicu.cc
 DOMAIN-SUFFIX,aihub.top
 DOMAIN-SUFFIX,aiosearch.com
@@ -1940,7 +1937,6 @@ DOMAIN-SUFFIX,isupportuyghurs.org
 DOMAIN-SUFFIX,italiatibet.org
 DOMAIN-SUFFIX,itch.io
 DOMAIN-SUFFIX,itemfix.com
-DOMAIN-SUFFIX,itiger.com
 DOMAIN-SUFFIX,itsacg.com
 DOMAIN-SUFFIX,itshidden.com
 DOMAIN-SUFFIX,itweet.net
@@ -2130,8 +2126,6 @@ DOMAIN-SUFFIX,longbridge.com
 DOMAIN-SUFFIX,longbridge.global
 DOMAIN-SUFFIX,longbridge.hk
 DOMAIN-SUFFIX,longbridge.sg
-DOMAIN-SUFFIX,longbridgeapp.com
-DOMAIN-SUFFIX,longbridgehk.com
 DOMAIN-SUFFIX,longportapp.com
 DOMAIN-SUFFIX,longtermly.net
 DOMAIN-SUFFIX,longtoes.com
@@ -2391,9 +2385,6 @@ DOMAIN-SUFFIX,nhentai.com
 DOMAIN-SUFFIX,nhentai.net
 DOMAIN-SUFFIX,nic.gov
 DOMAIN-SUFFIX,nightswatch.top
-DOMAIN-SUFFIX,nikke-en.com
-DOMAIN-SUFFIX,nikke-jp.com
-DOMAIN-SUFFIX,nikke-kr.com
 DOMAIN-SUFFIX,nikkei.com
 DOMAIN-SUFFIX,ninjaproxy.ninja
 DOMAIN-SUFFIX,nirsoft.net
@@ -2443,6 +2434,7 @@ DOMAIN-SUFFIX,nypost.com
 DOMAIN-SUFFIX,nyt.com
 DOMAIN-SUFFIX,nytcn.me
 DOMAIN-SUFFIX,nytco.com
+DOMAIN-SUFFIX,nyti.ms
 DOMAIN-SUFFIX,nytimes.com
 DOMAIN-SUFFIX,nytimg.com
 DOMAIN-SUFFIX,nytstyle.com

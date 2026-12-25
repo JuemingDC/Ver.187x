@@ -1,10 +1,8 @@
 #!name=Pixiv
 #!category=Ver.187x
-# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/pixiv.png
-#!desc=Native QX conversion
 #!requirement=CORE_VERSION>=20
-# Name: Pixiv
 # Author: ddgksf2013
+# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/pixiv.png
 # Source: https://raw.githubusercontent.com/ddgksf2013/Scripts/master/pixivAds.js
 # *********************************
 # > 应用名称：Pixiv 去广告

@@ -1,16 +1,11 @@
 #!name=拼多多
 #!category=Ver.187x
-# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/pinduoduo.png
-#!desc=Native QX conversion
+#!desc=移除广告，沉浸购物
 #!requirement=CORE_VERSION>=20
-# Name: 拼多多
 # Author: 树先生
+# Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/pinduoduo.png
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/filter/pdd.snippet
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/pdd.snippet
-# Upstream name = 拼多多
-# Upstream desc = 移除广告，沉浸购物
-# Upstream author = 树先生
-
 [Rule]
 IP-CIDR,27.36.119.41/32,REJECT,no-resolve
 IP-CIDR,27.37.204.80/32,REJECT,no-resolve
