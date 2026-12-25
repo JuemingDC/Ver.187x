@@ -32,5 +32,4 @@ hostname = mb3admin.com, *.emby.wtf, *.plusmedia.site
 # > 下载文件重命名
 (\/[Vv]ideos\/\d+\/stream\?.+&filename)|(\/[Vv]ideos\/\d+\/\w{32}\/[Ss]ubtitles\/.+&filename) url script-response-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ddgksf2013/embyplugin/download_file_rename.js
 # > 解决QX抓取某些公益服该请求乱码问题
-# Modified: 2026-11-01 (chance). Repair missing CRLF capture references; replace only an existing Accept-Encoding field.
 \/Users\/\w{32}\/Items\/\d+\? url request-header (\r\n)Accept-Encoding:.+(\r\n) request-header $1Accept-Encoding: gzip, deflate, br$2

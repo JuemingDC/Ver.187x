@@ -1,10 +1,8 @@
 # Name: adblock_extra
-# Updated: 2026-12-25 02:02:46 UTC
 # Source Authors: Sukka
 # Category: Ver.187x
 # Sources: https://ruleset.skk.moe/List/domainset/reject.conf
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 2308
 
 DOMAIN,vali.cp31.ott.cibntv.net.302.myalicdn.com
 DOMAIN,ykugc.cp31.ott.cibntv.net.302.myalicdn.com

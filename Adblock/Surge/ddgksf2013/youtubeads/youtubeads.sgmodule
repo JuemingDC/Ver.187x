@@ -5,7 +5,6 @@
 # Updated: 2025-03-09
 # Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/Youtube.png
 # Source: https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/YoutubeAds.conf
-########################################
 #应用名称：  Youtube Block AD
 #脚本作者：  @DivineEngine, @app2smile, @Maasea, @VirgilClyne
 #更新时间：  2025-03-09
@@ -17,7 +16,6 @@
 #原始仓库：  https://github.com/Maasea
 #原始仓库：  https://github.com/app2smile
 #重写地址：  https://raw.githubusercontent.com/ddgksf2013/Rewrite/refs/heads/master/AdBlock/YoutubeAds.conf
-########################################
 
 [URL Rewrite]
 # ======= 视频广告请求 ======= #

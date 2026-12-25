@@ -1,10 +1,8 @@
 # Name: facebook
-# Updated: 2026-12-25 03:51:47 UTC
 # Source Authors: Centralmatrix3, V2Fly
 # Category: Ver.187x
 # Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Facebook.list
 # Licenses: See .github/sources/rules.json and original source repositories
-# Rules: 554
 
 host, fbcdn-a.akamaihd.net, ssid
 host-suffix, aboutfacebook.com, ssid

@@ -6,7 +6,6 @@
 # Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f6e1.png
 # Source: https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/JuemingDC/XiaoCan/XiaoCan.sgmodule
 # Basis: 2026-11-29 小蚕 iOS 3.22.1 定向抓包；仅包含脱敏接口结构。
-# Modified: 2026-11-29 (chance). 逐条清理已确认的推广卡片，保留混合资源位里的外卖红包；不屏蔽跳转基础接口，不修改底栏主题。
 # Evidence: 本仓库 Kelee/BlockAdvertisers、fmz200/blockads 规则交叉核对。
 # 拦截包含广告竞价、SDK 配置、素材与广告分析，不包括风控、验证码、地图和登录。
 # 不拦截 mssdk.volces.com、tdid.m.qq.com、fp-it.fengkongcloud.com 或小蚕埋点。

@@ -20,7 +20,6 @@
 
 [Header Rewrite]
 # > 解决QX抓取某些公益服该请求乱码问题
-# Modified: 2026-11-01 (chance). Repair missing CRLF capture references; replace only an existing Accept-Encoding field.
 http-request \/Users\/\w{32}\/Items\/\d+\? header-replace Accept-Encoding gzip, deflate, br
 
 [Script]
