@@ -17,8 +17,8 @@
 http-response-jq (?i)^https:\/\/api\.huachenjie\.com\/run-front\/home\/homePage\/config$ '.data.functionEntries |= map(select(.name == "运动" or .name == "空间")) | del(.data.seaview)'
 
 # 首页 - 运动 - 横幅
-http-response-jq (?i)^https:\/\/api\.huachenjie\.com\/run-front\/api\/user\/cs\/index$ '. as $r|try del(.data.bannerList)catch $r'
-http-response-jq (?i)^https:\/\/api\.huachenjie\.com\/run-front\/common\/bottom-bar\/redDot$ '. as $r|try del(.data.inspiration)catch $r'
+http-response-jq (?i)^https:\/\/api\.huachenjie\.com\/run-front\/api\/user\/cs\/index$ 'del(.data?.bannerList?)'
+http-response-jq (?i)^https:\/\/api\.huachenjie\.com\/run-front\/common\/bottom-bar\/redDot$ 'del(.data?.inspiration?)'
 
 [Map Local]
 # 广告

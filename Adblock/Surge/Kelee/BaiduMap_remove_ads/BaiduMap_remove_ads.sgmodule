@@ -14,20 +14,20 @@
 [Body Rewrite]
 
 # 出行 - 推荐项目
-http-response-jq (?i)^https:\/\/newclient\.map\.baidu\.com\/feed\/govui\/rich_content '. as $r|try del(.data)catch $r'
+http-response-jq (?i)^https:\/\/newclient\.map\.baidu\.com\/feed\/govui\/rich_content 'del(.data?)'
 # ^https:\/\/newclient\.map\.baidu\.com\/client\/imap\/dl\/s\/UpdateInfo\.php\? reject-dict
 
 # 出行 - 文字横幅
-http-response-jq (?i)^https:\/\/newclient\.map\.baidu\.com\/client\/noticebar\/get\? '. as $r|try del(.content.multi_data)catch $r'
+http-response-jq (?i)^https:\/\/newclient\.map\.baidu\.com\/client\/noticebar\/get\? 'del(.content?.multi_data?)'
 
 # 我的 - 语音包、活动专区
-http-response-jq (?i)^https:\/\/newclient\.map\.baidu\.com\/(client\/)?usersystem\/mine\/page\? 'if type=="object" and has("data") then .data="{}" else . end'
+http-response-jq (?i)^https:\/\/newclient\.map\.baidu\.com\/(client\/)?usersystem\/mine\/page\? 'select(has("data")?).data = "{}"'
 
 # 我的 - 精选服务
-http-response-jq (?i)^https:\/\/newclient\.map\.baidu\.com\/client\/phpui2\/\?qt=ads&type=user_home_new_service '. as $r|try del(.ads)catch $r'
+http-response-jq (?i)^https:\/\/newclient\.map\.baidu\.com\/client\/phpui2\/\?qt=ads&type=user_home_new_service 'del(.ads?)'
 
 # 周边 - 盲盒卡Result.cards[1] / 搜索热词Result.cards[4] / 每周优惠券卡Result.cards[5] / 推送Result.cards[9]
-http-response-jq (?i)^https:\/\/newclient\.map\.baidu\.com\/living\/nearby\/api\? 'reduce [["Result","cards",1],["Result","cards",4],["Result","cards",5],["Result","cards",9]][] as $p(.;. as $r|try delpaths([$p])catch $r)'
+http-response-jq (?i)^https:\/\/newclient\.map\.baidu\.com\/living\/nearby\/api\? 'del(.Result?.cards?[1]?) | del(.Result?.cards?[4]?) | del(.Result?.cards?[5]?) | del(.Result?.cards?[9]?)'
 
 [Map Local]
 # 开屏广告

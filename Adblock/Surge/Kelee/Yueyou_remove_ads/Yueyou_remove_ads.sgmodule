@@ -17,9 +17,9 @@ DOMAIN,ads.reader.yueyouxs.com,REJECT,extended-matching,pre-matching
 
 [Body Rewrite]
 # 修改应用配置
-http-response-jq (?i)^https:\/\/goway\.reader\.yueyouxs\.com\/assemble\/app\/basic\/getAppInfo\? '. as $r|try del(.data.isShowDLPopup,.data.isShowGame,.data.touTiaoShowDlPopup)catch $r|. as $r|try del(.data.offLineDownload.WatchVideoBtnDesc)catch $r|. as $r|try del(.data.readVipFirstCfg,.data.readVipNormalCfg,.data.notifyAd,.data.hotStartSplashTime,.data.hotStartReqSwitch,.data.isShowBFTab,.data.popReqDelayTime,.data.benefitCfg,.data.chestTask,.data.hotStartAd,.data.activeTagList,.data.secondOrderCfg,.data.secondOrderList,.data.blockedWordsCfg,.data.aaReportListCfg,.data.pddAdSwitch,.data.isShowShelfAuthPopup,.data.firstPopUpAmount)catch $r'
+http-response-jq (?i)^https:\/\/goway\.reader\.yueyouxs\.com\/assemble\/app\/basic\/getAppInfo\? 'del((.data? | objects | (.isShowDLPopup, .isShowGame, .touTiaoShowDlPopup, .readVipFirstCfg, .readVipNormalCfg, .notifyAd, .hotStartSplashTime, .hotStartReqSwitch, .isShowBFTab, .popReqDelayTime, .benefitCfg, .chestTask, .hotStartAd, .activeTagList, .secondOrderCfg, .secondOrderList, .blockedWordsCfg, .aaReportListCfg, .pddAdSwitch, .isShowShelfAuthPopup, .firstPopUpAmount)), .data?.offLineDownload?.WatchVideoBtnDesc?)'
 
-http-response-jq (?i)^https:\/\/goway\.reader\.yueyouxs\.com\/assemble\/app\/basic\/getAppInfo\? '. as $r|try(if .data|has("isAdClosed") then .data.isAdClosed=true else . end)catch $r'
+http-response-jq (?i)^https:\/\/goway\.reader\.yueyouxs\.com\/assemble\/app\/basic\/getAppInfo\? '(.data? | select(has("isAdClosed")?).isAdClosed) = true'
 
 [MITM]
 hostname = %APPEND% goway.reader.yueyouxs.com

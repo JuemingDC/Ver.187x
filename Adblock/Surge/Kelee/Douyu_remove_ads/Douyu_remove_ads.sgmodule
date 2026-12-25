@@ -28,10 +28,10 @@ DOMAIN,stun1.qvb.qcloud.com,REJECT,extended-matching,pre-matching
 [Body Rewrite]
 
 # 首页直播间悬浮窗 - 直播间悬浮窗data.pendant_a / 直播间宝箱data.entrance_d
-http-response-jq (?i)^https:\/\/apiv2\.douyucdn\.cn\/japi\/entrance\/roomRes\/nc\/m\/list '. as $r|try del(.data.pendant_a,.data.entrance_d)catch $r'
+http-response-jq (?i)^https:\/\/apiv2\.douyucdn\.cn\/japi\/entrance\/roomRes\/nc\/m\/list 'del(.data?.pendant_a?, .data?.entrance_d?)'
 
 # 修改应用配置 - 大神游戏陪玩greatGodGameSitterSwitch / 关注更多主播入口followMoreAnchorEntrance / 直播横幅sdklivebanner / 首页活动悬浮窗homeActFloatSwitch / 带货开关bringGoodsSwitch / QQ游戏qqGameSwitch
-http-response-jq (?i)^https:\/\/venus\.douyucdn\.cn\/venus\/config\/static\/update.+keyCodeSet=flow_config 'if type=="object" then reduce [["greatGodGameSitterSwitch",0],["followMoreAnchorEntrance",0],["sdklivebanner",0],["homeActFloatSwitch",0],["bringGoodsSwitch",0],["qqGameSwitch",0]][] as [$k,$v](.;if has($k) then .[$k]=$v else . end) else . end'
+http-response-jq (?i)^https:\/\/venus\.douyucdn\.cn\/venus\/config\/static\/update.+keyCodeSet=flow_config 'objects |= (reduce [["greatGodGameSitterSwitch", 0], ["followMoreAnchorEntrance", 0], ["sdklivebanner", 0], ["homeActFloatSwitch", 0], ["bringGoodsSwitch", 0], ["qqGameSwitch", 0]][] as [$k, $v] (.; select(has($k))[$k] = $v))'
 
 [Map Local]
 # 开屏广告

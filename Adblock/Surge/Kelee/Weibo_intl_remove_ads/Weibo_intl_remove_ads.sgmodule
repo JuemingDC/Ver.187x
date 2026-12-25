@@ -14,14 +14,14 @@
 [Body Rewrite]
 
 # 发现页面 - 横幅推广、最常访问、主页访客、热门视频
-http-response-jq (?i)^https:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=trends '. as $r|try del(.data.banner,.data.user_footprint,.data.profile_accessrecord,.data.native_content)catch $r'
+http-response-jq (?i)^https:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=trends 'del(.data? | objects | (.banner, .user_footprint, .profile_accessrecord, .native_content))'
 # 发现页面 - 顶部尊享会员图标入口
 http-response-jq (?i)^https:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=trends '.data.discover |= map(select(.schema != "尊享会员"))'
-http-response-jq (?i)^https:\/\/api\.weibo\.cn\/2\/statuses\/friends\/timeline$ '. as $r|try del(.advertises,.ad,.ad_version_2_weibo)catch $r'
+http-response-jq (?i)^https:\/\/api\.weibo\.cn\/2\/statuses\/friends\/timeline$ 'del(.advertises?, .ad?, .ad_version_2_weibo?)'
 http-response-jq (?i)^https:\/\/api\.weibo\.cn\/2\/statuses\/friends\/timeline$ '.statuses|=map(select(.ad_marked!=true))'
 
 # 时间线 - 推荐 - 广告
-http-response-jq (?i)^https:\/\/api\.weibo\.cn\/2\/statuses\/unread_hot_timeline$ '. as $r|try del(.ad,.ad_version_2_weibo)catch $r'
+http-response-jq (?i)^https:\/\/api\.weibo\.cn\/2\/statuses\/unread_hot_timeline$ 'del(.ad?, .ad_version_2_weibo?)'
 http-response-jq (?i)^https:\/\/api\.weibo\.cn\/2\/statuses\/unread_hot_timeline$ '.statuses|=map(select(.ad_marked!=true))'
 
 # 评论区 - 广告

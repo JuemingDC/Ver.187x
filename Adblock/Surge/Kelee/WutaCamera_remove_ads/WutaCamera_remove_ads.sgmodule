@@ -13,7 +13,7 @@
 
 [Body Rewrite]
 # 配置精简 - 开屏广告、大日子营销、右小角广告、上传图片时的广告、拍摄页面一键去广告推广
-http-response-jq (?i)^https:\/\/api-release\.wuta-cam\.com\/ad_tree$ '. as $r|try del(.regular.splash)catch $r|. as $r|try del(.big_day,.big_day_overrides)catch $r|. as $r|try del(.regular.home_bottom_right_entry_v2,.regular.pic_upload_alert,.regular.retouching_before_icon)catch $r'
+http-response-jq (?i)^https:\/\/api-release\.wuta-cam\.com\/ad_tree$ 'del((.regular? | objects | (.splash, .home_bottom_right_entry_v2, .pic_upload_alert, .retouching_before_icon)), .big_day?, .big_day_overrides?)'
 # 精简底栏
 http-response-jq (?i)^https:\/\/api-release\.wuta-cam\.com\/ad_tree$ '.regular.homepage_25_bottom_nav_bar|=map(.button_list|=map(select(.name|IN("home","me"))))'
 

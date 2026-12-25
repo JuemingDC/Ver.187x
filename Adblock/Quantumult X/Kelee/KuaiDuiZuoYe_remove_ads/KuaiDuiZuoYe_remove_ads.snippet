@@ -20,7 +20,7 @@
 (?i)^https:\/\/www\.kuaiduizuoye\.com\/kdapi\/conf\/appbannersv3$ url reject-dict
 (?i)^https:\/\/www\.kuaiduizuoye\.com\/kdapi\/conf\/initbanner$ url reject-dict
 
-{# 求资料 - 横幅推广 #} (?i)^https:\/\/www\.kuaiduizuoye\.com\/codesearch\/aid\/home$ url jsonjq-response-body '. as $r|try del(.data.homeBannerList)catch $r'
+{# 求资料 - 横幅推广 #} (?i)^https:\/\/www\.kuaiduizuoye\.com\/codesearch\/aid\/home$ url jsonjq-response-body 'del(.data?.homeBannerList?)'
 
 {# 我的页面 #} (?i)^https:\/\/apivip\.kuaiduizuoye\.com\/viponline\/scancode\/mycard$ url reject-dict
 

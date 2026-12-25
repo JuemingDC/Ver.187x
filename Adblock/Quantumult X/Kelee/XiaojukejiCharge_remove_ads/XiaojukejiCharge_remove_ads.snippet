@@ -13,7 +13,7 @@
 
 {# 我的 - 横幅推广 #} (?i)^https:\/\/energy\.xiaojukeji\.com\/energy\/hummer\/api\/resource\/display($|\?) url reject-dict
 
-{# 我的 - 会员推广 #} (?i)^https:\/\/energy\.xiaojukeji\.com\/am\/marketing\/api\/member\/facade\/charge\/personal\/center\? url jsonjq-response-body '. as $r|try del(.data)catch $r'
+{# 我的 - 会员推广 #} (?i)^https:\/\/energy\.xiaojukeji\.com\/am\/marketing\/api\/member\/facade\/charge\/personal\/center\? url jsonjq-response-body 'del(.data?)'
 
 {# 首页、订单 - 新人首单激励 #} (?i)^https:\/\/energy\.xiaojukeji\.com\/lego\/api\/orderSprint\/stair\/info($|\?) url reject-dict
 

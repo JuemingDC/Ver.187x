@@ -17,7 +17,7 @@ DOMAIN,ad.12306.cn,DIRECT,extended-matching
 
 [Body Rewrite]
 # 开屏广告、首页头图广告
-http-response-jq (?i)^https:\/\/ad\.12306\.cn\/ad\/ser\/getAdList$ '. as $r|try del(.materialsList,.advertParam)catch $r'
+http-response-jq (?i)^https:\/\/ad\.12306\.cn\/ad\/ser\/getAdList$ 'del(.materialsList?, .advertParam?)'
 
 [Script]
 # 移除12306开屏广告

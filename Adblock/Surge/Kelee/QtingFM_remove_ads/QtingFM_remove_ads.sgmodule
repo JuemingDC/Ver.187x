@@ -26,22 +26,22 @@ DOMAIN,adlaunch.qtfm.cn,REJECT,extended-matching,pre-matching
 [Body Rewrite]
 
 # 首页 - 签到图标
-http-response-jq (?i)^https:\/\/app\.qtfm\.cn\/m-bff\/v\d\/signin\/show_homepage_icon$ '. as $r|try(if .data|has("display_icon") then .data.display_icon=false else . end)catch $r'
+http-response-jq (?i)^https:\/\/app\.qtfm\.cn\/m-bff\/v\d\/signin\/show_homepage_icon$ '(.data? | select(has("display_icon")?).display_icon) = false'
 
 # 首页 - 精简板块
 http-response-jq (?i)^https:\/\/app\.qtfm\.cn\/recommendapi\/v\d\/hotpage\? '.data.head |= map(select(.type == "IconGrid")) | .data.feeds |= map(select(.type == "Channel" or .type == "Radio" or .type == "ListenListChannel"))'
 
 # 播放器 - 相关推荐
-http-response-jq (?i)^https:\/\/app\.qtfm\.cn\/m-bff\/v\d\/channel\/\d{6}\/playpage\/\d{8} '. as $r|try del(.data.related_recommend,.data.recommend_bar)catch $r'
+http-response-jq (?i)^https:\/\/app\.qtfm\.cn\/m-bff\/v\d\/channel\/\d{6}\/playpage\/\d{8} 'del(.data?.related_recommend?, .data?.recommend_bar?)'
 
 # 我听 - 横幅推广
-http-response-jq (?i)^https:\/\/app\.qtfm\.cn\/m-bff\/v\d\/mylistenpage '. as $r|try del(.data.banner)catch $r'
+http-response-jq (?i)^https:\/\/app\.qtfm\.cn\/m-bff\/v\d\/mylistenpage 'del(.data?.banner?)'
 
 # 我听 - 已购 - 专辑 - 更多内容
-http-response-jq (?i)^https:\/\/app\.qtfm\.cn\/m-bff\/v\d\/subscribed_channels\? '. as $r|try del(.data.recommends)catch $r'
+http-response-jq (?i)^https:\/\/app\.qtfm\.cn\/m-bff\/v\d\/subscribed_channels\? 'del(.data?.recommends?)'
 
 # 专辑 - 会员推广横幅 
-http-response-jq (?i)^https:\/\/app\.qtfm\.cn\/m-bff\/v1\/channelpage\/\d+$ '. as $r|try del(.data.vip_recommend,.data.recommend_delivery)catch $r'
+http-response-jq (?i)^https:\/\/app\.qtfm\.cn\/m-bff\/v1\/channelpage\/\d+$ 'del(.data?.vip_recommend?, .data?.recommend_delivery?)'
 
 [Map Local]
 # AI助手

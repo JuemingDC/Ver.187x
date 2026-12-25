@@ -13,7 +13,7 @@
 
 {# 广告配置 - 开屏广告、横幅广告、弹窗广告、悬浮广告、文末广告、广告消息通知、校园头条 #} (?i)^https:\/\/compus\.xiaofubao\.com\/compus\/advertising\/ url reject-dict
 
-{# 获取用户扩展配置 #} (?i)^https:\/\/compus\.xiaofubao\.com\/compus\/user\/getUserExt$ url jsonjq-response-body '. as $r|try del(.data.adPopSwitch,.data.adSplashSwitch)catch $r'
+{# 获取用户扩展配置 #} (?i)^https:\/\/compus\.xiaofubao\.com\/compus\/user\/getUserExt$ url jsonjq-response-body 'del(.data?.adPopSwitch?, .data?.adSplashSwitch?)'
 
 {# 首页 - 金刚位 #} (?i)^https:\/\/compus\.xiaofubao\.com\/compus\/application\/getHomeAppList$ url jsonjq-response-body '.rows|=map(select(.appCode=="kechengbiao_app1" or .appCode=="siliuji" or .appCode=="NEWJIAOFEIDATING"))'
 

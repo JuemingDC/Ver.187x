@@ -26,9 +26,9 @@ IP-CIDR6,2402:4e00:1200:ed00:0:9089:6dac:96b6/128,REJECT,no-resolve,pre-matching
 (?i)^https:\/\/www\.zhihu\.com\/appview\/v3\/zhmore _ reject
 
 [Body Rewrite]
-http-response-jq (?i)^https:\/\/api\.zhihu\.com\/comment_v5\/(pins\/)?\d+\/root_comment\? '. as $r|try del(.atmosphere_voting_config)catch $r'
+http-response-jq (?i)^https:\/\/api\.zhihu\.com\/comment_v5\/(pins\/)?\d+\/root_comment\? 'del(.atmosphere_voting_config?)'
 http-response-jq (?i)^https:\/\/api\.zhihu\.com\/questions\/\d+(?:\/answers|\/feeds|\?include=) 'del(.ad_info, .data.ad_info?, .query_info) | if (.data | type) == "array" then .data |= map(select(.target?.answer_type? // "" | tostring | contains("paid") | not)) else . end'
-http-response-jq (?i)^https:\/\/api\.zhihu\.com\/bazaar\/vip_tab\/header\? '. as $r|try del(.activity_banner,.activity_window,.vip_tip)catch $r'
+http-response-jq (?i)^https:\/\/api\.zhihu\.com\/bazaar\/vip_tab\/header\? 'del(.activity_banner?, .activity_window?, .vip_tip?)'
 http-response (?i)^https:\/\/api\.zhihu\.com\/search\/recommend_query\/v2\? (?-m)recommend_queries:\{.+\} recommend_queries:{}
 
 [Map Local]

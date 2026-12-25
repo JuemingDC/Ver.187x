@@ -11,7 +11,7 @@ host-suffix, bi-log.aihuishou.com, reject
 (?i)^https:\/\/(?:sjapi-app|sjapi-h5)\.aihuishou\.com\/opt-content\/ad-content\/new url reject-dict
 (?i)^https:\/\/(?:sjapi-app|sjapi-h5)\.aihuishou\.com\/opt-content\/notice\/content url reject-dict
 (?i)^https:\/\/sjapi-app\.aihuishou\.com\/sj-api\/task-activity\/detail url reject-dict
-(?i)^https:\/\/sjapi-app\.aihuishou\.com\/sj-api\/task-activity\/home url jsonjq-response-body '. as $r|try del(.data.seller,.data.buyer)catch $r'
+(?i)^https:\/\/sjapi-app\.aihuishou\.com\/sj-api\/task-activity\/home url jsonjq-response-body 'del(.data?.seller?, .data?.buyer?)'
 (?i)^https:\/\/sjapi-app\.aihuishou\.com\/sj-api\/task-activity\/reward-show-detail url reject-dict
 (?i)^https:\/\/sjapi-app\.aihuishou\.com\/opt-content\/case\/by-appid url reject-dict
 hostname = sjapi-app.aihuishou.com, sjapi-h5.aihuishou.com

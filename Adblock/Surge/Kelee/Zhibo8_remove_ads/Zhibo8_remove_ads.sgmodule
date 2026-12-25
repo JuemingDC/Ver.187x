@@ -19,18 +19,18 @@ http-response-jq (?i)^https:\/\/headline\.qiumibao\.com\/recommend\/list\? '.new
 http-response-jq (?i)^https:\/\/a\.qiumibao\.com\/found\/\? 'map(select(.is_game != true))'
 
 # 配置 - 移除皮肤、广告、商城、HTTPDNS、奖励、游戏、角标、直播商店、主题、弹窗、青少年模式、实时活动推送
-http-response-jq (?i)^https:\/\/a\.qiumibao\.com\/ios\/config\/\? '. as $r|try del(.skin,.advert,.advert_config,.mall,.httpdns,.reward,.pgame,.corner_mark,.liveshop,.theme,.pop,.live_activity_push)catch $r'
+http-response-jq (?i)^https:\/\/a\.qiumibao\.com\/ios\/config\/\? 'del(.skin?, .advert?, .advert_config?, .mall?, .httpdns?, .reward?, .pgame?, .corner_mark?, .liveshop?, .theme?, .pop?, .live_activity_push?)'
 
 # 配置 - 移除游戏频道
 http-response-jq (?i)^https:\/\/a\.qiumibao\.com\/ios\/config\/\? '.all_sections.match_sections.labels |= (if . then (.blacks_disable |= if . then map(select(. != "游戏")) else . end) | (.show |= if . then map(select(. != "游戏")) else . end) else . end)'
-http-response-jq (?i)^https:\/\/guess\.qiumibao\.com\/api\/n\/rcd$ '. as $r|try del(.data.banner)catch $r'
+http-response-jq (?i)^https:\/\/guess\.qiumibao\.com\/api\/n\/rcd$ 'del(.data?.banner?)'
 http-response-jq (?i)^https:\/\/pre-match\.qiumibao\.com\/pre_match_data\/v\d\/\d+-\d+-\d+\/\d+_fund\.htm\? 'del(.data[] | select(.type == "guide"))'
 
 # 首页 - 专家 - 横幅
-http-response-jq (?i)^https:\/\/guess\.qiumibao\.com\/api\/c\/menu$ '. as $r|try del(.data.banner)catch $r'
+http-response-jq (?i)^https:\/\/guess\.qiumibao\.com\/api\/c\/menu$ 'del(.data?.banner?)'
 
 # 免费视频推荐
-http-response-jq (?i)^https:\/\/s\.qiumibao\.com\/m\/ios\/json\/zhibo\/zuqiu\/\d+\/match\d+vl\.htm\? '. as $r|try del(.ep_v2,.ep_live)catch $r'
+http-response-jq (?i)^https:\/\/s\.qiumibao\.com\/m\/ios\/json\/zhibo\/zuqiu\/\d+\/match\d+vl\.htm\? 'del(.ep_v2?, .ep_live?)'
 
 [Map Local]
 

@@ -13,7 +13,7 @@
 
 {# 开屏广告 #} (?i)^https:\/\/www\.kookapp\.cn\/api\/v3\/ad\/config$ url reject-dict
 
-{# 横幅推广 #} (?i)^https:\/\/(m|www)\.kookapp\.cn\/api\/v\d\/user\/settings$ url jsonjq-response-body '(. as $r|try del(.ad_banner,.advertise_on_off)catch $r) | (if type=="object" and has("ios_mall_switch") then .ios_mall_switch=false else . end)'
+{# 横幅推广 #} (?i)^https:\/\/(m|www)\.kookapp\.cn\/api\/v\d\/user\/settings$ url jsonjq-response-body '(del(.ad_banner?, .advertise_on_off?)) | (select(has("ios_mall_switch")?).ios_mall_switch = false)'
 
 # 底栏商城入口
 

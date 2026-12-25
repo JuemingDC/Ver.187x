@@ -14,7 +14,7 @@
 [Body Rewrite]
 
 # 精简我的页面
-http-response-jq (?i)^https:\/\/appconf\.mail\.163\.com\/mailmaster\/api\/page\/v2\/conf\.do$ '. as $r|try del(.data.functionOperatorInfoList,.data.memberOperator,.data.activityTabInfoList)catch $r'
+http-response-jq (?i)^https:\/\/appconf\.mail\.163\.com\/mailmaster\/api\/page\/v2\/conf\.do$ 'del(.data?.functionOperatorInfoList?, .data?.memberOperator?, .data?.activityTabInfoList?)'
 
 # 精简侧拉抽屉
 http-response-jq (?i)^https:\/\/appconf\.mail\.163\.com\/mailmaster\/api\/config\/function\.do$ '.data.config[] |= if .result.tools then .result.tools |= map(select(.name == "邮件追踪" or .name == "替身邮箱")) else . end | del(.data.config[] | select(.functionName == "Function-AD"))'

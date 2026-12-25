@@ -35,22 +35,22 @@ DOMAIN,apm-a.pinduoduo.com,REJECT,extended-matching,pre-matching
 [Body Rewrite]
 
 # 首页活动横幅
-http-response-jq (?i)^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub\? '. as $r|try del(.result.dy_module.irregular_banner_dy)catch $r|. as $r|try del(.result.icon_set,.result.search_bar_hot_query)catch $r|. as $r|try del(.result.dy_module.irregular_banner_dy)catch $r'
+http-response-jq (?i)^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub\? 'del(.result?.dy_module?.irregular_banner_dy?, .result?.icon_set?, .result?.search_bar_hot_query?)'
 
 # 精简底栏入口、移除顶部标签图片
 http-response-jq (?i)^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub\? '.result.bottom_tabs? |= map(select(.link | IN("index.html", "chat_list.html", "personal.html"))) | .result.buffer_bottom_tabs? |= map(select(.link | IN("index.html", "chat_list.html", "personal.html"))) | .result.all_top_opts |= map(del(.selected_image, .image, .height, .width))'
 
-http-response-jq (?i)^https:\/\/api\.pinduoduo\.com\/search\? '. as $r|try del(.expansion)catch $r'
+http-response-jq (?i)^https:\/\/api\.pinduoduo\.com\/search\? 'del(.expansion?)'
 
 # 个人中心精简
-http-response-jq (?i)^https:\/\/api\.pinduoduo\.com\/api\/philo\/personal\/hub\? 'reduce [["monthly_card_entrance"],["personal_center_style_v2_vo"],["icon_set","icons"],["icon_set","top_personal_icons"],["personal_banner"]][] as $p(.;. as $r|try delpaths([$p])catch $r)'
+http-response-jq (?i)^https:\/\/api\.pinduoduo\.com\/api\/philo\/personal\/hub\? 'del(.monthly_card_entrance?, .personal_center_style_v2_vo?, .personal_banner?, .icon_set?.icons?, .icon_set?.top_personal_icons?)'
 
-http-response-jq (?i)^https:\/\/api\.pinduoduo\.com\/api\/oak\/integration\/render\? 'reduce [["bottom_section_list"],["ui","bottom_section"],["ui","live_section","float_info"]][] as $p(.;. as $r|try delpaths([$p])catch $r)'
+http-response-jq (?i)^https:\/\/api\.pinduoduo\.com\/api\/oak\/integration\/render\? 'del(.bottom_section_list?, .ui?.bottom_section?, .ui?.live_section?.float_info?)'
 
-http-response-jq (?i)^https:\/\/api\.pinduoduo\.com\/api\/caterham\/v3\/query\/order_detail_group\? '. as $r|try del(.data.goods_list)catch $r'
+http-response-jq (?i)^https:\/\/api\.pinduoduo\.com\/api\/caterham\/v3\/query\/order_detail_group\? 'del(.data?.goods_list?)'
 
 # 移除 - 订单页面横幅、物流页面横幅
-http-response-jq (?i)^https:\/\/api\.pinduoduo\.com\/order\/ '. as $r|try del(.marketing_banner_vo)catch $r|. as $r|try del(.shipping.banner_above_recommend)catch $r'
+http-response-jq (?i)^https:\/\/api\.pinduoduo\.com\/order\/ 'del(.marketing_banner_vo?, .shipping?.banner_above_recommend?)'
 
 # 移除 - 订单页面拼单提示
 http-response-jq (?i)^https:\/\/api\.pinduoduo\.com\/api\/aristotle\/order_list_v4\? '.orders |= map(.order_buttons |= map(del(.order_growth_tip)))'

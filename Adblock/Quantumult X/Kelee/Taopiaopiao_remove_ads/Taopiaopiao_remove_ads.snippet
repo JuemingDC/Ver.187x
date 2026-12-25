@@ -13,7 +13,7 @@
 
 {# 弹窗 #} (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.life\.popup\.get\/ url reject-dict
 
-{# 首页 - 悬浮广告、搜索词填充 #} (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopintegrationapi\.homeconfig\/ url jsonjq-response-body '(. as $r|try del(.data.returnValue.floatingBanner,.data.returnValue.searchShadeList)catch $r) | (.data.returnValue.topTab |= map(select(.activeImage | not)) | .data.returnValue.topTab |= map(del(.backgroundColor)))'
+{# 首页 - 悬浮广告、搜索词填充 #} (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopintegrationapi\.homeconfig\/ url jsonjq-response-body '(del(.data?.returnValue? | objects | (.floatingBanner, .searchShadeList))) | (.data.returnValue.topTab |= map(select(.activeImage | not)) | .data.returnValue.topTab |= map(del(.backgroundColor)))'
 
 # 首页 - 标签、背景颜色
 

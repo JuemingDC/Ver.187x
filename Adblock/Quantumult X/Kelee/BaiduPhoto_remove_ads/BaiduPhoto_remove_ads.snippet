@@ -15,6 +15,6 @@
 
 {# 弹窗推广 #} (?i)^https:\/\/pan\.baidu\.com\/youai\/material\/v1\/getbynavid\?.*nav_id=1 url reject-dict
 
-{# 其他配置 #} (?i)^https:\/\/mbd\.baidu\.com\/ccs\/v1\/start\/confsync\? url jsonjq-response-body '. as $r|try del(.data.service.config.advertisement)catch $r|. as $r|try del(.data.service.config.youa.pm_config_ad)catch $r'
+{# 其他配置 #} (?i)^https:\/\/mbd\.baidu\.com\/ccs\/v1\/start\/confsync\? url jsonjq-response-body 'del(.data?.service?.config?.advertisement?, .data?.service?.config?.youa?.pm_config_ad?)'
 
 hostname = pan.baidu.com, mbd.baidu.com

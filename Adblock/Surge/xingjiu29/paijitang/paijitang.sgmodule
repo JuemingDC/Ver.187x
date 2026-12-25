@@ -12,7 +12,7 @@
 DOMAIN-SUFFIX,bi-log.aihuishou.com,REJECT,extended-matching,pre-matching
 
 [Body Rewrite]
-http-response-jq (?i)^https:\/\/sjapi-app\.aihuishou\.com\/sj-api\/task-activity\/home '. as $r|try del(.data.seller,.data.buyer)catch $r'
+http-response-jq (?i)^https:\/\/sjapi-app\.aihuishou\.com\/sj-api\/task-activity\/home 'del(.data?.seller?, .data?.buyer?)'
 
 [Map Local]
 (?i)^https:\/\/(?:sjapi-app|sjapi-h5)\.aihuishou\.com\/opt-content\/ad-content\/new data-type=text data="{}" status-code=200 header="Content-Type:application/json"

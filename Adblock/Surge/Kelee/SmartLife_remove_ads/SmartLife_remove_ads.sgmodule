@@ -13,7 +13,7 @@
 
 [Body Rewrite]
 # 广告配置
-http-response-jq (?i)^https:\/\/i\.ilife798\.com\/api\/v\d\/acc\/login$ '. as $r|try del(.data.ar,.data.showAd)catch $r'
+http-response-jq (?i)^https:\/\/i\.ilife798\.com\/api\/v\d\/acc\/login$ 'del(.data?.ar?, .data?.showAd?)'
 
 [Map Local]
 

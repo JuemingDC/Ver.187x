@@ -11,9 +11,9 @@
 
 
 
-{# 开屏广告 #} (?i)^https:\/\/api\.cece\.com\/user\/init\? url jsonjq-response-body '. as $r|try del(.data.launch_img_url,.data.launch_goto_url)catch $r'
+{# 开屏广告 #} (?i)^https:\/\/api\.cece\.com\/user\/init\? url jsonjq-response-body 'del(.data?.launch_img_url?, .data?.launch_goto_url?)'
 
-{# 配置 - 新年皮肤、春节皮肤、课程、商城、反馈入口、Luna/心元 AI 咨询师配置、广告开关、社区信息流广告、开屏广告、社区点赞动画、青少年模式弹窗、日志上传 #} (?i)^https:\/\/api\.cece\.com\/common\/app\/app_config\? url jsonjq-response-body '(. as $r|try(if .data|type=="object" then .data|=reduce [["is_new_year",false],["spring_festival",false],["show_feedback_entry",false],["show_course_entry",false],["show_store_entry",false],["show_luna",false],["show_ead",false],["show_ad",false],["show_live_filter_tarot",false],["community_feed_adswitch",false],["open_screen_ad_times",0],["open_screen_ad_duration",0],["isShowThumbsGif",false],["teenager_mode_open",false],["flu_log",false]][] as [$k,$v](.;if has($k) then .[$k]=$v else . end) else . end)catch $r) | (. as $r|try del(.data.activity_list,.data.fortune_ab_config)catch $r)'
+{# 配置 - 新年皮肤、春节皮肤、课程、商城、反馈入口、Luna/心元 AI 咨询师配置、广告开关、社区信息流广告、开屏广告、社区点赞动画、青少年模式弹窗、日志上传 #} (?i)^https:\/\/api\.cece\.com\/common\/app\/app_config\? url jsonjq-response-body '((.data? | objects) |= (reduce [["is_new_year", false], ["spring_festival", false], ["show_feedback_entry", false], ["show_course_entry", false], ["show_store_entry", false], ["show_luna", false], ["show_ead", false], ["show_ad", false], ["show_live_filter_tarot", false], ["community_feed_adswitch", false], ["open_screen_ad_times", 0], ["open_screen_ad_duration", 0], ["isShowThumbsGif", false], ["teenager_mode_open", false], ["flu_log", false]][] as [$k, $v] (.; select(has($k))[$k] = $v))) | (del(.data?.activity_list?, .data?.fortune_ab_config?))'
 
 # 配置 - 活动列表、运势推送、展示实验
 
@@ -30,7 +30,7 @@
 
 {# 弹窗 - 新人免费送 #} (?i)^https:\/\/api\.cece\.com\/user\/register_task\/notice_task\? url reject-dict
 
-(?i)^https:\/\/api\.cece\.com\/common\/app\/risk_entrance\? url jsonjq-response-body '. as $r|try(if .data|type=="object" then .data|=reduce [["ai_fortune_show_ask_tool",false],["ai_sign_show_ask_tool",false],["single_tool_show_dice_card",false],["single_tool_show_tarot_card",false],["single_tool_show_bazi_card",false],["single_tool_show_hepan_card",false],["single_tool_show_ziwei_card",false],["single_tool_show_xingpan_card",false],["multi_tool_show_card",false],["ai_ccai_show_multi_tool",false]][] as [$k,$v](.;if has($k) then .[$k]=$v else . end) else . end)catch $r'
+(?i)^https:\/\/api\.cece\.com\/common\/app\/risk_entrance\? url jsonjq-response-body '(.data? | objects) |= (reduce [["ai_fortune_show_ask_tool", false], ["ai_sign_show_ask_tool", false], ["single_tool_show_dice_card", false], ["single_tool_show_tarot_card", false], ["single_tool_show_bazi_card", false], ["single_tool_show_hepan_card", false], ["single_tool_show_ziwei_card", false], ["single_tool_show_xingpan_card", false], ["multi_tool_show_card", false], ["ai_ccai_show_multi_tool", false]][] as [$k, $v] (.; select(has($k))[$k] = $v))'
 
 {# 提问 - 真人1v1 - 弹窗 #} (?i)^https:\/\/api\.cece\.com\/ask\/ask\/alert_minus\? url reject-dict
 

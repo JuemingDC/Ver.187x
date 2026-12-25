@@ -11,6 +11,6 @@
 
 
 
-(?i)^https?:\/\/m\.pvp\.xoyo\.com\/conf\/server-mapping$ url jsonjq-response-body '. as $r|try del(.data.splashConf,.data.splashConfNew)catch $r'
+(?i)^https?:\/\/m\.pvp\.xoyo\.com\/conf\/server-mapping$ url jsonjq-response-body 'del(.data?.splashConf?, .data?.splashConfNew?)'
 
 hostname = m.pvp.xoyo.com

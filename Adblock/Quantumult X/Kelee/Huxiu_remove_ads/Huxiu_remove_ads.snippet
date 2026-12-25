@@ -16,7 +16,7 @@ host, api-ad-product.huxiu.com, reject
 
 {# 咨询 - 推荐 - 直播预约 #} (?i)^https:\/\/api-web-feed\.huxiu\.com\/v1\/index\/recommendContentsNew$ url reject-dict
 
-{# 视频 - 平台精选 - 直播预约 #} (?i)^https:\/\/api-ms-feed\.huxiu\.com\/v1\/media\/recommend$ url jsonjq-response-body '. as $r|try del(.data.live)catch $r'
+{# 视频 - 平台精选 - 直播预约 #} (?i)^https:\/\/api-ms-feed\.huxiu\.com\/v1\/media\/recommend$ url jsonjq-response-body 'del(.data?.live?)'
 
 {# 热搜 #} (?i)^https:\/\/api-search\.huxiu\.com\/api\/searchIndex$ url reject-dict
 

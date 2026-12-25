@@ -15,7 +15,7 @@
 ^http:\/\/\w{32}\.jddebug\.com\/diagnose\? url reject-200
 (?i)^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(searchBoxWord|stationPullService|uniformRecommend[06]) url reject-dict
 
-(?i)^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=basicConfig url jsonjq-response-body 'reduce [[["data","JDMessage","socketmonitor","isSocketEstablishedAhead"],0],[["data","JDMessage","socketmonitor","isSocketReport"],0],[["data","JDHttpToolKit","httpdns","httpdns"],0]][] as [$p,$v](.;. as $r|try(if getpath($p[:-1])|has($p[-1]) then setpath($p;$v) else . end)catch $r)'
+(?i)^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=basicConfig url jsonjq-response-body '(.data?.JDMessage?.socketmonitor? | objects) |= (reduce [["isSocketEstablishedAhead", 0], ["isSocketReport", 0]][] as [$k, $v] (.; select(has($k))[$k] = $v)) | (.data?.JDHttpToolKit?.httpdns? | select(has("httpdns")?).httpdns) = 0'
 # 移除京东广告
 (?i)^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/JD_remove_ads/JD_remove_ads.js
 

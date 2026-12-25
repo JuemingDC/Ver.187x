@@ -14,10 +14,10 @@
 [Body Rewrite]
 
 # 首页精简
-http-response-jq (?i)^https:\/\/zone\.guiderank-app\.com\/guiderank-web\/app\/home\/getHomePageV '. as $r|try del(.data.countdownBanner,.data.newEvaluations,.data.freeToPayBannerPhotoUrl,.data.groupBuyingList,.data.multiCountdownBanner,.data.banners,.data.multiPlatformBanner,.data.specialSaleBannerPhotoUrl,.data.guide90Evaluation,.data.insurancePromotions)catch $r'
+http-response-jq (?i)^https:\/\/zone\.guiderank-app\.com\/guiderank-web\/app\/home\/getHomePageV 'del(.data? | objects | (.countdownBanner, .newEvaluations, .freeToPayBannerPhotoUrl, .groupBuyingList, .multiCountdownBanner, .banners, .multiPlatformBanner, .specialSaleBannerPhotoUrl, .guide90Evaluation, .insurancePromotions))'
 
 # 单单返 - 好物推荐、小编精选
-http-response-jq (?i)^https:\/\/zone\.guiderank-app\.com\/guiderank-web\/app\/common\/getInitData\.do '. as $r|try del(.data.SpecialSalePageMidTabConfig)catch $r'
+http-response-jq (?i)^https:\/\/zone\.guiderank-app\.com\/guiderank-web\/app\/common\/getInitData\.do 'del(.data?.SpecialSalePageMidTabConfig?)'
 
 [Map Local]
 # 首页AI推广 - 恐一回龙

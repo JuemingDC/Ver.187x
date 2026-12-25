@@ -11,7 +11,7 @@
 
 
 
-{# 修改配置 - 从TCP传输强制修改为HTTP传输、青少年弹窗 #} (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/client\/getconf$ url jsonjq-response-body '(reduce [[["Data","WolfEye"],0],[["Data","CloudSetting","TeenShowFreq"],0]][] as [$p,$v](.;. as $r|try(if getpath($p[:-1])|has($p[-1]) then setpath($p;$v) else . end)catch $r)) | (. as $r|try del(.Data.ActivityPageBackPushNoticeFrequency,.Data.ActivityIcon,.Data.ActivityPopup,.Data.LuckBag)catch $r)'
+{# 修改配置 - 从TCP传输强制修改为HTTP传输、青少年弹窗 #} (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/client\/getconf$ url jsonjq-response-body '((.Data? | select(has("WolfEye")?).WolfEye) = 0 | (.Data?.CloudSetting? | select(has("TeenShowFreq")?).TeenShowFreq) = 0) | (del(.Data? | objects | (.ActivityPageBackPushNoticeFrequency, .ActivityIcon, .ActivityPopup, .LuckBag)))'
 
 # 修改配置 - 移除活动页面返回推送通知频率、右下角悬浮图标、活动弹窗、福袋
 
@@ -25,7 +25,7 @@
 
 {# 通知提醒 #} (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/push\/getdialog\? url reject-dict
 
-{# 书架 - 每日导读 #} (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v2\/dailyrecommend\/getdailyrecommend\? url jsonjq-response-body '. as $r|try(if .Data|has("Items") then .Data.Items="[]" else . end)catch $r'
+{# 书架 - 每日导读 #} (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v2\/dailyrecommend\/getdailyrecommend\? url jsonjq-response-body '(.Data? | select(has("Items")?).Items) = "[]"'
 
 {# 书架 - 顶部 - 大咖荐书 #} (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/message\/getpushedmessagelist$ url reject-dict
 
@@ -37,7 +37,7 @@
 
 {# 书架 - 顶部活动 #} (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/bookshelf\/getTopOperation$ url reject-dict
 
-{# 我的页面精简 #} (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v3\/user\/getaccountpage\? url jsonjq-response-body '. as $r|try del(.Data.BenefitButtonList)catch $r'
+{# 我的页面精简 #} (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v3\/user\/getaccountpage\? url jsonjq-response-body 'del(.Data?.BenefitButtonList?)'
 
 {# 搜索 - 填充词 #} (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/booksearch\/hotWords\? url reject-dict
 

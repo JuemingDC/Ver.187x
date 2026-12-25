@@ -24,22 +24,22 @@ DOMAIN,adtrack.xiaojukeji.com,REJECT,extended-matching,pre-matching
 http-response-jq (?i)^https:\/\/as\.xiaojukeji\.com\/ep\/as\/toggles\? '.data |= map(select(.name != "isUseNetConnectivity") | .assign.args.rootca_pin = 0 | .assign.args.sni_list = {})'
 
 # 首页 - 重逢专属福利、一键叫车提示横幅、开屏广告、目的地填充
-http-response-jq (?i)^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/other\/slow\? '. as $r|try del(.data.order_cards.new_loss_banner_card,.data.order_cards.call_car_card_80)catch $r'
+http-response-jq (?i)^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/other\/slow\? 'del(.data?.order_cards? | objects | (.new_loss_banner_card, .call_car_card_80))'
 
 # 首页 - 工具栏、顶部标签
 http-response-jq (?i)^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/core\? '.data.order_cards.nav_list_card.data |= map(select(.nav_id == "dache_anycar" or .nav_id == "carmate" or .nav_id == "driverservice" or .nav_id == "zhandianbashi" or .nav_id == "pincheche" or .nav_id == "bike" or .nav_id == "nav_more_v3")) | .data.disorder_cards.top_nav_list.data.top_nav_info |= map(select(.nav_id == "chu_xing" or .nav_id == "freight_cargo"))'
 
 # 首页 - 登录奖励广告、促销提示栏、乘车码、主要轮播广告、车主服务入口、横幅广告、车辆图标
-http-response-jq (?i)^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/other\/fast\? '. as $r|try del(.data.disorder_cards.communicate_card,.data.disorder_cards.not_login_bottom_bar,.data.disorder_cards.riding_code_card)catch $r|. as $r|try del(.data.order_cards)catch $r|. as $r|try del(.data.disorder_cards.car_icon.data.icon_info_new_agreement)catch $r'
+http-response-jq (?i)^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/other\/fast\? 'del((.data?.disorder_cards? | objects | (.communicate_card, .not_login_bottom_bar, .riding_code_card)), .data?.order_cards?, .data?.disorder_cards?.car_icon?.data?.icon_info_new_agreement?)'
 
 # 我的 - 顶部横幅、营销卡片、钱包
 http-response-jq (?i)^https:\/\/common\.diditaxi\.com\.cn\/common\/v\d\/usercenter\/layout '.data |= (.instances |= (to_entries | map(select(.key as $k | ["center_base_info_card", "center_tool_card", "center_wallet_finance_card", "center_order_related_card"] | index($k))) | from_entries)) | .data.instances.center_wallet_finance_card.data.view_info |= map(select(.title == "优惠卡券"))'
 
 # 首页 - 出行 - 打车页 - 目的地填充、地址输入框下方功能区
-http-response-jq (?i)^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/other\/fast\? '. as $r|try del(.data.disorder_cards.guess_card,.data.disorder_cards.scene_list_card)catch $r'
+http-response-jq (?i)^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/other\/fast\? 'del(.data?.disorder_cards? | objects | (.guess_card, .scene_list_card))'
 
 # 首页 - 出行 - 打车页 - 功能区
-http-response-jq (?i)^https:\/\/api\.udache\.com\/gulfstream\/porsche\/v\d\/dache_homepage_layout\? '. as $r|try del(.data.instances.dache_main_core_icon)catch $r'
+http-response-jq (?i)^https:\/\/api\.udache\.com\/gulfstream\/porsche\/v\d\/dache_homepage_layout\? 'del(.data?.instances?.dache_main_core_icon?)'
 
 # 首页 - 出行 - 打车页面
 http-response-jq (?i)^https:\/\/api\.udache\.com\/gulfstream\/porsche\/v\d\/dache_homepage_layout\? '.data |= (.instances |= (to_entries | map(select(.key | test("feed_back_|dache_main_member|order_container_|dache_main_core_icon|dache_main_card_"))) | from_entries))'
@@ -60,14 +60,14 @@ http-response-jq (?i)^https:\/\/api\.udache\.com\/gulfstream\/porsche\/v\d\/bron
 http-response-jq (?i)^https:\/\/api\.udache\.com\/gulfstream\/porsche\/v\d\/SFCHomeTab\? '.data.tab_list |= map(select(.tab_id == "passenger" or .tab_id == "driver"))'
 
 # 首页 - 出行 - 青桔 - 单车 - 优惠促销
-http-response-jq (?i)^https:\/\/htwkop\.xiaojukeji\.com(:443)?\/gateway\?api=hm\.fa\.querySellCardSummary 'if type=="object" and has("data") then .data="{}" else . end'
+http-response-jq (?i)^https:\/\/htwkop\.xiaojukeji\.com(:443)?\/gateway\?api=hm\.fa\.querySellCardSummary 'select(has("data")?).data = "{}"'
 
 # 首页 - 出行 - 青桔 - 电单车 - 优惠促销
-http-response-jq (?i)^https:\/\/htwkop\.xiaojukeji\.com(:443)?\/gateway\?api=hm\.fa\.queryWelfareCenter 'if type=="object" and has("data") then .data="{}" else . end'
+http-response-jq (?i)^https:\/\/htwkop\.xiaojukeji\.com(:443)?\/gateway\?api=hm\.fa\.queryWelfareCenter 'select(has("data")?).data = "{}"'
 
 # 目的地填充
-http-response-jq (?i)^https:\/\/poi\.map\.xiaojukeji\.com\/mapapi\/startinfo\?api_version '. as $r|try del(.rec_destination)catch $r'
-http-response-jq (?i)^https:\/\/poi\.map\.xiaojukeji\.com\/mapapi\/poiinfo\?product_id '. as $r|try del(.rec_destination)catch $r'
+http-response-jq (?i)^https:\/\/poi\.map\.xiaojukeji\.com\/mapapi\/startinfo\?api_version 'del(.rec_destination?)'
+http-response-jq (?i)^https:\/\/poi\.map\.xiaojukeji\.com\/mapapi\/poiinfo\?product_id 'del(.rec_destination?)'
 
 # 行程 - 提示横幅
 http-response-jq (?i)^https:\/\/common\.diditaxi\.com\.cn\/user_common\/itineraryList\? 'del(.data.tab_nav[]?.tab_param)'

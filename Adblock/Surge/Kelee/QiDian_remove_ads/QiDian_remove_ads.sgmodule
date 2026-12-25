@@ -13,16 +13,16 @@
 
 [Body Rewrite]
 # 修改配置 - 从TCP传输强制修改为HTTP传输、青少年弹窗
-http-response-jq (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/client\/getconf$ 'reduce [[["Data","WolfEye"],0],[["Data","CloudSetting","TeenShowFreq"],0]][] as [$p,$v](.;. as $r|try(if getpath($p[:-1])|has($p[-1]) then setpath($p;$v) else . end)catch $r)'
+http-response-jq (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/client\/getconf$ '(.Data? | select(has("WolfEye")?).WolfEye) = 0 | (.Data?.CloudSetting? | select(has("TeenShowFreq")?).TeenShowFreq) = 0'
 
 # 修改配置 - 移除活动页面返回推送通知频率、右下角悬浮图标、活动弹窗、福袋
-http-response-jq (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/client\/getconf$ '. as $r|try del(.Data.ActivityPageBackPushNoticeFrequency,.Data.ActivityIcon,.Data.ActivityPopup,.Data.LuckBag)catch $r'
+http-response-jq (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/client\/getconf$ 'del(.Data? | objects | (.ActivityPageBackPushNoticeFrequency, .ActivityIcon, .ActivityPopup, .LuckBag))'
 
 # 书架 - 每日导读
-http-response-jq (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v2\/dailyrecommend\/getdailyrecommend\? '. as $r|try(if .Data|has("Items") then .Data.Items="[]" else . end)catch $r'
+http-response-jq (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v2\/dailyrecommend\/getdailyrecommend\? '(.Data? | select(has("Items")?).Items) = "[]"'
 
 # 我的页面精简
-http-response-jq (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v3\/user\/getaccountpage\? '. as $r|try del(.Data.BenefitButtonList)catch $r'
+http-response-jq (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v3\/user\/getaccountpage\? 'del(.Data?.BenefitButtonList?)'
 
 [Map Local]
 

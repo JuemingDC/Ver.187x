@@ -15,7 +15,7 @@
 
 {# 我的 #} (?i)^https:\/\/a\.qiumibao\.com\/found\/\? url jsonjq-response-body 'map(select(.is_game != true))'
 
-{# 配置 - 移除皮肤、广告、商城、HTTPDNS、奖励、游戏、角标、直播商店、主题、弹窗、青少年模式、实时活动推送 #} (?i)^https:\/\/a\.qiumibao\.com\/ios\/config\/\? url jsonjq-response-body '(. as $r|try del(.skin,.advert,.advert_config,.mall,.httpdns,.reward,.pgame,.corner_mark,.liveshop,.theme,.pop,.live_activity_push)catch $r) | (.all_sections.match_sections.labels |= (if . then (.blacks_disable |= if . then map(select(. != "游戏")) else . end) | (.show |= if . then map(select(. != "游戏")) else . end) else . end))'
+{# 配置 - 移除皮肤、广告、商城、HTTPDNS、奖励、游戏、角标、直播商店、主题、弹窗、青少年模式、实时活动推送 #} (?i)^https:\/\/a\.qiumibao\.com\/ios\/config\/\? url jsonjq-response-body '(del(.skin?, .advert?, .advert_config?, .mall?, .httpdns?, .reward?, .pgame?, .corner_mark?, .liveshop?, .theme?, .pop?, .live_activity_push?)) | (.all_sections.match_sections.labels |= (if . then (.blacks_disable |= if . then map(select(. != "游戏")) else . end) | (.show |= if . then map(select(. != "游戏")) else . end) else . end))'
 
 # 配置 - 移除游戏频道
 
@@ -29,12 +29,12 @@
 
 # 直播 - 横幅
 (?i)^https:\/\/guess\.qiumibao\.com\/api\/c\/banner$ url reject-dict
-(?i)^https:\/\/guess\.qiumibao\.com\/api\/n\/rcd$ url jsonjq-response-body '. as $r|try del(.data.banner)catch $r'
+(?i)^https:\/\/guess\.qiumibao\.com\/api\/n\/rcd$ url jsonjq-response-body 'del(.data?.banner?)'
 (?i)^https:\/\/pre-match\.qiumibao\.com\/pre_match_data\/v\d\/\d+-\d+-\d+\/\d+_fund\.htm\? url jsonjq-response-body 'del(.data[] | select(.type == "guide"))'
 
-{# 首页 - 专家 - 横幅 #} (?i)^https:\/\/guess\.qiumibao\.com\/api\/c\/menu$ url jsonjq-response-body '. as $r|try del(.data.banner)catch $r'
+{# 首页 - 专家 - 横幅 #} (?i)^https:\/\/guess\.qiumibao\.com\/api\/c\/menu$ url jsonjq-response-body 'del(.data?.banner?)'
 
-{# 免费视频推荐 #} (?i)^https:\/\/s\.qiumibao\.com\/m\/ios\/json\/zhibo\/zuqiu\/\d+\/match\d+vl\.htm\? url jsonjq-response-body '. as $r|try del(.ep_v2,.ep_live)catch $r'
+{# 免费视频推荐 #} (?i)^https:\/\/s\.qiumibao\.com\/m\/ios\/json\/zhibo\/zuqiu\/\d+\/match\d+vl\.htm\? url jsonjq-response-body 'del(.ep_v2?, .ep_live?)'
 
 {# 搜索 #} (?i)^https:\/\/search\.qiumibao\.com\/hot\/word_list$ url reject-dict
 

@@ -27,7 +27,7 @@ host, adbehavior.wsa.ximalaya.com, reject
 
 {# 首页 - 精简频道分类 #} (?i)^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/discovery-category\/customCategories\/ url jsonjq-response-body '.categoryList |= map(.itemList |= map(select(.title | test("直播|123狂欢节|SVIP"; "i") | not))) | .customCategoryList |= map(select(.title | test("直播|123狂欢节|SVIP"; "i") | not))'
 
-{# 全局广告 #} (?i)^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/football-portal\/diff2\/batch\? url jsonjq-response-body '. as $r|try del(.json.ad,.json.toc)catch $r'
+{# 全局广告 #} (?i)^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/football-portal\/diff2\/batch\? url jsonjq-response-body 'del(.json?.ad?, .json?.toc?)'
 
 {# 订阅 - 精简类别 #} (?i)^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/nexus-web\/v\d\/tabs\/customTabs\? url jsonjq-response-body '.data.feedTabs |= map(select(.name != "大赛"))'
 
@@ -39,7 +39,7 @@ host, adbehavior.wsa.ximalaya.com, reject
 
 {# 订阅 - 圈子 - 圈子推荐 #} (?i)^https:\/\/(m|mwsa)\.ximalaya\.com\/community\/square\/v\d\/stream\? url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Himalaya_remove_ads/response-rewrite-%E8%AE%A2%E9%98%85---%E5%9C%88%E5%AD%90---%E5%9C%88%E5%AD%90%E6%8E%A8%E8%8D%90-m-mwsa-.ximalaya-.com-community-square-v-d-stream.js
 
-{# 播放器 - 提示语 #} (?i)^https:\/\/mobwsa\.ximalaya\.com\/mobile-playpage\/playpage\/tabs\/v2\/ url jsonjq-response-body '. as $r|try del(.data.playpage.resourceMap.defaultResource,.data.playpage.resourceMap.playPageTip)catch $r'
+{# 播放器 - 提示语 #} (?i)^https:\/\/mobwsa\.ximalaya\.com\/mobile-playpage\/playpage\/tabs\/v2\/ url jsonjq-response-body 'del(.data?.playpage?.resourceMap? | objects | (.defaultResource, .playPageTip))'
 
 {# 播放器 - 推荐 #} (?i)^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/mobile-playpage\/playpage\/recommendContentV\d\/ url reject-dict
 
@@ -51,7 +51,7 @@ host, adbehavior.wsa.ximalaya.com, reject
 
 {# 皮肤配置 #} (?i)^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/app-skin-service\/skin\/setting\/info\/ url reject-dict
 
-{# 我的页面 - 右上角免费听图标 #} (?i)^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/mobile-user\/v\d\/homePage\/ url jsonjq-response-body '. as $r|try del(.data.freeListenV2)catch $r'
+{# 我的页面 - 右上角免费听图标 #} (?i)^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/mobile-user\/v\d\/homePage\/ url jsonjq-response-body 'del(.data?.freeListenV2?)'
 
 {# 我的页面 - 直播提醒气泡 #} (?i)^https:\/\/(live|livewsa)\.ximalaya\.com\/lamia\/v1\/subscribe\/status$ url reject-dict
 

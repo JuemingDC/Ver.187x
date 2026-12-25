@@ -12,7 +12,7 @@
 
 {# 放行规则 #} host, ad.12306.cn, direct
 
-{# 开屏广告、首页头图广告 #} (?i)^https:\/\/ad\.12306\.cn\/ad\/ser\/getAdList$ url jsonjq-response-body '. as $r|try del(.materialsList,.advertParam)catch $r'
+{# 开屏广告、首页头图广告 #} (?i)^https:\/\/ad\.12306\.cn\/ad\/ser\/getAdList$ url jsonjq-response-body 'del(.materialsList?, .advertParam?)'
 # 移除12306开屏广告
 # http-request ^https:\/\/ad\.12306\.cn\/ad\/ser\/getAdList$ script-path=https://kelee.one/Resource/JavaScript/12306/12306_remove_splashscreen_ads.js, requires-body=true, tag=移除12306开屏广告
 

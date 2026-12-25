@@ -19,7 +19,7 @@ http-response-jq (?i)^https:\/\/color\.jddj\.com\/client\.action\?functionId=hou
 http-response-jq (?i)^https:\/\/color\.jddj\.com\/client\.action\?functionId=wmHome$ '(.floors |= map(del(.data.tnData.newsInfo?))) | .floors |= (map(select(.mId != "newWalletIdFloor" and .mId != "recommendfloor"))) | .floors |= (map(.data |= (if .tnData? then del(.tnData.cardList, .tnData.cardListStatic, .tnData.walletList) else . end)))'
 
 # 点评 - 搜索栏填充词、种草提示
-http-response-jq (?i)^https:\/\/api\.m\.jd\.com\/client\.action$ '. as $r|try del(.data.searchDTO.searchWords)catch $r|. as $r|try del(.data.wishlistDTO.bubbleTip)catch $r'
+http-response-jq (?i)^https:\/\/api\.m\.jd\.com\/client\.action$ 'del(.data?.searchDTO?.searchWords?, .data?.wishlistDTO?.bubbleTip?)'
 
 # 点评 - 顶部功能入口、品质美味研究所横幅、中部类别标签
 http-response-jq (?i)^https:\/\/api\.m\.jd\.com\/client\.action$ '.data.tabList |= (map(select(.code == "recommendation" or .code == "find_food")) | map(if .code == "recommendation" then .dpHomeFeedTabResultDTOList = .dpHomeFeedTabResultDTOList[0:2] else . end | .dpHomeBannerResultDTOList = []))'

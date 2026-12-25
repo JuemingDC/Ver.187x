@@ -14,8 +14,8 @@
 [Body Rewrite]
 
 # 文末广告
-http-response-jq (?i)^https:\/\/iphone\.myzaker\.com\/zaker\/article_mongo_sec\.php\? '. as $r|try del(.data.ad_url)catch $r'
-http-response-jq (?i)^https:\/\/ggs\.myzaker\.com\/zk_article_ad\.php\? '. as $r|try del(.data.article_bottom,.data.recommend_ad)catch $r'
+http-response-jq (?i)^https:\/\/iphone\.myzaker\.com\/zaker\/article_mongo_sec\.php\? 'del(.data?.ad_url?)'
+http-response-jq (?i)^https:\/\/ggs\.myzaker\.com\/zk_article_ad\.php\? 'del(.data?.article_bottom?, .data?.recommend_ad?)'
 
 # 订阅 - 置顶轮播图广告
 http-response-jq (?i)^https:\/\/iphone\.myzaker\.com\/zaker\/follow_promote\.php\? '.data.list |= map(select(.type != "web"))'

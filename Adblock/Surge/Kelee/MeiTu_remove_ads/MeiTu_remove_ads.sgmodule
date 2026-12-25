@@ -30,7 +30,7 @@ DOMAIN,adui.tg.meitu.com,REJECT,extended-matching,pre-matching
 # ^https:\/\/(api|tool)\.xiuxiu\.meitu\.com\/v\d\/tool\/common\/operation_icon\.json response-body-json-del data.home_top_icon
 
 # 设计室 - 右上角VIP图标data.vip
-http-response-jq (?i)^https:\/\/api\.posters\.meitu\.com\/common\/init\.json '. as $r|try del(.data.vip)catch $r'
+http-response-jq (?i)^https:\/\/api\.posters\.meitu\.com\/common\/init\.json 'del(.data?.vip?)'
 
 [MITM]
 hostname = %APPEND% api.posters.meitu.com

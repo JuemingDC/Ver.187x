@@ -11,11 +11,11 @@
 
 
 
-{# 开屏广告、广告下发 #} (?i)^https:\/\/api-changzheng\.chinaath\.com\/changzheng-common-proxy-api\/api\/advertising\/proxy\/getOpenScreenAdvertising$ url jsonjq-response-body '. as $r|try(if .data|has("advertisingList") then .data.advertisingList="[]" else . end)catch $r'
+{# 开屏广告、广告下发 #} (?i)^https:\/\/api-changzheng\.chinaath\.com\/changzheng-common-proxy-api\/api\/advertising\/proxy\/getOpenScreenAdvertising$ url jsonjq-response-body '(.data? | select(has("advertisingList")?).advertisingList) = "[]"'
 
 {# 首页 - 顶部标签 #} (?i)^https:\/\/api-changzheng\.chinaath\.com\/changzheng-race-proxy-api\/api\/home\/page\/getBrand$ url jsonjq-response-body '.data |= map(select(.advertisementName == "路跑赛事" or .advertisementName == "线上赛" or .advertisementName == "越野赛事"))'
 
-{# 首页 - 热门搜索词、轮播图、文本广告 #} (?i)^https:\/\/api-changzheng\.chinaath\.com\/changzheng-race-proxy-api\/api\/home\/page\/get$ url jsonjq-response-body '(. as $r|try del(.data.topHotSearchList,.data.bannerListTwo,.data.textAdvertisementList)catch $r) | (.data.recommendList |= map(select(.raceAdList | not or length == 0)))'
+{# 首页 - 热门搜索词、轮播图、文本广告 #} (?i)^https:\/\/api-changzheng\.chinaath\.com\/changzheng-race-proxy-api\/api\/home\/page\/get$ url jsonjq-response-body '(del(.data?.topHotSearchList?, .data?.bannerListTwo?, .data?.textAdvertisementList?)) | (.data.recommendList |= map(select(.raceAdList | not or length == 0)))'
 
 # 首页 - 信息流广告
 

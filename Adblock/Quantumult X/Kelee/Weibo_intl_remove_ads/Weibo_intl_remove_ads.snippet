@@ -13,17 +13,17 @@
 
 {# 广告投放配置 #} (?i)^https:\/\/bootpreload\.uve\.weibo\.com\/v1\/ad\/preload$ url reject-dict
 
-{# 发现页面 - 横幅推广、最常访问、主页访客、热门视频 #} (?i)^https:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=trends url jsonjq-response-body '(. as $r|try del(.data.banner,.data.user_footprint,.data.profile_accessrecord,.data.native_content)catch $r) | (.data.discover |= map(select(.schema != "尊享会员")))'
+{# 发现页面 - 横幅推广、最常访问、主页访客、热门视频 #} (?i)^https:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=trends url jsonjq-response-body '(del(.data? | objects | (.banner, .user_footprint, .profile_accessrecord, .native_content))) | (.data.discover |= map(select(.schema != "尊享会员")))'
 # 发现页面 - 顶部尊享会员图标入口
 
 {# 发现页面 - 趋势 - 热门视频信息流 #} (?i)^https:\/\/api\.weibo\.cn\/2\/cardlist\?v_f=2 url reject-dict
 
 # 时间线 - 关注 - 广告
 (?i)^https:\/\/api\.weibo\.cn\/2\/ad\/ url reject-dict
-(?i)^https:\/\/api\.weibo\.cn\/2\/statuses\/friends\/timeline$ url jsonjq-response-body '(. as $r|try del(.advertises,.ad,.ad_version_2_weibo)catch $r) | (.statuses|=map(select(.ad_marked!=true)))'
+(?i)^https:\/\/api\.weibo\.cn\/2\/statuses\/friends\/timeline$ url jsonjq-response-body '(del(.advertises?, .ad?, .ad_version_2_weibo?)) | (.statuses|=map(select(.ad_marked!=true)))'
 
 # 时间线 - 推荐 - 广告
-(?i)^https:\/\/api\.weibo\.cn\/2\/statuses\/unread_hot_timeline$ url jsonjq-response-body '(. as $r|try del(.ad,.ad_version_2_weibo)catch $r) | (.statuses|=map(select(.ad_marked!=true)))'
+(?i)^https:\/\/api\.weibo\.cn\/2\/statuses\/unread_hot_timeline$ url jsonjq-response-body '(del(.ad?, .ad_version_2_weibo?)) | (.statuses|=map(select(.ad_marked!=true)))'
 
 {# 评论区 - 广告 #} (?i)^https:\/\/api\.weibo\.cn\/2\/comments\/build_comments\? url jsonjq-response-body '.datas[].data.ad_from_comment? = true'
 

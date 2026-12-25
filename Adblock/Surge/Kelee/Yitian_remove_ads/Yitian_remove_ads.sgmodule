@@ -14,7 +14,7 @@
 [Body Rewrite]
 
 # 清理配置
-http-response-jq (?i)^https:\/\/(m2u-api\.getkwai|api-m2u\.kuaishou)\.com\/api-server\/api\/v1\/system\/configs\? '. as $r|try del(.data.shouldUseLMAdFirst,.data.incentiveCfgList)catch $r'
+http-response-jq (?i)^https:\/\/(m2u-api\.getkwai|api-m2u\.kuaishou)\.com\/api-server\/api\/v1\/system\/configs\? 'del(.data?.shouldUseLMAdFirst?, .data?.incentiveCfgList?)'
 
 [Map Local]
 # 广告下发

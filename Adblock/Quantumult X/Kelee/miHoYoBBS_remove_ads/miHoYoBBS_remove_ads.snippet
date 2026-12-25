@@ -13,11 +13,11 @@
 
 {# 开屏广告 #} (?i)^https:\/\/bbs-api(-ab)?\.miyoushe\.com\/apihub\/api\/getAppSplash$ url reject-dict
 
-{# 青少年模式弹窗 #} (?i)^https:\/\/bbs-api(-ab)?\.miyoushe\.com\/apihub\/api\/getAppStartupData$ url jsonjq-response-body '. as $r|try del(.data.resp_map["/teenager/api/info"])catch $r|. as $r|try del(.data.resp_map["/apihub/api/getAppConfig"].data.get_app_config_response.config.is_show_teenager_mode_btn,.data.resp_map["/apihub/api/getAppConfig"].data.get_app_config_response.config.teenager_popup_freq_type)catch $r'
+{# 青少年模式弹窗 #} (?i)^https:\/\/bbs-api(-ab)?\.miyoushe\.com\/apihub\/api\/getAppStartupData$ url jsonjq-response-body 'del(.data?.resp_map?["/teenager/api/info"]?, (.data?.resp_map?["/apihub/api/getAppConfig"]?.data?.get_app_config_response?.config? | objects | (.is_show_teenager_mode_btn, .teenager_popup_freq_type)))'
 
-(?i)^https:\/\/bbs-api(-ab)?\.miyoushe\.com\/apihub\/api\/getAppConfig$ url jsonjq-response-body '. as $r|try(if .data.config|type=="object" then .data.config|=reduce [["teenager_popup_freq_type",0],["is_show_teenager_mode_btn",0]][] as [$k,$v](.;if has($k) then .[$k]=$v else . end) else . end)catch $r'
+(?i)^https:\/\/bbs-api(-ab)?\.miyoushe\.com\/apihub\/api\/getAppConfig$ url jsonjq-response-body '(.data?.config? | objects) |= (reduce [["teenager_popup_freq_type", 0], ["is_show_teenager_mode_btn", 0]][] as [$k, $v] (.; select(has($k))[$k] = $v))'
 
-(?i)^https:\/\/bbs-api-ab\.miyoushe\.com\/teenager\/api\/info$ url jsonjq-response-body '. as $r|try(if .data|type=="object" then .data|=reduce [["is_enabled",false],["is_teenager",false],["is_force",false]][] as [$k,$v](.;if has($k) then .[$k]=$v else . end) else . end)catch $r'
+(?i)^https:\/\/bbs-api-ab\.miyoushe\.com\/teenager\/api\/info$ url jsonjq-response-body '(.data? | objects) |= (reduce [["is_enabled", false], ["is_teenager", false], ["is_force", false]][] as [$k, $v] (.; select(has($k))[$k] = $v))'
 
 # 搜索栏
 (?i)^https:\/\/bbs-api(-ab)?\.miyoushe\.com\/apihub\/api\/getHotKeywordAndEvent$ url reject-dict

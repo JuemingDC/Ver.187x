@@ -19,7 +19,7 @@
 (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.tmall\.campus\.guide\.delivering\.recall\.general\.data\.query\/ url reject-dict
 (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.tmall\.campus\.guide\.app\.home\.pop\.get\/ url reject-dict
 
-{# 首页头图 #} (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.tmall\.kangaroo\.core\.service\.route\.fixrespagerecommend\/ url jsonjq-response-body '. as $r|try del(.data.resultValue.data["normal-banner-resource-code"],.data.resultValue.data["feeds-channel-code"])catch $r'
+{# 首页头图 #} (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.tmall\.kangaroo\.core\.service\.route\.fixrespagerecommend\/ url jsonjq-response-body 'del(.data?.resultValue?.data? | objects | (.["normal-banner-resource-code"], .["feeds-channel-code"]))'
 
 {# 我的页面 #} (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.tmall\.campus\.guide\.app\.userprofile\.framework\.v\d\/ url jsonjq-response-body 'del(.data.memberBenefit, .data.memberBenefitNew) | .data.moduleSorts |= map(select(. != "memberBenefit" and . != "memberBenefitNew"))'
 

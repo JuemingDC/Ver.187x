@@ -29,8 +29,8 @@
 
 {# 横幅文章 #} (?i)^https:\/\/api-one-wscn\.awtmt\.com\/apiv1\/content\/carousel\/information-flow\? url reject-dict
 
-{# 付费文章 - 底部横幅 #} (?i)^https:\/\/api-one-wscn\.awtmt\.com\/apiv1\/content\/articles\/ url jsonjq-response-body '. as $r|try del(.data.recommend_vip_img_uri)catch $r'
+{# 付费文章 - 底部横幅 #} (?i)^https:\/\/api-one-wscn\.awtmt\.com\/apiv1\/content\/articles\/ url jsonjq-response-body 'del(.data?.recommend_vip_img_uri?)'
 
-{# 付费文章 - 底部会员体系介绍图 #} (?i)^https:\/\/api-one-wscn\.awtmt\.com\/\/apiv1\/kvconfig\/items\/membersrights$ url jsonjq-response-body '. as $r|try del(.data.vip_article)catch $r'
+{# 付费文章 - 底部会员体系介绍图 #} (?i)^https:\/\/api-one-wscn\.awtmt\.com\/\/apiv1\/kvconfig\/items\/membersrights$ url jsonjq-response-body 'del(.data?.vip_article?)'
 
 hostname = api-one-wscn.awtmt.com

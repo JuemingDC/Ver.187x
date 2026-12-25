@@ -13,13 +13,13 @@
 
 {# 广告下发 #} (?i)^https:\/\/bd-api\.kuwo\.cn\/api\/(play|service|advert)\/advert\/ url reject-dict
 
-{# 修改配置 - 移除广告相关 #} (?i)^https:\/\/bd-api\.kuwo\.cn\/api\/service\/conf\/all\? url jsonjq-response-body '(. as $r|try del(.data.groupSign.adStartAppDialog,.data.groupSign.adGuideTest,.data.groupSign.playTips,.data.groupSign.adExitChange)catch $r|. as $r|try del(.data.conf.adGuidePopCount,.data.conf.adDownListOpen)catch $r) | (. as $r|try(if .data.conf.flowControlConfig|type=="object" then .data.conf.flowControlConfig|=reduce [["uploadEnable",false],["p2pEnable",false]][] as [$k,$v](.;if has($k) then .[$k]=$v else . end) else . end)catch $r)'
+{# 修改配置 - 移除广告相关 #} (?i)^https:\/\/bd-api\.kuwo\.cn\/api\/service\/conf\/all\? url jsonjq-response-body '(del((.data?.groupSign? | objects | (.adStartAppDialog, .adGuideTest, .playTips, .adExitChange)), .data?.conf?.adGuidePopCount?, .data?.conf?.adDownListOpen?)) | ((.data?.conf?.flowControlConfig? | objects) |= (reduce [["uploadEnable", false], ["p2pEnable", false]][] as [$k, $v] (.; select(has($k))[$k] = $v)))'
 
 # 修改配置 - 禁用P2P相关
 
-{# 界面配置 - 评论区广告位、发现页广告位、下载专区广告控制、试听语音提醒、游戏跳转或Hippy模块、MV播放弹窗、MV试听广告、插屏广告 #} (?i)^https:\/\/ab-bodian\.kuwo\.cn\/abtest\/ui\/info\? url jsonjq-response-body '. as $r|try del(.data.mapTestInfo.CommentADPosition,.data.mapTestInfo.DiscoverADPosition,.data.mapTestInfo.DownloadAd,.data.mapTestInfo.FreeModVoiceReminder,.data.mapTestInfo.GamesTrans,.data.mapTestInfo.bodianmvdialog,.data.mapTestInfo.MvTryShowAds,.data.mapTestInfo.insert)catch $r'
+{# 界面配置 - 评论区广告位、发现页广告位、下载专区广告控制、试听语音提醒、游戏跳转或Hippy模块、MV播放弹窗、MV试听广告、插屏广告 #} (?i)^https:\/\/ab-bodian\.kuwo\.cn\/abtest\/ui\/info\? url jsonjq-response-body 'del(.data?.mapTestInfo? | objects | (.CommentADPosition, .DiscoverADPosition, .DownloadAd, .FreeModVoiceReminder, .GamesTrans, .bodianmvdialog, .MvTryShowAds, .insert))'
 
-{# 控制iOS P2P缓存功能是否启用、启动弹窗策略、VIP广告弹窗未完成时的再提醒天数间 #} (?i)^https:\/\/bd-api\.kuwo\.cn\/api\/service\/global\/config\/scene\? url jsonjq-response-body '(. as $r|try del(.data.iosP2PCacheEnable,.data.warmStartDialog,.data.adsNotFinishVipPop4DayInterval)catch $r) | (reduce [[["data","showShopEntry"],false],[["data","iosP2pEnableSendDataLimit"],1]][] as [$p,$v](.;. as $r|try(if getpath($p[:-1])|has($p[-1]) then setpath($p;$v) else . end)catch $r))'
+{# 控制iOS P2P缓存功能是否启用、启动弹窗策略、VIP广告弹窗未完成时的再提醒天数间 #} (?i)^https:\/\/bd-api\.kuwo\.cn\/api\/service\/global\/config\/scene\? url jsonjq-response-body '(del(.data?.iosP2PCacheEnable?, .data?.warmStartDialog?, .data?.adsNotFinishVipPop4DayInterval?)) | ((.data? | objects) |= (reduce [["showShopEntry", false], ["iosP2pEnableSendDataLimit", 1]][] as [$k, $v] (.; select(has($k))[$k] = $v)))'
 
 # 商城入口、是否限制发送P2P数据
 
@@ -30,7 +30,7 @@
 # 搜索 - 仅移除搜索发现里的广告内容
 # ^https:\/\/bd-api\.kuwo\.cn\/api\/search\/topic\/word\/list\? response-body-json-jq '.data.searchFind |= map(if .sourceType == 4 then . else empty end)'
 
-{# 搜索 - 移除搜索页面的全部内容 #} (?i)^https:\/\/bd-api\.kuwo\.cn\/api\/search\/topic\/word\/list\? url jsonjq-response-body '. as $r|try del(.data.hotTopic,.data.searchFind,.data.globalJumpInfo,.data.hotWord)catch $r'
+{# 搜索 - 移除搜索页面的全部内容 #} (?i)^https:\/\/bd-api\.kuwo\.cn\/api\/search\/topic\/word\/list\? url jsonjq-response-body 'del(.data? | objects | (.hotTopic, .searchFind, .globalJumpInfo, .hotWord))'
 
 {# 首页 - 广告、横幅 #} (?i)^https:\/\/bd-api\.kuwo\.cn\/api\/service\/home\/index\? url jsonjq-response-body '.data.moduleList |= map(select(.type | tostring | (. != "8" and . != "1")))'
 
@@ -38,7 +38,7 @@
 
 {# 歌曲广告 #} (?i)^https:\/\/bd-api\.kuwo\.cn\/api\/service\/music\/recommendList\? url jsonjq-response-body '.data.musicList[] |= del(.showAd)'
 
-{# 评论区 #} (?i)^https:\/\/bd-api\.kuwo\.cn\/api\/comments\/v3\/topInfo\? url jsonjq-response-body '. as $r|try del(.data.putao,.data.bannerVos)catch $r'
+{# 评论区 #} (?i)^https:\/\/bd-api\.kuwo\.cn\/api\/comments\/v3\/topInfo\? url jsonjq-response-body 'del(.data?.putao?, .data?.bannerVos?)'
 
 # 低价会员推广文本
 (?i)^https:\/\/bd-api\.kuwo\.cn\/api\/pay\/vip\/lowPriceText\? url reject-dict

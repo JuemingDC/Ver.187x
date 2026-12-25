@@ -11,13 +11,13 @@
 
 
 
-{# 首页 - 移除底栏皮肤、左侧边栏顶部三入口、左侧边栏生活板块 #} (?i)^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/system\/startup\? url jsonjq-response-body '(. as $r|try del(.reskinConfig)catch $r|. as $r|try del(.sidebarExSquareStyle.moreList,.sidebarExSquareStyle.topList)catch $r) | (.sidebarExSquareStyle.commonlyUsedList |= map(select(.title == "设置" or .title == "历史记录" or .title == "草稿箱" or .title == "我的钱包" or .title == "小程序" or .title == "未成年人模式" or .title == "官方客服" or .title == "内容偏好" or .title == "离线模式" or .title == "稍后再看" or .title == "举报中心" or .title == "挂件")))'
+{# 首页 - 移除底栏皮肤、左侧边栏顶部三入口、左侧边栏生活板块 #} (?i)^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/system\/startup\? url jsonjq-response-body '(del(.reskinConfig?, (.sidebarExSquareStyle? | objects | (.moreList, .topList)))) | (.sidebarExSquareStyle.commonlyUsedList |= map(select(.title == "设置" or .title == "历史记录" or .title == "草稿箱" or .title == "我的钱包" or .title == "小程序" or .title == "未成年人模式" or .title == "官方客服" or .title == "内容偏好" or .title == "离线模式" or .title == "稍后再看" or .title == "举报中心" or .title == "挂件")))'
 
 # 首页 - 精简左侧边栏
 
 {# 首页 - 右小角悬浮推广 #} (?i)^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/n\/nearby\/widget\/info\? url reject-dict
 
-{# 直播 - 右侧边栏横幅 #} (?i)^https:\/\/(apissl|az\d-live|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/n\/live\/feed\/square\/refresh\? url jsonjq-response-body '. as $r|try del(.data.banners)catch $r'
+{# 直播 - 右侧边栏横幅 #} (?i)^https:\/\/(apissl|az\d-live|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/n\/live\/feed\/square\/refresh\? url jsonjq-response-body 'del(.data?.banners?)'
 
 {# 视频任务结算提醒 #} (?i)^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/n\/taskCenter\/task\/report\? url reject-dict
 
@@ -27,8 +27,8 @@
 
 {# 视频流 - 直播卡片 #} (?i)^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/n\/live\/feed\/info\/simplelive\/card\? url reject-dict
 
-{# 我的页面 - 精选模板推荐 #} (?i)^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/n\/user\/profile\/v2\? url jsonjq-response-body '. as $r|try del(.postRecommends)catch $r'
+{# 我的页面 - 精选模板推荐 #} (?i)^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/n\/user\/profile\/v2\? url jsonjq-response-body 'del(.postRecommends?)'
 
-{# 我的页面 - 左上角“崽崽夏令营” #} (?i)^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/im\/wd\/top\/navigation\/getRecommendedSession\? url jsonjq-response-body '. as $r|try del(.data.operationRecommendationList)catch $r'
+{# 我的页面 - 左上角“崽崽夏令营” #} (?i)^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/im\/wd\/top\/navigation\/getRecommendedSession\? url jsonjq-response-body 'del(.data?.operationRecommendationList?)'
 
 hostname = az*-api.ksapisrv.com, az4-api-idc.ksapisrv.com, az*-api-idc.ksapisrv.com, apissl.gifshow.com, apissl.ksapisrv.com, az*-api-js.gifshow.com, az*-live.ksapisrv.com

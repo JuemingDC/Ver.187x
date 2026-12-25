@@ -13,8 +13,8 @@
 
 
 [Body Rewrite]
-http-response-jq (?i)^https:\/\/confssl\d?\.iweimai\.cn\/wm_ios_update\.json\? 'if type=="object" and has("isShowCJAd") then .isShowCJAd=0 else . end'
-http-response-jq (?i)^https:\/\/confssl\d?\.iweimai\.cn\/wm_ios_update\.json\? '. as $r|try del(.launchAd,.adBanners,.ad)catch $r'
+http-response-jq (?i)^https:\/\/confssl\d?\.iweimai\.cn\/wm_ios_update\.json\? 'select(has("isShowCJAd")?).isShowCJAd = 0'
+http-response-jq (?i)^https:\/\/confssl\d?\.iweimai\.cn\/wm_ios_update\.json\? 'del(.launchAd?, .adBanners?, .ad?)'
 
 [MITM]
 hostname = %APPEND% confssl*.iweimai.cn
