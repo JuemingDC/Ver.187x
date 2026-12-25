@@ -1,29 +1,26 @@
 # Name: 多屏互动去广告
 # Category: Ver.187x
 # Description: 移除开屏广告、横幅推广、搜索填充词，移除广告下发。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/TCLnScreen.png
-# Source: https://kelee.one/Tool/Loon/Lpx/TCLnScreen_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/TCLnScreen.png
+# Source: https://hub.kelee.one/plugins/TCLnScreen_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id1127750481
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/tcast-o\.api\.leiniao\.com\/tcast\/ads\/ url reject-dict
+{# 广告资源 #} (?i)^https:\/\/tcast-o\.api\.leiniao\.com\/tcast\/ads\/ url reject-dict
 
-(?i)^https:\/\/tcast-o\.api\.leiniao\.com\/tcast\/v\d\/selection\/banner$ url reject-dict
+{# 首页 - 横幅 #} (?i)^https:\/\/tcast-o\.api\.leiniao\.com\/tcast\/v\d\/selection\/banner$ url reject-dict
 
-(?i)^https:\/\/tcast-o\.api\.leiniao\.com\/tcast\/v\d\/config\/function\? url jsonjq-response-body '.data |= map(select(.module == "tools"))'
+{# 首页 - 模块 #} (?i)^https:\/\/tcast-o\.api\.leiniao\.com\/tcast\/v\d\/config\/function\? url jsonjq-response-body '.data |= map(select(.module == "tools"))'
 
-(?i)^https:\/\/tcast-o\.api\.leiniao\.com\/tcast\/v\d\/searchrank$ url reject-dict
+{# 搜索 - 填充词 #} (?i)^https:\/\/tcast-o\.api\.leiniao\.com\/tcast\/v\d\/searchrank$ url reject-dict
 
-(?i)^https:\/\/tcast-o\.api\.leiniao\.com\/tcast\/v\d\/selection\? url reject-dict
+{# 影视投屏 #} (?i)^https:\/\/tcast-o\.api\.leiniao\.com\/tcast\/v\d\/selection\? url reject-dict
 
-(?i)^https:\/\/tcast-o\.api\.leiniao\.com\/tcast\/message\/v\d\/activity\? url reject-dict
+{# 活动消息 #} (?i)^https:\/\/tcast-o\.api\.leiniao\.com\/tcast\/message\/v\d\/activity\? url reject-dict
 
-# [mitm]
 hostname = tcast-o.api.leiniao.com

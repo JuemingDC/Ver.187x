@@ -1,38 +1,36 @@
 # Name: 亲宝宝去广告
 # Category: Ver.187x
 # Description: 移除开屏广告、弹窗广告、广告下发、用户行为上报，精简搜索页、育儿页和我的页面，拦截商城页面。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Qbb.png
-# Source: https://kelee.one/Tool/Loon/Lpx/Qbb_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/Qbb.png
+# Source: https://hub.kelee.one/plugins/Qbb_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id672984826
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 host, apimall.qbb6.com, reject
 
-# [rewrite_local]
-(?i)^https:\/\/api\.qbb6\.com\/ad\/ url reject-dict
+{# 开屏广告下发、悬浮/覆盖层广告下发、用户行为上报 #} (?i)^https:\/\/api\.qbb6\.com\/ad\/ url reject-dict
 
-(?i)^https:\/\/api\.qbb6\.com\/commons\/main\/tab\/info\/get\? url reject-dict
+{# 底部导航栏 #} (?i)^https:\/\/api\.qbb6\.com\/commons\/main\/tab\/info\/get\? url reject-dict
 
-(?i)^https:\/\/apicommunity\.qbb6\.com\/community\/recommend\/user\/get\? url reject-dict
+{# 育儿 - 社区 - 关注 - 你可能感兴趣的人 #} (?i)^https:\/\/apicommunity\.qbb6\.com\/community\/recommend\/user\/get\? url reject-dict
 
-(?i)^https:\/\/apipt\.qbb6\.com\/parenting\/pt\/home\/post\/card\/get\? url reject-dict
+{# 育儿 - 兜底请求 #} (?i)^https:\/\/apipt\.qbb6\.com\/parenting\/pt\/home\/post\/card\/get\? url reject-dict
 
-(?i)^https:\/\/apipt\.qbb6\.com\/lib\/search\/hot\/keys\/v\d\? url reject-dict
+{# 搜索 #} (?i)^https:\/\/apipt\.qbb6\.com\/lib\/search\/hot\/keys\/v\d\? url reject-dict
 
-(?i)^https:\/\/apiuser\.qbb6\.com\/user\/member\/info\/get\? url reject-dict
+{# 我的 - 会员横幅 #} (?i)^https:\/\/apiuser\.qbb6\.com\/user\/member\/info\/get\? url reject-dict
 
+# 商城
 (?i)^https:\/\/apimall\.qbb6\.com\/mall\/v\d\/goods\/count\? url reject-dict
 (?i)^https:\/\/apimall\.qbb6\.com\/mall\/homepage\/data\/get\/v\d$ url reject-dict
 # 精简我的页面
-(?i)^https:\/\/api\.qbb6\.com\/commons\/self\/button\/group\/get\/v\d\? url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Qbb_remove_ads/my.js
+{# 精简我的页面 #} (?i)^https:\/\/api\.qbb6\.com\/commons\/self\/button\/group\/get\/v\d\? url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Qbb_remove_ads/my.js
 
 # 精简育儿页面
-(?i)^https:\/\/apipt\.qbb6\.com\/parenting\/pt\/homepage\/get\/v\d\? url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Qbb_remove_ads/homepage.js
+{# 精简育儿页面 #} (?i)^https:\/\/apipt\.qbb6\.com\/parenting\/pt\/homepage\/get\/v\d\? url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Qbb_remove_ads/homepage.js
 
-# [mitm]
 hostname = api.qbb6.com, apicommunity.qbb6.com, apipt.qbb6.com, apiuser.qbb6.com, apimall.qbb6.com

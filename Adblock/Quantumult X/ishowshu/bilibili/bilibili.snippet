@@ -4,17 +4,14 @@
 # Author: kokoryh, 树先生
 # Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/bilibili.png
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/bilibili-qx.snippet
-# [mitm]
 hostname = app.bilibili.com, api.bilibili.com, api.live.bilibili.com, www.bilibili.com, line3-h5-mobile-api.biligame.com
 
-# [filter_local]
 host, app.biliapi.net, reject
 host, api.biliapi.net, reject
 host, app.biliapi.com, reject
 host, api.biliapi.com, reject
 #AND,((DOMAIN-SUFFIX,chat.bilibili.com), (OR,((DOMAIN-KEYWORD,stun), (DOMAIN-KEYWORD,tracker), (DOMAIN-KEYWORD,p2p)))),REJECT
 
-# [rewrite_local]
 ^https:\/\/api\.live\.bilibili\.com\/xlive\/e-commerce-interface\/v1\/ecommerce-user\/get_shopping_info\? url reject-dict
 ^https:\/\/line3-h5-mobile-api\.biligame\.com\/game\/live\/large_card_material\? url reject-dict
 

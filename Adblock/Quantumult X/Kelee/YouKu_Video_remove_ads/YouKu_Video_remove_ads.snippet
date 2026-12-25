@@ -1,20 +1,21 @@
 # Name: 优酷视频去广告
 # Category: Ver.187x
 # Description: 移除开屏广告、视频广告、信息流广告。其余广告由于请求已加密，故无法移除。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md], RuCu6[https://github.com/RuCu6]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md], RuCu6[https://github.com/RuCu6]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/YouKu_Video.png
-# Source: https://kelee.one/Tool/Loon/Lpx/YouKu_Video_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/YouKu_Video.png
+# Source: https://hub.kelee.one/plugins/YouKu_Video_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id336141475
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
+# 放行地址
 host, push.m.youku.com, direct
 host, un-acs.youku.com, direct
 host, dorangesource.alicdn.com, direct
 
+# 拦截地址
 host, h-adashx.ut.taobao.com, reject
 host, adx-core.youku.com, reject
 host, adx-open-service.youku.com, reject
@@ -36,10 +37,8 @@ host, adsmind.ugdtimg.com, reject
 host, pre-acs.youku.com, reject
 host, youku-acs.m.taobao.com, reject
 
-# [rewrite_local]
-(?i)^https:\/\/un-acs\.youku\.com\/gw\/mtop\.youku\.play\.ups\.appinfo\.get url jsonjq-response-body 'del(.data.data.ad, .data.data.watermark, .data.data.ykad)'
+{# 开屏广告、水印、贴片广告 #} (?i)^https:\/\/un-acs\.youku\.com\/gw\/mtop\.youku\.play\.ups\.appinfo\.get url jsonjq-response-body 'del(.data.data.ad, .data.data.watermark, .data.data.ykad)'
 
-(?i)^https:\/\/push\.m\.youku\.com\/collect-api\/get_push_interval_config_wx\? url jsonjq-response-body 'del(.data.tipContent, .data.tipContentNew)'
+{# 热剧弹窗 #} (?i)^https:\/\/push\.m\.youku\.com\/collect-api\/get_push_interval_config_wx\? url jsonjq-response-body 'del(.data.tipContent, .data.tipContentNew)'
 
-# [mitm]
 hostname = push.m.youku.com, un-acs.youku.com

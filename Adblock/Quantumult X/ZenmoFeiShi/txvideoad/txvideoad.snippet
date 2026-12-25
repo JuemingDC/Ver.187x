@@ -5,15 +5,12 @@
 # Updated: 2026-11-03
 # Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/tengxunshipin.png
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/TxvideoAD.snippet
-# [filter_local]
 host, iacc.stgw.qq.com, reject
 host, tacc.video.qq.com, reject
-# [rewrite_local]
 ^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$ url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ZenmoFeiShi/txvideoad/Txvideoad.js
 ^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ZenmoFeiShi/txvideoad/Txvideoad.js
 ^https?:\/\/iacc\.qq\.com\/(?:\?.*)?$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ZenmoFeiShi/txvideoad/Txvideoad.js
 ^https?:\/\/config\.ab\.qq\.com\/tab\/GetTabRemoteConfig(?:\?.*)?$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ZenmoFeiShi/txvideoad/Txvideoad.js
 ^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ZenmoFeiShi/txvideoad/Txvideoad.js
 
-# [mitm]
 hostname = i.video.qq.com, iacc.qq.com, config.ab.qq.com, rdelivery.qq.com

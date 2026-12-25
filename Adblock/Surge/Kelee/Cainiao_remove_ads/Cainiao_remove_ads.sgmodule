@@ -4,29 +4,36 @@
 #!requirement=CORE_VERSION>=20
 # Author: 小白脸
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Cainiao.png
-# Source: https://kelee.one/Tool/Loon/Lpx/Cainiao_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/Cainiao.png
+# Source: https://hub.kelee.one/plugins/Cainiao_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id951610982
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
 [URL Rewrite]
+# 首页瀑布流
 (?i)^https:\/\/nbcps-mtop\.cainiao\.com\/gw\/mtop\.cainiao\.nbcps\.presentation\.fetch\.cn _ reject
 (?i)^https:\/\/netflow-mtop\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.index _ reject
 
+# 搜索栏
 (?i)^https:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.adkeyword\.get\.cn _ reject
 
+# 寄件券
 (?i)^https:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.m?show _ reject
 
 [Body Rewrite]
 
+# 首页
 http-response-jq (?i)^https:\/\/(cn-acs\.m|e2e-mtop)\.cainiao\.com\/gw\/mtop\.cainiao\.app\.e2e\.engine\.page\.fetch 'del(.data.data.data.mainSearch.bizData.searchContents, .data.data.data.operationList)'
 
+# 我的
 http-response-jq (?i)^https:\/\/e2e-mtop\.cainiao\.com\/gw\/mtop\.cainiao\.app\.e2e\.engine\.page\.fetch\.cn 'del(.data.data.banner, .data.data.activity, .data.data.vip)'
 
+# 发现页
 http-response-jq (?i)^https:\/\/longquan-mtop\.cainiao\.com\/gw\/mtop\.com\.cainiao\.longquan\.place\.getpageresourcecontent\.cn 'del(.data.result.placeContentMap["780001"].contentList)'
 
+# 阻塞配置加载 阻塞开屏 过滤设置页加载
 http-response-jq (?i)^https:\/\/netflow-mtop\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads 'if .data.result[0].materialId == "39017" then . else .data = {} end'
 
 [MITM]

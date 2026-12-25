@@ -1,17 +1,17 @@
 # Name: 广告平台拦截器
 # Category: Ver.187x
 # Description: 此插件是所有去广告插件的依赖，只针对广告平台处理。你依然需要安装其他去广告插件来搭配使用，并确保此插件始终排序在顶部。\n\n支持拦截腾讯、字节跳动、快手、百度、邑盟、倍孜、艾狄墨搏、袤博、极光、个推、友盟、阿里巴巴、阿里妈妈、阿里百川、超级汇川、优比客思、秒针、网易、美团、小米、京东、天目、讯飞、泛连、锐讯灵通、聚次方、美数、嗨量、维快网络、变现猫、章鱼、分秒、泰之菩、翼信、快易、数萤技术、方麟、益起、上量优选、新义互联、腾云天下、布里奇、塔酷、丽声、推啊、旺脉、新度博望、新多广告、快易科技、封狐信息、互裕科技、旺脉信息、佳量动力、享点科技、游昆信息、小川科技、旺脉科技、萃弈、泛为、米漫、易量跃动、秒针、贵士移动、星讯、倍业科技、创聚科技、硬核聚视、数因科技、芒拓网络、上海领页、神蓍科技、酷盈、凡提科技、亿帆、作业帮、畅行未来、华夏乐游、邑维、趣小猫、极准网络、元气智广、Google、SupersonicAds、APPSAD、Adjust、Sigmob、TradPlus、Fancy、MedPro、AppLovin、Unity3D、Tapjoy、Liftoff、Vungle、Moloco、Smadex、Tapad、Appier、InMobi、AppsFlyer、AppLovin、Moloco、RayJump、RixEngine、Amazon、Skarb、Amplitude、ToBid、UMS等广告平台的广告请求，更适合iOS平台的应用。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/Website_icon/120px/TencentAd.png
-# Source: https://kelee.one/Tool/Loon/Lpx/BlockAdvertisers.lpx
+# Icon: https://hub.kelee.one/icons/website/TencentAd.png
+# Source: https://hub.kelee.one/plugins/BlockAdvertisers.lpx
 # Tags: 去广告, 依赖
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
-host-keyword, adstrategy, reject
+{# 通用广告 #} host-keyword, adstrategy, reject
 
+# 字节跳动广告
 
 host, lf-ad-ies.bytecdn.cn, reject
 host, dig.bdurl.net, reject
@@ -28,23 +28,27 @@ host-keyword, -ad-sign.byteimg.com, reject
 host-keyword, -ad.byteoversea.com, reject
 host-keyword, asiad.byteactivity, reject
 
+# 讯飞AI营销
 host-keyword, iflyad.bj.openstorage.cn, reject
 host-keyword, bjimp.voiceads.cn, reject
 
+# 美数科技
 host-suffix, 1rtb.net, reject
 host-suffix, 1rtb.com, reject
 
-host-suffix, yfanads.com, reject
+{# 亿帆 #} host-suffix, yfanads.com, reject
 
-host-suffix, halomobi.com, reject
+{# 嗨量科技 - 海贝巨量 #} host-suffix, halomobi.com, reject
 
-host-suffix, hubcloud.com.cn, reject
+{# 维快网络 - ADHUB #} host-suffix, hubcloud.com.cn, reject
 
-host-suffix, inmobi.cn, reject
+{# InMobi - 邑盟信息技术（上海）有限公司 #} host-suffix, inmobi.cn, reject
 
+# 北京锐讯灵通科技有限公司
 host-suffix, uyunad.com, reject
 host-suffix, puata.info, reject
 
+# 快手联盟 - 广告服务商
 host, gdfp.gifshow.com, reject
 host, open.e.kuaishou.com, reject
 host, open.e.kuaishou.cn, reject
@@ -53,10 +57,11 @@ host-suffix, partner.gifshow.com, reject
 host-suffix, adukwai.com, reject
 host-suffix, adkwai.com, reject
 
-host-suffix, supersonicads.com, reject
+{# SupersonicAds #} host-suffix, supersonicads.com, reject
 
-host-suffix, appsad.cn, reject
+{# APPSAD #} host-suffix, appsad.cn, reject
 
+# 上海倍孜
 host-suffix, beizi.biz, reject
 host-suffix, ad-scope.com.cn, reject
 host-suffix, adn-plus.com.cn, reject
@@ -68,8 +73,9 @@ host-suffix, adscope.xyz, reject
 host-suffix, beizi.info, reject
 host-suffix, beizi.online, reject
 
-host-suffix, miaozhen.com, reject
+{# 秒针系统 - 广告服务商 #} host-suffix, miaozhen.com, reject
 
+# 艾狄墨搏 - 广告服务商
 host-suffix, admobile.top, reject
 host-suffix, tianmu.mobi, reject
 host-suffix, admobile.mobi, reject
@@ -77,20 +83,24 @@ host-suffix, admobile.net.cn, reject
 host-suffix, popadshop.com, reject
 host-suffix, admobile.vip, reject
 
+# 上海游昆信息技术有限公司
 host-suffix, yksdks.com, reject
 host-suffix, dutils.com, reject
 
+# 袤博 - 广告服务商
 host, init.sms.mob.com, direct
 host, sdkapi.sms.mob.com, direct
 host, code.sms.mob.com, direct
 host-suffix, mob.com, reject
 
+# 极光 - 广告服务商
 host, smartop-sdkapi.jiguang.cn, direct
 host, sdk.verification.jiguang.cn, direct
 host-suffix, jiguang.cn, reject
 host-suffix, jpush.cn, reject
 host-suffix, jpush.io, reject
 
+# 百度联盟 - 广告服务商
 host, afd.baidu.com, reject
 host, als.baidu.com, reject
 host, bgg.baidu.com, reject
@@ -110,6 +120,7 @@ host, miao.baidu.com, reject
 host-suffix, union.baidu.cn, reject
 host-suffix, union.baidu.com, reject
 
+# 腾讯
 host, tdid.m.qq.com, reject
 host, adsmind.gdtimg.com, reject
 host, adsmind.ugdtimg.com, reject
@@ -120,9 +131,11 @@ host, info6.video.qq.com, reject
 host, ios.bugly.qq.com, reject
 host, pro.bugly.qq.com, reject
 host, ios.video.mpush.qq.com, reject
+# DOMAIN, mazu.m.qq.com, REJECT // 误杀
 host, otheve.beacon.qq.com, reject
 host, pgdt.gtimg.cn, reject
 host, pgdt.ugdtimg.com, reject
+# DOMAIN, qzonestyle.gtimg.cn, REJECT // 误杀
 host, qzs.gdtimg.com, reject
 host, qzs.qq.com, reject
 host, rmonitor.qq.com, reject
@@ -149,6 +162,7 @@ host-suffix, gdtimg.com, reject
 host-suffix, ugdtimg.com, reject
 ip-cidr, 47.110.187.87/32, reject
 
+# 分秒网络
 host-suffix, opadlink.com, reject
 host-suffix, staevent.work, reject
 host-suffix, openinstall.online, reject
@@ -168,10 +182,12 @@ host-suffix, openinstall.io, reject
 host-suffix, statsinstall.xyz, reject
 host-suffix, statchannel.top, reject
 
+# 个推
 host-suffix, getui.com, reject
 host-suffix, getui.net, reject
 host-suffix, igexin.com, reject
 
+# 友盟
 host-suffix, umtrack.com, reject
 host-suffix, umeng.com, reject
 host-suffix, umsns.com, reject
@@ -199,10 +215,13 @@ host-suffix, umtrack2.com, reject
 host-suffix, umengcloud.com, reject
 host-suffix, um1.cn, reject
 
-host-suffix, adfunlink.com, reject
+{# FUNLINK - 北京泛连科技 #} host-suffix, adfunlink.com, reject
 
-host-suffix, ubixioe.com, reject
+{# 天目 - 广告服务商 #} host-suffix, tianmu.mobi, reject
 
+{# 上海优比客思科技有限公司 - 广告服务商 #} host-suffix, ubixioe.com, reject
+
+# 阿里巴巴
 host, ossgw.alicdn.com, reject
 host, ems.youku.com, reject
 host, hudong.alicdn.com, reject
@@ -215,10 +234,12 @@ host, adashx.m.taobao.com, reject
 host, applog.uc.cn, reject
 host, atoken.m.taobao.com, reject
 
+# 阿里百川
 host, baichuan-sdk.alicdn.com, reject
 host, acs4baichuan.m.taobao.com, reject
 host, nbsdk-baichuan.alicdn.com, reject
 
+# 阿里妈妈
 host, api.sm.cn, reject
 host, c.sm.cn, reject
 host, content-understand-strategy.sm.cn, reject
@@ -230,68 +251,78 @@ host, logrcv.aiclk.com, reject
 host, acjs.aliyun.com, reject
 host, retcode.alicdn.com, reject
 host, arms-retcode.aliyuncs.com, reject
+# DOMAIN, at.alicdn.com, REJECT // 误杀
 
-host-suffix, iytcdn.com, reject
+{# 凡提科技（阿里系） - OneAD #} host-suffix, iytcdn.com, reject
 
+# 超级汇川
 host, huichuan.sm.cn, reject
 host, huichuan-mc.sm.cn, reject
 
+# 网易
 host, nex.163.com, reject
 host, iad.g.163.com, reject
 host, gorgon.youdao.com, reject
 
-host-suffix, ad.xiaomi.com, reject
+{# 小米 #} host-suffix, ad.xiaomi.com, reject
 
+# 美团
 host, al-log.d.meituan.net, reject
 host, babel-statistics-android.d.meituan.net, reject
 host, maplocatesdksnapshot.d.meituan.net, reject
 host, metrics-picture.d.meituan.net, reject
 host, route-stats.d.meituan.net, reject
 
+# 京东
 host, dsp-x.jd.com, reject
 host, im-x.jd.com, reject
 host, xlog.jd.com, reject
 host, janapi.jd.com, reject
+# DOMAIN, dg.k.jd.com, REJECT
 
+# 聚次方 - TopOn
 host-suffix, toponadss.com, reject
 host-suffix, toponad.com, reject
 
-host-suffix, motowoo.com, reject
+{# 塔酷信息 #} host-suffix, motowoo.com, reject
 
-host, guide2.bianxianmao.com, reject
+{# 变现猫 #} host, guide2.bianxianmao.com, reject
 
+# 章鱼移动
 host, sdk.zhangyuyidong.cn, reject
 host, sdklog.zhangyuyidong.cn, reject
 host-suffix, adintl.cn, reject
 
-host-suffix, adtaipo.com, reject
+{# 上海泰之菩信息科技有限公司 #} host-suffix, adtaipo.com, reject
 
-host-suffix, adx.yixin.im, reject
+{# 浙江翼信科技有限公司 #} host-suffix, adx.yixin.im, reject
 
-host-suffix, kuaiyiad.com, reject
+{# 天津快易科技有限公司 #} host-suffix, kuaiyiad.com, reject
 
-host-suffix, adtianmai.com, reject
+{# 天脉移动广告平台 #} host-suffix, adtianmai.com, reject
 
-host-suffix, readgps.com, reject
+{# 数萤技术 #} host-suffix, readgps.com, reject
 
-host-suffix, fanglinad.com, reject
+{# 方麟数字营销 #} host-suffix, fanglinad.com, reject
 
-host-suffix, 17admob.com, reject
+{# 益起广告 #} host-suffix, 17admob.com, reject
 
-host-suffix, slyxmobi.com, reject
+{# 北京上量优选科技有限公司 #} host-suffix, slyxmobi.com, reject
 
-host-suffix, mobrtb.com, reject
+{# 新义互联 #} host-suffix, mobrtb.com, reject
 
-host-suffix, maplehaze.cn, reject
+{# 枫岚互联 #} host-suffix, maplehaze.cn, reject
 
-host-suffix, lnk0.com, reject
+{# 北京腾云天下科技有限公司 #} host-suffix, lnk0.com, reject
 
+# 布里奇信息科技有限公司
 host-suffix, bridgeoos.com, reject
 host-suffix, anythinktech.com, reject
 host-suffix, birdgesdk.com, reject
 host-suffix, anyrtb.com, reject
 host-suffix, combocn.com, reject
 
+# 北京数因科技有限公司
 host-suffix, beanxin.com, reject
 host-suffix, letway.cn, reject
 host-suffix, newitai.com, reject
@@ -301,20 +332,22 @@ host-suffix, artcto.com, reject
 host-suffix, wayio.cn, reject
 host-suffix, iaddata.com, reject
 
-host, ad-evods.tianya.tv, reject
+{# 海南丽声影视文化传播有限公司 #} host, ad-evods.tianya.tv, reject
 
-host-suffix, tuia.cn, reject
+{# 杭州推啊网络科技有限公司 #} host-suffix, tuia.cn, reject
 
-host-suffix, 66mobi.com, reject
+{# 上海旺脉信息科技集团有限公司 #} host-suffix, 66mobi.com, reject
 
-host-suffix, xdplt.com, reject
+{# 深圳新度博望科技有限公司 #} host-suffix, xdplt.com, reject
 
-host, ads.cup.com.cn, reject
+{# 中国银联 #} host, ads.cup.com.cn, reject
 
+# Adjust
 host-suffix, adjust.com, reject
 host-suffix, adjust.io, reject
 host-suffix, adjust.net.in, reject
 
+# Google
 host, app-analytics-services.com, reject
 host, odm.app-ads-services.com, reject
 host, firebaselogging-pa.googleapis.com, reject
@@ -325,137 +358,153 @@ host-suffix, doubleclick-cn.net, reject
 host-suffix, googlesyndication.com, reject
 host-suffix, googlesyndication-cn.com, reject
 
-host-suffix, xinduoad.com, reject
+{# 新多广告 #} host-suffix, xinduoad.com, reject
 
-host, statis.miwuad.com, reject
+{# 快易科技 #} host-suffix, kuaiyiad.com, reject
 
-host-suffix, sigmob.cn, reject
+{# 封狐信息 #} host, statis.miwuad.com, reject
 
-host-suffix, richmob.cn, reject
+{# Sigmob #} host-suffix, sigmob.cn, reject
 
+{# 互裕科技 #} host-suffix, richmob.cn, reject
+
+{# 旺脉信息 #} host-suffix, 66mobi.com, reject
+
+# 佳量动力
 host, ad.shunchangzhixing.com, reject
 host, redirect.shunchangzhixing.com, reject
 
+# 北京享点科技有限公司
 host, api.touch-moblie.com, reject
 host-suffix, api.touch-moblie.com, reject
 
+# 北京小川科技有限公司
 host, mercury-gateway.ixiaochuan.cn, reject
 host, adapi.izuiyou.com, reject
 
-host-suffix, domob.cn, reject
+{# 多盟 #} host-suffix, domob.cn, reject
 
-host-suffix, adwangmai.com, reject
+{# 旺脉科技 #} host-suffix, adwangmai.com, reject
 
-host-suffix, bxsnews.com, reject
+{# 亿典 #} host-suffix, bxsnews.com, reject
 
-host-suffix, ranfenghd.com, reject
+{# 易量跃动 #} host-suffix, ranfenghd.com, reject
 
-host-suffix, qchannel01.cn, reject
+{# 秒针 #} host-suffix, miaozhen.com, reject
 
-host-suffix, ad.xelements.cn, reject
+{# 贵士移动 #} host-suffix, qchannel01.cn, reject
 
+{# 米漫Mix-Mind #} host-suffix, ad.xelements.cn, reject
+
+# 萃弈TradeDesk
 host-suffix, adsrvr.cn, reject
 host-suffix, adsrvr.org, reject
 
-host-suffix, fancydsp.com, reject
+{# 泛为Fancy #} host-suffix, fancydsp.com, reject
 
-host-suffix, xcultur.com, reject
+{# 星讯 - 星讯互动（北京）科技有限公司、轩辰文化传媒有限公司 #} host-suffix, xcultur.com, reject
 
-host-suffix, bayescom.com, reject
+{# 倍业科技 #} host-suffix, bayescom.com, reject
 
-host-suffix, etoolads.cn, reject
+{# 北京创聚科技有限公司 #} host-suffix, etoolads.cn, reject
 
-host, ad.aggrxinc.com, reject
+{# 北京硬核聚视科技有限公司 #} host, ad.aggrxinc.com, reject
 
+# 芒拓网络 - Menta
 host-suffix, mentamob.com, reject
 host-suffix, advlion.com, reject
 
-host-suffix, shanghailingye.cn, reject
+{# 上海领页 #} host-suffix, shanghailingye.cn, reject
 
+# 神蓍科技 - AdSet
 host-suffix, shenshiads.com, reject
 host-suffix, adshenshi.com, reject
 host-suffix, qidianad.com, reject
 host-suffix, kuaichuanad.com, reject
 
-host-suffix, statisticslinks.com, reject
+{# 酷盈广告 - 广州数链通信息技术有限公司 #} host-suffix, statisticslinks.com, reject
 
-host, adx.zuoyebang.com, reject
+{# 作业帮 #} host, adx.zuoyebang.com, reject
 
-host-suffix, cxwlad.com, reject
+{# 畅行未来 #} host-suffix, cxwlad.com, reject
 
-host-suffix, ad.gameley.com, reject
+{# 华夏乐游 - BeetleMob / X-Mob #} host-suffix, ad.gameley.com, reject
 
-host-suffix, yiweiads.com, reject
+{# 邑维广告 #} host-suffix, yiweiads.com, reject
 
-host-suffix, adx.52qumao.com, reject
+{# 趣小猫 #} host-suffix, adx.52qumao.com, reject
 
+# 杭州极准网络科技有限公司
 host-suffix, hzjizhun.cn, reject
 host-suffix, hzjizhun.com, reject
 
-host-suffix, sogaha.cn, reject
+{# 武汉元气智广科技有限公司 - 南瓜SDK #} host-suffix, sogaha.cn, reject
 
-host, zxid-m.mobileservice.cn, reject
+{# 统一移动基础服务平台 - UMS #} host, zxid-m.mobileservice.cn, reject
 
-host, xadsmartget.adgain.cn, reject
+{# 数字悦动 - AdGain #} host, xadsmartget.adgain.cn, reject
 
-host-suffix, tradplusad.com, reject
+{# TradPlus #} host-suffix, tradplusad.com, reject
 
-host-suffix, fancyapi.com, reject
+{# Fancy #} host-suffix, fancyapi.com, reject
 
-host-suffix, medproad.com, reject
+{# MedPro #} host-suffix, medproad.com, reject
 
-host-suffix, applovin.com, reject
+{# AppLovin #} host-suffix, applovin.com, reject
 
+# Unity3D
 host-suffix, iads.unity3d.com, reject
 host-suffix, unityads.unity3d.com, reject
 host-suffix, unityads.unitychina.cn, reject
 
-host-suffix, tapjoy.com, reject
+{# Tapjoy #} host-suffix, tapjoy.com, reject
 
-host-suffix, vungle.com, reject
+{# Liftoff & Vungle #} host-suffix, vungle.com, reject
 
-host-suffix, adsmoloco.com, reject
+{# Moloco Ads #} host-suffix, adsmoloco.com, reject
 
-host-suffix, smadex.com, reject
+{# Smadex Ads #} host-suffix, smadex.com, reject
 
-host-suffix, tapad.com, reject
+{# Tapad #} host-suffix, tapad.com, reject
 
-host-suffix, adsappier.com, reject
+{# Appier #} host-suffix, adsappier.com, reject
 
+# InMobi
 host-suffix, inmobi.com, reject
 host-suffix, inmobicdn.net, reject
 
-host-suffix, appsflyersdk.com, reject
+{# AppsFlyer #} host-suffix, appsflyersdk.com, reject
 
-host-suffix, applvn.com, reject
+{# AppLovin #} host-suffix, applvn.com, reject
 
-host-suffix, moloco.com, reject
+{# Moloco #} host-suffix, moloco.com, reject
 
-host-suffix, rayjump.com, reject
+{# RayJump #} host-suffix, rayjump.com, reject
 
-host-suffix, rixengine.com, reject
+{# RixEngine #} host-suffix, rixengine.com, reject
 
-host-suffix, amazon-adsystem.com, reject
+{# Amazon #} host-suffix, amazon-adsystem.com, reject
 
+# Skarb
 host-suffix, skarb.club, reject
 host-suffix, skarb.work, reject
 
-host-suffix, amplitude.com, reject
+{# Amplitude #} host-suffix, amplitude.com, reject
 
-host-suffix, fivecdm.com, reject
+{# FIVE #} host-suffix, fivecdm.com, reject
 
-host-suffix, doubleverify.com, reject
+{# DoubleVerify #} host-suffix, doubleverify.com, reject
 
+# ToBid
 host-suffix, tobidad.cn, reject
 host-suffix, tobidad.com, reject
 
-host, ep7.facebook.com, reject
+{# Meta #} host, ep7.facebook.com, reject
 
-# [rewrite_local]
+# 拼多多广告平台
 (?i)^https:\/\/video-dsp\.pddpic\.com\/market-dsp-video\/ url reject
 (?i)^https:\/\/t-dsp\.pinduoduo\.com\/dspcb\/i\/mrk_ url reject
 (?i)^https:\/\/images\.pinduoduo\.com\/mrk\/ url reject
 (?i)^https:\/\/images\.pinduoduo\.com\/marketing_api\/ url reject
 
-# [mitm]
 hostname = video-dsp.pddpic.com, t-dsp.pinduoduo.com, images.pinduoduo.com

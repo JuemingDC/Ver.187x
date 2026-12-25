@@ -21,11 +21,9 @@
 
 
 
-# [mitm]
 hostname = sapphire.api.microsoftapp.net, assets.msn.com, api.msn.com
 
 # > bing_首页优化@ddgksf2013
-# [rewrite_local]
 ^https?:\/\/sapphire\.api\.microsoftapp\.net\/config\/api\/v1\/get url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/bingsimplify/bing.js
 # > bing_位置请求@ddgksf2013
 ^https?:\/\/assets\.msn\.com\/service\/weather\/locations\/search url reject-dict

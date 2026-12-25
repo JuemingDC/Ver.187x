@@ -115,18 +115,15 @@
 # [+]2024-09-16  90、去除帖子详情页的“大家都在搜”、“博主好物种草”、“关注推荐”，评论区的广告推荐、AI总结
 
 
-# [mitm]
 hostname = api.weibo.*, *.api.weibo.*, mapi.weibo.*, *.uve.weibo.com, new.vip.weibo.cn, boot.biz.weibo.com
 
 
 # > 微博_分流@ddgksf2013
-# [filter_local]
 host, sdkapp.uve.weibo.com, direct
 host, adstrategy.biz.weibo.com, reject
 
 # ======= 微博国内版 ======= #
 # > 微博_详情页及评论区@ddgksf2013
-# [rewrite_local]
 ^https?:\/\/api\.weibo\.cn\/\d\/statuses\/container_detail url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/weiboads/weibo_json.js
 # > 微博_首页信息流可能感兴趣推广@ddgksf2013
 ^https?:\/\/api\.weibo\.cn\/\d\/statuses\/container_positive url reject-200
@@ -184,10 +181,8 @@ host, adstrategy.biz.weibo.com, reject
 
 # ======= 微博国际版 ======= #
 # > 微博国际版_开屏拦截@ddgksf2013
-# [filter_local]
 host-suffix, api.touch-moblie.com, reject
 # > 微博国际版_帖子下方广告banner@ddgksf2013
-# [rewrite_local]
 ^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=open_app url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/weiboads/weibo_json.js
 # > 微博国际版_趋势页热门影片@ddgksf2013
 ^https?:\/\/api\.weibo\.cn\/\d\/cardlist\?v_f=.*Weibo_intl url reject-dict

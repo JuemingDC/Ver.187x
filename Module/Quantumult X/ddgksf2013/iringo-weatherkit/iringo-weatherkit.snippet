@@ -9,12 +9,9 @@
 # Upstream homepage = https://NSRingo.github.io/guide/Weather/weather-kit
 # Upstream version = 3.3.2
 
-#[filter_local]
 host, weather-analytics-events.apple.com, reject
 host-suffix, tthr.apple.com, reject
 host, tether.edge.apple, reject
-
-#[rewrite_local]
 # 🌤 WeatherKit.api.v1.availability.response
 ^https?:\/\/weatherkit\.apple\.com\/api\/v1\/availability\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ddgksf2013/iringo-weatherkit/response.bundle.js
 # 🌤 WeatherKit.api.v1.airQualityScale.request
@@ -24,6 +21,4 @@ host, tether.edge.apple, reject
 ^https?:\/\/weatherkit\.apple\.com\/api\/v1\/weatherAlerts\?[^#]*&ids=-?[0-9]+(?:\.[0-9]+)?,-?[0-9]+(?:\.[0-9]+)?(?:&|$) url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ddgksf2013/iringo-weatherkit/request.bundle.js
 # 🌤 WeatherKit.api.v2.weather.response
 ^https?:\/\/weatherkit\.apple\.com\/api\/v2\/weather\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ddgksf2013/iringo-weatherkit/response.bundle.js
-
-#[mitm]
 hostname = weatherkit.apple.com

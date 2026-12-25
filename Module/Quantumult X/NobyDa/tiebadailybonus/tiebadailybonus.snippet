@@ -9,11 +9,6 @@
 # 配置脚本后打开百度贴吧App(AppStore中国区, 非内部版)，点击"我的"可完成获取
 # 定时开关：将任务行加入 [task_local]，用 enabled=true/false 控制。 捕获开关：单独启停本任务的重写。
 
-# [rewrite_local]
 https?:\/\/(c\.tieba\.baidu\.com|180\.97\.\d+\.\d+)\/c\/s\/login url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/NobyDa/tiebadailybonus/TieBa.js
-
-# [mitm]
 hostname = c.tieba.baidu.com
-
-# [task_local]
 15 8 * * * https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/NobyDa/tiebadailybonus/TieBa.js, tag=百度贴吧签到, img-url=https://raw.githubusercontent.com/NobyDa/mini/master/Color/tieba.png, enabled=true

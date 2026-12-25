@@ -2,18 +2,20 @@
 #!category=Ver.187x
 #!desc=移除开屏广告、弹窗广告、各页面横幅推广。
 #!requirement=CORE_VERSION>=20
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/TuGuaiShou.png
-# Source: https://kelee.one/Tool/Loon/Lpx/TuGuaiShou_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/TuGuaiShou.png
+# Source: https://hub.kelee.one/plugins/TuGuaiShou_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id1492397619
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
 [Map Local]
+# 广告下发
 (?i)^https:\/\/api\.818ps\.com\/v4\/advertisement\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 弹窗相关
 (?i)^https:\/\/api\.818ps\.com\/v4\/popup\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/api\.818ps\.com\/v4\/festival\/newYear\/pop\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 

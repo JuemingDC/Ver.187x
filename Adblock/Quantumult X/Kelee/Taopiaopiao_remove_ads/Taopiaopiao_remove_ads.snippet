@@ -1,27 +1,26 @@
 # Name: 淘票票去广告
 # Category: Ver.187x
 # Description: 移除开屏广告、悬浮广告、轮播图广告和弹窗广告，移除搜索填充词和为你推荐。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Taopiaopiao.png
-# Source: https://kelee.one/Tool/Loon/Lpx/Taopiaopiao_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/Taopiaopiao.png
+# Source: https://hub.kelee.one/plugins/Taopiaopiao_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id566813949
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.life\.popup\.get\/ url reject-dict
+{# 弹窗 #} (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.life\.popup\.get\/ url reject-dict
 
-(?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopintegrationapi\.homeconfig\/ url jsonjq-response-body '(del(.data.returnValue.floatingBanner, .data.returnValue.searchShadeList)) | (.data.returnValue.topTab |= map(select(.activeImage | not)) | .data.returnValue.topTab |= map(del(.backgroundColor)))'
+{# 首页 - 悬浮广告、搜索词填充 #} (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopintegrationapi\.homeconfig\/ url jsonjq-response-body '(del(.data.returnValue.floatingBanner, .data.returnValue.searchShadeList)) | (.data.returnValue.topTab |= map(select(.activeImage | not)) | .data.returnValue.topTab |= map(del(.backgroundColor)))'
 
-(?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.life\.aristotle\.get\/ url jsonjq-response-body 'def filter_nodes: map(if .data.componentId? and (.data.componentId | type == "string") and (.data.componentId | (contains("tpp_banner") or . == "tpp_guess_like")) then empty else .nodes |= (if . then filter_nodes else . end) end); .data.nodes |= (if . then filter_nodes else . end)'
+# 首页 - 标签、背景颜色
 
-(?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopindependentadvertiseapi\.queryadvertise\/ url reject-dict
+{# 首页 - 轮播图、为你推荐 #} (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.life\.aristotle\.get\/ url jsonjq-response-body 'def filter_nodes: map(if .data.componentId? and (.data.componentId | type == "string") and (.data.componentId | (contains("tpp_banner") or . == "tpp_guess_like")) then empty else .nodes |= (if . then filter_nodes else . end) end); .data.nodes |= (if . then filter_nodes else . end)'
 
-(?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopitemadvertiseapi\.queryadvertise\/ url reject-dict
+{# 我的 - 轮播图 #} (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopindependentadvertiseapi\.queryadvertise\/ url reject-dict
 
-# [mitm]
+{# 影院 - 轮播图 #} (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopitemadvertiseapi\.queryadvertise\/ url reject-dict
+
 hostname = acs.m.taobao.com

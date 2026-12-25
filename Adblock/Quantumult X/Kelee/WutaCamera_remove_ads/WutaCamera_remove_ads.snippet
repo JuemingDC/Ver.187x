@@ -1,19 +1,17 @@
 # Name: 无他相机去广告
 # Category: Ver.187x
 # Description: 移除开屏广告、拍摄页面广告、右小角广告，精简底栏。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/WutaCamera.png
-# Source: https://kelee.one/Tool/Loon/Lpx/WutaCamera_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/WutaCamera.png
+# Source: https://hub.kelee.one/plugins/WutaCamera_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id1061534032
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/api-release\.wuta-cam\.com\/ad_tree$ url jsonjq-response-body '(del(.regular.splash, .big_day, .big_day_overrides, .regular.home_bottom_right_entry_v2, .regular.pic_upload_alert, .regular.retouching_before_icon)) | (.regular.homepage_25_bottom_nav_bar|=map(.button_list|=map(select(.name|IN("home","me")))))'
+{# 配置精简 - 开屏广告、大日子营销、右小角广告、上传图片时的广告、拍摄页面一键去广告推广 #} (?i)^https:\/\/api-release\.wuta-cam\.com\/ad_tree$ url jsonjq-response-body '(del(.regular.splash, .big_day, .big_day_overrides, .regular.home_bottom_right_entry_v2, .regular.pic_upload_alert, .regular.retouching_before_icon)) | (.regular.homepage_25_bottom_nav_bar|=map(.button_list|=map(select(.name|IN("home","me")))))'
+# 精简底栏
 
-# [mitm]
 hostname = api-release.wuta-cam.com

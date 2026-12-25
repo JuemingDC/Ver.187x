@@ -1,42 +1,40 @@
 # Name: 粉笔去广告
 # Category: Ver.187x
 # Description: 移除开屏广告、弹窗广告、悬浮广告、热门搜索，移除底栏皮肤，精简我的页面。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/FenBi.png
-# Source: https://kelee.one/Tool/Loon/Lpx/FenBi_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/FenBi.png
+# Source: https://hub.kelee.one/plugins/FenBi_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id584660358
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/keapi\.fenbi\.com\/app\/(iphone|ipad)\/position_resource\/get_banners\? url reject-dict
+{# 开屏广告、弹窗广告、悬浮窗 #} (?i)^https:\/\/keapi\.fenbi\.com\/app\/(iphone|ipad)\/position_resource\/get_banners\? url reject-dict
 
-(?i)^https:\/\/market-api\.fenbi\.com\/(iphone|ipad)\/v1\/assistant\/info\? url reject-dict
+{# 首页 - 新用户注册送好礼全屏弹窗 #} (?i)^https:\/\/market-api\.fenbi\.com\/(iphone|ipad)\/v1\/assistant\/info\? url reject-dict
 
-(?i)^https:\/\/keapi\.fenbi\.com\/app\/(iphone|ipad)\/position_resource\/get_home_banners\?.*position_resource_type=1 url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/FenBi_remove_ads/response-rewrite-keapi-.fenbi-.com-app-iphone-ipad-position_resource-get_home_banners-.-position_resource_type-1.js
+{# 学习 - 轮播图修改 #} (?i)^https:\/\/keapi\.fenbi\.com\/app\/(iphone|ipad)\/position_resource\/get_home_banners\?.*position_resource_type=1 url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/FenBi_remove_ads/response-rewrite-%E5%AD%A6%E4%B9%A0---%E8%BD%AE%E6%92%AD%E5%9B%BE%E4%BF%AE%E6%94%B9-keapi-.fenbi-.com-app-iphone-ipad-position_resource-get_home_banners-.-position_resource_type-1.js
 
-(?i)^https:\/\/keapi\.fenbi\.com\/app\/(iphone|ipad)\/position_resource\/get_home_banners\?.*position_resource_type=2 url reject-dict
+{# 首页 - 横向滚动板块 #} (?i)^https:\/\/keapi\.fenbi\.com\/app\/(iphone|ipad)\/position_resource\/get_home_banners\?.*position_resource_type=2 url reject-dict
 
-(?i)^https:\/\/keapi\.fenbi\.com\/app\/iphone\/\w+\/reddot\? url reject-dict
+{# 首页 - 板块红点 #} (?i)^https:\/\/keapi\.fenbi\.com\/app\/iphone\/\w+\/reddot\? url reject-dict
 
-(?i)^https:\/\/ke\.fenbi\.com\/(iphone|ipad)\/v3\/timetable\/today_with_public_episodes\? url reject-dict
+{# 我的 - 公开课推广 #} (?i)^https:\/\/ke\.fenbi\.com\/(iphone|ipad)\/v3\/timetable\/today_with_public_episodes\? url reject-dict
 
-(?i)^https:\/\/hera-webapp\.fenbi\.com\/(iphone|ipad)\/topic\/hotquery\/list\? url reject-dict
+{# 发现 - 搜索 - 热门搜索 #} (?i)^https:\/\/hera-webapp\.fenbi\.com\/(iphone|ipad)\/topic\/hotquery\/list\? url reject-dict
 
-(?i)^https:\/\/hera-webapp\.fenbi\.com\/(iphone|ipad)\/explore\/consts\? url reject-dict
+{# 发现 - 搜索 - 搜索填充词 #} (?i)^https:\/\/hera-webapp\.fenbi\.com\/(iphone|ipad)\/explore\/consts\? url reject-dict
 
-(?i)^https:\/\/hera-webapp\.fenbi\.com\/(iphone|ipad)\/recommend\/info\? url jsonjq-response-body 'del(.data.rollingBanner)'
+{# 发现 - 热搜榜、每日签到 #} (?i)^https:\/\/hera-webapp\.fenbi\.com\/(iphone|ipad)\/recommend\/info\? url jsonjq-response-body 'del(.data.rollingBanner)'
 
-(?i)^https:\/\/hera-webapp\.fenbi\.com\/(iphone|ipad)\/announcement\/hotquery\/list\? url reject-dict
+{# 选岗 - 搜索 - 热门搜索 #} (?i)^https:\/\/hera-webapp\.fenbi\.com\/(iphone|ipad)\/announcement\/hotquery\/list\? url reject-dict
 
-(?i)^https:\/\/ke\.fenbi\.com\/(iphone|ipad)\/v3\/apps\/config\? url jsonjq-response-body 'del(.data.bottomIconInfos.position.iconDefaultUrl, .data.bottomIconInfos.position.iconSelectedUrl, .data.bottomIconInfos.position.nightModeIconDefaultUrl, .data.bottomIconInfos.position.nightModeIconSelectedUrl)'
+{# 底栏图标 #} (?i)^https:\/\/ke\.fenbi\.com\/(iphone|ipad)\/v3\/apps\/config\? url jsonjq-response-body 'del(.data.bottomIconInfos.position.iconDefaultUrl, .data.bottomIconInfos.position.iconSelectedUrl, .data.bottomIconInfos.position.nightModeIconDefaultUrl, .data.bottomIconInfos.position.nightModeIconSelectedUrl)'
 
+# 我的 - 会员中心、微信咨询
 (?i)^https:\/\/ke\.fenbi\.com\/(iphone|ipad)\/v3\/user_member\/entry\? url reject-dict
 (?i)^https:\/\/market-api\.fenbi\.com\/(iphone|ipad)\/v1\/assistant\/my\? url reject-dict
 
-# [mitm]
 hostname = keapi.fenbi.com, market-api.fenbi.com, ke.fenbi.com, hera-webapp.fenbi.com

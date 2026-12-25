@@ -2,10 +2,10 @@
 #!category=Ver.187x
 #!desc=移除开屏广告、横幅广告、弹窗广告，拦截商城和资讯页面。
 #!requirement=CORE_VERSION>=20
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/AlcidaeVideo.png
-# Source: https://kelee.one/Tool/Loon/Lpx/AlcidaeVideo_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/AlcidaeVideo.png
+# Source: https://hub.kelee.one/plugins/AlcidaeVideo_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id1310128663
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
@@ -13,15 +13,20 @@
 
 [URL Rewrite]
 
+# 资讯
 (?i)^https:\/\/g\.ihaique\.net\/alcidae\/info\/index\.html$ _ reject
 
+# 商城
 (?i)^https:\/\/shop151522958\.youzan\.com\/v\d\/showcase\/homepage\? _ reject
 
 [Map Local]
+# 开屏广告
 (?i)^https:\/\/app-api-32\.ihaique\.net\/api\/app\/v\d\/appad\/cmd\/AppadGetSplashAds\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 弹窗
 (?i)^https:\/\/app-api-32\.ihaique\.net\/api\/app\/v\d\/appad\/cmd\/AppGetAttentionInfos\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 横幅
 (?i)^https:\/\/app-api-32\.ihaique\.net\/api\/app\/v\d\/appad\/cmd\/AppadGetBannerAds\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

@@ -2,10 +2,10 @@
 #!category=Ver.187x
 #!desc=移除开屏广告、页面推广及横幅，精简首页标签。
 #!requirement=CORE_VERSION>=20
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/XiaChuFang.png
-# Source: https://kelee.one/Tool/Loon/Lpx/XiaChuFang_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/XiaChuFang.png
+# Source: https://hub.kelee.one/plugins/XiaChuFang_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id460979760
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
@@ -13,19 +13,29 @@
 
 [Body Rewrite]
 
+# 首页 - 信息流广告
 http-response-jq (?i)^https:\/\/api\.xiachufang\.com\/v2\/homepage\/paged_waterfall_recommendations\.json$ 'del(.multiplex_cells[] | select(.recommendation_cell.impression_sensor_events[]?.properties.target_type? == "ad"))'
 
+# 首页 - 广告配置
 http-response-jq (?i)^https:\/\/api\.xiachufang\.com\/v2\/config\/get\.json$ 'del(.content.recipe_ad, .content.splash_ad_req_time, .content.splash_sdk_ad_req_time, .content.splash_ad_lifecycle_interval, .content.waterfall_ad_feedback, .content.homepage_waterfall_test_ad_pos, .content.ad_app_look_around, .content.ad_sdk_text_removal_keywords)'
 
+# 首页 - 分类
 http-response-jq (?i)^https:\/\/api\.xiachufang\.com\/v2\/homepage\/ranking_list\/paged_homepage_ranking_list_section_v2\.json$ '.cells |= map(del(.side_slip_activity_cell, .dish_square_cell))'
 
 [Map Local]
+# 开屏广告
 (?i)^https:\/\/api\.xiachufang\.com\/v2\/ad\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 首页 - 标签精简[前端标签内容被硬编码，修改此处会导致标签内容错乱]
+# ^https:\/\/api\.xiachufang\.com\/v2\/config\/get\.json$ response-body-json-jq '.content.tab_name |= map(select(. == "关注" or . == "推荐" or . == "分类"))'
+
+# 首页 - 关注 - 作品推荐
 (?i)^https:\/\/api\.xiachufang\.com\/v2\/account\/feeds_v7\.json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 首页 - 横幅推广
 (?i)^https:\/\/api\.xiachufang\.com\/v2\/homepage1810\/init_page\.json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 发布 - 早餐马拉松 - 横幅
 (?i)^https:\/\/api\.xiachufang\.com\/v2\/mark_mission\/get_sticker_info\.json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

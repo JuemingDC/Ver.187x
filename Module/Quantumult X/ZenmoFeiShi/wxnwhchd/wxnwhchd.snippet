@@ -8,12 +8,7 @@
 # Source: https://zenmofeishi.github.io/Qx/#rule/wxnwhchd
 # 定时开关：将任务行加入 [task_local]，用 enabled=true/false 控制。 捕获开关：单独启停本任务的重写。
 
-# [rewrite_local]
 ^https:\/\/(?:ahzhyy|ahzhyy-xcx)\.ahcce\.com\/(?:api\/+)?recharge-(mini-program\/mt|mobile\/app)\/auth\/(appletLogin|token|appAuth) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/wxnwhchd/wxnwhchd.js
 ^https:\/\/(?:ahzhyy|ahzhyy-xcx)\.ahcce\.com\/(?:api\/+)?recharge-(mini-program\/mt|mobile\/app)\/ url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/wxnwhchd/wxnwhchd.js
-
-# [mitm]
 hostname = ahzhyy-xcx.ahcce.com, ahzhyy.ahcce.com
-
-# [task_local]
 35 8 * * * https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/wxnwhchd/wxnwhchd.js, tag=皖小能与芜湖充换电每日签到, enabled=true

@@ -1,23 +1,22 @@
 # Name: 12306去广告
 # Category: Ver.187x
 # Description: 过滤12306应用内广告及开屏广告
-# Author: RuCu6[https://github.com/RuCu6], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: RuCu6[https://github.com/RuCu6], 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/12306.png
-# Source: https://kelee.one/Tool/Loon/Lpx/12306_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/12306.png
+# Source: https://hub.kelee.one/plugins/12306_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id564818797
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
-host, ad.12306.cn, direct
+{# 放行规则 #} host, ad.12306.cn, direct
 
-# [rewrite_local]
-(?i)^https:\/\/ad\.12306\.cn\/ad\/ser\/getAdList$ url jsonjq-response-body 'del(.materialsList, .advertParam)'
+{# 开屏广告、首页头图广告 #} (?i)^https:\/\/ad\.12306\.cn\/ad\/ser\/getAdList$ url jsonjq-response-body 'del(.materialsList, .advertParam)'
+# 移除12306开屏广告
+# http-request ^https:\/\/ad\.12306\.cn\/ad\/ser\/getAdList$ script-path=https://hub.kelee.one/plugins/js/12306/12306_remove_splashscreen_ads.js, requires-body=true, tag=移除12306开屏广告
 
 # 移除12306应用内广告
-(?i)^https:\/\/mobile\.12306\.cn\/otsmobile\/app\/mgs\/mgw\.htm$ url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/12306_remove_ads/12306_remove_ads.js
+{# 移除12306应用内广告 #} (?i)^https:\/\/mobile\.12306\.cn\/otsmobile\/app\/mgs\/mgw\.htm$ url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/12306_remove_ads/12306_remove_ads.js
 
-# [mitm]
 hostname = ad.12306.cn, mobile.12306.cn

@@ -5,7 +5,6 @@
 # Icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Hupu.png
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/HP.snippet
 // 图库模块
-# [rewrite_local]
 ^https:\/\/fairy\.mobileapi\.hupu\.com\/gallery\/getmod2 url reject-200
 
 // 红点提示
@@ -37,5 +36,4 @@
 ^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bplapi\/user\/v1\/more url jsonjq-response-body 'del(.result.vipInfo)'
 
 
-# [mitm]
 hostname = *.hupu.com

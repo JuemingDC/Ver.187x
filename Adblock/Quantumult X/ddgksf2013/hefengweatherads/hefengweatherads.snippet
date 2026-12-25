@@ -21,8 +21,6 @@
 
 
 
-# [mitm]
 hostname = hfapp-service.qweather.net
 
-# [rewrite_local]
 ^https?:\/\/hfapp-service\.qweather\.net\/.*\/app\/ad\/list url jsonjq-response-body '.data=[]'

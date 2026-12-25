@@ -22,12 +22,10 @@
 
 
 
-# [mitm]
 hostname = acs.m.taobao.com
 
 
 # > amdc处理@ddgksf2013
-# [rewrite_local]
 ^http:\/\/amdc\.m\.taobao\.com url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/taopiaopiaoads/amdc.js
 # > 开屏广告@ddgksf2013
 https://acs.m.taobao.com/gw/mtop.film.mtopadvertiseapi.queryloadingbanner url jsonjq-response-body '.data.returnValue={}'

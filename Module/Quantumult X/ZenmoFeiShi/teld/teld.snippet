@@ -8,11 +8,6 @@
 # Source: https://zenmofeishi.github.io/Qx/#rule/teld
 # 定时开关：将任务行加入 [task_local]，用 enabled=true/false 控制。 捕获开关：单独启停本任务的重写。
 
-# [rewrite_local]
 ^https:\/\/sgi\.teld\.(?:cn|cc)\/api\/[Ii]nvoke url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/teld/teld.js
-
-# [mitm]
 hostname = sgi.teld.cn, sgi.teld.cc
-
-# [task_local]
 25 8 * * * https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/teld/teld.js, tag=特来电签到与CK刷新, enabled=true

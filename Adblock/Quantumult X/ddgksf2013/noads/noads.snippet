@@ -22,10 +22,8 @@
 # 特别说明:
 # 由于App内大部分活动都使用web-view嵌入H5的形式且链接不定, 故不对内部活动进行相关广告去除。
 # *****************************************
-# [mitm]
 hostname = client.app.coc.10086.cn, h.app.coc.10086.cn
 # 启动页
-# [rewrite_local]
 ^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/startInit$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/noads/NoAds.js
 # 首页 - 下拉
 ^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/newTopPullSecond\/getNewTopPullList url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/noads/NoAds.js

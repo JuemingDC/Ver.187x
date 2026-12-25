@@ -22,14 +22,11 @@
 
 
 
-# [mitm]
 hostname = m.client.10010.com, img.client.10010.com
 
-# [filter_local]
 host-suffix, ad.10010.com, reject
 
 # > 热搜词@ddgksf2013
-# [rewrite_local]
 ^https?:\/\/m\.client\.10010\.com\/search_service\/search\/searchScrollWord url jsonjq-response-body '.["113000004"]=[]'
 # > 首页底部ICON@ddgksf2013
 ^https?:\/\/m\.client\.10010\.com\/clientIndex\/homefusion\/fuInter url jsonjq-response-body 'del(.["HomeFusion.backGroundQuery"], .["HomeFusion.bottomLabel"].bottomMallKey)'

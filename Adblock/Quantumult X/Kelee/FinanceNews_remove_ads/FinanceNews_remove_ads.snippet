@@ -1,37 +1,36 @@
 # Name: 华尔街见闻去广告
 # Category: Ver.187x
 # Description: 移除开屏广告、文末广告、信息流广告，精简底栏。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/FinanceNews.png
-# Source: https://kelee.one/Tool/Loon/Lpx/FinanceNews_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/FinanceNews.png
+# Source: https://hub.kelee.one/plugins/FinanceNews_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id738227477
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/api-one-wscn\.awtmt\.com\/apiv1\/advertising\/ url reject-dict
+{# 开屏广告、文末大师课推广及会员推广、信息流付费文章 #} (?i)^https:\/\/api-one-wscn\.awtmt\.com\/apiv1\/advertising\/ url reject-dict
 
-(?i)^https:\/\/api-one-wscn\.awtmt\.com\/apiv1\/kvconfig\/items\/tabbarconfig1$ url jsonjq-response-body '.data.items |= [.[] | select(.key == "news" or .key == "live")]'
+{# 精简底栏 #} (?i)^https:\/\/api-one-wscn\.awtmt\.com\/apiv1\/kvconfig\/items\/tabbarconfig1$ url jsonjq-response-body '.data.items |= [.[] | select(.key == "news" or .key == "live")]'
 
+# 搜索 - 热词
 (?i)^https:\/\/api-one-wscn\.awtmt\.com\/apiv1\/kvconfig\/items\/search_keywords_wscnvip$ url reject-dict
 (?i)^https:\/\/api-one-wscn\.awtmt\.com\/apiv1\/search\/hotsearch\? url reject-dict
 
-(?i)^https:\/\/api-one-wscn\.awtmt\.com\/apiv1\/content\/articles\/hot\? url reject-dict
+{# 搜索 - 最热文章 #} (?i)^https:\/\/api-one-wscn\.awtmt\.com\/apiv1\/content\/articles\/hot\? url reject-dict
 
-(?i)^https:\/\/wallstreetcn\.com\/app-faas\/coupon\/user\/search\/popup$ url reject-dict
+{# 搜索 - 弹窗 #} (?i)^https:\/\/wallstreetcn\.com\/app-faas\/coupon\/user\/search\/popup$ url reject-dict
 
+# 相关文章
 (?i)^https:\/\/api-one-wscn\.awtmt\.com\/apiv1\/content\/lives\/relateddata\/ url reject-dict
 (?i)^https:\/\/api-one-wscn\.awtmt\.com\/apiv1\/content\/articles\/relateddata\/ url reject-dict
 
-(?i)^https:\/\/api-one-wscn\.awtmt\.com\/apiv1\/content\/carousel\/information-flow\? url reject-dict
+{# 横幅文章 #} (?i)^https:\/\/api-one-wscn\.awtmt\.com\/apiv1\/content\/carousel\/information-flow\? url reject-dict
 
-(?i)^https:\/\/api-one-wscn\.awtmt\.com\/apiv1\/content\/articles\/ url jsonjq-response-body 'del(.data.recommend_vip_img_uri)'
+{# 付费文章 - 底部横幅 #} (?i)^https:\/\/api-one-wscn\.awtmt\.com\/apiv1\/content\/articles\/ url jsonjq-response-body 'del(.data.recommend_vip_img_uri)'
 
-(?i)^https:\/\/api-one-wscn\.awtmt\.com\/\/apiv1\/kvconfig\/items\/membersrights$ url jsonjq-response-body 'del(.data.vip_article)'
+{# 付费文章 - 底部会员体系介绍图 #} (?i)^https:\/\/api-one-wscn\.awtmt\.com\/\/apiv1\/kvconfig\/items\/membersrights$ url jsonjq-response-body 'del(.data.vip_article)'
 
-# [mitm]
 hostname = api-one-wscn.awtmt.com

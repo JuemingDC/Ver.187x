@@ -8,15 +8,10 @@
 # Upstream homepage=https://t.me/XinG9102
 # Upstream tag=去广告
 
-# [rewrite_local]
 ^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/ad\/deviceReport url reject
 ^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/(?:sys\/(?:(?:homePage|menu)\/contactor\/modules|(?:homePage\/)?common\/modules)|user\/alipay\/) url script-request-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/luckincoffee/LuckinCoffee.js
 ^https?:\/\/(?:e?capi|capisk)\.lkcoffee\.com\/resource\/(m\/(gatekeeper\/batchmodulecontrol|sys\/(config\/value|app\/(adposNew|carousel)|(homePage|menu)\/contactor\/modules|(homePage\/)?common\/modules|visual\/effect\/modules|base\/myLittleLuck)|aigc\/showAIButton|eorder\/product\/popHomepageFeedList|activity\/newDormantUser|promotion\/giftCard\/topPage|growUp\/calendarList)|core\/(v3\/product\/menuAdditional|v2\/menu\/recommenderScene)|user\/task\/taskMenuPushBar|seckill\/ar\/campaignBaseInfo)(\?|$) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/luckincoffee/LuckinCoffee.js
-
-# [mitm]
 hostname = capi.lkcoffee.com, capisk.lkcoffee.com, ecapi.lkcoffee.com
-
-# [filter_local]
 host, netmanager.lkcoffee.com, reject
 ip-cidr, 119.29.29.87/32, reject
 ip-cidr, 119.29.29.88/32, reject

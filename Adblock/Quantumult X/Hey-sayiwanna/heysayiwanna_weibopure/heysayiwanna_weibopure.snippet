@@ -7,11 +7,8 @@
 # Source: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/WeiboPure.qx.conf
 # Upstream homepage=https://github.com/Hey-sayiwanna/Surge-Modules
 
-# [mitm]
 hostname = api.weibo.cn, mapi.weibo.com, weibointl.api.weibo.cn, dp.im.weibo.cn, m.weibo.cn, *.uve.weibo.com, tqt.weibo.cn, new.vip.weibo.cn, ai.s.weibo.com, sdkmonitor.biz.weibo.com, dns.weibo.cn, spotlight.sinaimg.cn, huodong.weibo.cn, adstrategy.biz.weibo.com, kadmimage.biz.weibo.com, brandvideo.biz.weibo.com, adimg.vue.weibo.com, zymo.mps.weibo.com, alitui.weibo.com, alitui.weibo.com.cn, wax.weibo.com, wax.weibo.com.cn, tui.weibo.com, adpinpai.video.weibocdn.com, game.weibo.com, game.weibo.cn, sbeacon.sina.com.cn, api.touch-moblie.com, *.api.touch-moblie.com
 # 一、微博私有 HTTPDNS（明文 HTTP，不用解密就能拦）：拦掉后 App 改走系统 DNS，重写才管得到
-
-# [rewrite_local]
 ^http:\/\/(?:[0-9]+\.){3}[0-9]+(?:\/v?\d+)?\/(?:sign_)?(?:(?:d|ss)[46]?|resolve)\?appkey= url reject
 # 二、纯广告图片、曝光监播、第三方开屏 SDK、Spotlight 词包与游戏推广域名（和 Surge 版分流里的拒绝规则相同）
 ^https?:\/\/(?:dns\.weibo\.cn|spotlight\.sinaimg\.cn|huodong\.weibo\.cn|adstrategy\.biz\.weibo\.com|kadmimage\.biz\.weibo\.com|brandvideo\.biz\.weibo\.com|adimg\.uve\.weibo\.com|adimg\.vue\.weibo\.com|fastimage\.uve\.weibo\.com|click\.uve\.weibo\.com|datacollection\.uve\.weibo\.com|preload-click\.uve\.weibo\.com|preload-impression\.uve\.weibo\.com|zymo\.mps\.weibo\.com|alitui\.weibo\.com|alitui\.weibo\.com\.cn|wax\.weibo\.com|wax\.weibo\.com\.cn|tui\.weibo\.com|adpinpai\.video\.weibocdn\.com|game\.weibo\.com|game\.weibo\.cn|sbeacon\.sina\.com\.cn)(?::\d+)?\/ url reject

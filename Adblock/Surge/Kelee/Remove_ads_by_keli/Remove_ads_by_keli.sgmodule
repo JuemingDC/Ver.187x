@@ -2,32 +2,40 @@
 #!category=Ver.187x
 #!desc=可莉自用的广告过滤器
 #!requirement=CORE_VERSION>=20
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120px/KeLee.png
-# Source: https://kelee.one/Tool/Loon/Lpx/Remove_ads_by_keli.lpx
+# Icon: https://hub.kelee.one/icons/other/KeLee.png
+# Source: https://hub.kelee.one/plugins/Remove_ads_by_keli.lpx
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
 [Rule]
+# Outlook
 DOMAIN,acdn.adnxs.com,REJECT,extended-matching,pre-matching
 DOMAIN,mediation.adnxs.com,REJECT,extended-matching,pre-matching
 DOMAIN,sin3-ib.adnxs.com,REJECT,extended-matching,pre-matching
 
+# 小米
 DOMAIN,sdkconfig.ad.xiaomi.com,REJECT,extended-matching,pre-matching
 DOMAIN,data.mistat.xiaomi.com,REJECT,extended-matching,pre-matching
 DOMAIN,tracking.intl.miui.com,REJECT,extended-matching,pre-matching
 
+# 米家
+
+# 通用广告
 DOMAIN-SUFFIX,doubleclick-cn.net,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,doubleclick.net,REJECT,extended-matching,pre-matching
 
+# 虎牙直播开屏广告
 DOMAIN,business.msstatic.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,v1d.szbdyd.com,REJECT,extended-matching,pre-matching
 URL-REGEX,^http:\/\/cdn\.wup\.huya\.com\/launch\/queryHttpDns$,REJECT,extended-matching
 
+# 中国联通
 DOMAIN-SUFFIX,m1.ad.10010.com,REJECT,extended-matching,pre-matching
 
+# 中国电信
 DOMAIN,ad.21cn.com,REJECT,extended-matching,pre-matching
 DOMAIN,ad.k.21cn.com,REJECT,extended-matching,pre-matching
 DOMAIN,admarket.21cn.com,REJECT,extended-matching,pre-matching
@@ -35,27 +43,35 @@ DOMAIN,adshows.21cn.com,REJECT,extended-matching,pre-matching
 IP-CIDR,122.229.8.47/32,REJECT,no-resolve,pre-matching
 IP-CIDR,122.229.29.89/32,REJECT,no-resolve,pre-matching
 
+# 亲邻开门
 # 首页商品信息流
 DOMAIN,mall-dsp2.qinlinkeji.com,REJECT,extended-matching,pre-matching
 # 商城页面
 DOMAIN,mallapi2.qinlinkeji.com,REJECT,extended-matching,pre-matching
 
+# Pixiv - 作品底部广告
 DOMAIN,open-pixon.ads-pixiv.net,REJECT,extended-matching,pre-matching
 
 [URL Rewrite]
+# 摩托范弹窗广告
 (?i)^https?:\/\/api-access\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk _ reject
 
+# 车来了 - 为您推荐
 (?i)^https:\/\/cdn\.web\.chelaile\.net\.cn\/info-flow\/index\.html _ reject
 
+# 最右
 (?i)^http:\/\/mercury-gateway\.ixiaochuan\.cn\/mercury\/v1\/ad\/ _ reject
 (?i)^https?:\/\/home\.mi\.com\/cgi-op\/api\/v\d\/recommendation\/banner _ reject
 (?i)^https?:\/\/(api-mifit|api-mifit-\w+)\.huami\.com\/discovery\/mi\/discovery\/\w+_ad\? _ reject
+# 小米运动
 (?i)^https:\/\/api-mifit-cn2\.huami\.com\/discovery\/mi\/cards\/startpage_ad _ reject
 
+# 米读
 (?i)^https:\/\/apiwz\.midukanshu\.com\/advert\/getPopup$ _ reject
 (?i)^https:\/\/apiwz\.midukanshu\.com\/advert\/treasureInfo$ _ reject
 (?i)^https:\/\/apiwz\.midukanshu\.com\/config\/getAds$ _ reject
 
+# 有兔阅读（米兔）
 (?i)^http:\/\/img\.dailmo\.com\/img\/61\/23c7125bfe6166d69f3bff5b0ca4d31e\.jpg _ reject
 (?i)^http:\/\/img\.dailmo\.com\/img\/50\/edb40c6392f848df37f9c31d8a6f90f6\.jpg _ reject
 (?i)^http:\/\/img\.dailmo\.com\/img\/6\/90585d9e96c73dd49644af57d8501624\.jpg _ reject
@@ -66,33 +82,44 @@ DOMAIN,open-pixon.ads-pixiv.net,REJECT,extended-matching,pre-matching
 (?i)^http:\/\/img\.allahall\.com\/img\/5\/6cb2aa237ce1f65944aa1ecb29fbdeef\.jpg _ reject
 (?i)^http:\/\/img\.allahall\.com\/img\/59\/6a13a75dfe46ebfdac96bd27ef098885\.jpg _ reject
 
+# 拼多多 //api.pinduoduo.com,api.yangkeduo.com
 (?i)^https:\/\/api\.(pinduoduo|yangkeduo)\.com\/api\/cappuccino\/splash _ reject
 
+# 闲鱼 //gw.alicdn.com,acs.m.taobao.com
 (?i)^https:\/\/gw\.alicdn\.com\/mt\/ _ reject
 (?i)^https:\/\/gw\.alicdn\.com\/tfs\/.+\d{3,4}-\d{4} _ reject
 (?i)^https:\/\/gw\.alicdn\.com\/tps\/.+\d{3,4}-\d{4} _ reject
 (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.taobao\.idle\.home\.welcome _ reject
 
+# 航旅纵横 @Dragon
+# 首页悬浮标签
 (?i)^http:\/\/home\.umetrip\.com\/gateway\/api\/umetrip\/native _ reject
+# 我的页面轮播图
 (?i)^http:\/\/umerp\.umetrip\.com\/gateway\/api\/umetrip\/native _ reject
 
+# 中国移动开屏广告 @MoonYuki
 (?i)^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/startInit$ _ reject
 (?i)^https?:\/\/tower\.ubixioe\.com\/mob\/mediation _ reject
 (?i)^https?:\/\/sdk1xyajs\.data\.kuiniuca\.com _ reject
 
+# 10099
 (?i)^https:\/\/app\.10099\.com\.cn\/contact-web\/api\/version\/getFlashScreenPage _ reject
 
 [Body Rewrite]
 
+# 催眠大师 - 开屏广告 - by xream
 http-response (?i)^https?:\/\/cmds\.omesoft\.com\/HypnotistWS\.asmx (?-m)<GetADResult>\.\*\?<\/GetADResult> <GetADResult>{"ret":0,"msg":"正常","err_code":0,"data":{"ad":[]}}</GetADResult>
 
+# 粉象生活 - 开屏广告 - by xream
 http-response-jq (?i)^https?:\/\/api\.fenxianglife\.com\/njia\/index\/popup\/v2 '.data.list=[]'
 
 [Map Local]
 
+# 快递100
 ^http:\/\/p\.kuaidi100\.com\/mobile\/mobileapi\.do data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^http:\/\/p\.kuaidi100\.com\/advertisement\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 小米
 (?i)^https?:\/\/api\.m\.mi\.com\/v\d\/app\/start data-type=text data="" status-code=200
 (?i)^https?:\/\/api\.jr\.mi\.com\/v\d\/adv\/ data-type=text data="" status-code=200
 (?i)^https?:\/\/api\.jr\.mi\.com\/jr\/api\/playScreen data-type=text data="" status-code=200
@@ -104,27 +131,43 @@ http-response-jq (?i)^https?:\/\/api\.fenxianglife\.com\/njia\/index\/popup\/v2 
 (?i)^https?:\/\/api-mifit\.huami\.com\/discovery\/mi\/discovery\/step_detail_ad\? data-type=tiny-gif status-code=200
 (?i)^https?:\/\/api-mifit\.huami\.com\/discovery\/mi\/discovery\/training_video_ad\? data-type=tiny-gif status-code=200
 
+# 小米有品
 (?i)^https:\/\/shopapi\.io\.mi\.com\/mtop\/mf\/resource\/homePage\/pageConfig data-type=text data="" status-code=200
 (?i)^http:\/\/app\.zhoudamozi\.com\/ad\/.+ data-type=text data="" status-code=200
 
+# QQ
+# QQ钱包广告 //m.qianbao.qq.com
 (?i)^https:\/\/m\.qianbao\.qq\.com\/services\/walletHome\/getQQshopData\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/m\.qianbao\.qq\.com\/services\/walletHome\/getGameData\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# QQ钱包公益广告
 (?i)^https:\/\/m\.qianbao\.qq\.com\/services\/walletHome\/getFootData\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 和风天气 hfapp-service.qweather.net
 (?i)^https:\/\/hfapp-service\.qweather\.net\/v2\.0\/app\/ad\/list\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 掌上英雄联盟 @𝑨梦 @𝑪𝒉𝒙𝒎𝟏𝟎𝟐𝟑
 (?i)^https?:\/\/us\.l\.qq\.com\/exapp data-type=text data="" status-code=200
 
+# 有道词典 @安妮
+# 翻译广告
 (?i)^https:\/\/dict\.youdao\.com\/course\/tab\/translateTab data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 听读训练
 (?i)^https:\/\/dict\.youdao\.com\/homepage\/tile data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 首次查词弹窗
 (?i)^https:\/\/api-overmind\.youdao\.com\/openapi\/get\/luna\/dict\/dict-mobile\/prod\/dictCommonConfig data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 首页弹窗
 (?i)^https:\/\/cdke\.youdao\.com\/course3\/recommend\/dict\/startup data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 搜索预想
 (?i)^https:\/\/dict\.youdao\.com\/commonsearch data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 会员优惠券弹窗
 (?i)^https:\/\/dict\.youdao\.com\/vip\/activity\/couponinfo data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 首页左上角福利中心
 (?i)^https:\/\/dict\.youdao\.com\/dictusertask\/system data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 深圳通
 (?i)^https?:\/\/ecard\.shenzhentong\.com\/wxweb\/bwxppub2\/QryAdvertList\.do data-type=text data="" status-code=200
 
+# 埋堆堆 @Kuraki //sfo.mddcloud.com.cn,mob.mddcloud.com.cn,toblog.ctobsnssdk.com,t-dsp.pinduoduo.com,mobads-pre-config.cdn.bcebos.com,sdk1xyajs.data.kuiniuca.com,conf-darwin.xycdn.com,*.ubixioe.com
 (?i)^https?:\/\/mob\.mddcloud\.com\.cn\/adApi\/advert\/(first|third)part\/advertList data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https?:\/\/t-dsp\.pinduoduo\.com data-type=text data="" status-code=200
 (?i)^https?:\/\/mobads-pre-config\.cdn\.bcebos\.com\/preload\.php data-type=text data="" status-code=200
@@ -132,40 +175,60 @@ http-response-jq (?i)^https?:\/\/api\.fenxianglife\.com\/njia\/index\/popup\/v2 
 (?i)^https?:\/\/toblog\.ctobsnssdk\.com data-type=text data="" status-code=200
 (?i)^https?:\/\/conf-darwin\.xycdn\.com data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 创客贴设计 - 开屏广告
 (?i)^https:\/\/gw\.chuangkit\.com\/team\/app\/common\/ad\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 稿定设计 - 开屏广告
 (?i)^https:\/\/qiye\.gaoding\.com\/api\/v3\/oc\/v2\/delivery-pits\/ios-splash\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 猫眼 - 移除开屏广告、红包悬浮
 (?i)^https:\/\/p0\.pipi\.cn\/(adAdmin|mediaplus\/maoyantong_ads_fe)\/\w+\.jpg\?imageMogr2\/quality\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/p0\.pipi\.cn\/(adAdmin|mediaplus\/maoyantong_ads_fe)\/\w+\.(jpg|png)\?imageMogr2\/thumbnail\/(860x0|!165x165|!1049x1169) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 站酷 - 开屏广告
 (?i)^https:\/\/api\.zcool\.com\.cn\/v\d\.\d\.\d\/common\/open-screen data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 香山智能 - 开屏广告
 (?i)^https:\/\/shealthyapi\.senssun\.com\/v1\/app\/banner\/findByType\?type=bottom$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 懒饭 - 开屏广告
 (?i)^https:\/\/lanfanapp\.com\/api\/v1\/ads\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+#向日葵 #开屏广告 #主机名client-api-v2.oray.com
 (?i)^https:\/\/client-api-v2\.oray\.com\/materials\/SLCC_IOS_STARTUP data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+#向日葵 #首页文字广告
 (?i)^https:\/\/client-api-v2\.oray\.com\/materials\/SLCC_IOS_DEVICE data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+#向日葵 #发现页广告
 (?i)^https:\/\/client-api-v2\.oray\.com\/materials\/SUNLOGIN_CLIENT_IOS_PROMOTION data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 飞智游戏厅 - 开屏广告
 (?i)^https:\/\/api\.flydigi\.com\/android\/v2\/ad data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 水印相机 - 去开屏广告
 (?i)^https:\/\/api\.xiangji\.qq\.com\/splash$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 央视频广告
 (?i)^https:\/\/cdn\.cmgadx\.com\/sdk\/pool\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 亲邻开门
 (?i)^https:\/\/qadx\.qinlinad\.com\/ad\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 小米运动健康
+# 运动页面活动推广
 (?i)^https:\/\/watch\.iot\.mi\.com\/cgi-op\/api\/v1\/watch\/health\/resource\?business=MI_WATCH_SPORT data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 设备页面横幅推广
 (?i)^https:\/\/watch\.iot\.mi\.com\/cgi-op\/api\/v1\/watch\/health\/resource\?business=MI_HEALTH_DEVICE_TAB_PAGE data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 淘票票 - 开屏广告
 (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopadvertiseapi\.queryloadingbanner\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 淘票票 - 弹窗
 (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.life\.popup\.get\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# Pixiv - 底栏广告
 (?i)^https:\/\/d\.socdm\.com\/adsv\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 中国联通 - 开屏广告 - by xream
 (?i)^https?:\/\/m\.client\.10010\.com\/mobileService\/customer\/accountListData\.htm data-type=text data="{\"imgIndex\":\"0\",\"adv\":{\"startup_adv\":{\"advCntList\":[],\"buttonList\":[]}},\"respCode\":\"0000\"}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

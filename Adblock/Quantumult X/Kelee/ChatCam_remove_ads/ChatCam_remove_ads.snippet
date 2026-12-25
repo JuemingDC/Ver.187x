@@ -1,21 +1,18 @@
 # Name: 看家王去广告
 # Category: Ver.187x
 # Description: 移除开屏广告、横幅广告。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ChatCam.png
-# Source: https://kelee.one/Tool/Loon/Lpx/ChatCam_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/ChatCam.png
+# Source: https://hub.kelee.one/plugins/ChatCam_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id6447252954
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/fast\.jfgou\.com:1443\/api\/web\/v\d\/no\/app\/advertisement\/ url reject-dict
+{# 广告配置 #} (?i)^https:\/\/fast\.jfgou\.com:1443\/api\/web\/v\d\/no\/app\/advertisement\/ url reject-dict
 
-(?i)^https:\/\/jiafeigou-1251885898\.cos\.ap-guangzhou\.myqcloud\.com\/forever\/web_server\/app_config\/banner_\d+ url reject
+{# 横幅 #} (?i)^https:\/\/jiafeigou-1251885898\.cos\.ap-guangzhou\.myqcloud\.com\/forever\/web_server\/app_config\/banner_\d+ url reject
 
-# [mitm]
 hostname = fast.jfgou.com, jiafeigou-1251885898.cos.ap-guangzhou.myqcloud.com

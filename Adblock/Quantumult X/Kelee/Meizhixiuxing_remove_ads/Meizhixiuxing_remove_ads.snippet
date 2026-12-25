@@ -1,31 +1,29 @@
 # Name: 美丽修行去广告
 # Category: Ver.187x
 # Description: 移除开屏广告、首页广告、发现页广告、美修盒页面广告、下拉广告、弹窗广告、搜索推广、版本更新弹窗及我的页面广告。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Meizhixiuxing.png
-# Source: https://kelee.one/Tool/Loon/Lpx/Meizhixiuxing_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/Meizhixiuxing.png
+# Source: https://hub.kelee.one/plugins/Meizhixiuxing_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id1089854728
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/api\.bevol\.com\/appmain\/app\/home\/launch$ url reject-dict
+{# 开屏广告 #} (?i)^https:\/\/api\.bevol\.com\/appmain\/app\/home\/launch$ url reject-dict
 
-(?i)^https:\/\/api\.bevol\.com\/appmain\/app\/home\/popup$ url reject-dict
+{# 弹窗广告 #} (?i)^https:\/\/api\.bevol\.com\/appmain\/app\/home\/popup$ url reject-dict
 
-(?i)^https:\/\/api\.bevol\.com\/personal\/page$ url reject-dict
+{# 我的页面推广 #} (?i)^https:\/\/api\.bevol\.com\/personal\/page$ url reject-dict
 
-(?i)^https:\/\/api\.bevol\.com\/appmain\/app\/home\/page$ url jsonjq-response-body 'del(.result.versionPopUp, .result.isShowSearchLabel, .result.isShowSearchFeedBack, .result.centerBannerAdvert, .result.programmaticAdvertising, .result.mattsData, .result.questionnaireMap, .result.appPullDownAdvert)'
+{# 首页 - 版本更新弹窗、搜索标签、搜索反馈、横幅推广、产品推广、问卷调查、下拉广告 #} (?i)^https:\/\/api\.bevol\.com\/appmain\/app\/home\/page$ url jsonjq-response-body 'del(.result.versionPopUp, .result.isShowSearchLabel, .result.isShowSearchFeedBack, .result.centerBannerAdvert, .result.programmaticAdvertising, .result.mattsData, .result.questionnaireMap, .result.appPullDownAdvert)'
 
+# 发现 - 信息流推广
 (?i)^https:\/\/api\.bevol\.com\/appmain\/app\/home\/feed$ url jsonjq-response-body '(del(.result.banners)) | (. | .result.returnList |= (map(select(.tname == "userPart"))) | .result.returnList |= map(select(. | has("adId") | not)))'
 
-(?i)^https:\/\/api\.bevol\.com\/trialbox\/shop\/app\/homePage$ url jsonjq-response-body 'del(.result.firstPersonActivity, .result.mainActivity, .result.brandZone, .result.imageAD2, .result.couponPopupInfo)'
+{# 美修盒 - 新人活动、主页活动、品牌专区、图片广告、弹窗广告 #} (?i)^https:\/\/api\.bevol\.com\/trialbox\/shop\/app\/homePage$ url jsonjq-response-body 'del(.result.firstPersonActivity, .result.mainActivity, .result.brandZone, .result.imageAD2, .result.couponPopupInfo)'
 
-(?i)^https:\/\/api\.bevol\.com\/seach\/foundAndTopSearch$ url reject-dict
+{# 搜索推广 #} (?i)^https:\/\/api\.bevol\.com\/seach\/foundAndTopSearch$ url reject-dict
 
-# [mitm]
 hostname = api.bevol.com

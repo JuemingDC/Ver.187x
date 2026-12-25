@@ -21,11 +21,9 @@
 // ==/UserScript==
 
 
-# [mitm]
 hostname = nbtool8.com, cesapp.goypzc.cn, 124.222.32.246, 117.72.39.157, 47.243.71.210
 
 # > AnyThink / fusion mediation
-# [filter_local]
 host, capsinfo.anythink.com, reject
 host, showtime.anythink.com, reject
 host, api.bridgeoos.com, reject
@@ -82,5 +80,4 @@ host, open.e.kuaishou.com, reject
 host, open.e.kuaishou.cn, reject
 host, s.e.kuaishou.com, reject
 
-# [rewrite_local]
 ^https?:\/\/(?:nbtool8\.com(?::(?:9527|9666))?|124\.222\.32\.246(?::9527)?|117\.72\.39\.157(?::9527)?|cesapp\.goypzc\.cn(?::9527)?|47\.243\.71\.210(?::9527)?)\/nb\/app(?:\?.*)?$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/nbproads/nbpro.ads.js

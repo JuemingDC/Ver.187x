@@ -5,13 +5,11 @@
 # Updated: 2026-12-23 03:24
 # Icon: https://rucu6.pages.dev/Icons/app/xiaohongshu.png
 # Source: https://rucu6.pages.dev/Plugins/xiaohongshu.lpx
-# [filter_local]
 host, ads-img-qc.xhscdn.com, reject
 host, ads-video-al.xhscdn.com, reject
 host, ads-video-qc.xhscdn.com, reject
 host, t-ads.xiaohongshu.com, reject
 
-# [rewrite_local]
 # 惊喜弹窗
 (?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/surprisebox\/(?:get_style|open|submit_action) url reject-dict
 (?i)^https:\/\/www\.xiaohongshu\.com\/api\/marketing\/box\/trigger\? url reject-dict
@@ -52,5 +50,4 @@ host, t-ads.xiaohongshu.com, reject
 # 移除详情页感兴趣的人
 (?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v5\/recommend\/user\/follow_recommend\? url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/XiaoHongShu/xiaohongshu.js
 
-# [mitm]
 hostname = ci.xiaohongshu.com, edith.xiaohongshu.com, rec.xiaohongshu.com, so.xiaohongshu.com, www.xiaohongshu.com

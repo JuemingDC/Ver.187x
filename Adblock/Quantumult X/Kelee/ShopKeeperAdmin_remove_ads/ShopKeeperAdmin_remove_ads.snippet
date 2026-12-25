@@ -1,19 +1,16 @@
 # Name: 小店掌柜去广告
 # Category: Ver.187x
 # Description: 移除开屏广告、活动推广和页面跳转。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ShopKeeperAdmin.png
-# Source: https://kelee.one/Tool/Loon/Lpx/ShopKeeperAdmin_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/ShopKeeperAdmin.png
+# Source: https://hub.kelee.one/plugins/ShopKeeperAdmin_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id1579610611
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/mch\.juhesaas\.com\/api\/advertisement\/ url reject-dict
+{# 广告下发 #} (?i)^https:\/\/mch\.juhesaas\.com\/api\/advertisement\/ url reject-dict
 
-# [mitm]
 hostname = mch.juhesaas.com

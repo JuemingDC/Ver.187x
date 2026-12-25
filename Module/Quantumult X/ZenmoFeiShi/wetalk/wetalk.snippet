@@ -8,12 +8,7 @@
 # Source: https://zenmofeishi.github.io/Qx/#rule/wetalk
 # 定时开关：将任务行加入 [task_local]，用 enabled=true/false 控制。 捕获开关：单独启停本任务的重写。
 
-# [rewrite_local]
 ^https:\/\/api\.wetalkapp\.com\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo) url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/wetalk/wetalk.js
 ^https:\/\/api\.wetalkapp\.com\/app\/getInviteCode url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/wetalk/wetalk.js
-
-# [mitm]
 hostname = api.wetalkapp.com
-
-# [task_local]
 55 8 * * * https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/wetalk/wetalk.js, tag=WeTalk签到与5次视频, enabled=true

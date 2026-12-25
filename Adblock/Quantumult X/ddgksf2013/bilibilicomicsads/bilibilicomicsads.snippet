@@ -21,13 +21,11 @@
 // ==/UserScript==
 
 
-# [mitm]
 hostname = manga.bilibili.com
   
 # ===== 哔哩哔哩漫画净化 =====
 
 # 开屏 / 活动弹窗
-# [rewrite_local]
 ^https:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/ListFlash url jsonjq-response-body '.data.list=[] | .data.ad_list=[] | .data.show=[] | .data.verifying_list=[] | .data.ad_loc=false'
 
 # 首页轮播 Banner

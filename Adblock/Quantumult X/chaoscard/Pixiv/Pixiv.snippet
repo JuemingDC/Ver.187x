@@ -10,13 +10,10 @@
 # Tags: 去广告
 
 
-# [filter_local]
 # 去除小说推荐页广告
 host-suffix, ads-pixiv.net, reject
 host, pixiv.org, reject
 
-# [rewrite_local]
 ^https:\/\/oauth\.secure\.pixiv\.net\/auth\/token url jsonjq-response-body 'setpath(["response","user","is_premium"]; true) | setpath(["user","is_premium"]; true)'
 
-# [mitm]
 hostname = oauth.secure.pixiv.net

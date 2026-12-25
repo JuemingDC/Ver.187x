@@ -5,7 +5,6 @@
 # Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/pinduoduo.png
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/filter/pdd.snippet
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/pdd.snippet
-# [filter_local]
 ip-cidr, 27.36.119.41/32, reject
 ip-cidr, 27.37.204.80/32, reject
 
@@ -127,7 +126,6 @@ host, titan.pinduoduo.com, reject
 
 
 # 开屏广告
-# [rewrite_local]
 ^https:\/\/api\.pinduoduo\.com\/api\/cappuccino\/splash url reject-dict
 # 拼多多首页搜索框关键词
 ^https:\/\/api\.pinduoduo\.com\/search_hotquery url reject-dict
@@ -159,5 +157,4 @@ host, titan.pinduoduo.com, reject
 # 拼多多首页简化(底部菜单、顶部分类)
 ^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ishowshu/pdd/pdd.js
 
-# [mitm]
 hostname = api.pinduoduo.com

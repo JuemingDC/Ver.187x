@@ -12,12 +12,9 @@
 # - 如需引用请注明出处-> https://t.me/ddgksf2021 谢谢合作！
 # - https://raw.githubusercontent.com/ddgksf2013/Rewrite/refs/heads/master/Html/Q-Search.conf
 
-# [mitm]
 hostname = duckduckgo.com
 #>>>>>>>>>>>>>>>>>>>>>>>翻译
 # yd  xxx (有道词典)
-
-# [rewrite_local]
 ^https:\/\/duckduckgo.com\/\?q=yd\+([^&]+).+ url 302 http://dict.youdao.com/search?q=$1
 ^https:\/\/duckduckgo.com\/\?q=([^+]+)\+yd.+ url 302 http://dict.youdao.com/search?q=$1
 # trc xxx (Google 译至中)

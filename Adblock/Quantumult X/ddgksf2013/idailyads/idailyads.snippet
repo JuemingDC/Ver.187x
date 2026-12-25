@@ -20,10 +20,8 @@
 
 
 
-# [mitm]
 hostname = app-cdn.2q10.com, idaily-cdn.idailycdn.com, icity-pres.2q10.com, idaily-cdn.idailycdn.com, idays-cdn.2q10.com
 
-# [rewrite_local]
 ^https?:\/\/app-cdn\.2q10\.com\/app\/\w+\/honored url jsonjq-response-body 'del(.apps,.grids,.banner_popups,.badge,.banner)'
 ^https?:\/\/idaily-cdn\.idailycdn\.com\/api\/(intro) url reject-200
 ^https?:\/\/icity-pres\.2q10\.com\/api\/v\d\/idly\/common\/launching url reject-200

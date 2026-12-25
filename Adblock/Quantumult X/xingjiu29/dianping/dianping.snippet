@@ -6,7 +6,6 @@
 # Source: https://raw.githubusercontent.com/xingjiu29/Dianping/main/Dianping.plugin
 # Tags: 去广告
 
-# [rewrite_local]
 (?i)^https?:\/\/mapi\.dianping\.com\/mapi\/operating\/loadsplashconfig\.bin url reject
 # 点评-去首页签到入口与顶部频道开关
 # Quantumult X saved arguments: wayx.arguments.78eafa37d391f4f7 (JSON object); saved values override defaults; remove this key to reset.
@@ -46,6 +45,4 @@
 # 点评-去境外首页信息流
 # Quantumult X saved arguments: wayx.arguments.72cce89a29b8cf6b (JSON object); saved values override defaults; remove this key to reset.
 ^https?:\/\/mapi\.dianping\.com\/mapi\/guesslike\/overseafeeds\.bin url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/Dianping-Feed.js#_rt_argument=%7B%22value%22%3A%7B%22home_hide_feed%22%3Atrue%7D%2C%22storeKey%22%3A%22wayx.arguments.72cce89a29b8cf6b%22%7D
-
-# [mitm]
 hostname = mapi.dianping.com

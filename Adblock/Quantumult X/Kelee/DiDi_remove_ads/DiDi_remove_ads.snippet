@@ -1,69 +1,73 @@
 # Name: 滴滴去广告
 # Category: Ver.187x
 # Description: 移除开屏广告、弹窗广告、横幅推广，精简我的页面。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/DiDi.png
-# Source: https://kelee.one/Tool/Loon/Lpx/DiDi_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/DiDi.png
+# Source: https://hub.kelee.one/plugins/DiDi_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id554499054
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
+# 广告推送网关
 host, gwp.xiaojukeji.com, reject
 host, gwpgz.diditaxi.com.cn, reject
 
-host, adtrack.xiaojukeji.com, reject
+{# 广告跟踪上报 #} host, adtrack.xiaojukeji.com, reject
 
-# [rewrite_local]
-(?i)^https:\/\/as\.xiaojukeji\.com\/ep\/as\/toggles\? url jsonjq-response-body '.data |= map(select(.name != "isUseNetConnectivity") | .assign.args.rootca_pin = 0 | .assign.args.sni_list = {})'
+{# 移除广告推送网关备用配置、禁用SSL证书锁定 #} (?i)^https:\/\/as\.xiaojukeji\.com\/ep\/as\/toggles\? url jsonjq-response-body '.data |= map(select(.name != "isUseNetConnectivity") | .assign.args.rootca_pin = 0 | .assign.args.sni_list = {})'
 
-(?i)^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/other\/slow\? url jsonjq-response-body 'del(.data.order_cards.new_loss_banner_card, .data.order_cards.call_car_card_80)'
+{# 首页 - 重逢专属福利、一键叫车提示横幅、开屏广告、目的地填充 #} (?i)^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/other\/slow\? url jsonjq-response-body 'del(.data.order_cards.new_loss_banner_card, .data.order_cards.call_car_card_80)'
 
-(?i)^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/core\? url jsonjq-response-body '.data.order_cards.nav_list_card.data |= map(select(.nav_id == "dache_anycar" or .nav_id == "carmate" or .nav_id == "driverservice" or .nav_id == "zhandianbashi" or .nav_id == "pincheche" or .nav_id == "bike" or .nav_id == "nav_more_v3")) | .data.disorder_cards.top_nav_list.data.top_nav_info |= map(select(.nav_id == "chu_xing" or .nav_id == "freight_cargo"))'
+{# 首页 - 工具栏、顶部标签 #} (?i)^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/core\? url jsonjq-response-body '.data.order_cards.nav_list_card.data |= map(select(.nav_id == "dache_anycar" or .nav_id == "carmate" or .nav_id == "driverservice" or .nav_id == "zhandianbashi" or .nav_id == "pincheche" or .nav_id == "bike" or .nav_id == "nav_more_v3")) | .data.disorder_cards.top_nav_list.data.top_nav_info |= map(select(.nav_id == "chu_xing" or .nav_id == "freight_cargo"))'
 
-(?i)^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/other\/fast\? url jsonjq-response-body '(del(.data.disorder_cards.communicate_card, .data.disorder_cards.not_login_bottom_bar, .data.disorder_cards.riding_code_card, .data.order_cards, .data.disorder_cards.car_icon.data.icon_info_new_agreement)) | (del(.data.disorder_cards.guess_card, .data.disorder_cards.scene_list_card))'
+{# 首页 - 登录奖励广告、促销提示栏、乘车码、主要轮播广告、车主服务入口、横幅广告、车辆图标 #} (?i)^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/other\/fast\? url jsonjq-response-body '(del(.data.disorder_cards.communicate_card, .data.disorder_cards.not_login_bottom_bar, .data.disorder_cards.riding_code_card, .data.order_cards, .data.disorder_cards.car_icon.data.icon_info_new_agreement)) | (del(.data.disorder_cards.guess_card, .data.disorder_cards.scene_list_card))'
 
-(?i)^https:\/\/common\.diditaxi\.com\.cn\/common\/v\d\/usercenter\/layout url jsonjq-response-body '.data |= (.instances |= (to_entries | map(select(.key as $k | ["center_base_info_card", "center_tool_card", "center_wallet_finance_card", "center_order_related_card"] | index($k))) | from_entries)) | .data.instances.center_wallet_finance_card.data.view_info |= map(select(.title == "优惠卡券"))'
+{# 我的 - 顶部横幅、营销卡片、钱包 #} (?i)^https:\/\/common\.diditaxi\.com\.cn\/common\/v\d\/usercenter\/layout url jsonjq-response-body '.data |= (.instances |= (to_entries | map(select(.key as $k | ["center_base_info_card", "center_tool_card", "center_wallet_finance_card", "center_order_related_card"] | index($k))) | from_entries)) | .data.instances.center_wallet_finance_card.data.view_info |= map(select(.title == "优惠卡券"))'
 
+# 首页 - 出行 - 横幅广告、活动弹窗、AI叫车悬浮挂件
 (?i)^https:\/\/res\.xiaojukeji\.com\/resapi\/activity\/mget\? url reject-dict
 (?i)^https:\/\/res\.xiaojukeji\.com\/resapi\/activity\/mget$ url reject-dict
 
-(?i)^https:\/\/api\.udache\.com\/gulfstream\/porsche\/v\d\/dache_homepage_layout\? url jsonjq-response-body '(del(.data.instances.dache_main_core_icon)) | (.data |= (.instances |= (to_entries | map(select(.key | test("feed_back_|dache_main_member|order_container_|dache_main_core_icon|dache_main_card_"))) | from_entries)))'
+# 首页 - 出行 - 打车页 - 目的地填充、地址输入框下方功能区
 
-(?i)^https:\/\/api\.udache\.com\/intercity\/ticket\/api\/v\d\/core\/getFullPageInfoLayout\? url jsonjq-response-body '.data.disorder_components |= (map(select(.name == "history_order_card" or .name == "inprogress_order_card" or .name == "station_calendar" or .name == "main_card_v2" or .name == "user_history_order")))'
+{# 首页 - 出行 - 打车页 - 功能区 #} (?i)^https:\/\/api\.udache\.com\/gulfstream\/porsche\/v\d\/dache_homepage_layout\? url jsonjq-response-body '(del(.data.instances.dache_main_core_icon)) | (.data |= (.instances |= (to_entries | map(select(.key | test("feed_back_|dache_main_member|order_container_|dache_main_core_icon|dache_main_card_"))) | from_entries)))'
 
-(?i)^https:\/\/daijia\.kuaidadi\.com(:443)?\/gateway\?api=prado\.cms\.delivery\.batch url reject-dict
+# 首页 - 出行 - 打车页面
 
-(?i)^https:\/\/daijia\.kuaidadi\.com(:443)?\/gateway\?api=prado\.cms\.AggregateDeliveryRemoteService\.aggregateDelivery url reject-dict
+{# 首页 - 出行 - 站点巴士 #} (?i)^https:\/\/api\.udache\.com\/intercity\/ticket\/api\/v\d\/core\/getFullPageInfoLayout\? url jsonjq-response-body '.data.disorder_components |= (map(select(.name == "history_order_card" or .name == "inprogress_order_card" or .name == "station_calendar" or .name == "main_card_v2" or .name == "user_history_order")))'
 
-(?i)^https:\/\/daijia\.kuaidadi\.com(:443)?\/gateway\?api=lj\.cos\.apolloConfig url jsonjq-response-body '.data |= map(select(.name != "daijia-memberInfo-config" and .name != "daijia-transfer-share-config"))'
+{# 首页 - 出行 - 代驾 - 弹窗 #} (?i)^https:\/\/daijia\.kuaidadi\.com(:443)?\/gateway\?api=prado\.cms\.delivery\.batch url reject-dict
 
-(?i)^https:\/\/daijia\.kuaidadi\.com(:443)?\/gateway\?api=lj\.c\.p\.queryLevelAndRightsStatus url reject-dict
+{# 首页 - 出行 - 代驾 - 横幅 #} (?i)^https:\/\/daijia\.kuaidadi\.com(:443)?\/gateway\?api=prado\.cms\.AggregateDeliveryRemoteService\.aggregateDelivery url reject-dict
 
-(?i)^https:\/\/daijia\.kuaidadi\.com(:443)?\/gateway\?api=lj\.cos\.p\.popup url reject-dict
+{# 首页 - 出行 - 代驾 - 横幅、底部会员升级进度卡片 #} (?i)^https:\/\/daijia\.kuaidadi\.com(:443)?\/gateway\?api=lj\.cos\.apolloConfig url jsonjq-response-body '.data |= map(select(.name != "daijia-memberInfo-config" and .name != "daijia-transfer-share-config"))'
 
-(?i)^https:\/\/daijia\.kuaidadi\.com(:443)?\/gateway\?api=lj\.cos\.apolloToggle url jsonjq-response-body '.data |= map(select(.name as $n | {daijia_app_estimate_pre_req_switch:true,daijia_agent_car_picture_check:true,daijia_bluetooth_wifi_degrade_switch:true,daijia_weixin_publish_login:true,daijia_estimate_recommend_degrade_switch:true,daijia_yugu_policy_switch:true,daijia_home_location_guide_switch:true,daijia_estimate_switch:true} | has($n)))'
+{# 首页 - 出行 - 代驾 - 底部会员升级进度备用卡片 #} (?i)^https:\/\/daijia\.kuaidadi\.com(:443)?\/gateway\?api=lj\.c\.p\.queryLevelAndRightsStatus url reject-dict
 
-(?i)^https:\/\/api\.udache\.com\/gulfstream\/porsche\/v\d\/bronze\/pinchengle_homepage_layout$ url jsonjq-response-body '.data.instances |= with_entries(select(.key | IN("dacheanycar-certificates-1", "main-card-1", "map-1", "nav-1", "tool-container-1")))'
+{# 首页 - 出行 - 代驾 - 弹窗拦截查询 #} (?i)^https:\/\/daijia\.kuaidadi\.com(:443)?\/gateway\?api=lj\.cos\.p\.popup url reject-dict
 
-(?i)^https:\/\/api\.udache\.com\/gulfstream\/porsche\/v\d\/pSFCHomePage\? url reject-dict
+{# 首页 - 出行 - 代驾 - 广告弹窗与配置 #} (?i)^https:\/\/daijia\.kuaidadi\.com(:443)?\/gateway\?api=lj\.cos\.apolloToggle url jsonjq-response-body '.data |= map(select(.name as $n | {daijia_app_estimate_pre_req_switch:true,daijia_agent_car_picture_check:true,daijia_bluetooth_wifi_degrade_switch:true,daijia_weixin_publish_login:true,daijia_estimate_recommend_degrade_switch:true,daijia_yugu_policy_switch:true,daijia_home_location_guide_switch:true,daijia_estimate_switch:true} | has($n)))'
 
-(?i)^https:\/\/api\.udache\.com\/gulfstream\/porsche\/v\d\/SFCHomeTab\? url jsonjq-response-body '.data.tab_list |= map(select(.tab_id == "passenger" or .tab_id == "driver"))'
+{# 首页 - 出行 - 特价拼车 - 头图、底部卡片 #} (?i)^https:\/\/api\.udache\.com\/gulfstream\/porsche\/v\d\/bronze\/pinchengle_homepage_layout$ url jsonjq-response-body '.data.instances |= with_entries(select(.key | IN("dacheanycar-certificates-1", "main-card-1", "map-1", "nav-1", "tool-container-1")))'
 
-(?i)^https:\/\/htwkop-st\.xiaojukeji\.com\/gateway\?api=cms\.htw\.delivery\.batch url reject-dict
+{# 首页 - 出行 - 顺风车 - 头图、卡券提示横幅、区域超值路线 #} (?i)^https:\/\/api\.udache\.com\/gulfstream\/porsche\/v\d\/pSFCHomePage\? url reject-dict
 
-(?i)^https:\/\/htwkop\.xiaojukeji\.com(:443)?\/gateway\?api=hm\.fa\.querySellCardSummary url jsonjq-response-body 'setpath(["data"]; "{}")'
+{# 首页 - 出行 - 顺风车 - 顶部标签 #} (?i)^https:\/\/api\.udache\.com\/gulfstream\/porsche\/v\d\/SFCHomeTab\? url jsonjq-response-body '.data.tab_list |= map(select(.tab_id == "passenger" or .tab_id == "driver"))'
 
-(?i)^https:\/\/htwkop\.xiaojukeji\.com(:443)?\/gateway\?api=hm\.fa\.queryWelfareCenter url jsonjq-response-body 'setpath(["data"]; "{}")'
+{# 首页 - 出行 - 青桔 - 弹窗、横幅 #} (?i)^https:\/\/htwkop-st\.xiaojukeji\.com\/gateway\?api=cms\.htw\.delivery\.batch url reject-dict
 
-(?i)^https:\/\/freight\.xiaojukeji\.com\/gateway\?api=freight\.d\.core\.multiDisplayV\d url reject-dict
+{# 首页 - 出行 - 青桔 - 单车 - 优惠促销 #} (?i)^https:\/\/htwkop\.xiaojukeji\.com(:443)?\/gateway\?api=hm\.fa\.querySellCardSummary url jsonjq-response-body 'setpath(["data"]; "{}")'
 
+{# 首页 - 出行 - 青桔 - 电单车 - 优惠促销 #} (?i)^https:\/\/htwkop\.xiaojukeji\.com(:443)?\/gateway\?api=hm\.fa\.queryWelfareCenter url jsonjq-response-body 'setpath(["data"]; "{}")'
+
+{# 首页 - 送货 #} (?i)^https:\/\/freight\.xiaojukeji\.com\/gateway\?api=freight\.d\.core\.multiDisplayV\d url reject-dict
+
+# 目的地填充
 (?i)^https:\/\/poi\.map\.xiaojukeji\.com\/mapapi\/startinfo\?api_version url jsonjq-response-body 'del(.rec_destination)'
 (?i)^https:\/\/poi\.map\.xiaojukeji\.com\/mapapi\/poiinfo\?product_id url jsonjq-response-body 'del(.rec_destination)'
 
-(?i)^https:\/\/common\.diditaxi\.com\.cn\/user_common\/itineraryList\? url jsonjq-response-body 'del(.data.tab_nav[]?.tab_param)'
+{# 行程 - 提示横幅 #} (?i)^https:\/\/common\.diditaxi\.com\.cn\/user_common\/itineraryList\? url jsonjq-response-body 'del(.data.tab_nav[]?.tab_param)'
 
-# [mitm]
 hostname = as.xiaojukeji.com, conf.diditaxi.com.cn, common.diditaxi.com.cn, res.xiaojukeji.com, api.udache.com, daijia.kuaidadi.com, htwkop-st.xiaojukeji.com, htwkop.xiaojukeji.com, freight.xiaojukeji.com, poi.map.xiaojukeji.com

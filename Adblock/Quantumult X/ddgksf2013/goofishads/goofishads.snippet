@@ -22,15 +22,12 @@
 
 
 
-# [mitm]
 hostname = acs.m.goofish.com, g-acs.m.goofish.com
 
 
-# [filter_local]
 host-suffix, iyes.youku.com, reject
 
 # > 开屏广告@ddgksf2013
-# [rewrite_local]
 ^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop.*splash\.ads url reject-200
 # > 首页右下角悬浮球@ddgksf2013
 ^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop.taobao.idle.user.strategy.list url jsonjq-response-body '.data.strategies = [{}]'

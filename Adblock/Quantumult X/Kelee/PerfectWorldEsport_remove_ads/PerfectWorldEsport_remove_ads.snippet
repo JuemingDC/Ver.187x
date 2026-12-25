@@ -1,21 +1,18 @@
 # Name: 完美世界电竞去广告
 # Category: Ver.187x
 # Description: 移除开屏广告，精简搜索页。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/PerfectWorldEsport.png
-# Source: https://kelee.one/Tool/Loon/Lpx/PerfectWorldEsport_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/PerfectWorldEsport.png
+# Source: https://hub.kelee.one/plugins/PerfectWorldEsport_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id1460786904
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/api\.wmpvp\.com\/api\/v1\/config\/promote$ url jsonjq-response-body 'del(.data.ad)'
+{# 开屏广告 #} (?i)^https:\/\/api\.wmpvp\.com\/api\/v1\/config\/promote$ url jsonjq-response-body 'del(.data.ad)'
 
-(?i)^https:\/\/appactivity\.wmpvp\.com\/hotsearch\/all\? url reject-dict
+{# 搜索 - 填充词、热榜 #} (?i)^https:\/\/appactivity\.wmpvp\.com\/hotsearch\/all\? url reject-dict
 
-# [mitm]
 hostname = api.wmpvp.com, appactivity.wmpvp.com

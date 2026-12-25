@@ -10,7 +10,6 @@
 
 # https://t.me/ddgksf2021
 
-# [rewrite_local]
 
 # > 百度地图_首页底部推荐@ddgksf2013
 ^https?:\/\/.*map\.baidu\.com\/.*govui\/rich_content url jsonjq-response-body '.data.posts.content=[]'
@@ -33,7 +32,6 @@
 # > 百度地图_周边搜索填词@ddgksf2013
 ^https?:\/\/newclient\.map\.baidu\.com\/living/nearby/hot-words\? url jsonjq-response-body '.Result.data=[]'
 
-# [mitm]
 
 hostname=180.76.76.200, newclient.map.baidu.com, httpdns.baidubce.com, ugc.map.baidu.com
 

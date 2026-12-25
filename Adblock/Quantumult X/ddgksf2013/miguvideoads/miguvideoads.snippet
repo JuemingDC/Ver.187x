@@ -19,10 +19,8 @@
 // @ScriptURL         https://ddgksf2013.top/rewrite/MiGuVideoAds.conf
 // ==/UserScript==
 
-# [mitm]
 hostname= *.miguvideo.com, *.migu.cn
 
-# [rewrite_local]
 https://.*miguvideo\.com\/request\/sdk url reject-200
 https://.*miguvideo\.com\/deliver\/site\/batchMatch\/mergeSpot\/miguvideo url reject-200
 https://.*miguvideo\.com\/app-management\/v\d\/staticcache\/navigation-list\/miguvideo\/ios url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/miguvideoads/migu.ads.js

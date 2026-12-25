@@ -21,12 +21,10 @@
 
 
 
-# [mitm]
 hostname = qmas.xueqiu.com, api.xueqiu.com, open.xueqiu.com, fund.xueqiu.com, 101.201.62.26, 101.201.175.228, 182.92.251.113,47.75.231.220, 
 
 
 
-# [rewrite_local]
 ^https?:\/\/qmas\.xueqiu\.com\/domains\.json url reject-200
 
 ^https?:\/\/api\.xueqiu\.com\/recommend-proxy\/card\/zj_card\.json url jsonjq-response-body '.data.card_list=[]'

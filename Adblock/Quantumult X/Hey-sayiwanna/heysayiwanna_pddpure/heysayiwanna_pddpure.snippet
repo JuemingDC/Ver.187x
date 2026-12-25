@@ -8,10 +8,9 @@
 # Homepage: https://github.com/Hey-sayiwanna/Surge-Modules
 # Platform: iOS,iPadOS
 # Tags: 去广告
-
-# [filter_local]
 # 阻断核心 API 网关上的非 TLS 私有长连接与全系 QUIC（全部以拼多多域名置顶短路，其他 App 0ms 跳过不触发 DNS）
 # 阻断 Titan 私有长连接 / WebSocket 隧道与 IPv6 旁路域名（一律用 REJECT-NO-DROP 防 Loon 自动降级成静默丢包干等）
+
 host, titan.pinduoduo.com, reject
 host, titan-mt.pinduoduo.com, reject
 host, titan.yangkeduo.com, reject
@@ -86,8 +85,6 @@ host-suffix, pinduoduo.net, direct
 host-suffix, yangkeduo.com, direct
 host-suffix, pddpic.com, direct
 host-suffix, pddugc.com, direct
-
-# [rewrite_local]
 ^http:\/\/(?:[0-9]+\.){3}[0-9]+(?::[0-9]+)?\/(?:ngrtt\/|(?:v[0-9]+\/)?d[0-9]+(?:\?|$)) url reject
 ^http:\/\/\[[0-9a-fA-F:]+\](?::[0-9]+)?\/(?:ngrtt\/|(?:v[0-9]+\/)?d[0-9]+(?:\?|$)) url reject
 # 明文 HTTPDNS、/d5 与 /ngrtt/ 在 Rewrite 层直接断开连接（防 404 状态码引发高频重试）
@@ -105,6 +102,4 @@ host-suffix, pddugc.com, direct
 {# App 内「去广告设置」页面（个人中心 → 去广告设置），本地生成，不经过拼多多服务器 #} ^https?:\/\/(?:m\.pinduoduo\.net|mobile\.yangkeduo\.com)\/pddpure\/ url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_pddpure/PDDPure.v15.js
 # 拼多多核心页面净化
 {# 二、接管拼多多标准版与长辈版首页、底栏/顶栏、个人中心、商品详情与订单页净化 #} ^https?:\/\/(?:(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:api\/(?:alexa\/(?:homepage\/hub(?:\/[a-z0-9_]+)?|cells\/hub\/v\d+)|philo\/personal\/hub(?:\/[a-z0-9_]+)?|oak\/integration\/render|aristotle\/order_list_v\d+|express\/post\/waybill\/red_packet\/goods_list|caterham\/v\d+\/query\/order_express_group(?:_elder)?|brand-hermes-special-api\/widget\/getall)|order\/[^?]*|search))(?:\?|$) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Hey-sayiwanna/heysayiwanna_pddpure/PDDPure.v15.js
-
-# [mitm]
 hostname = api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, m.pinduoduo.net

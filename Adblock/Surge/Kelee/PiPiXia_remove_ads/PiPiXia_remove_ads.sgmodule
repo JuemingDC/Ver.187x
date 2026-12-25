@@ -2,10 +2,10 @@
 #!category=Ver.187x
 #!desc=移除开屏广告、评论区广告、视频流广告，精简我的页面。
 #!requirement=CORE_VERSION>=20
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/PiPiXia.png
-# Source: https://kelee.one/Tool/Loon/Lpx/PiPiXia_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/PiPiXia.png
+# Source: https://hub.kelee.one/plugins/PiPiXia_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id1393912676
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
@@ -13,15 +13,20 @@
 
 [Body Rewrite]
 
+# 移除视频流广告
 http-response-jq (?i)^https:\/\/api(5-lq)?\.pipix\.com\/bds\/feed\/stream\/v2\/ '.data.data |= map(select(has("ad_info") | not))'
 
+# 精简我的页面
 http-response-jq (?i)^https:\/\/api(5-lq)?\.pipix\.com\/bds\/user\/check_in\/ '.data.profile_entrances |= map(select(.title != "放心借" and .title != "洋钱罐借款")) | del(.data.pet_interface_message)'
 
 [Map Local]
+# 广告下发
 (?i)^https:\/\/api(5-lq)?\.pipix\.com\/api\/ad\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 横幅
 (?i)^https:\/\/api(5-lq)?\.pipix\.com\/bds\/banner\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 关注 - 近期热门皮友
 (?i)^https:\/\/api(5-lq)?\.pipix\.com\/bds\/feed\/follow_feed\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

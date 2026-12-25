@@ -5,14 +5,12 @@
 # Updated: 2026-12-13 23:42
 # Icon: https://rucu6.pages.dev/Icons/app/webpage.png
 # Source: https://rucu6.pages.dev/Plugins/webpage.lpx
-# [filter_local]
 # 黑料网
 host, 18hlw.com, proxy
 host, 8olbt.imsatcmn.cc, proxy
 host, heiliao.com, proxy
 {# 移花宫 #} host, yhg007.com, proxy
 
-# [rewrite_local]
 {# Avple 跳转弹窗 //asserts.avple.tv #} (?i)^https:\/\/asserts\.avple\.tv\/file\/avple-images\/ad\.js url reject
 
 {# E-Hentai (https://e-hentai.org) //e-hentai.org, exhentai.org #} (?i)^https:\/\/exhentai\.org url 307 https://e-hentai.org
@@ -95,5 +93,4 @@ host, heiliao.com, proxy
 # zmq_web_ads
 {# 字母圈 //*.zimuquan*.top, *.zimuquan*.uk, *.zimuquan*.com #} (?i)^https?:\/\/[^\/]*zimuquan[^\/]*\/index\.php\/vod\/play\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/Webpage/zimuquan.js
 
-# [mitm]
 hostname = 123av.com, www.123av.com, sadie-shop.site, *.sadie-shop.site, boxer.baidu.com, m.baidu.com, www.baidu.com, zhidao.baidu.com, m.douban.com, e-hentai.org, www.hgeme.com, www.xn--wcv59z.com, hanime1.me, 18hlw.com, 8olbt.imsatcmn.cc, javdb.com, missav.ai, missav.fans, missav.ws, *.pornhub.com, javranking.cc, wumaobi.com, miniapp2.52ywy.com, yhg007.com, *.111107?.xyz, *.zimuquan*.top, *.zimuquan*.uk, *.zimuquan*.com, *.google.cn, asserts.avple.tv, kelee.one, rule.kelee.one, exhentai.org, heiliao.com, paipancon.com, baihuse.com, wumaob.com, wumaobi.org, baihubi.com

@@ -1,38 +1,39 @@
 # Name: 前程无忧去广告
 # Category: Ver.187x
 # Description: 移除开屏广告、弹窗、信息流推广、职位页面推广和各类横幅推广。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/51Job.png
-# Source: https://kelee.one/Tool/Loon/Lpx/51Job_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/51Job.png
+# Source: https://hub.kelee.one/plugins/51Job_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id415443644
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/appapi\.51jobapp\.com\/api\/market\/get_launch\.php\? url reject-dict
+{# 开屏广告 #} (?i)^https:\/\/appapi\.51jobapp\.com\/api\/market\/get_launch\.php\? url reject-dict
 
-(?i)^https:\/\/cupid\.51jobapp\.com\/open\/operation\/get\/latest\/banner-list\? url reject-dict
+{# 首页 - 右上角横幅、右下角悬浮广告 #} (?i)^https:\/\/cupid\.51jobapp\.com\/open\/operation\/get\/latest\/banner-list\? url reject-dict
 
-(?i)^https:\/\/cupid\.51jobapp\.com\/open\/noauth\/recommend\/job-tab-dynamic\? url jsonjq-response-body 'del(.resultbody.adsTabFeeds)'
+{# 首页 - 招聘信息流 - 广告 #} (?i)^https:\/\/cupid\.51jobapp\.com\/open\/noauth\/recommend\/job-tab-dynamic\? url jsonjq-response-body 'del(.resultbody.adsTabFeeds)'
 
-(?i)^https:\/\/cupid\.51jobapp\.com\/open\/51job-activities\/secJob\/queryHomeSecondConfigV2\? url reject-dict
+# 首页 - 招聘信息流 - 急招推广
+# ^https:\/\/cupid\.51jobapp\.com\/open\/noauth\/recommend\/job-tab-dynamic\? response-body-json-jq '.resultbody.jobList.items |= map(select(.engineMiniEntrance | length == 0 or has("appTip") | not))'
 
-(?i)^https:\/\/cupid\.51jobapp\.com\/open\/noauth\/jobs\/detail\/sesame-competitive\/ url reject-dict
+{# 职位 - 下拉二楼 #} (?i)^https:\/\/cupid\.51jobapp\.com\/open\/51job-activities\/secJob\/queryHomeSecondConfigV2\? url reject-dict
 
-(?i)^https:\/\/cupid\.51jobapp\.com\/open\/noauth\/jobs\/job-detail\/user-rights\? url reject-dict
+{# 职位 - 职位详情 - 竞争力分析 #} (?i)^https:\/\/cupid\.51jobapp\.com\/open\/noauth\/jobs\/detail\/sesame-competitive\/ url reject-dict
 
-(?i)^https:\/\/cupid\.51jobapp\.com\/open\/user-task\/user\/task\/ url jsonjq-response-body 'del(.resultbody.availableTaskList)'
+{# 职位 - 现在聊提示语 #} (?i)^https:\/\/cupid\.51jobapp\.com\/open\/noauth\/jobs\/job-detail\/user-rights\? url reject-dict
 
-(?i)^https:\/\/cupid\.51jobapp\.com\/open\/resume\/strategy\/resume-build\? url reject-dict
+{# 任务弹窗 #} (?i)^https:\/\/cupid\.51jobapp\.com\/open\/user-task\/user\/task\/ url jsonjq-response-body 'del(.resultbody.availableTaskList)'
 
+{# 简历向导 #} (?i)^https:\/\/cupid\.51jobapp\.com\/open\/resume\/strategy\/resume-build\? url reject-dict
+
+# 弹窗
 (?i)^https:\/\/cupid\.51jobapp\.com\/launch-hub\/open\/noauth\/popUp\/ url reject-dict
 (?i)^https:\/\/cupid\.51jobapp\.com\/launch-hub\/open\/noauth\/popUp\/getHomePagePopUp\? url reject-dict
 
-(?i)^https:\/\/cupid\.51jobapp\.com\/open\/tab\/good-job\/modules\? url jsonjq-response-body 'del(.resultbody.bannerList)'
+{# 我的页面 - 横幅推广 #} (?i)^https:\/\/cupid\.51jobapp\.com\/open\/tab\/good-job\/modules\? url jsonjq-response-body 'del(.resultbody.bannerList)'
 
-# [mitm]
 hostname = appapi.51jobapp.com, cupid.51jobapp.com

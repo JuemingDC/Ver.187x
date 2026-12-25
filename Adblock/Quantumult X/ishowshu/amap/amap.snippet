@@ -6,7 +6,6 @@
 # Icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/GaodeMap.jpg
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/amap-new.snippet
 # 阿里平台广告
-# [rewrite_local]
 ^http:\/\/amdc\.m\.taobao\.com\/amdc\/mobileDispatch AMapiPhone* url-and-header reject
 # 开屏广告
 ^https:\/\/amap-aos-info-nogw\.amap\.com\/ws\/aos\/alimama\/splash_screen_rt url reject-dict
@@ -66,5 +65,4 @@
 # 酒店页面广告
 ^https:\/\/m5\.amap\.com\/ws\/info_bff\/tradeUnionPortal url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ishowshu/amap/amap-new.js
 
-# [mitm]
 hostname = m5.amap.com,amap-aos-info-nogw.amap.com,m5-zb.amap.com,info.amap.com,ai.amap.com,render.amap.com

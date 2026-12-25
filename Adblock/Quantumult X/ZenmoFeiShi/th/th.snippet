@@ -5,7 +5,6 @@
 # Icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Tuhu.png
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/TH.snippet
 // 营销弹窗 & 横幅 & 超级会员 & 推荐 & 搜索热词
-# [rewrite_local]
 ^https:\/\/mkt-gateway\.tuhu\.cn\/mkt-scene-marketing-service\/api\/scene\/queryScheme url reject-dict
 ^https:\/\/mkt-gateway\.tuhu\.cn\/mkt-push-message-box\/banner\/cms\/getIndexBanner url reject-dict
 ^https:\/\/cl-gateway\.tuhu\.cn\/cl-common-api\/api\/personalCenter\/getAutoSuperConfig url reject-dict
@@ -19,5 +18,4 @@
 ^https:\/\/cl-gateway\.tuhu\.cn\/cl-common-api\/api\/personalCenter\/getCmsModuleList url jsonjq-response-body '.data.cmsList |= map(select(.moduleTypeId != 90 and .moduleTypeId != 17 and .moduleTypeId != 13 and .moduleTypeId != 35 and .moduleTypeId != 10 and .moduleTypeId != 7 and .mainTitle != "保养超值卡" and .mainTitle != "特价团购" and .mainTitle != "合作加盟" and .mainTitle != "抖音团购券兑换" and .mainTitle != "集团客户" and .mainTitle != "美团兑换" and .mainTitle != "评价途虎"))'
 
 
-# [mitm]
 hostname = mkt-gateway.tuhu.cn, cl-gateway.tuhu.cn

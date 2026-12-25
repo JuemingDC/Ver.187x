@@ -1,53 +1,51 @@
 # Name: 比心去广告
 # Category: Ver.187x
 # Description: 移除弹窗广告、悬浮广告、横幅广告、轮播图广告，精简搜索页及我的页面。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Bixin.png
-# Source: https://kelee.one/Tool/Loon/Lpx/Bixin_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/Bixin.png
+# Source: https://hub.kelee.one/plugins/Bixin_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id1286964732
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/web\.hibixin\.com\/user-recall\/signModal$ url reject
+{# 签到弹窗 #} (?i)^https:\/\/web\.hibixin\.com\/user-recall\/signModal$ url reject
 
-(?i)^https:\/\/api\.hibixin\.com\/config\/v\d\/common\/popup$ url reject-dict
+{# 未成年模式弹窗 #} (?i)^https:\/\/api\.hibixin\.com\/config\/v\d\/common\/popup$ url reject-dict
 
-(?i)^https:\/\/api\.hibixin\.com\/biggie\/home\/v\d\/query\/biggie$ url jsonjq-response-body '.result.list |= map(select(has("bannerList") and .bannerList == null))'
+{# 首页 - 横幅 #} (?i)^https:\/\/api\.hibixin\.com\/biggie\/home\/v\d\/query\/biggie$ url jsonjq-response-body '.result.list |= map(select(has("bannerList") and .bannerList == null))'
 
-(?i)^https:\/\/gateway\.hibixin\.com\/resource\/v\d\/rec\/card\/query$ url reject-dict
+{# 点唱房推荐大卡片 - 视频弹窗播放 #} (?i)^https:\/\/gateway\.hibixin\.com\/resource\/v\d\/rec\/card\/query$ url reject-dict
 
-(?i)^https:\/\/api\.hibixin\.com\/msg\/user\/friends\/trends\/top$ url reject-dict
+{# 聊天 - 进房一起玩 #} (?i)^https:\/\/api\.hibixin\.com\/msg\/user\/friends\/trends\/top$ url reject-dict
 
-(?i)^https:\/\/gateway\.xxqapp\.cn\/live\/pendant\/index\/items$ url reject-dict
+{# 娱乐 - 悬浮挂件、底部横幅 #} (?i)^https:\/\/gateway\.xxqapp\.cn\/live\/pendant\/index\/items$ url reject-dict
 
-(?i)^https:\/\/api\.xxqapp\.cn\/banner\/list\/\d$ url reject-dict
+{# 娱乐- 横幅 #} (?i)^https:\/\/api\.xxqapp\.cn\/banner\/list\/\d$ url reject-dict
 
-(?i)^https:\/\/api\.hibixin\.com\/content\/v\d\/home\/page\/list$ url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Bixin_remove_ads/response-rewrite-api-.hibixin-.com-content-v-d-home-page-list.js
+{# 娱乐 - 关注 - 给你推荐的比心伙伴 #} (?i)^https:\/\/api\.hibixin\.com\/content\/v\d\/home\/page\/list$ url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Bixin_remove_ads/response-rewrite-%E5%A8%B1%E4%B9%90---%E5%85%B3%E6%B3%A8---%E7%BB%99%E4%BD%A0%E6%8E%A8%E8%8D%90%E7%9A%84%E6%AF%94%E5%BF%83%E4%BC%99%E4%BC%B4-api-.hibixin-.com-content-v-d-home-page-list.js
 
-(?i)^https:\/\/api\.hibixin\.com\/resource\/v\d\/discovery\/entrance\/activity$ url reject-dict
+{# 娱乐 - 活动中心 - 横幅 #} (?i)^https:\/\/api\.hibixin\.com\/resource\/v\d\/discovery\/entrance\/activity$ url reject-dict
 
-(?i)^https:\/\/gateway\.hibixin\.com\/config\/search\/qryConfigPart$ url reject-dict
+{# 搜索 - 猜你想搜、热门房间 #} (?i)^https:\/\/gateway\.hibixin\.com\/config\/search\/qryConfigPart$ url reject-dict
 
-(?i)^https:\/\/gateway\.xxqapp\.cn\/live\/flow\/pendant\/meta$ url reject-dict
+{# 直播间 - 右下角活动轮播图 #} (?i)^https:\/\/gateway\.xxqapp\.cn\/live\/flow\/pendant\/meta$ url reject-dict
 
+# 直播间 - 弹窗
 (?i)^https:\/\/web-bxyuer\.bixin\.cn\/yuer-ads\? url reject
 (?i)^https:\/\/gateway\.bxyuer\.com\/official\/room\/tab\/pop$ url reject-dict
 
-(?i)^https:\/\/gateway\.xxqapp\.cn\/living\/room\/fetch\/recommend-follow-list$ url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Bixin_remove_ads/response-rewrite-gateway-.xxqapp-.cn-living-room-fetch-recommend-follow-list.js
+{# 娱乐 - 直播 - 关注 - 大家都在看 #} (?i)^https:\/\/gateway\.xxqapp\.cn\/living\/room\/fetch\/recommend-follow-list$ url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Bixin_remove_ads/response-rewrite-%E5%A8%B1%E4%B9%90---%E7%9B%B4%E6%92%AD---%E5%85%B3%E6%B3%A8---%E5%A4%A7%E5%AE%B6%E9%83%BD%E5%9C%A8%E7%9C%8B-gateway-.xxqapp-.cn-living-room-fetch-recommend-follow-list.js
 
-(?i)^https:\/\/api\.hibixin\.com\/biggie\/query\/skill\/detail\/relateRecommendBiggieV\d$ url reject-dict
+{# 陪玩介绍 - 相关推荐 #} (?i)^https:\/\/api\.hibixin\.com\/biggie\/query\/skill\/detail\/relateRecommendBiggieV\d$ url reject-dict
 
-(?i)^https:\/\/api\.hibixin\.com\/resource\/v\d\/common\/tab$ url jsonjq-response-body '.result |= map(select(.type != "activityCenter"))'
+{# 娱乐 - 移除活动中心标签 #} (?i)^https:\/\/api\.hibixin\.com\/resource\/v\d\/common\/tab$ url jsonjq-response-body '.result |= map(select(.type != "activityCenter"))'
 # 精简首页标签
-(?i)^https:\/\/gateway\.hibixin\.com\/resource\/v\d\/common\/tab\/query$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Bixin_remove_ads/common_tab.js
+{# 精简首页标签 #} (?i)^https:\/\/gateway\.hibixin\.com\/resource\/v\d\/common\/tab\/query$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Bixin_remove_ads/common_tab.js
 
 # 精简我的页面
-(?i)^https:\/\/gateway\.hibixin\.com\/resource\/v\d\/my\/page$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Bixin_remove_ads/my_page.js
+{# 精简我的页面 #} (?i)^https:\/\/gateway\.hibixin\.com\/resource\/v\d\/my\/page$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Bixin_remove_ads/my_page.js
 
-# [mitm]
 hostname = web.hibixin.com, api.hibixin.com, gateway.hibixin.com, gateway.xxqapp.cn, api.xxqapp.cn, web-bxyuer.bixin.cn, gateway.bxyuer.com

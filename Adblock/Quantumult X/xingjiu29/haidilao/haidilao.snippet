@@ -6,9 +6,8 @@
 # Source: https://raw.githubusercontent.com/xingjiu29/Haidilao/main/Haidilao.plugin
 # Homepage: https://t.me/XinG9102
 # Tags: 去广告
-
-# [rewrite_local]
 # 海底捞开屏
+
 ^https:\/\/superapp\.kiwa-tech\.com\/app\/screenAds\/v2\/queryValidAds url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/haidilao/Haidilao.js
 # 海底捞广告位
 ^https:\/\/superapp\.kiwa-tech\.com\/app\/ads\/selectList url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/haidilao/Haidilao.js
@@ -18,6 +17,4 @@
 ^https:\/\/superapp\.kiwa-tech\.com\/activity\/wxapp\/member\/task\/first\/list url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/haidilao/Haidilao.js
 # 海底捞参与活动
 ^https:\/\/superapp-public\.kiwa-tech\.com\/activity\/wxapp\/offline\/activity\/list url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/haidilao/Haidilao.js
-
-# [mitm]
 hostname = superapp.kiwa-tech.com, superapp-public.kiwa-tech.com

@@ -3,24 +3,22 @@
 # Description: 移除开屏广告、搜索框推荐词和AI总结。
 # Author: wish
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/CosmosPodcast.png
-# Source: https://kelee.one/Tool/Loon/Lpx/CosmosPodcast_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/CosmosPodcast.png
+# Source: https://hub.kelee.one/plugins/CosmosPodcast_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id1488894313
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/api\.xiaoyuzhoufm\.com\/v1\/discovery-feed\/list url jsonjq-response-body '.data |= map(select(.type != "DISCOVERY_HEADER" and .type != "DISCOVERY_BANNER"))'
+{# 精简首页 #} (?i)^https:\/\/api\.xiaoyuzhoufm\.com\/v1\/discovery-feed\/list url jsonjq-response-body '.data |= map(select(.type != "DISCOVERY_HEADER" and .type != "DISCOVERY_BANNER"))'
 
-(?i)^https:\/\/api\.xiaoyuzhoufm\.com\/v\d\/flash url reject-dict
+{# 移除开屏广告 #} (?i)^https:\/\/api\.xiaoyuzhoufm\.com\/v\d\/flash url reject-dict
 
-(?i)^https:\/\/api\.xiaoyuzhoufm\.com\/v\d\/ai url reject-dict
+{# 移除单集总结和AI总结 #} (?i)^https:\/\/api\.xiaoyuzhoufm\.com\/v\d\/ai url reject-dict
 
+# 移除小宇宙搜索框内容
 (?i)^https:\/\/api\.xiaoyuzhoufm\.com\/v\d\/search\/get url reject-dict
 (?i)^https?:\/\/api\.xiaoyuzhoufm\.com\/v\d\/category url reject-dict
 
-# [mitm]
 hostname = api.xiaoyuzhoufm.com

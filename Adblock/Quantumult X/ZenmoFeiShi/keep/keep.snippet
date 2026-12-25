@@ -5,12 +5,10 @@
 # Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/keep.png
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Keep.snippet
 # Keep分流
-# [filter_local]
 host, hc-ssp.sm.cn, reject
 host, httpdns.calorietech.com, reject
 
 // 未读消息 & 广告 & 搜索热词
-# [rewrite_local]
 ^https:\/\/api\.gotokeep\.com\/messenger\/v\d\/conversations\/unread url reject-dict
 ^https:\/\/kad\.gotokeep\.com\/op-engine-webapp\/v\d\/ad url reject-dict
 ^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v\d\/ad\/preload url reject-dict
@@ -26,5 +24,4 @@ host, httpdns.calorietech.com, reject
 ^https:\/\/api\.gotokeep\.com\/config\/v\d\/basic url jsonjq-response-body '.data.coursePageConfigs.courseTabs |= map(select(.name != "直播" and .name != "会员")) | .data.bottomBarControl.tabs |= map(select(.name != "商城" and .name != "课程" and .name != "今日"))'
 
 
-# [mitm]
 hostname = kad.gotokeep.com, 42.187.199.248, api.gotokeep.com

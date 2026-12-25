@@ -3,16 +3,15 @@
 # Description: 移除弹窗和会员任务，精简首页、听书页面、课程菜单和我的页面。
 # Author: Yuheng0101[https://github.com/Yuheng0101]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/KebidaDushu.png
-# Source: https://kelee.one/Tool/Loon/Lpx/KebidaDushu_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/KebidaDushu.png
+# Source: https://hub.kelee.one/plugins/KebidaDushu_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id963152777
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
+# 帆书移除广告
 (?i)^https?:\/\/popup\.dushu365\.com\/api\/v2\/sfo\/(user_)?popup_(config|display)s url reject
 (?i)^https?:\/\/g[a-z0-9-]+\.dushu365\.com\/chief-orch\/config\/config\/v\d+\/(shortCut|appUpdateUnite|loadingAd) url reject
 (?i)^https?:\/\/g[a-z0-9-]+\.dushu365\.com\/fs-retain\/trialVip\/v\d+\/requestTrialVipPopDoNotSendReward url reject
@@ -41,5 +40,4 @@
 # 帆书去广告
 (?i)^https?:\/\/g[a-z0-9-]+\.dushu365\.com\/user-orchestration\/user\/api\/v101\/ceiltip url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/KebidaDushu_remove_ads/KebidaDushu_remove_ads.js
 
-# [mitm]
 hostname = g*.dushu365.com

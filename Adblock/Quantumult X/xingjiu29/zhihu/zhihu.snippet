@@ -7,7 +7,6 @@
 # Upstream homepage = https://github.com/xingjiu29/Zhihu
 # Upstream tag = 去广告
 
-# [rewrite_local]
 ^https?:\/\/sugar\.zhihu\.com\/(ad-track|glory_adreaper|plutus_adreaper) url reject-200
 ^https:\/\/www\.zhihu\.com\/zhihu-clean-settings url script-analyze-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/zhihu/Zhihu.js
 ^https:\/\/api\.zhihu\.com\/people\/sidebar_card(\?|$) url script-analyze-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/zhihu/Zhihu.js
@@ -17,6 +16,4 @@
 ^https:\/\/m-cloud\.zhihu\.com\/api\/cloud\/zhihu\/config\/all(\?|$) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/zhihu/Zhihu.js
 ^https:\/\/api\.zhihu\.com\/(unlimited\/go\/my_card\/all|people\/[^\/]+\/profile(\/tab)?)(\?|$) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/zhihu/Zhihu.js
 ^https:\/\/(api|page-info|www|billboard-er)\.zhihu\.com\/((v\d+\/)?topstory\/(recommend|hot-lists?\/[^\/\?]+)|root\/tab\/v2|search\/(preset_words|recommend_query\/v2(\/tabs)?|hot_search|tabs)|api\/v4\/search\/(clicked_recommendation|related_queries\/(answer|article|pin)\/\d+)|api\/v4\/(answers|articles)\/\d+\/included-column|search_v3|moments\/contacts|moments_v3|(v4\/)?questions\/\d+\/(feeds|answers)|v5\.1\/topics\/\d+\/feeds\/[^\/\?]+|rings\/v1\/\d+\/feeds\/[^\/\?]+|(answers|articles|pins)\/v2\/\d+|appview\/v2\/(answer|article)\/\d+|(simple-)?next-render|related_recommend\/feed\/waterfall|comment_v5\/[^\/]+\/\d+\/(list-headers|root_comment))(\?|$) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/zhihu/Zhihu.js
-
-# [mitm]
 hostname = api.zhihu.com, page-info.zhihu.com, m-cloud.zhihu.com, www.zhihu.com, billboard-er.zhihu.com, sugar.zhihu.com

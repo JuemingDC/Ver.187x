@@ -5,7 +5,6 @@
 # Icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Hupu.png
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/hupu.snippet
 # 我的页面游戏栏目
-# [rewrite_local]
 ^https:\/\/fairy\.mobileapi\.hupu\.com\/gallery\/getmod2 url reject-dict
 # 搜索框提示词
 ^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/search\/v2\/hintkeylist url reject-dict
@@ -38,5 +37,4 @@
 # NBA新闻流AI推广
 ^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/basketballapi\/news\/newsCommonList url jsonjq-response-body '.result.newsCommonItems |= map(select(.data.newsContentType != "LINK"))'
 
-# [mitm]
 hostname = games.mobileapi.hupu.com, fairy.mobileapi.hupu.com, bbs.mobileapi.hupu.com, goblin.hupu.com, match-api.hupu.com, *.hupu.com

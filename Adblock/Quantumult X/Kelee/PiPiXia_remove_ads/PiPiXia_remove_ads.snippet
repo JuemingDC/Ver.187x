@@ -1,27 +1,24 @@
 # Name: 皮皮虾去广告
 # Category: Ver.187x
 # Description: 移除开屏广告、评论区广告、视频流广告，精简我的页面。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/PiPiXia.png
-# Source: https://kelee.one/Tool/Loon/Lpx/PiPiXia_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/PiPiXia.png
+# Source: https://hub.kelee.one/plugins/PiPiXia_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id1393912676
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/api(5-lq)?\.pipix\.com\/api\/ad\/ url reject-dict
+{# 广告下发 #} (?i)^https:\/\/api(5-lq)?\.pipix\.com\/api\/ad\/ url reject-dict
 
-(?i)^https:\/\/api(5-lq)?\.pipix\.com\/bds\/banner\/ url reject-dict
+{# 横幅 #} (?i)^https:\/\/api(5-lq)?\.pipix\.com\/bds\/banner\/ url reject-dict
 
-(?i)^https:\/\/api(5-lq)?\.pipix\.com\/bds\/feed\/follow_feed\/ url reject-dict
+{# 关注 - 近期热门皮友 #} (?i)^https:\/\/api(5-lq)?\.pipix\.com\/bds\/feed\/follow_feed\/ url reject-dict
 
-(?i)^https:\/\/api(5-lq)?\.pipix\.com\/bds\/feed\/stream\/v2\/ url jsonjq-response-body '.data.data |= map(select(has("ad_info") | not))'
+{# 移除视频流广告 #} (?i)^https:\/\/api(5-lq)?\.pipix\.com\/bds\/feed\/stream\/v2\/ url jsonjq-response-body '.data.data |= map(select(has("ad_info") | not))'
 
-(?i)^https:\/\/api(5-lq)?\.pipix\.com\/bds\/user\/check_in\/ url jsonjq-response-body '.data.profile_entrances |= map(select(.title != "放心借" and .title != "洋钱罐借款")) | del(.data.pet_interface_message)'
+{# 精简我的页面 #} (?i)^https:\/\/api(5-lq)?\.pipix\.com\/bds\/user\/check_in\/ url jsonjq-response-body '.data.profile_entrances |= map(select(.title != "放心借" and .title != "洋钱罐借款")) | del(.data.pet_interface_message)'
 
-# [mitm]
 hostname = api.pipix.com, api5-lq.pipix.com

@@ -1,29 +1,26 @@
 # Name: 堆糖去广告
 # Category: Ver.187x
 # Description: 移除开屏广告、信息流广告、热搜排行榜广告、我的页面横幅广告，移除关注推荐，精简底部导航栏。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/DuiTang.png
-# Source: https://kelee.one/Tool/Loon/Lpx/DuiTang_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/DuiTang.png
+# Source: https://hub.kelee.one/plugins/DuiTang_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id533415763
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/xapi\.duitang\.com\/napi\/ads\/\? url reject-dict
+{# 开屏广告 #} (?i)^https:\/\/xapi\.duitang\.com\/napi\/ads\/\? url reject-dict
 
-(?i)^https:\/\/meta\.duitang\.com\/napi\/infra\/settings\/ url jsonjq-response-body 'del(.data.AD_LINKS)'
+{# 其他广告 #} (?i)^https:\/\/meta\.duitang\.com\/napi\/infra\/settings\/ url jsonjq-response-body 'del(.data.AD_LINKS)'
 
-(?i)^https:\/\/api-2\.duitang\.com\/napi\/vienna\/daren\/daren\/recommend\/ url reject-dict
+{# 达人推荐 #} (?i)^https:\/\/api-2\.duitang\.com\/napi\/vienna\/daren\/daren\/recommend\/ url reject-dict
 
-(?i)^https:\/\/www\.duitang\.com\/napi\/hot\/search\/list\/ url reject-dict
+{# 搜索栏推荐 #} (?i)^https:\/\/www\.duitang\.com\/napi\/hot\/search\/list\/ url reject-dict
 
-(?i)^https:\/\/(www|api-2)\.duitang\.com\/napi\/home\/bottom_tab\/detail\/\? url jsonjq-response-body '.data.tabs |= map(select(.group == "home" or .group == "category" or .group == "me"))'
+{# 底栏精简 #} (?i)^https:\/\/(www|api-2)\.duitang\.com\/napi\/home\/bottom_tab\/detail\/\? url jsonjq-response-body '.data.tabs |= map(select(.group == "home" or .group == "category" or .group == "me"))'
 
-(?i)^https:\/\/api-2\.duitang\.com\/napi\/settings\/ url jsonjq-response-body 'del(.data.SPLASH_SWING_OPEN, .data.STICKER_SEARCH_HOT_KEYWORDS, .data.REWARD_AD_PAG_EDITOR, .data.REWARD_AD_PHOTO_EDITOR, .data.REWARD_AD_CUTOUT_NUM, .data.MAIN_EVENTS, .data.QA_TOOLTIP_BOTTOM, .data.OC_FOLLOW_OFFICIAL, .data.AD_MENU_SELECTIONS, .data.FEATURE_TEMPLATES, .data.FEEDBACK_URL, .data.AVATAR_MALL_UPDATE, .data.WATERMARK_MALL_UPDATE, .data.OC_MALL_UPDATE, .data["3D_AVATAR_UPDATE"], .data.BENEFIT_LIST, .data.SHARE_BANNER)'
+{# 清理配置文件 - 开屏广告、搜索词填充、激励广告、首页广告、私域流量广告、推广跳转、转化追踪、版本升级检测、会员转化广告、广告位预留 #} (?i)^https:\/\/api-2\.duitang\.com\/napi\/settings\/ url jsonjq-response-body 'del(.data.SPLASH_SWING_OPEN, .data.STICKER_SEARCH_HOT_KEYWORDS, .data.REWARD_AD_PAG_EDITOR, .data.REWARD_AD_PHOTO_EDITOR, .data.REWARD_AD_CUTOUT_NUM, .data.MAIN_EVENTS, .data.QA_TOOLTIP_BOTTOM, .data.OC_FOLLOW_OFFICIAL, .data.AD_MENU_SELECTIONS, .data.FEATURE_TEMPLATES, .data.FEEDBACK_URL, .data.AVATAR_MALL_UPDATE, .data.WATERMARK_MALL_UPDATE, .data.OC_MALL_UPDATE, .data["3D_AVATAR_UPDATE"], .data.BENEFIT_LIST, .data.SHARE_BANNER)'
 
-# [mitm]
 hostname = www.duitang.com, api-2.duitang.com, meta.duitang.com

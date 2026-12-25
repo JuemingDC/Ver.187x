@@ -20,8 +20,5 @@
 // @ScriptURL         https://ddgksf2013.top/rewrite/XiaoHongShuBlockVideo.conf
 // ==/UserScript==
 
-# [mitm]
 hostname = *.xiaohongshu.com
-
-# [rewrite_local]
 ^https?:\/\/[a-z]+\.xiaohongshu\.com\/api/sns/v\d/(homefeed|localfeed) url jsonjq-response-body '.data |= map(select(.type == "normal"))'

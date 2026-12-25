@@ -1,36 +1,33 @@
 # Name: 车来了去广告
 # Category: Ver.187x
 # Description: 清洗配置，移除开屏广告、首页金刚位、文章推荐，精简我的页面。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Chelaile.png
-# Source: https://kelee.one/Tool/Loon/Lpx/Chelaile_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/Chelaile.png
+# Source: https://hub.kelee.one/plugins/Chelaile_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id667831823
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
-host, ad.chelaile.net.cn, reject
+{# 首页 - 活动推广页面拦截 #} host, ad.chelaile.net.cn, reject
 
-# [rewrite_local]
-(?i)^https:\/\/api\.chelaile\.net\.cn\/goocity\/flowPos\/home\? url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Chelaile_remove_ads/response-rewrite-api-.chelaile-.net-.cn-goocity-flowPos-home.js
+{# 首页 - 金刚位 #} (?i)^https:\/\/api\.chelaile\.net\.cn\/goocity\/flowPos\/home\? url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Chelaile_remove_ads/response-rewrite-%E9%A6%96%E9%A1%B5---%E9%87%91%E5%88%9A%E4%BD%8D-api-.chelaile-.net-.cn-goocity-flowPos-home.js
 
-(?i)^https:\/\/api\.chelaile\.net\.cn\/goocity\/flowPos\/listByPos\? url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Chelaile_remove_ads/response-rewrite-api-.chelaile-.net-.cn-goocity-flowPos-listByPos.js
+{# 我的 #} (?i)^https:\/\/api\.chelaile\.net\.cn\/goocity\/flowPos\/listByPos\? url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Chelaile_remove_ads/response-rewrite-%E6%88%91%E7%9A%84-api-.chelaile-.net-.cn-goocity-flowPos-listByPos.js
 
-(?i)^https:\/\/web\.chelaile\.net\.cn\/api\/operative_position\/infoflow\/getInfo\? url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Chelaile_remove_ads/response-rewrite-web-.chelaile-.net-.cn-api-operative_position-infoflow-getInfo.js
+{# 发现页面、线路规划 - 扩展信息 #} (?i)^https:\/\/web\.chelaile\.net\.cn\/api\/operative_position\/infoflow\/getInfo\? url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Chelaile_remove_ads/response-rewrite-%E5%8F%91%E7%8E%B0%E9%A1%B5%E9%9D%A2-%E7%BA%BF%E8%B7%AF%E8%A7%84%E5%88%92---%E6%89%A9%E5%B1%95%E4%BF%A1%E6%81%AF-web-.chelaile-.net-.cn-api-operative_position-infoflow-getInfo.js
 
-(?i)^https:\/\/cdn\.web\.chelaile\.net\.cn\/info-flow\/index\.html\? url reject
+{# 发现页面、线路规划 - 为你推荐 #} (?i)^https:\/\/cdn\.web\.chelaile\.net\.cn\/info-flow\/index\.html\? url reject
 
-(?i)^https:\/\/image3\.chelaile\.net\.cn\/hw6u6LYY\.png$ url reject-img
+{# 首页 - 横幅 #} (?i)^https:\/\/image3\.chelaile\.net\.cn\/hw6u6LYY\.png$ url reject-img
 
-(?i)^https:\/\/api\.chelaile\.net\.cn\/led-weather\/v\d\/condition_brief\? url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Chelaile_remove_ads/response-rewrite-api-.chelaile-.net-.cn-led-weather-v-d-condition_brief.js
+{# 首页 - 天气 #} (?i)^https:\/\/api\.chelaile\.net\.cn\/led-weather\/v\d\/condition_brief\? url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Chelaile_remove_ads/response-rewrite-%E9%A6%96%E9%A1%B5---%E5%A4%A9%E6%B0%94-api-.chelaile-.net-.cn-led-weather-v-d-condition_brief.js
 
-(?i)^https:\/\/api\.chelaile\.net\.cn\/goocity\/config\/notices\? url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Chelaile_remove_ads/response-rewrite-api-.chelaile-.net-.cn-goocity-config-notices.js
+{# 通知配置 #} (?i)^https:\/\/api\.chelaile\.net\.cn\/goocity\/config\/notices\? url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Chelaile_remove_ads/response-rewrite-%E9%80%9A%E7%9F%A5%E9%85%8D%E7%BD%AE-api-.chelaile-.net-.cn-goocity-config-notices.js
 
-(?i)^https:\/\/api\.chelaile\.net\.cn\/encourage\/activity\/control\? url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Chelaile_remove_ads/response-rewrite-api-.chelaile-.net-.cn-encourage-activity-control.js
+{# 活动配置 #} (?i)^https:\/\/api\.chelaile\.net\.cn\/encourage\/activity\/control\? url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Chelaile_remove_ads/response-rewrite-%E6%B4%BB%E5%8A%A8%E9%85%8D%E7%BD%AE-api-.chelaile-.net-.cn-encourage-activity-control.js
 # 清洗配置
-(?i)^https:\/\/api\.chelaile\.net\.cn\/bus-side\/appToggle\/getStatus\? url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Chelaile_remove_ads/Chelaile_remove_ads.js
+{# 配置修改 #} (?i)^https:\/\/api\.chelaile\.net\.cn\/bus-side\/appToggle\/getStatus\? url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Chelaile_remove_ads/Chelaile_remove_ads.js
 
-# [mitm]
 hostname = api.chelaile.net.cn, web.chelaile.net.cn, cdn.web.chelaile.net.cn, image3.chelaile.net.cn

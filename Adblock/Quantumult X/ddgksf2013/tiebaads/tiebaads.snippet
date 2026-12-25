@@ -20,14 +20,11 @@
 
 
 
-# [mitm]
 hostname = tieba.baidu.com, tiebac.baidu.com
 
-# [filter_local]
 ip-cidr, 180.76.76.200/32, reject
 
 # > 首页搜索|进吧搜索@ddgksf2013
-# [rewrite_local]
 ^https?:\/\/tieba(c)?\.baidu\.com\/c\/f\/search\/discover url jsonjq-response-body '.data.discover_list = []'
 # > 侧边抽屉栏@ddgksf2013
 ^https?:\/\/tieba(c)?\.baidu\.com\/c\/f\/sidebar\/home url jsonjq-response-body 'del(.game_center, .tools, .vip_banner, .task_list)'

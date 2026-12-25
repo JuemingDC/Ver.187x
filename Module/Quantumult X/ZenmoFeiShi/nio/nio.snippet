@@ -8,12 +8,7 @@
 # Source: https://zenmofeishi.github.io/Qx/#rule/nio
 # 定时开关：将任务行加入 [task_local]，用 enabled=true/false 控制。 捕获开关：单独启停本任务的重写。
 
-# [rewrite_local]
 ^https:\/\/gateway-front-external\.nio\.com\/moat\/2001244\/n\/c\/csd-config\/config url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/nio/NIO.js
 ^https:\/\/app\.nio\.com\/n\/c\/award\/v2\/checkin url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/nio/NIO.js
-
-# [mitm]
 hostname = app.nio.com, gateway-front-external.nio.com
-
-# [task_local]
 40 8 * * * https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/nio/NIO.js, tag=蔚来签到与惊喜商城, enabled=true

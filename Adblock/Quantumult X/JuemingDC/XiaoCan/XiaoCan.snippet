@@ -13,7 +13,6 @@
 # 请停用旧版小蚕插件及整批拒绝 BatchMatchPlacement 的冲突规则。
 # 重启小蚕验证；缓存素材可能仍短暂出现。必须启用分流、重写与 MITM。
 
-# [filter_local]
 host, tm.sigmob.cn, reject
 host, dc.sigmob.cn, reject
 host, gromore.pangolin-sdk-toutiao.com, reject
@@ -37,8 +36,6 @@ host, inner.baihemob.com, reject
 host, static.shunchangzhixing.com, reject
 host, analytics.oceanengine.com, reject
 
-# [rewrite_local]
 ^https:\/\/gw\.xiaocantech\.com(?::443)?\/rpc(?:\?|$) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/JuemingDC/XiaoCan/xiaocan.js
 
-# [mitm]
 hostname = gw.xiaocantech.com

@@ -4,7 +4,6 @@
 # Updated: 2025-11-01
 # Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/kuancoolapk.png
 # Source: https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/KuAn.snippet
-# [rewrite_local]
 ^https:\/\/api\.coolapk\.com\/v6\/user\/profile url jsonjq-response-body '.data.level = 20 | .data.fans = 99999 | .data.experience = 94575543 | .data.next_level_experience = 200000000'
 
 https:\/\/api\.coolapk\.com\/v6\/search\?.*type=hotSearch url reject-dict
@@ -18,5 +17,4 @@ https:\/\/api\.coolapk\.com\/v6\/search\?.*type=hotSearch url reject-dict
 
 
 
-# [mitm]
 hostname = api.coolapk.com

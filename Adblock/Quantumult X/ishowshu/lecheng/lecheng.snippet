@@ -4,7 +4,6 @@
 # Author: 树先生
 # Icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/LeCheng.png
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/lecheng.snippet
-# [filter_local]
 host-suffix, ubixioe.com, reject
 host, s.tuia.cn, reject
 host, ssp.iytcdn.com, reject
@@ -17,9 +16,7 @@ host-suffix, adx.adwangmai.com, reject
 host, dsp-x.jd.com, reject
 host, dspvideo.umeng.com, reject
 
-# [rewrite_local]
 ^https:\/\/dl-(?:ct|cm)-hz\.imou\.com(:443)?\/lechange\/saas\/advertisement\/ url reject-dict
 ^https:\/\/img1\.360buyimg\.com\/pop\/jfs\/t1 LCIphoneAdhocIP* url-and-header reject-dict
 
-# [mitm]
 hostname = img1.360buyimg.com, dl-ct-hz.imou.com, dl-cm-hz.imou.com

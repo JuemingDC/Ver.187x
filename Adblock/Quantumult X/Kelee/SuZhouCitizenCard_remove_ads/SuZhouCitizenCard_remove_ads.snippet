@@ -3,19 +3,16 @@
 # Description: 移除开屏广告、横幅，移除信息流推广。
 # Author: xream[https://github.com/xream]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/SuZhouCitizenCard.png
-# Source: https://kelee.one/Tool/Loon/Lpx/SuZhouCitizenCard_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/SuZhouCitizenCard.png
+# Source: https://hub.kelee.one/plugins/SuZhouCitizenCard_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id897076369
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
 (?i)^https?:\/\/newapp2\.szsmk\.com\/app\/config\/queryMainAd url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/SuZhouCitizenCard_remove_ads/response-rewrite-newapp2-.szsmk-.com-app-config-queryMainAd.js
 
 (?i)^https?:\/\/newapp2\.szsmk\.com\/app\/config\/(queryCarousel|queryRecommendation)\/ url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/SuZhouCitizenCard_remove_ads/response-rewrite-newapp2-.szsmk-.com-app-config-queryCarousel-queryRecommendation.js
 
-# [mitm]
 hostname = newapp2.szsmk.com

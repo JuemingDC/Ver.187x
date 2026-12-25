@@ -1,27 +1,24 @@
 # Name: 小象超市去广告
 # Category: Ver.187x
 # Description: 移除开屏广告、应用内弹窗、猜你想买、横幅推广和悬浮窗。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/iMaiCai.png
-# Source: https://kelee.one/Tool/Loon/Lpx/iMaiCai_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/iMaiCai.png
+# Source: https://hub.kelee.one/plugins/iMaiCai_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id1444411068
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/mall\.meituan\.com\/api\/c\/homepage\/splash url reject-dict
-(?i)^https:\/\/mall\.meituan\.com\/api\/c\/homepage\/bubble\/operate\/info url reject-dict
-(?i)^https:\/\/mall\.meituan\.com\/api\/c\/jigsaw\/code\/category-banner-\d+\/ url reject-dict
-(?i)^https:\/\/mall\.meituan\.com\/api\/c\/poi\/\d+\/order\/recommend\/v\d url reject-dict
-(?i)^https:\/\/mall\.meituan\.com\/api\/c\/banner\/ url reject-dict
-(?i)^https:\/\/mall\.meituan\.com\/api\/c\/poi\/\d+\/personal\/recommend url reject-dict
-(?i)^https:\/\/businessapi\.ksedt\.com\/signupindex\/jxlist url reject-dict
+{# 开屏广告 #} (?i)^https:\/\/mall\.meituan\.com\/api\/c\/homepage\/splash url reject-dict
+{# 首页 - 领券悬浮红包 #} (?i)^https:\/\/mall\.meituan\.com\/api\/c\/homepage\/bubble\/operate\/info url reject-dict
+{# 分类 - 横幅推广 #} (?i)^https:\/\/mall\.meituan\.com\/api\/c\/jigsaw\/code\/category-banner-\d+\/ url reject-dict
+{# 购物车 - 您可能想买 #} (?i)^https:\/\/mall\.meituan\.com\/api\/c\/poi\/\d+\/order\/recommend\/v\d url reject-dict
+{# 我的页面 - 轮播图 #} (?i)^https:\/\/mall\.meituan\.com\/api\/c\/banner\/ url reject-dict
+{# 我的页面 - 您可能想买 #} (?i)^https:\/\/mall\.meituan\.com\/api\/c\/poi\/\d+\/personal\/recommend url reject-dict
+{# 报名 - 驾校推荐列表 #} (?i)^https:\/\/businessapi\.ksedt\.com\/signupindex\/jxlist url reject-dict
 # 移除下发广告
-(?i)^https:\/\/portal-portm\.meituan\.com\/horn_ios\/mergeRequest url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/iMaiCai_remove_ads/iMaiCai_remove_ads.js
+{# 下发广告 #} (?i)^https:\/\/portal-portm\.meituan\.com\/horn_ios\/mergeRequest url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/iMaiCai_remove_ads/iMaiCai_remove_ads.js
 
-# [mitm]
 hostname = portal-portm.meituan.com, mall.meituan.com, businessapi.ksedt.com

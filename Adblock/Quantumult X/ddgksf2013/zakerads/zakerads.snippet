@@ -20,11 +20,9 @@
 // @ScriptURL         https://ddgksf2013.top/rewrite/ZakerAds.conf
 // ==/UserScript==
 
-# [mitm]
 hostname = iphone.myzaker.com, ggs.myzaker.com, search.myzaker.com
 
 
-# [rewrite_local]
 ^https:\/\/iphone\.myzaker\.com\/zaker\/cover\.php url jsonjq-response-body '.data.cover_ads = {}'
 
 ^https:\/\/ggs\.myzaker\.com\/zk_block_ad\.php url jsonjq-response-body '.data |= (del(.tofu_partner_ad) | with_entries(if (.key as $k | ["ad_list","pic_ad_list","ad_position","pic_ad_position","ad_position_integration","pic_ad_position_integration"] | index($k)) != null then .value = [] else . end))'

@@ -18,9 +18,6 @@
 // @ScriptURL         https://ddgksf2013.top/rewrite/TwitterWebAds.conf
 // ==/UserScript==
 
-# [mitm]
 hostname = x.com, twitter.com, api.x.com, api.twitter.com
-
-# [rewrite_local]
 ^https:\/\/(?:(?:api\.)?(?:x|twitter)\.com)\/(?:i\/api\/)?graphql\/[^/?#]+\/(?:HomeTimeline|HomeLatestTimeline|HomeLatestTimelineQuery|TweetDetail|TweetQuotes|UserTweets|UserTweetsAndReplies|UserMedia|UserHighlightsTweets|SearchTimeline|ListLatestTweetsTimeline|CommunityTweetsTimeline|ExplorePage|Bookmarks|BookmarkFolderTimeline|BookmarkSearchTimeline|NotificationsTimeline|NotificationsAll|NotificationsMentions)(\?[^#]*)?$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/twitterwebads/twitterweb.ads.js
 ^https:\/\/(?:x|twitter)\.com\/(?!(?:login|logout|account|settings|compose|messages|oauth|i\/api)(?:[/?]|$))(?:(?:home|explore|search|notifications)(?:\/[^?#]*)?|i\/(?:bookmarks|lists|communities)(?:\/[^?#]*)?|[A-Za-z0-9_]{1,15}(?:\/(?:status\/[0-9]+(?:\/(?:photo|video)\/[0-9]+)?|with_replies|media|highlights|likes|articles))?)?(?:\?[^#]*)?$ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/ddgksf2013/twitterwebads/twitterweb.ads.js

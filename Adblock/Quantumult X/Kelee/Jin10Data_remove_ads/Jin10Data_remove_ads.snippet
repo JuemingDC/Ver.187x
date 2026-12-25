@@ -1,28 +1,26 @@
 # Name: 金十数据去广告
 # Category: Ver.187x
 # Description: 移除开屏广告、侧滑页面广告、消息广告、浮窗广告、横幅广告、信息流广告、弹窗广告。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Jin10Data.png
-# Source: https://kelee.one/Tool/Loon/Lpx/Jin10Data_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/Jin10Data.png
+# Source: https://hub.kelee.one/plugins/Jin10Data_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id901284508
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/jad-api\.jin10\.com\/ad\d\/ url reject-dict
+{# 广告接口 - 开屏广告、侧滑页面广告、消息广告、浮窗广告、横幅广告、信息流广告、弹窗广告 #} (?i)^https:\/\/jad-api\.jin10\.com\/ad\d\/ url reject-dict
 
+# 搜索 - 大家都在搜、横幅
 (?i)^https:\/\/common-open-api\.jin10\.com\/configuration\/getById\?id=1493$ url reject-dict
 (?i)^https:\/\/search-open-api\.jin10\.com\/search\/getHotWords$ url reject-dict
 
-(?i)^https:\/\/cdn\.jin10\.com\/json\/index\/hits_rank\.json\? url reject-dict
+{# 搜索 - 最热文章 #} (?i)^https:\/\/cdn\.jin10\.com\/json\/index\/hits_rank\.json\? url reject-dict
 
-(?i)^https:\/\/[0-9a-z]+\.z3c\.jin10\.com\/api\/home\/search\/hot$ url reject-dict
+{# 搜索 - 热门数据 #} (?i)^https:\/\/[0-9a-z]+\.z3c\.jin10\.com\/api\/home\/search\/hot$ url reject-dict
 
-(?i)^https:\/\/jad-api\.jin10\.com\/mult\/list_unread\? url reject-dict
+{# 信息流 #} (?i)^https:\/\/jad-api\.jin10\.com\/mult\/list_unread\? url reject-dict
 
-# [mitm]
 hostname = jad-api.jin10.com, common-open-api.jin10.com, search-open-api.jin10.com, cdn.jin10.com, *.z3c.jin10.com

@@ -1,46 +1,43 @@
 # Name: 微店去广告
 # Category: Ver.187x
 # Description: 移除开屏广告、弹窗广告、猜你喜欢、猜你想搜、关注推荐，精简搜索页和我的页面。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Weidian.png
-# Source: https://kelee.one/Tool/Loon/Lpx/Weidian_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/Weidian.png
+# Source: https://hub.kelee.one/plugins/Weidian_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id860384719
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/thor\.weidian\.com\/ares\/home\.splash\/ url reject-dict
+{# 开屏广告 #} (?i)^https:\/\/thor\.weidian\.com\/ares\/home\.splash\/ url reject-dict
 
-(?i)^https:\/\/thor\.weidian\.com\/warlock\/recommend\.guessULike\/ url reject-dict
+{# 我的 - 猜你喜欢 #} (?i)^https:\/\/thor\.weidian\.com\/warlock\/recommend\.guessULike\/ url reject-dict
 
-(?i)^https:\/\/thor\.weidian\.com\/poseidon\/exhibit\.spaceJson\/ url reject-dict
+{# 我的 - 功能区 #} (?i)^https:\/\/thor\.weidian\.com\/poseidon\/exhibit\.spaceJson\/ url reject-dict
 
-(?i)^https:\/\/thor\.weidian\.com\/ares\/app\.dialog\/ url reject-dict
+{# 弹窗 #} (?i)^https:\/\/thor\.weidian\.com\/ares\/app\.dialog\/ url reject-dict
 
-(?i)^https:\/\/thor\.weidian\.com\/warlock\/recommend\.guessULike\/ url reject-dict
+{# 购物车、消息 - 商品推荐 #} (?i)^https:\/\/thor\.weidian\.com\/warlock\/recommend\.guessULike\/ url reject-dict
 
-(?i)^https:\/\/thor\.weidian\.com\/feedserver\/feed\.similarRecFeeds\/ url reject-dict
+{# 文章末尾 - 你可能还喜欢 #} (?i)^https:\/\/thor\.weidian\.com\/feedserver\/feed\.similarRecFeeds\/ url reject-dict
 
-(?i)^https:\/\/thor\.weidian\.com\/faith\/search\.hotRecShadowWord\/ url reject-dict
+{# 搜索 - 猜你想搜 #} (?i)^https:\/\/thor\.weidian\.com\/faith\/search\.hotRecShadowWord\/ url reject-dict
 
-(?i)^https:\/\/thor\.weidian\.com\/faith\/search\.getProcessTopics\/ url reject-dict
+{# 搜索 - 猜你想搜、近期热门、专属好店 #} (?i)^https:\/\/thor\.weidian\.com\/faith\/search\.getProcessTopics\/ url reject-dict
 
-(?i)^https:\/\/thor\.weidian\.com\/feedserver\/feed\.listGoodUsers\/ url reject-dict
+{# 关注 - 推荐商家 #} (?i)^https:\/\/thor\.weidian\.com\/feedserver\/feed\.listGoodUsers\/ url reject-dict
 
-(?i)^https:\/\/thor\.weidian\.com\/feedserver\/feed\.myFollow\/ url reject-dict
+{# 关注 - 推荐用户 #} (?i)^https:\/\/thor\.weidian\.com\/feedserver\/feed\.myFollow\/ url reject-dict
 
-(?i)^https:\/\/thor\.weidian\.com\/ares\/recommend\.getSpecialFocusList\/ url reject-dict
+{# 关注 - 特别关注 - 大家都在看 #} (?i)^https:\/\/thor\.weidian\.com\/ares\/recommend\.getSpecialFocusList\/ url reject-dict
 
-(?i)^https:\/\/thor\.weidian\.com\/ares\/collect\.recommendShop\/ url reject-dict
+{# 我的 - 关注的人 - 店铺推荐 #} (?i)^https:\/\/thor\.weidian\.com\/ares\/collect\.recommendShop\/ url reject-dict
 # 配置修改
-(?i)^https:\/\/thor\.weidian\.com\/appconf\/getAppConfig\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Weidian_remove_ads/getAppConfig.js
+{# 配置修改 #} (?i)^https:\/\/thor\.weidian\.com\/appconf\/getAppConfig\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Weidian_remove_ads/getAppConfig.js
 
 # 精简钱包区
-(?i)^https:\/\/thor\.weidian\.com\/wgs\/wallet\.query\.order\.entrance\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Weidian_remove_ads/wallet.js
+{# 我的 - 钱包区 #} (?i)^https:\/\/thor\.weidian\.com\/wgs\/wallet\.query\.order\.entrance\/ url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/Weidian_remove_ads/wallet.js
 
-# [mitm]
 hostname = thor.weidian.com

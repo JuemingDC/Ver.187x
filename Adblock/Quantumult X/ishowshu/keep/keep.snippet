@@ -4,12 +4,10 @@
 # Author: 树先生
 # Icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/keep.png
 # Source: https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/keep.snippet
-# [filter_local]
 host, hc-ssp.sm.cn, reject
 host, httpdns.calorietech.com, reject
 
 # > keep广告
-# [rewrite_local]
 ^https:\/\/kad\.gotokeep\.com\/op-engine-webapp\/v\d\/ad url reject-dict
 ^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v\d\/ad\/preload url reject-dict
 # 搜索页榜单
@@ -28,5 +26,4 @@ host, httpdns.calorietech.com, reject
 # 社区过滤掉推荐动态和推荐用户
 ^https:\/\/api\.gotokeep\.com\/twins\/v1\/social\/tab\/friends url jsonjq-response-body '.data.modules |= map(select(.positions | type == "object" and (has("recommendReason") | not) and (has("recommendUsers") | not)))'
 
-# [mitm]
 hostname = api.gotokeep.com, kad.gotokeep.com

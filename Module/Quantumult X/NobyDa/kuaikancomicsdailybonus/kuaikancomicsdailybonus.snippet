@@ -9,11 +9,6 @@
 # 配置脚本后打开快看漫画(AppStore中国区)，点击"我的"可完成获取
 # 定时开关：将任务行加入 [task_local]，用 enabled=true/false 控制。 捕获开关：单独启停本任务的重写。
 
-# [rewrite_local]
 ^https:\/\/api\.kkmh\.com\/v\d\/passport\/user url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/NobyDa/kuaikancomicsdailybonus/KKMH.js
-
-# [mitm]
 hostname = api.kkmh.com
-
-# [task_local]
 25 8 * * * https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/NobyDa/kuaikancomicsdailybonus/KKMH.js, tag=快看漫画签到, img-url=https://raw.githubusercontent.com/NobyDa/mini/master/Color/KuaiKan.png, enabled=true

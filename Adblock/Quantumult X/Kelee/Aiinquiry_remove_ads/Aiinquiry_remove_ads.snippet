@@ -1,38 +1,36 @@
 # Name: 爱企查去广告
 # Category: Ver.187x
 # Description: 移除开屏广告、应用内弹窗、首页轮播图、悬浮部件、信息流和搜索填充词。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Aiinquiry.png
-# Source: https://kelee.one/Tool/Loon/Lpx/Aiinquiry_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/Aiinquiry.png
+# Source: https://hub.kelee.one/plugins/Aiinquiry_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id1527039353
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/aiqicha\.baidu\.com\/app\/bannerPicAjax url reject-dict
+{# 首页 - 轮播图 #} (?i)^https:\/\/aiqicha\.baidu\.com\/app\/bannerPicAjax url reject-dict
 
-(?i)^https:\/\/aiqicha\.baidu\.com\/app\/getPopConfigAjax url reject-dict
+{# 首页 - 悬浮部件 #} (?i)^https:\/\/aiqicha\.baidu\.com\/app\/getPopConfigAjax url reject-dict
 
-(?i)^https:\/\/aiqicha\.baidu\.com\/app\/getHotTopicAjax url reject-dict
+{# 首页 - 热门话题 #} (?i)^https:\/\/aiqicha\.baidu\.com\/app\/getHotTopicAjax url reject-dict
 
-(?i)^https:\/\/aiqicha\.baidu\.com\/app\/getNewsReportAjax url reject-dict
+{# 首页 - 每日早报 #} (?i)^https:\/\/aiqicha\.baidu\.com\/app\/getNewsReportAjax url reject-dict
 
-(?i)^https:\/\/aiqicha\.baidu\.com\/app\/getExpertVideoAjax url reject-dict
+{# 首页 - 专家讲堂 #} (?i)^https:\/\/aiqicha\.baidu\.com\/app\/getExpertVideoAjax url reject-dict
 
-(?i)^https:\/\/aiqicha\.baidu\.com\/apps\/getHotRecommendV2Ajax url reject-dict
+{# 首页 - 热门快讯 #} (?i)^https:\/\/aiqicha\.baidu\.com\/apps\/getHotRecommendV2Ajax url reject-dict
 
-(?i)^https:\/\/aiqicha\.baidu\.com\/m\/getLoginWordsAjax url reject-dict
+{# 首页 - 底部登录横幅 #} (?i)^https:\/\/aiqicha\.baidu\.com\/m\/getLoginWordsAjax url reject-dict
 
+# 首页 - 弹窗
 (?i)^https:\/\/aiqicha\.baidu\.com\/app\/getAppPopSettingAjax url reject-dict
 (?i)^https:\/\/aiqicha\.baidu\.com\/app\/commonstatusAjax url reject
 
-(?i)^https:\/\/aiqicha\.baidu\.com\/apps\/getHomeMonitorDataAjax url reject-dict
+{# 首页 - 精选监控 #} (?i)^https:\/\/aiqicha\.baidu\.com\/apps\/getHomeMonitorDataAjax url reject-dict
 
-(?i)^https:\/\/aiqicha\.baidu\.com\/apps\/searchRecommendAjax url reject-dict
+{# 首页 - 搜索栏大家都在搜 #} (?i)^https:\/\/aiqicha\.baidu\.com\/apps\/searchRecommendAjax url reject-dict
 
-# [mitm]
 hostname = aiqicha.baidu.com

@@ -1,47 +1,45 @@
 # Name: 转转去广告
 # Category: Ver.187x
 # Description: 移除开屏广告、应用内悬浮窗、信息流推广、商品推荐、首页弹窗，精简我的页面。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ZhuanZhuan.png
-# Source: https://kelee.one/Tool/Loon/Lpx/ZhuanZhuan_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/ZhuanZhuan.png
+# Source: https://hub.kelee.one/plugins/ZhuanZhuan_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id1002355194
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzlogic\/getOpenScreen$ url reject-dict
+{# 开屏广告 #} (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzlogic\/getOpenScreen$ url reject-dict
 
-(?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzlogic\/mycontinenthomepage\? url jsonjq-response-body 'del(.respData.topOpera.leftOpera, .respData.topOpera.rightOpera2, .respData.topActBanner, .respData.bmArea)'
+{# 首页 - 精简 #} (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzlogic\/mycontinenthomepage\? url jsonjq-response-body 'del(.respData.topOpera.leftOpera, .respData.topOpera.rightOpera2, .respData.topActBanner, .respData.bmArea)'
 
-(?i)^https:\/\/app\.zhuanzhuan\.com\/zzx\/transfer\/getConfigInfo\? url jsonjq-response-body 'del(.respData.freeMarketTabLeadPop, .respData.topOperations)'
+{# 首页 - 顶部下拉配置 #} (?i)^https:\/\/app\.zhuanzhuan\.com\/zzx\/transfer\/getConfigInfo\? url jsonjq-response-body 'del(.respData.freeMarketTabLeadPop, .respData.topOperations)'
 
-(?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getfeedflowinfo\? url jsonjq-response-body 'if .respData.userRed.campName == "OCD挂件" then del(.respData.userRed) else . end | .respData.infoData |= map(del(.rotateResource,.appRecommendResource,."cargoGroupCardV2"))'
+{# 首页 - 悬浮挂件、信息流推广 #} (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getfeedflowinfo\? url jsonjq-response-body 'if .respData.userRed.campName == "OCD挂件" then del(.respData.userRed) else . end | .respData.infoData |= map(del(.rotateResource,.appRecommendResource,."cargoGroupCardV2"))'
 
-(?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getwindvanecardv2$ url reject-dict
+{# 首页 - 信息流 - 猜你想搜 #} (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getwindvanecardv2$ url reject-dict
 
-(?i)^https:\/\/app\.zhuanzhuan\.com\/zzopen\/popwindow\/getallpopwin\? url reject-dict
+{# 首页 - 弹窗 #} (?i)^https:\/\/app\.zhuanzhuan\.com\/zzopen\/popwindow\/getallpopwin\? url reject-dict
 
-(?i)^https:\/\/app\.zhuanzhuan\.com\/zzopen\/zzbmlogic\/queryFrontPageWindowInfo\? url reject-dict
+{# 首页 - 回收 - 弹窗 #} (?i)^https:\/\/app\.zhuanzhuan\.com\/zzopen\/zzbmlogic\/queryFrontPageWindowInfo\? url reject-dict
 
-(?i)^https:\/\/app\.zhuanzhuan\.com\/zzopen\/ptuserlogic\/subscribehotrecommend$ url reject-dict
+{# 收藏 - 订阅 - 热门精选 #} (?i)^https:\/\/app\.zhuanzhuan\.com\/zzopen\/ptuserlogic\/subscribehotrecommend$ url reject-dict
 
-(?i)^https:\/\/app\.zhuanzhuan\.com\/zzopen\/ptsimpleshow\/recommendbymyloveinfo\? url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/ZhuanZhuan_remove_ads/response-rewrite-app-.zhuanzhuan-.com-zzopen-ptsimpleshow-recommendbymyloveinfo.js
+{# 收藏 - 收藏 - 精选推荐 #} (?i)^https:\/\/app\.zhuanzhuan\.com\/zzopen\/ptsimpleshow\/recommendbymyloveinfo\? url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/ZhuanZhuan_remove_ads/response-rewrite-%E6%94%B6%E8%97%8F---%E6%94%B6%E8%97%8F---%E7%B2%BE%E9%80%89%E6%8E%A8%E8%8D%90-app-.zhuanzhuan-.com-zzopen-ptsimpleshow-recommendbymyloveinfo.js
 
-(?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/footprintsamerecommend\? url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/ZhuanZhuan_remove_ads/response-rewrite-app-.zhuanzhuan-.com-zz-v2-zzinfoshow-footprintsamerecommend.js
+{# 收藏 - 足迹 - 精选推荐 #} (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/footprintsamerecommend\? url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/ZhuanZhuan_remove_ads/response-rewrite-%E6%94%B6%E8%97%8F---%E8%B6%B3%E8%BF%B9---%E7%B2%BE%E9%80%89%E6%8E%A8%E8%8D%90-app-.zhuanzhuan-.com-zz-v2-zzinfoshow-footprintsamerecommend.js
 
-(?i)^https:\/\/app\.zhuanzhuan\.com\/zzopen\/ypmall\/listData$ url reject-dict
+{# 商品页面 - 评价 - 好货推荐 #} (?i)^https:\/\/app\.zhuanzhuan\.com\/zzopen\/ypmall\/listData$ url reject-dict
 
-(?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzusercenter\/myprofilevariouscards$ url reject-dict
+{# 我的页面 - 发布闲置赚钱 #} (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzusercenter\/myprofilevariouscards$ url reject-dict
 
-(?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getchoicegoodsinfos\? url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/ZhuanZhuan_remove_ads/response-rewrite-app-.zhuanzhuan-.com-zz-v2-zzinfoshow-getchoicegoodsinfos.js
+{# 我的页面 - 精选好货 #} (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getchoicegoodsinfos\? url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/ZhuanZhuan_remove_ads/response-rewrite-%E6%88%91%E7%9A%84%E9%A1%B5%E9%9D%A2---%E7%B2%BE%E9%80%89%E5%A5%BD%E8%B4%A7-app-.zhuanzhuan-.com-zz-v2-zzinfoshow-getchoicegoodsinfos.js
 
-(?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmymoretools$ url jsonjq-response-body 'walk(if type == "object" and .name == "免流量特权" then empty else . end) | del(.respData.groupList[] | select(.groupName == "活动参与" or .groupName == "金融工具"))'
+{# 我的页面 - 更多工具 #} (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmymoretools$ url jsonjq-response-body 'walk(if type == "object" and .name == "免流量特权" then empty else . end) | del(.respData.groupList[] | select(.groupName == "活动参与" or .groupName == "金融工具"))'
 
+# 精简我的页面
 (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmyprofilev3$ url jsonjq-response-body '(del(.respData.bmNewInfo)) | (del(.respData.itemGroupList[].itemList[] | select(.name == "天天赚钱" or .name == "借钱")) | del(.respData.itemGroupList[] | select(.groupType == 15)))'
 
-# [mitm]
 hostname = app.zhuanzhuan.com

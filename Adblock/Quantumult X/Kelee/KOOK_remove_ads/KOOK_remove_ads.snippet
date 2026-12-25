@@ -1,25 +1,24 @@
 # Name: KOOK去广告
 # Category: Ver.187x
 # Description: 移除开屏广告、房间横幅推广、促销活动、精简发现页面频道及我的页面，移除底栏商城入口。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/KOOK.png
-# Source: https://kelee.one/Tool/Loon/Lpx/KOOK_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/KOOK.png
+# Source: https://hub.kelee.one/plugins/KOOK_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id1501289327
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/www\.kookapp\.cn\/api\/v3\/ad\/config$ url reject-dict
+{# 开屏广告 #} (?i)^https:\/\/www\.kookapp\.cn\/api\/v3\/ad\/config$ url reject-dict
 
-(?i)^https:\/\/(m|www)\.kookapp\.cn\/api\/v\d\/user\/settings$ url jsonjq-response-body '(del(.ad_banner, .advertise_on_off)) | (setpath(["ios_mall_switch"]; false))'
+{# 横幅推广 #} (?i)^https:\/\/(m|www)\.kookapp\.cn\/api\/v\d\/user\/settings$ url jsonjq-response-body '(del(.ad_banner, .advertise_on_off)) | (setpath(["ios_mall_switch"]; false))'
 
-(?i)^https:\/\/www\.kookapp\.cn\/api\/v3\/promotion\/ongoing$ url reject-dict
+# 底栏商城入口
 
-(?i)^https:\/\/www\.kookapp\.cn\/api\/v3\/discover\/tab-list\? url jsonjq-response-body '.data.items |= map(select(.id == 472 or .id == 473 or .id == 475))'
+{# 促销活动 #} (?i)^https:\/\/www\.kookapp\.cn\/api\/v3\/promotion\/ongoing$ url reject-dict
 
-# [mitm]
+{# 发现 - 顶部频道 #} (?i)^https:\/\/www\.kookapp\.cn\/api\/v3\/discover\/tab-list\? url jsonjq-response-body '.data.items |= map(select(.id == 472 or .id == 473 or .id == 475))'
+
 hostname = m.kookapp.cn, www.kookapp.cn

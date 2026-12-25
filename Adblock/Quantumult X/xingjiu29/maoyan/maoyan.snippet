@@ -8,7 +8,6 @@
 # Upstream homepage = https://t.me/XinG9102
 # Upstream tag = 去广告
 
-# [rewrite_local]
 ^https?:\/\/ad\.maoyan\.com\/ url reject-dict
 ^https?:\/\/ad\.meituan\.com\/ url reject-dict
 ^https?:\/\/[^/]+\/api\/multi\/loadbalance url reject
@@ -18,11 +17,7 @@
 ^https?:\/\/api\.maoyan\.com\/(mmdb\/support\/hotTopic\/list|review\/topic\/hotList|review\/v2\/comments\/movie\/(commentsTopic|tagAndTopic)|sns\/news\/v3\/type\/\d+\/target\/\d+(\/top)?|mmdb\/movie\/(like\/list|v5\/\d+|\d+\/feature\/(v2\/list|related[^\/]*)))\.json url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/maoyan/Maoyan.js
 ^https?:\/\/config\.maoyan\.com\/api\/(alert\/getUpdates|config\/getOperates)\.json url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/maoyan/Maoyan.js
 ^https?:\/\/yanchu\.maoyan\.com\/(myshow\/ajax\/(ad\/detail|position\/detail|recommend\/(performances|groupPurchase\/list|brand\/query|algoBillBoard\/list)|tx\/yellowStrip\/query)|my\/ianvs\/(categoryChannel\/giantFloor|movie\/mustSeeShows\/v2)) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/maoyan/Maoyan.js
-
-# [mitm]
 hostname = api.maoyan.com, config.maoyan.com, yanchu.maoyan.com, ad.maoyan.com, ad.meituan.com, portal-portm.meituan.com, mapi.dianping.com
-
-# [filter_local]
 host, ad.maoyan.com, reject
 host, ad.meituan.com, reject
 host, shark-mt.meituan.com, reject

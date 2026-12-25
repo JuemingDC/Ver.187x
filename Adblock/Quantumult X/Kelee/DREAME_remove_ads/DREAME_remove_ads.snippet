@@ -1,27 +1,24 @@
 # Name: DREAME去广告
 # Category: Ver.187x
 # Description: 移除开屏广告、首页大图推广、横幅推广，精简底栏，阻止桌面图标替换。仅支持2.5.1版。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/DREAME.png
-# Source: https://kelee.one/Tool/Loon/Lpx/DREAME_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/DREAME.png
+# Source: https://hub.kelee.one/plugins/DREAME_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id1564419343
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/cn\.iot\.dreame\.tech:\d+\/dreame-product\/public\/advertisement\/ url reject-dict
+{# 广告下发 #} (?i)^https:\/\/cn\.iot\.dreame\.tech:\d+\/dreame-product\/public\/advertisement\/ url reject-dict
 
-(?i)^https:\/\/cn-mall\.dreame\.tech\/dreame-mall\/api\/v1\/tag\/list$ url reject-dict
+{# 首页 - 产品大图、横幅推广 #} (?i)^https:\/\/cn-mall\.dreame\.tech\/dreame-mall\/api\/v1\/tag\/list$ url reject-dict
 
-(?i)^https:\/\/cn-wxmall\.dreame\.tech\/main\/goods\/get-topgoods$ url reject-dict
+{# 智能 - 当前场景所需设备 #} (?i)^https:\/\/cn-wxmall\.dreame\.tech\/main\/goods\/get-topgoods$ url reject-dict
 
-(?i)^https:\/\/cn\.iot\.dreame\.tech:\d+\/dreame-product\/public\/common-plugin$ url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/DREAME_remove_ads/response-rewrite-cn-.iot-.dreame-.tech-d-dreame-product-public-common-plugin.js
+{# 精简底栏 #} (?i)^https:\/\/cn\.iot\.dreame\.tech:\d+\/dreame-product\/public\/common-plugin$ url script-echo-response https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/DREAME_remove_ads/response-rewrite-%E7%B2%BE%E7%AE%80%E5%BA%95%E6%A0%8F-cn-.iot-.dreame-.tech-d-dreame-product-public-common-plugin.js
 
-(?i)^https:\/\/cn\.iot\.dreame\.tech:13267\/dreame-system\/dreame-app\/setting\/query$ url jsonjq-response-body 'del(.data.appIconConfig)'
+{# 桌面图标配置 #} (?i)^https:\/\/cn\.iot\.dreame\.tech:13267\/dreame-system\/dreame-app\/setting\/query$ url jsonjq-response-body 'del(.data.appIconConfig)'
 
-# [mitm]
 hostname = cn-mall.dreame.tech, cn-wxmall.dreame.tech, cn.iot.dreame.tech

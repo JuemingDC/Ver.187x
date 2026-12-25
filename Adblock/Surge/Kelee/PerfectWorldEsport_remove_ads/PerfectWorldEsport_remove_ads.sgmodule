@@ -2,20 +2,22 @@
 #!category=Ver.187x
 #!desc=移除开屏广告，精简搜索页。
 #!requirement=CORE_VERSION>=20
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/PerfectWorldEsport.png
-# Source: https://kelee.one/Tool/Loon/Lpx/PerfectWorldEsport_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/PerfectWorldEsport.png
+# Source: https://hub.kelee.one/plugins/PerfectWorldEsport_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id1460786904
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
 [Body Rewrite]
+# 开屏广告
 http-response-jq (?i)^https:\/\/api\.wmpvp\.com\/api\/v1\/config\/promote$ 'del(.data.ad)'
 
 [Map Local]
 
+# 搜索 - 填充词、热榜
 (?i)^https:\/\/appactivity\.wmpvp\.com\/hotsearch\/all\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

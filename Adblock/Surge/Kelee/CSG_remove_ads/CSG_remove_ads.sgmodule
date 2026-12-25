@@ -2,20 +2,22 @@
 #!category=Ver.187x
 #!desc=移除首页推广，精简搜索页和我的页面。
 #!requirement=CORE_VERSION>=20
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/CSG.png
-# Source: https://kelee.one/Tool/Loon/Lpx/CSG_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/CSG.png
+# Source: https://hub.kelee.one/plugins/CSG_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id1341596112
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
 [Body Rewrite]
+# 首页精简
 http-response-jq (?i)^https:\/\/95598\.csg\.cn\/mp\/mpaas\/mgw\.htm$ 'if .info | contains("RUBIK-TRACEID:") then .scene.page.areas |= map(select(.areaId | test("kingkong_|9grid_|message_|nearmap_|recommend_"))) else . end'
 
 [Map Local]
 
+# 搜索页面
 (?i)^https:\/\/95598\.csg\.cn\/mp\/ucs\/ma\/zt\/content\/queryHotInformations$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/95598\.csg\.cn\/mp\/mpaas\/rubik\/openapi\/rubik\/mobile\/getRubikScene$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 

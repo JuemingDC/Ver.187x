@@ -1,73 +1,73 @@
 # Name: 知乎去广告
 # Category: Ver.187x
 # Description: 移除HTTPDNS和QUIC传输配置，移除开屏广告、信息流广告、回答页广告，移除回答页下的相关回答、专栏卡片及圈子卡片，移除直答页面推荐知识库和提问推荐，移除评论区评论氛围满意度调查，精简首页顶部标签及我的页面。
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Zhihu.png
-# Source: https://kelee.one/Tool/Loon/Lpx/Zhihu_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/Zhihu.png
+# Source: https://hub.kelee.one/plugins/Zhihu_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id432274380
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
-# [filter_local]
 
-# [rewrite_local]
-(?i)^https:\/\/m-cloud\.zhihu\.com\/api\/cloud\/zhihu\/config\/all\? url jsonjq-response-body 'def drop_keys: {"km_httpdns_new_config_tars":true,"preFetchHttpDns":true,"httpdns_detector_use_concurrent":true,"httpdns_use_memory_cache":true,"httpdns_new_config_tars":true,"coreNetworkConf_useTars":true,"km_coreNetworkConf_useTars":true,"sugarQuicConfig":true,"quic_dns_detect_enable":true,"quicMixAB":true,"quic_downgrade_enable":true,"quic_priority_strategy":true,"quic_check_health_enable":true,"tquic_configuration":true,"networkExprimentList":true,"tars_ab_list":true,"zaSetExtraRequestHeader":true}; .data.configs |= map(select((drop_keys[.configKey] // false) | not) | if (.configValue | type) == "object" then del(.configValue.delayHttpdns, .configValue.dnsParser, .configValue.HTTPDNS) else . end)'
+{# 移除HTTPDNS配置、QUIC传输配置 #} (?i)^https:\/\/m-cloud\.zhihu\.com\/api\/cloud\/zhihu\/config\/all\? url jsonjq-response-body 'def drop_keys: {"km_httpdns_new_config_tars":true,"preFetchHttpDns":true,"httpdns_detector_use_concurrent":true,"httpdns_use_memory_cache":true,"httpdns_new_config_tars":true,"coreNetworkConf_useTars":true,"km_coreNetworkConf_useTars":true,"sugarQuicConfig":true,"quic_dns_detect_enable":true,"quicMixAB":true,"quic_downgrade_enable":true,"quic_priority_strategy":true,"quic_check_health_enable":true,"tquic_configuration":true,"networkExprimentList":true,"tars_ab_list":true,"zaSetExtraRequestHeader":true}; .data.configs |= map(select((drop_keys[.configKey] // false) | not) | if (.configValue | type) == "object" then del(.configValue.delayHttpdns, .configValue.dnsParser, .configValue.HTTPDNS) else . end)'
 
-(?i)^https:\/\/api\.zhihu\.com\/ad-style-service\/request$ url reject-dict
+{# 广告样式 #} (?i)^https:\/\/api\.zhihu\.com\/ad-style-service\/request$ url reject-dict
 
-(?i)^https:\/\/api\.zhihu\.com\/commercial_api\/ url reject-dict
+{# 开屏广告、回答页横幅广告、实时下拉刷新广告、实时二楼广告、首页 - 推荐 - 横幅 #} (?i)^https:\/\/api\.zhihu\.com\/commercial_api\/ url reject-dict
 
-(?i)^https:\/\/api\.zhihu\.com\/root\/tab\/v\d(?:\?.+)?$ url jsonjq-response-body '.tab_list |= map(select(.tab_type == "follow" or .tab_type == "recommend" or .tab_type == "hot" or .tab_type == "ring_tab"))'
+{# 首页 - 顶部标签 #} (?i)^https:\/\/api\.zhihu\.com\/root\/tab\/v\d(?:\?.+)?$ url jsonjq-response-body '.tab_list |= map(select(.tab_type == "follow" or .tab_type == "recommend" or .tab_type == "hot" or .tab_type == "ring_tab"))'
 
-(?i)^https:\/\/api\.zhihu\.com\/topstory\/recommend\? url jsonjq-response-body '.data |= map(select(.type == "ComponentCard"))'
+{# 首页 - 推荐 - 信息流 #} (?i)^https:\/\/api\.zhihu\.com\/topstory\/recommend\? url jsonjq-response-body '.data |= map(select(.type == "ComponentCard"))'
 
-(?i)^https:\/\/api\.zhihu\.com\/commercial_api\/banners_v\d\/app_float_corner\? url reject-dict
+{# 浮角广告 #} (?i)^https:\/\/api\.zhihu\.com\/commercial_api\/banners_v\d\/app_float_corner\? url reject-dict
 
-(?i)^https:\/\/api\.zhihu\.com\/questions\/\d+\/feeds\? url jsonjq-response-body 'del(.ad_info)'
+{# 问题页 - 所有回答 #} (?i)^https:\/\/api\.zhihu\.com\/questions\/\d+\/feeds\? url jsonjq-response-body 'del(.ad_info)'
 
-(?i)^https:\/\/api\.zhihu\.com\/next-render\?id=\d+&type=answer url reject-dict
+{# 回答页 - 相关回答 #} (?i)^https:\/\/api\.zhihu\.com\/next-render\?id=\d+&type=answer url reject-dict
 
-(?i)^https:\/\/api\.zhihu\.com\/comment_v\d\/(answers|pins)\/\d+\/root_comment\? url jsonjq-response-body 'del(.atmosphere_voting_config)'
+{# 回答页 - 评论交流 - 评论氛围满意度调查 #} (?i)^https:\/\/api\.zhihu\.com\/comment_v\d\/(answers|pins)\/\d+\/root_comment\? url jsonjq-response-body 'del(.atmosphere_voting_config)'
 
-(?i)^https:\/\/(api|page-info)(?:\.zhihu)?\.com\/answers\/v\d\/\d+(?:\?.*)?$ url jsonjq-response-body '(del(.third_business, .float_search_word)) | (.structured_content.segments |= map(select(.type != "card")))'
+{# 回答页 - 文末 - 搜索标签、猜你想搜悬浮标签 #} (?i)^https:\/\/(api|page-info)(?:\.zhihu)?\.com\/answers\/v\d\/\d+(?:\?.*)?$ url jsonjq-response-body '(del(.third_business, .float_search_word)) | (.structured_content.segments |= map(select(.type != "card")))'
 
+# 回答页 - 文末卡片
 (?i)^https:\/\/api\.zhihu\.com\/topstory\/recommend\? url jsonjq-response-body '.data[]?.children |= (if type == "array" then map(select(.id != "ring")) else . end)'
 
-(?i)^https:\/\/api\.zhihu\.com\/(articles|answers|pins)\/v\d\/\d+\? url jsonjq-response-body 'del(.third_business, .ring_info, .interaction_bar_plugins)'
+{# 回答页 - 文末卡片、评论区左下角入口 #} (?i)^https:\/\/api\.zhihu\.com\/(articles|answers|pins)\/v\d\/\d+\? url jsonjq-response-body 'del(.third_business, .ring_info, .interaction_bar_plugins)'
 
-(?i)^https:\/\/api\.zhihu\.com\/comment_v\d\/answers\/\d+\/list-headers$ url jsonjq-response-body 'del(.continuous_consumption_module)'
+{# 回答页 - 大家在讨论 #} (?i)^https:\/\/api\.zhihu\.com\/comment_v\d\/answers\/\d+\/list-headers$ url jsonjq-response-body 'del(.continuous_consumption_module)'
 
-(?i)^https:\/\/api\.zhihu\.com\/commercial_api\/answer\/\d+\/bottom-v\d$ url reject-dict
+{# 回答页 - 底部广告 #} (?i)^https:\/\/api\.zhihu\.com\/commercial_api\/answer\/\d+\/bottom-v\d$ url reject-dict
 
-(?i)^https:\/\/api\.zhihu\.com\/related_recommend\/feed\/waterfall\? url reject-dict
+{# 回答页 - 相关推荐 #} (?i)^https:\/\/api\.zhihu\.com\/related_recommend\/feed\/waterfall\? url reject-dict
 
-(?i)^https:\/\/api\.zhihu\.com\/podcasts\/hub\/v\d$ url jsonjq-response-body 'del(.banners)'
+{# 播客 - 主播招聘横幅 #} (?i)^https:\/\/api\.zhihu\.com\/podcasts\/hub\/v\d$ url jsonjq-response-body 'del(.banners)'
 
+# 搜索 - 填充词
 (?i)^https:\/\/api\.zhihu\.com\/search\/preset_words\? url reject-dict
 (?i)^https:\/\/api\.zhihu\.com\/search\/related_queries\/question\/\d+$ url reject-dict
 
-(?i)^https:\/\/api\.zhihu\.com\/search\/recommend_query\/v\d\? url jsonjq-response-body '.recommend_queries.queries |= map(select(.type == "normal"))'
+{# 搜索 - 猜你想搜 #} (?i)^https:\/\/api\.zhihu\.com\/search\/recommend_query\/v\d\? url jsonjq-response-body '.recommend_queries.queries |= map(select(.type == "normal"))'
 
-(?i)^https:\/\/api\.zhihu\.com\/search_v\d\? url jsonjq-response-body 'del(.pendant)'
+{# 搜索 - 悬浮挂件 #} (?i)^https:\/\/api\.zhihu\.com\/search_v\d\? url jsonjq-response-body 'del(.pendant)'
 
-(?i)^https:\/\/api\.zhihu\.com\/search\/tabs\? url jsonjq-response-body '.data |= map(select(.t | IN("general", "ai_zhida", "recent", "people", "zvideo", "ring", "topic", "podcast", "column", "pin", "favlist")))'
+{# 搜索 - 标签 #} (?i)^https:\/\/api\.zhihu\.com\/search\/tabs\? url jsonjq-response-body '.data |= map(select(.t | IN("general", "ai_zhida", "recent", "people", "zvideo", "ring", "topic", "podcast", "column", "pin", "favlist")))'
 
-(?i)^https:\/\/zhida\.zhihu\.com\/ai_ingress\/knowledge\/square\/categories\/feeds\?categoryId=1%7D$ url reject-dict
+{# 直答 - 推荐知识库 #} (?i)^https:\/\/zhida\.zhihu\.com\/ai_ingress\/knowledge\/square\/categories\/feeds\?categoryId=1%7D$ url reject-dict
 
-(?i)^https:\/\/zhida\.zhihu\.com\/ai_ingress\/ai_chat\/guidance$ url reject-dict
+{# 直答 - 提问推荐 #} (?i)^https:\/\/zhida\.zhihu\.com\/ai_ingress\/ai_chat\/guidance$ url reject-dict
 
-(?i)^https:\/\/api\.zhihu\.com\/content-distribution-core\/bubble\/common\/show$ url reject-dict
+{# 底栏 - 气泡 #} (?i)^https:\/\/api\.zhihu\.com\/content-distribution-core\/bubble\/common\/show$ url reject-dict
 
-(?i)^https:\/\/www\.zhihu\.com\/api\/v\d\/members\/homepage_card$ url reject-dict
+{# 我的 - 推荐问题、创作灵感、创作打卡瓜分盐粒、功能菜单 #} (?i)^https:\/\/www\.zhihu\.com\/api\/v\d\/members\/homepage_card$ url reject-dict
 
-(?i)^https:\/\/api\.zhihu\.com\/people\/homepage_entry_v\d$ url reject-dict
+{# 我的 - 功能板块 #} (?i)^https:\/\/api\.zhihu\.com\/people\/homepage_entry_v\d$ url reject-dict
 
-(?i)^https:\/\/api\.zhihu\.com\/kvip\/right\/my_card\? url reject-dict
+{# 我的 - 开通知识会员卡片 #} (?i)^https:\/\/api\.zhihu\.com\/kvip\/right\/my_card\? url reject-dict
 
+# 我的 - 开通盐选会员卡片
 (?i)^https:\/\/api\.zhihu\.com\/people\/self$ url jsonjq-response-body 'del(.vip_info.entrance_new.right_button, .vip_info.entrance_v2)'
 (?i)^https:\/\/api\.zhihu\.com\/unlimited\/go\/my_card\/v\d\? url reject-dict
 
-# [mitm]
 hostname = m-cloud.zhihu.com, api.zhihu.com, www.zhihu.com, page-info.zhihu.com, zhida.zhihu.com

@@ -5,9 +5,6 @@
 # Updated: 2026-12-19 15:57
 # Icon: https://rucu6.pages.dev/Icons/app/jingdong.png
 # Source: https://rucu6.pages.dev/Plugins/jingdong.lpx
-# [filter_local]
-
-# [rewrite_local]
 (?i)^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(?:cartCouponRecommendGoods|intelligentRecommendSku|obtainGrowingInfo|recommendShop|searchBoxWord|stationPullService|uniformRecommend) url reject-dict
 (?i)^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=basicConfig url jsonjq-response-body 'setpath(["data","JDMessage","socketmonitor","isSocketEstablishedAhead"]; 0) | setpath(["data","JDMessage","socketmonitor","isSocketReport"]; 0) | setpath(["data","JDHttpToolKit","httpdns","httpdns"]; 0)'
 (?i)^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=cart url jsonjq-response-body 'del(.cartLocationMap.loc_emptyCartFloor2, .emptyCartRecommendFloor)'
@@ -19,5 +16,4 @@
 # Quantumult X saved arguments: wayx.arguments.c93a9fa5ed13c439 (JSON object); saved values override defaults; remove this key to reset.
 (?i)^https:\/\/in\.m\.jd\.com\/product\/graphext\/\d+\.html\? url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/JingDong/jd_price.js#_rt_argument=%7B%22value%22%3A%7B%22Cookies%22%3A%22%22%7D%2C%22storeKey%22%3A%22wayx.arguments.c93a9fa5ed13c439%22%7D
 
-# [mitm]
 hostname = apapia-sqk-weblogic.manmanbuy.com, api.m.jd.com, in.m.jd.com

@@ -2,31 +2,38 @@
 #!category=Ver.187x
 #!desc=移除开屏广告、弹窗广告、悬浮广告、信息流推广、我家页面的装修推荐。移除我的页面的专属推荐、游戏入口、钱包入口。
 #!requirement=CORE_VERSION>=20
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Beike.png
-# Source: https://kelee.one/Tool/Loon/Lpx/Beike_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/Beike.png
+# Source: https://hub.kelee.one/plugins/Beike_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id1347663353
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
 
 
 [Body Rewrite]
+# 开屏广告、弹窗
 http-response-jq (?i)^https:\/\/apps\.api\.ke\.com\/platform\/shellapp\/homepage\/initData\/mini\? 'del(.data.bootpage, .data.bottom_bar_activity)'
 
+# 我的 - 左上角贝壳岛屋游戏入口
 http-response-jq (?i)^https:\/\/apps\.api\.ke\.com\/platform\/shellapp\/userCenter\/info\? 'del(.data.islandModule)'
 
+# 我的 - 钱包入口
 http-response-jq (?i)^https:\/\/apps\.api\.ke\.com\/platform\/shellapp\/userCenter\/info\? 'del(.data.mainIcons.list[] | select(.indexKey == "coupon"))'
 
+# 我家 - 让家变美推荐信息
 http-response-jq (?i)^https:\/\/apps\.api\.ke\.com\/platform\/shellapp\/myhome\/pagedetail\? '.data.moduleList |= map(select(.tab != "myHomeDecorV4"))'
 
+# 首页 - 信息流只保留房源信息
 http-response-jq (?i)^https:\/\/apps\.api\.ke\.com\/platform\/shellapp\/homepage\/feed\? '.data.list |= map(select(.cardType == "houseContainer" or .cardType == "houseV2" or .cardType == "houseV3" or .cardType == "rentHouseDiscount" or .cardType == "decorationCase"))'
 
 [Map Local]
 (?i)^https:\/\/apps\.api\.ke\.com\/config\/config\/bootpage\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 我的 - 房源专属推荐
 (?i)^https:\/\/apps\.api\.ke\.com\/platform\/shellapp\/userCenter\/feed\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 右小角悬浮广告
 (?i)^https:\/\/apps\.api\.ke\.com\/config\/config\/getactivityconfig\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

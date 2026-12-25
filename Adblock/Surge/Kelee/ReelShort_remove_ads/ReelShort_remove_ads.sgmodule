@@ -2,10 +2,10 @@
 #!category=Ver.187x
 #!desc=移除开屏广告、为你推荐及各类弹窗，移除搜索栏填充词。
 #!requirement=CORE_VERSION>=20
-# Author: 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+# Author: 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 # Updated: 2026-10-02 13:57:49
-# Icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ReelShort.png
-# Source: https://kelee.one/Tool/Loon/Lpx/ReelShort_remove_ads.lpx
+# Icon: https://hub.kelee.one/icons/app/ReelShort.png
+# Source: https://hub.kelee.one/plugins/ReelShort_remove_ads.lpx
 # Open URL: https://apps.apple.com/app/id1636235979
 # Tags: 去广告
 # Homepage: https://hub.kelee.one
@@ -13,13 +13,17 @@
 
 [Body Rewrite]
 
+# 看广告解锁视频弹窗
 http-response-jq (?i)^https:\/\/(v-api\.crazymaplestudios\.com|d1k8g7qaebqd28\.cloudfront\.net)\/api\/video\/book\/getBookDetailV2$ 'del(.data.ad_vip)'
 
+# 移除搜索栏填充词
 http-response-jq (?i)^https:\/\/(v-api\.crazymaplestudios\.com|d1k8g7qaebqd28\.cloudfront\.net)\/api\/video\/hall\/infoV3$ 'del(.data.search_keyword_list)'
 
 [Map Local]
+# 开屏广告
 (?i)^https:\/\/(v-api\.crazymaplestudios\.com|d1k8g7qaebqd28\.cloudfront\.net)\/api\/video\/app\/getSplashScreenConfig$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 为你推荐弹窗
 (?i)^https:\/\/(v-api\.crazymaplestudios\.com|d1k8g7qaebqd28\.cloudfront\.net)\/api\/video\/hall\/landingPage$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 (?i)^https:\/\/(v-api\.crazymaplestudios\.com|d1k8g7qaebqd28\.cloudfront\.net)\/api\/video\/book\/getPayModeV2$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"

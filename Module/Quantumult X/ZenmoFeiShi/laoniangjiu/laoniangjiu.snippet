@@ -8,12 +8,7 @@
 # Source: https://zenmofeishi.github.io/Qx/#rule/laoniangjiu
 # 定时开关：将任务行加入 [task_local]，用 enabled=true/false 控制。 捕获开关：单独启停本任务的重写。
 
-# [rewrite_local]
 ^https?:\/\/(?:webapi|qmwebapi)\.qmai\.cn\/web\/.* url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/laoniangjiu/laoniangjiu.js
 ^https?:\/\/(?:webapi|qmwebapi)\.qmai\.cn\/web\/account-center\/oauth\/mini-app-login url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/laoniangjiu/laoniangjiu.js
-
-# [mitm]
 hostname = webapi.qmai.cn, qmwebapi.qmai.cn
-
-# [task_local]
 10 0,2,4,6,8,10,12,14,16,18,20,22 * * * https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Module/Quantumult%20X/ZenmoFeiShi/laoniangjiu/laoniangjiu.js, tag=老娘舅中式快餐签到, enabled=true
