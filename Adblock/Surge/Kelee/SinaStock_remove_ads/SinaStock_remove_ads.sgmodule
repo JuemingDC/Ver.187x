@@ -13,7 +13,7 @@
 
 [Body Rewrite]
 # 横幅广告
-http-response-jq (?i)^https:\/\/news\.cj\.sina\.cn\/app\/v1\/news724\/list\? 'del(.result.data.ad)'
+http-response-jq (?i)^https:\/\/news\.cj\.sina\.cn\/app\/v1\/news724\/list\? '. as $r|try del(.result.data.ad)catch $r'
 
 # 我的页面
 http-response-jq (?i)^https:\/\/app\.cj\.sina\.com\.cn\/apps\/api\/user\/center\? '.result.data |= with_entries(select(.key == "button" or .key == "account" or .key == "balance"))'
@@ -22,10 +22,10 @@ http-response-jq (?i)^https:\/\/app\.cj\.sina\.com\.cn\/apps\/api\/user\/center\
 http-response-jq (?i)^https:\/\/news\.cj\.sina\.cn\/toutiao\/content\? 'del(.result.data[]?.ad, .result.data[]?.report)'
 
 # 交易 - 横幅广告
-http-response-jq (?i)^https:\/\/app\.cj\.sina\.com\.cn\/api\/deal\/index\? 'del(.data.banner)'
+http-response-jq (?i)^https:\/\/app\.cj\.sina\.com\.cn\/api\/deal\/index\? '. as $r|try del(.data.banner)catch $r'
 
 # 精简启动配置
-http-response-jq (?i)^https:\/\/app\.cj\.sina\.com\.cn\/clientSetting\/api\/start\/init\? 'del(.result.data.search_ad, .result.data.center_ads, .result.data.banner_new_tagid, .result.data.ad_hasAddScreenParam, .result.data.us_trade, .result.data.open_account, .result.data.us_hq_trade)'
+http-response-jq (?i)^https:\/\/app\.cj\.sina\.com\.cn\/clientSetting\/api\/start\/init\? '. as $r|try del(.result.data.search_ad,.result.data.center_ads,.result.data.banner_new_tagid,.result.data.ad_hasAddScreenParam,.result.data.us_trade,.result.data.open_account,.result.data.us_hq_trade)catch $r'
 
 # 信息流
 http-response-jq (?i)^https:\/\/(newscj\.xincai\.com|news\.cj\.sina\.cn)\/app\/v1\/feed\? '.data.feed.data |= map(select((.author // "") != ""))'

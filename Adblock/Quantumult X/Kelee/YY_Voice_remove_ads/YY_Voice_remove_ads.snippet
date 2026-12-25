@@ -25,7 +25,7 @@ host, ysad.yy.com, reject
 {# 首页 - 横幅 #} (?i)^https:\/\/yyapp-idx\.yy\.com\/mobyy\/nav\/index\/idx\? url jsonjq-response-body '.data[].modules |= map(select(.name != "新版本滚动条" and .name != "通栏轮播" and .name != "新静默位"))'
 
 # 移除底栏按钮
-(?i)^https:\/\/tab\.yy\.com\/tabs\? url jsonjq-response-body '(del(.data.tabsForSelect)) | (.data.tabs |= map(select(.alias == "follow" or .alias == "im" or .alias == "me")))'
+(?i)^https:\/\/tab\.yy\.com\/tabs\? url jsonjq-response-body '(. as $r|try del(.data.tabsForSelect)catch $r) | (.data.tabs |= map(select(.alias == "follow" or .alias == "im" or .alias == "me")))'
 
 {# 清理我的页面 #} (?i)^https:\/\/personal-center\.yy\.com\/personalCenter\/list\? url jsonjq-response-body '.data.modules |= map(select(.moduleName != "Banner轮播")) | .data.modules |= map(if has("entrances") then .entrances |= map(select(.bizCode|IN("jishijiedaikuan","duxiaoman2","chongzhi","freeData")|not)) else . end)'
 

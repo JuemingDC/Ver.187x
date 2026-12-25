@@ -15,10 +15,10 @@
 
 {# 弹窗 #} (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.mec\.popup\.get\/ url reject-dict
 
-{# 我的 - 轮播图、会员促销词 #} (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.wireless\.user\.my\.content\.get\/ url jsonjq-response-body 'del(.data.banner, .data.performFilmVip.userProfitList)'
+{# 我的 - 轮播图、会员促销词 #} (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.wireless\.user\.my\.content\.get\/ url jsonjq-response-body '. as $r|try del(.data.banner)catch $r|. as $r|try del(.data.performFilmVip.userProfitList)catch $r'
 
-{# 我的 - 专属推荐 #} (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.wireless\.mypage\.feed\/ url jsonjq-response-body 'del(.data.feedCard)'
+{# 我的 - 专属推荐 #} (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.wireless\.mypage\.feed\/ url jsonjq-response-body '. as $r|try del(.data.feedCard)catch $r'
 
-{# 搜索填充词 #} (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.mec\.aristotle\.get\/ url jsonjq-response-body 'del(.data.data.top.keywords)'
+{# 搜索填充词 #} (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.mec\.aristotle\.get\/ url jsonjq-response-body '. as $r|try del(.data.data.top.keywords)catch $r'
 
 hostname = acs.m.taobao.com

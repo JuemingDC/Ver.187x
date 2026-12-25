@@ -18,10 +18,10 @@ DOMAIN,saad.ms.zhangyue.net,REJECT,extended-matching,pre-matching
 
 [Body Rewrite]
 # 修改配置 // 七日广告、短剧展示、短剧SDK
-http-response-jq (?i)^https:\/\/dj\.palmestore\.com\/zybk\/api\/powerup\/userGroup\? 'del(.body.sevenDaysAd, .body.shortPlayShow, .body.sdkShortPlayAB)'
+http-response-jq (?i)^https:\/\/dj\.palmestore\.com\/zybk\/api\/powerup\/userGroup\? '. as $r|try del(.body.sevenDaysAd,.body.shortPlayShow,.body.sdkShortPlayAB)catch $r'
 
 # 搜索栏 - 填充词
-http-response-jq (?i)^https:\/\/dj\.palmestore\.com\/zybk\/api\/search\/index\? 'del(.body.keywords)'
+http-response-jq (?i)^https:\/\/dj\.palmestore\.com\/zybk\/api\/search\/index\? '. as $r|try del(.body.keywords)catch $r'
 
 [Map Local]
 

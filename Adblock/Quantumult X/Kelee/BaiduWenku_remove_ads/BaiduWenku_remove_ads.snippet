@@ -13,17 +13,17 @@
 
 {# 开屏广告 #} (?i)^https:\/\/appwk\.baidu\.com\/xpage\/interface\/wknaad\? url reject-dict
 
-{# 首页 - 横幅推广 #} (?i)^https:\/\/appwk\.baidu\.com\/appapi\/index\/home\? url jsonjq-response-body 'del(.data.bannerInfo, .data.bannerList, .data.bannerListV2)'
+{# 首页 - 横幅推广 #} (?i)^https:\/\/appwk\.baidu\.com\/appapi\/index\/home\? url jsonjq-response-body '. as $r|try del(.data.bannerInfo,.data.bannerList,.data.bannerListV2)catch $r'
 
-{# 首页 - 负一楼、资料库 - AI工具推荐 #} (?i)^https:\/\/(appwk|tanbi)\.baidu\.com\/gsula\/sula\/syncmrecall$ url jsonjq-response-body 'del(.data.items)'
+{# 首页 - 负一楼、资料库 - AI工具推荐 #} (?i)^https:\/\/(appwk|tanbi)\.baidu\.com\/gsula\/sula\/syncmrecall$ url jsonjq-response-body '. as $r|try del(.data.items)catch $r'
 
-{# 首页 - 内容推荐 #} (?i)^https:\/\/appwk\.baidu\.com\/appapi\/index\/tab\? url jsonjq-response-body 'del(.data)'
+{# 首页 - 内容推荐 #} (?i)^https:\/\/appwk\.baidu\.com\/appapi\/index\/tab\? url jsonjq-response-body '. as $r|try del(.data)catch $r'
 
 {# 搜索 - 热门搜索 #} (?i)^https:\/\/appwk\.baidu\.com\/appapi\/search\/hot\? url reject-dict
 
 {# 搜索 - 搜索发现 #} (?i)^https:\/\/appwk\.baidu\.com\/naapi\/search\/wkhotwords\? url reject-dict
 
-{# 我的 - 作品推荐 #} (?i)^https:\/\/appwk\.baidu\.com\/appapi\/forum\/feed\?reqMode=wenkuapp_main_feed url jsonjq-response-body 'del(.data)'
+{# 我的 - 作品推荐 #} (?i)^https:\/\/appwk\.baidu\.com\/appapi\/forum\/feed\?reqMode=wenkuapp_main_feed url jsonjq-response-body '. as $r|try del(.data)catch $r'
 
 {# 我的 - 会员任务 #} (?i)^https:\/\/appwk\.baidu\.com\/appapi\/task\/viptasklist\? url reject-dict
 

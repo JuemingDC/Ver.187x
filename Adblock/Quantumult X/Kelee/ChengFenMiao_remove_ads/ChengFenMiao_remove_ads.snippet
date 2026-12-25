@@ -17,7 +17,7 @@
 
 # 商品购买连接
 (?i)^https:\/\/app\.chengfenmiao\.com\/item\/closet\? url reject-dict
-(?i)^https:\/\/app\.chengfenmiao\.com\/helper\/setting\? url jsonjq-response-body 'del(.detail_buy_sites, .bottom_sites)'
+(?i)^https:\/\/app\.chengfenmiao\.com\/helper\/setting\? url jsonjq-response-body '. as $r|try del(.detail_buy_sites,.bottom_sites)catch $r'
 
 {# 搜索发现 #} (?i)^https:\/\/app\.chengfenmiao\.com\/Helper\/HotWords\? url reject-dict
 

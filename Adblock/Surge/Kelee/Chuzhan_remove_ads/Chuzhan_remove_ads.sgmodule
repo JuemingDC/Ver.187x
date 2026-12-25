@@ -14,8 +14,8 @@
 [Body Rewrite]
 
 # 配置文件 - 各页面广告
-http-response-jq (?i)^https:\/\/app\.huashi6\.com\/app\/common\/config$ 'setpath(["data","disableAd"]; true) | setpath(["data","showTopFloatAdvanceTips"]; false)'
-http-response-jq (?i)^https:\/\/app\.huashi6\.com\/app\/common\/config$ 'del(.data.adsConfigIOS, .data.adsConfigAndroid, .data.url.tabMarket)'
+http-response-jq (?i)^https:\/\/app\.huashi6\.com\/app\/common\/config$ 'reduce [[["data","disableAd"],true],[["data","showTopFloatAdvanceTips"],false]][] as [$p,$v](.;. as $r|try(if getpath($p[:-1])|has($p[-1]) then setpath($p;$v) else . end)catch $r)'
+http-response-jq (?i)^https:\/\/app\.huashi6\.com\/app\/common\/config$ '. as $r|try del(.data.adsConfigIOS,.data.adsConfigAndroid)catch $r|. as $r|try del(.data.url.tabMarket)catch $r'
 
 # 样式配置 - 各页面横幅
 http-response-jq (?i)^https:\/\/app\.huashi6\.com\/app\/common\/layouts$ '.data |= {CZ_MINE_MENUS: .CZ_MINE_MENUS}'

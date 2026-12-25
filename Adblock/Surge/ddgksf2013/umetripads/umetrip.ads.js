@@ -2,7 +2,7 @@
 /* Adapter: GPL-3.0-only; derived from ScriptHub b943361f11be5795b3eb10f9cc4e5497642922fc. See vendor/script-hub/NOTICE.md. */
 (function(){
 
-const __rtHost={request:typeof $request==='undefined'?undefined:$request,response:typeof $response==='undefined'?undefined:$response,done:$done,store:typeof $persistentStore==='undefined'?undefined:$persistentStore,codecs:(function(legacy,native={}){
+const __rtHost={request:typeof $request==='undefined'?undefined:$request,response:typeof $response==='undefined'?undefined:$response,done:$done,store:typeof $persistentStore==='undefined'?undefined:$persistentStore,environment:typeof $environment==='undefined'?undefined:$environment,network:typeof $network==='undefined'?undefined:$network,codecs:(function(legacy,native={}){
   let legacyProvider;
   const text=value=>{if(typeof value==='symbol')throw new TypeError('Cannot convert a Symbol to a string');return String(value);};
   const dictionary=value=>{if(value===undefined||value===null)return {};if(typeof value!=='object'&&typeof value!=='function')throw new TypeError('Options must be an object');return value;};
@@ -227,11 +227,30 @@ const __rtApplyApis=(0,function (config, host, run) {
             if (!own(result, 'path'))
                 result.path = rawPath(originalRequest);
         }
-        if (!own(result, 'sessionIndex') && host.request && typeof host.request.id === 'string') {
-            result.sessionIndex = host.request.id;
+        const sessionId = raw => {
+            if (typeof raw === 'number' && Number.isFinite(raw))
+                return raw;
+            if (typeof raw !== 'string' || !raw)
+                return undefined;
+            if (/^\d+$/.test(raw)) {
+                const n = Number(raw);
+                if (Number.isSafeInteger(n))
+                    return n;
+            }
+            let h = 2166136261;
+            for (let i = 0; i < raw.length; i++) {
+                h ^= raw.charCodeAt(i);
+                h = Math.imul(h, 16777619);
+            }
+            return h >>> 0;
+        };
+        if (!own(result, 'sessionIndex') && host.request && host.request.id !== undefined) {
+            const sid = sessionId(host.request.id);
+            if (sid !== undefined)
+                result.sessionIndex = sid;
         }
-        if (requestRole && false && false && !own(result, 'id') && host.request && typeof host.request.sessionIndex === 'string') {
-            result.id = host.request.sessionIndex;
+        if (requestRole && false && false && !own(result, 'id') && host.request && (typeof host.request.sessionIndex === 'number' || typeof host.request.sessionIndex === 'string')) {
+            result.id = String(host.request.sessionIndex);
         }
         const nativeHeaders = value.headers;
         if (nativeHeaders !== undefined)
@@ -255,7 +274,7 @@ const __rtApplyApis=(0,function (config, host, run) {
     const request = view(host.request, true);
     const response = view(host.response);
     let completed = false;
-    const finish = value => { completed = true; return host.done(value); };
+    const finish = (...args) => { completed = true; return host.done(...args); };
     function message(value, synthetic) {
         if (!value || typeof value !== 'object' || Array.isArray(value))
             return fail('completion requires an object');
@@ -307,13 +326,14 @@ const __rtApplyApis=(0,function (config, host, run) {
             }
         ;
         ;
+        ;
         return out;
     }
     function done(value) {
         if (completed)
             return;
         if (['task', 'network', 'generic'].includes("response"))
-            return finish(value ?? {});
+            return value === undefined ? finish() : finish(value);
         if (value === undefined || value === null)
             return finish({});
         if (value === response || value === request) {
@@ -370,6 +390,10 @@ const __rtApplyApis=(0,function (config, host, run) {
     ;
     ;
     ;
+    const environment = Object.assign({}, host.environment);
+    if (!own(environment, 'ssid') && host.network && host.network.wifi && typeof host.network.wifi.ssid === 'string' && host.network.wifi.ssid) {
+        environment.ssid = host.network.wifi.ssid;
+    }
     const overlay = {
         $request: request, $response: response, $done: done
     };
@@ -388,7 +412,7 @@ return (function(nativeDone,run){
   };
   const recover=error=>{
     if(nativeFailed&&error===nativeError)throw error;
-    try{if(typeof console!=='undefined'&&typeof console.log==='function')console.log('[CONV] HTTP script failed; '+(attempted?'completion already submitted':'passing through unchanged'),error);}catch{}
+    try{if(typeof console!=='undefined'&&typeof console.log==='function')console.log('[CONV] HTTP script failed; '+(attempted?'completion already submitted':'passing through unchanged')+': '+(error&&typeof error==='object'&&'stack'in error&&error.stack?error.stack:error&&typeof error==='object'&&'message'in error&&error.message?error.message:String(error)));}catch{}
     if(!attempted)return done({});
   };
   try{

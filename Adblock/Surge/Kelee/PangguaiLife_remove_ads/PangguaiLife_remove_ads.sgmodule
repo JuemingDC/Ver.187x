@@ -14,8 +14,8 @@
 [Body Rewrite]
 
 # 首页 - 好物推荐
-http-response-jq (?i)^https:\/\/userapi\.qiekj\.com\/local-life\/tab-order$ 'setpath(["data"]; "[]")'
-http-response-jq (?i)^https:\/\/userapi\.qiekj\.com\/integralGoods\/queryIntegralGoodsCategoryList$ 'setpath(["data"]; "[]")'
+http-response-jq (?i)^https:\/\/userapi\.qiekj\.com\/local-life\/tab-order$ 'if type=="object" and has("data") then .data="[]" else . end'
+http-response-jq (?i)^https:\/\/userapi\.qiekj\.com\/integralGoods\/queryIntegralGoodsCategoryList$ 'if type=="object" and has("data") then .data="[]" else . end'
 
 [Map Local]
 # 首页 - 顶部横幅轮播图、网格广告、信息流广告、浮窗广告

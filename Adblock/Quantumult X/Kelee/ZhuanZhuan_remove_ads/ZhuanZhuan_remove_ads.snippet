@@ -13,9 +13,9 @@
 
 {# 开屏广告 #} (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzlogic\/getOpenScreen$ url reject-dict
 
-{# 首页 - 精简 #} (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzlogic\/mycontinenthomepage\? url jsonjq-response-body 'del(.respData.topOpera.leftOpera, .respData.topOpera.rightOpera2, .respData.topActBanner, .respData.bmArea)'
+{# 首页 - 精简 #} (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzlogic\/mycontinenthomepage\? url jsonjq-response-body '. as $r|try del(.respData.topOpera.leftOpera,.respData.topOpera.rightOpera2)catch $r|. as $r|try del(.respData.topActBanner,.respData.bmArea)catch $r'
 
-{# 首页 - 顶部下拉配置 #} (?i)^https:\/\/app\.zhuanzhuan\.com\/zzx\/transfer\/getConfigInfo\? url jsonjq-response-body 'del(.respData.freeMarketTabLeadPop, .respData.topOperations)'
+{# 首页 - 顶部下拉配置 #} (?i)^https:\/\/app\.zhuanzhuan\.com\/zzx\/transfer\/getConfigInfo\? url jsonjq-response-body '. as $r|try del(.respData.freeMarketTabLeadPop,.respData.topOperations)catch $r'
 
 {# 首页 - 悬浮挂件、信息流推广 #} (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getfeedflowinfo\? url jsonjq-response-body 'if .respData.userRed.campName == "OCD挂件" then del(.respData.userRed) else . end | .respData.infoData |= map(del(.rotateResource,.appRecommendResource,."cargoGroupCardV2"))'
 
@@ -40,6 +40,6 @@
 {# 我的页面 - 更多工具 #} (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmymoretools$ url jsonjq-response-body 'walk(if type == "object" and .name == "免流量特权" then empty else . end) | del(.respData.groupList[] | select(.groupName == "活动参与" or .groupName == "金融工具"))'
 
 # 精简我的页面
-(?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmyprofilev3$ url jsonjq-response-body '(del(.respData.bmNewInfo)) | (del(.respData.itemGroupList[].itemList[] | select(.name == "天天赚钱" or .name == "借钱")) | del(.respData.itemGroupList[] | select(.groupType == 15)))'
+(?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmyprofilev3$ url jsonjq-response-body '(. as $r|try del(.respData.bmNewInfo)catch $r) | (del(.respData.itemGroupList[].itemList[] | select(.name == "天天赚钱" or .name == "借钱")) | del(.respData.itemGroupList[] | select(.groupType == 15)))'
 
 hostname = app.zhuanzhuan.com

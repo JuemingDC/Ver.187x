@@ -13,13 +13,13 @@
 
 [Body Rewrite]
 # 开屏广告
-http-response-jq (?i)^https:\/\/api\.cece\.com\/user\/init\? 'del(.data.launch_img_url, .data.launch_goto_url)'
+http-response-jq (?i)^https:\/\/api\.cece\.com\/user\/init\? '. as $r|try del(.data.launch_img_url,.data.launch_goto_url)catch $r'
 
 # 配置 - 新年皮肤、春节皮肤、课程、商城、反馈入口、Luna/心元 AI 咨询师配置、广告开关、社区信息流广告、开屏广告、社区点赞动画、青少年模式弹窗、日志上传
-http-response-jq (?i)^https:\/\/api\.cece\.com\/common\/app\/app_config\? 'setpath(["data","is_new_year"]; false) | setpath(["data","spring_festival"]; false) | setpath(["data","show_feedback_entry"]; false) | setpath(["data","show_course_entry"]; false) | setpath(["data","show_store_entry"]; false) | setpath(["data","show_luna"]; false) | setpath(["data","show_ead"]; false) | setpath(["data","show_ad"]; false) | setpath(["data","show_live_filter_tarot"]; false) | setpath(["data","community_feed_adswitch"]; false) | setpath(["data","open_screen_ad_times"]; 0) | setpath(["data","open_screen_ad_duration"]; 0) | setpath(["data","isShowThumbsGif"]; false) | setpath(["data","teenager_mode_open"]; false) | setpath(["data","flu_log"]; false)'
+http-response-jq (?i)^https:\/\/api\.cece\.com\/common\/app\/app_config\? '. as $r|try(if .data|type=="object" then .data|=reduce [["is_new_year",false],["spring_festival",false],["show_feedback_entry",false],["show_course_entry",false],["show_store_entry",false],["show_luna",false],["show_ead",false],["show_ad",false],["show_live_filter_tarot",false],["community_feed_adswitch",false],["open_screen_ad_times",0],["open_screen_ad_duration",0],["isShowThumbsGif",false],["teenager_mode_open",false],["flu_log",false]][] as [$k,$v](.;if has($k) then .[$k]=$v else . end) else . end)catch $r'
 
 # 配置 - 活动列表、运势推送、展示实验
-http-response-jq (?i)^https:\/\/api\.cece\.com\/common\/app\/app_config\? 'del(.data.activity_list, .data.fortune_ab_config)'
+http-response-jq (?i)^https:\/\/api\.cece\.com\/common\/app\/app_config\? '. as $r|try del(.data.activity_list,.data.fortune_ab_config)catch $r'
 
 # 首页 - 金刚位红点文字图
 http-response-jq (?i)^https:\/\/api\.cece\.com\/chart\/tools\/home_10_tools\? '.data.tools |= map(del(.icon_tip_image))'
@@ -27,7 +27,7 @@ http-response-jq (?i)^https:\/\/api\.cece\.com\/chart\/tools\/home_10_tools\? '.
 # 首页 - 标签
 http-response-jq (?i)^https:\/\/api\.cece\.com\/user\/index\/tab_list\? '.data.tabs |= map(select(.type != "shop"))'
 
-http-response-jq (?i)^https:\/\/api\.cece\.com\/common\/app\/risk_entrance\? 'setpath(["data","ai_fortune_show_ask_tool"]; false) | setpath(["data","ai_sign_show_ask_tool"]; false) | setpath(["data","single_tool_show_dice_card"]; false) | setpath(["data","single_tool_show_tarot_card"]; false) | setpath(["data","single_tool_show_bazi_card"]; false) | setpath(["data","single_tool_show_hepan_card"]; false) | setpath(["data","single_tool_show_ziwei_card"]; false) | setpath(["data","single_tool_show_xingpan_card"]; false) | setpath(["data","multi_tool_show_card"]; false) | setpath(["data","ai_ccai_show_multi_tool"]; false)'
+http-response-jq (?i)^https:\/\/api\.cece\.com\/common\/app\/risk_entrance\? '. as $r|try(if .data|type=="object" then .data|=reduce [["ai_fortune_show_ask_tool",false],["ai_sign_show_ask_tool",false],["single_tool_show_dice_card",false],["single_tool_show_tarot_card",false],["single_tool_show_bazi_card",false],["single_tool_show_hepan_card",false],["single_tool_show_ziwei_card",false],["single_tool_show_xingpan_card",false],["multi_tool_show_card",false],["ai_ccai_show_multi_tool",false]][] as [$k,$v](.;if has($k) then .[$k]=$v else . end) else . end)catch $r'
 
 [Map Local]
 

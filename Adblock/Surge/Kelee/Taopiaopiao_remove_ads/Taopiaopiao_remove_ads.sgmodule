@@ -14,7 +14,7 @@
 [Body Rewrite]
 
 # 首页 - 悬浮广告、搜索词填充
-http-response-jq (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopintegrationapi\.homeconfig\/ 'del(.data.returnValue.floatingBanner, .data.returnValue.searchShadeList)'
+http-response-jq (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopintegrationapi\.homeconfig\/ '. as $r|try del(.data.returnValue.floatingBanner,.data.returnValue.searchShadeList)catch $r'
 
 # 首页 - 标签、背景颜色
 http-response-jq (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopintegrationapi\.homeconfig\/ '.data.returnValue.topTab |= map(select(.activeImage | not)) | .data.returnValue.topTab |= map(del(.backgroundColor))'

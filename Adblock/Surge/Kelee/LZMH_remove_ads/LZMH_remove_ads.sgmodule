@@ -19,7 +19,7 @@
 [Body Rewrite]
 
 # 我的
-http-response-jq (?i)^https:\/\/lzmh\.lz-qs\.com:6025\/lzmh_app_api\/api\/v2\/user\/getUserBaseInfoAndConfig\? 'del(.value.config)'
+http-response-jq (?i)^https:\/\/lzmh\.lz-qs\.com:6025\/lzmh_app_api\/api\/v2\/user\/getUserBaseInfoAndConfig\? '. as $r|try del(.value.config)catch $r'
 
 [Map Local]
 # 首页 - 金刚位

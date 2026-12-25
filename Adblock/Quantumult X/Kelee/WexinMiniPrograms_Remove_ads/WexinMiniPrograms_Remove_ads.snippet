@@ -225,8 +225,8 @@ host, wxsnsdythumb.wxs.qq.com, reject
 (?i)^https:\/\/daijia\.kuaidadi\.com\/gateway\?api=prado\.cms\.delivery\.batch&apiVe url reject-dict
 
 # 汇付天下 mcsp.cloudpnr.com
-(?i)^https:\/\/mcsp\.cloudpnr\.com\/api\/miniapp\/popular\/T_MINIAPP$ url jsonjq-response-body 'del(.data)'
-(?i)^https:\/\/saas-ad\.cloudpnr\.com\/huifuad-base-api\/api\/tactics\/ad$ url jsonjq-response-body 'reduce [["data",0],["data",1],["data",2]][] as $p (.; delpaths([$p]))'
+(?i)^https:\/\/mcsp\.cloudpnr\.com\/api\/miniapp\/popular\/T_MINIAPP$ url jsonjq-response-body '. as $r|try del(.data)catch $r'
+(?i)^https:\/\/saas-ad\.cloudpnr\.com\/huifuad-base-api\/api\/tactics\/ad$ url jsonjq-response-body 'reduce [["data",0],["data",1],["data",2]][] as $p(.;. as $r|try delpaths([$p])catch $r)'
 
 {# 纷果出行 api.szbgcx.cn #} (?i)^https:\/\/api\.szbgcx\.cn\/account\/adv\/ url reject
 
@@ -234,12 +234,12 @@ host, wxsnsdythumb.wxs.qq.com, reject
 {# 12306 - 旅游·热门产品 #} (?i)^https:\/\/mobile\.12306\.cn\/wxxcx\/openplatform-inner\/miniprogram\/wifiapps\/tourism\/tourismBase\/api\/scenic\/getThemeProduct? url reject-dict
 {# 12306 - 弹窗广告 #} (?i)^https:\/\/mobile\.12306\.cn\/wxxcx\/openplatform-inner\/miniprogram\/wifiapps\/appFrontEnd\/v2\/lounge\/open-smooth-common\/carService\/getCivilzedSlogan url reject-dict
 
-{# 美团点餐 #} (?i)^https:\/\/rms\.meituan\.com\/api\/v1\/rmsmina\/c\/queryShopPortalInfo\? url jsonjq-response-body 'del(.data.popUpWindows)'
+{# 美团点餐 #} (?i)^https:\/\/rms\.meituan\.com\/api\/v1\/rmsmina\/c\/queryShopPortalInfo\? url jsonjq-response-body '. as $r|try del(.data.popUpWindows)catch $r'
 
 # 腾讯手机充值 - 充值选择页面推广
 (?i)^https:\/\/chong\.qq\.com\/tws\/wxmobile\/GetProduct4App\? url jsonjq-response-body 'del(.respInfo.reserveProductList) | .respInfo.shortcut |= map(select(.name != "充流量" and .name != "领话费券"))'
 (?i)^https:\/\/chong\.qq\.com\/tws\/wxmobile4app\/GetSecondProduct\? url jsonjq-response-body 'del(.respInfo.productList) | .respInfo.shortcut |= map(select(.name != "充流量" and .name != "领话费券"))'
-{# 腾讯手机充值 - 余额查询页面 - 特惠流量包推广 #} (?i)^https:\/\/chong\.qq\.com\/tws\/usernumberinfo\/GetUserInfo\? url jsonjq-response-body 'del(.data.request.number.markSeat.servicehallOperList, .data.request.number.servicehallOperList, .data.request.number.markSeat.servicehallFuncList, .data.request.number.servicehallFuncList)'
+{# 腾讯手机充值 - 余额查询页面 - 特惠流量包推广 #} (?i)^https:\/\/chong\.qq\.com\/tws\/usernumberinfo\/GetUserInfo\? url jsonjq-response-body 'reduce [["data","request","number","markSeat","servicehallOperList"],["data","request","number","servicehallOperList"],["data","request","number","markSeat","servicehallFuncList"],["data","request","number","servicehallFuncList"]][] as $p(.;. as $r|try delpaths([$p])catch $r)'
 {# 腾讯手机充值 - 充值付款页面推广 - 中国移动 #} (?i)^https:\/\/wx\.online-cmcc\.cn\/contactpoint\/customer\/api\/list\? url reject-dict
 {# 腾讯手机充值 - 付款成功页面推广 - 中国移动 #} (?i)^https:\/\/wx\.10086\.cn\/qwhdhub\/activity\/info url reject-dict
 # 企迈点单系统去广告

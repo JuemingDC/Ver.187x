@@ -17,7 +17,7 @@
 
 {# 我的 - 权益推广、外卖福利推广、钱包 #} (?i)^https:\/\/color\.jddj\.com\/client\.action\?functionId=wmHome$ url jsonjq-response-body '(.floors |= map(del(.data.tnData.newsInfo?))) | .floors |= (map(select(.mId != "newWalletIdFloor" and .mId != "recommendfloor"))) | .floors |= (map(.data |= (if .tnData? then del(.tnData.cardList, .tnData.cardListStatic, .tnData.walletList) else . end)))'
 
-{# 点评 - 搜索栏填充词、种草提示 #} (?i)^https:\/\/api\.m\.jd\.com\/client\.action$ url jsonjq-response-body '(del(.data.searchDTO.searchWords, .data.wishlistDTO.bubbleTip)) | (.data.tabList |= (map(select(.code == "recommendation" or .code == "find_food")) | map(if .code == "recommendation" then .dpHomeFeedTabResultDTOList = .dpHomeFeedTabResultDTOList[0:2] else . end | .dpHomeBannerResultDTOList = [])))'
+{# 点评 - 搜索栏填充词、种草提示 #} (?i)^https:\/\/api\.m\.jd\.com\/client\.action$ url jsonjq-response-body '(. as $r|try del(.data.searchDTO.searchWords)catch $r|. as $r|try del(.data.wishlistDTO.bubbleTip)catch $r) | (.data.tabList |= (map(select(.code == "recommendation" or .code == "find_food")) | map(if .code == "recommendation" then .dpHomeFeedTabResultDTOList = .dpHomeFeedTabResultDTOList[0:2] else . end | .dpHomeBannerResultDTOList = [])))'
 
 # 点评 - 顶部功能入口、品质美味研究所横幅、中部类别标签
 

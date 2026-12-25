@@ -22,38 +22,38 @@ http-response-jq (?i)^https:\/\/api\.zhihu\.com\/root\/tab\/v\d(?:\?.+)?$ '.tab_
 http-response-jq (?i)^https:\/\/api\.zhihu\.com\/topstory\/recommend\? '.data |= map(select(.type == "ComponentCard"))'
 
 # 问题页 - 所有回答
-http-response-jq (?i)^https:\/\/api\.zhihu\.com\/questions\/\d+\/feeds\? 'del(.ad_info)'
+http-response-jq (?i)^https:\/\/api\.zhihu\.com\/questions\/\d+\/feeds\? '. as $r|try del(.ad_info)catch $r'
 
 # 回答页 - 评论交流 - 评论氛围满意度调查
-http-response-jq (?i)^https:\/\/api\.zhihu\.com\/comment_v\d\/(answers|pins)\/\d+\/root_comment\? 'del(.atmosphere_voting_config)'
+http-response-jq (?i)^https:\/\/api\.zhihu\.com\/comment_v\d\/(answers|pins)\/\d+\/root_comment\? '. as $r|try del(.atmosphere_voting_config)catch $r'
 
 # 回答页 - 文末 - 搜索标签、猜你想搜悬浮标签
-http-response-jq (?i)^https:\/\/(api|page-info)(?:\.zhihu)?\.com\/answers\/v\d\/\d+(?:\?.*)?$ 'del(.third_business, .float_search_word)'
+http-response-jq (?i)^https:\/\/(api|page-info)(?:\.zhihu)?\.com\/answers\/v\d\/\d+(?:\?.*)?$ '. as $r|try del(.third_business,.float_search_word)catch $r'
 
 # 回答页 - 文末卡片
 http-response-jq (?i)^https:\/\/(api|page-info)(?:\.zhihu)?\.com\/answers\/v\d\/\d+(?:\?.*)?$ '.structured_content.segments |= map(select(.type != "card"))'
 http-response-jq (?i)^https:\/\/api\.zhihu\.com\/topstory\/recommend\? '.data[]?.children |= (if type == "array" then map(select(.id != "ring")) else . end)'
 
 # 回答页 - 文末卡片、评论区左下角入口
-http-response-jq (?i)^https:\/\/api\.zhihu\.com\/(articles|answers|pins)\/v\d\/\d+\? 'del(.third_business, .ring_info, .interaction_bar_plugins)'
+http-response-jq (?i)^https:\/\/api\.zhihu\.com\/(articles|answers|pins)\/v\d\/\d+\? '. as $r|try del(.third_business,.ring_info,.interaction_bar_plugins)catch $r'
 
 # 回答页 - 大家在讨论
-http-response-jq (?i)^https:\/\/api\.zhihu\.com\/comment_v\d\/answers\/\d+\/list-headers$ 'del(.continuous_consumption_module)'
+http-response-jq (?i)^https:\/\/api\.zhihu\.com\/comment_v\d\/answers\/\d+\/list-headers$ '. as $r|try del(.continuous_consumption_module)catch $r'
 
 # 播客 - 主播招聘横幅
-http-response-jq (?i)^https:\/\/api\.zhihu\.com\/podcasts\/hub\/v\d$ 'del(.banners)'
+http-response-jq (?i)^https:\/\/api\.zhihu\.com\/podcasts\/hub\/v\d$ '. as $r|try del(.banners)catch $r'
 
 # 搜索 - 猜你想搜
 http-response-jq (?i)^https:\/\/api\.zhihu\.com\/search\/recommend_query\/v\d\? '.recommend_queries.queries |= map(select(.type == "normal"))'
 
 # 搜索 - 悬浮挂件
-http-response-jq (?i)^https:\/\/api\.zhihu\.com\/search_v\d\? 'del(.pendant)'
+http-response-jq (?i)^https:\/\/api\.zhihu\.com\/search_v\d\? '. as $r|try del(.pendant)catch $r'
 
 # 搜索 - 标签
 http-response-jq (?i)^https:\/\/api\.zhihu\.com\/search\/tabs\? '.data |= map(select(.t | IN("general", "ai_zhida", "recent", "people", "zvideo", "ring", "topic", "podcast", "column", "pin", "favlist")))'
 
 # 我的 - 开通盐选会员卡片
-http-response-jq (?i)^https:\/\/api\.zhihu\.com\/people\/self$ 'del(.vip_info.entrance_new.right_button, .vip_info.entrance_v2)'
+http-response-jq (?i)^https:\/\/api\.zhihu\.com\/people\/self$ '. as $r|try del(.vip_info.entrance_new.right_button)catch $r|. as $r|try del(.vip_info.entrance_v2)catch $r'
 
 [Map Local]
 

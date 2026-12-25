@@ -17,7 +17,7 @@
 (?i)^https:\/\/nine\.ifeng\.com\/startUpAdPrestrainList\? url reject-dict
 (?i)^https:\/\/nine\.ifeng\.com\/startUpAddAd\? url reject-dict
 
-{# 底栏 #} (?i)^https:\/\/config\.nine\.ifeng\.com\/news\/cow\? url jsonjq-response-body '(.bottomNav|=map(select(.NavId=="bottomNavNews" or .NavId=="bottomNavMine"))) | (del(.zip_url))'
+{# 底栏 #} (?i)^https:\/\/config\.nine\.ifeng\.com\/news\/cow\? url jsonjq-response-body '(.bottomNav|=map(select(.NavId=="bottomNavNews" or .NavId=="bottomNavMine"))) | (. as $r|try del(.zip_url)catch $r)'
 
 # 皮肤
 
@@ -32,11 +32,11 @@
 {# 活动任务 #} (?i)^https:\/\/user\.iclient\.ifeng\.com\/active_task\/channel\? url reject-dict
 
 # 首页- 顶部频道
-(?i)^https:\/\/config\.nine\.ifeng\.com\/news\/channel\? url jsonjq-response-body '(.defaultChannel |= map(select(.id == "commenterch" or .id == "sy" or .id == "vipchannel" or .id == "rank_hot_merge" or .id == "rtnews" or .id == "sp" or .id == "mil" or .id == "finance" or .id == "history" or .id == "momentsnew" or .id == "taihai" or .id == "focusnews" or .id == "rcmd" or .id == "tw" or .id == "HK" or .id == "dawanqu1"))) | (del(.more, .youngChannel))'
+(?i)^https:\/\/config\.nine\.ifeng\.com\/news\/channel\? url jsonjq-response-body '(.defaultChannel |= map(select(.id == "commenterch" or .id == "sy" or .id == "vipchannel" or .id == "rank_hot_merge" or .id == "rtnews" or .id == "sp" or .id == "mil" or .id == "finance" or .id == "history" or .id == "momentsnew" or .id == "taihai" or .id == "focusnews" or .id == "rcmd" or .id == "tw" or .id == "HK" or .id == "dawanqu1"))) | (. as $r|try del(.more,.youngChannel)catch $r)'
 
 {# 信息流 #} (?i)^https:\/\/nine\.ifeng\.com\/headline\? url jsonjq-response-body 'walk(if type == "object" and has("item") and (.item | type == "array") then .item |= map(select(.type == "phvideo" or .type == "doc" or .type == "phreclist")) else . end)'
 
-{# 文末广告 #} (?i)^https:\/\/nine\.ifeng\.com\/getNewsDocs\? url jsonjq-response-body 'del(.body.showAdvert, .body.adData)'
+{# 文末广告 #} (?i)^https:\/\/nine\.ifeng\.com\/getNewsDocs\? url jsonjq-response-body '. as $r|try del(.body.showAdvert,.body.adData)catch $r'
 
 # 文末推荐 - 仅移除广告
 # ^https:\/\/nine\.ifeng\.com\/newRelatedDocs\? response-body-json-jq 'walk(if type == "object" and has("item") and (.item | type == "array") then .item |= map(select(.type == "phvideo" or .type == "doc" or .type == "phreclist" or .type == "short")) else . end)'

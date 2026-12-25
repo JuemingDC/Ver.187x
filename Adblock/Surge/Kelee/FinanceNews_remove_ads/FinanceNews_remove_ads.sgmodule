@@ -17,10 +17,10 @@
 http-response-jq (?i)^https:\/\/api-one-wscn\.awtmt\.com\/apiv1\/kvconfig\/items\/tabbarconfig1$ '.data.items |= [.[] | select(.key == "news" or .key == "live")]'
 
 # 付费文章 - 底部横幅
-http-response-jq (?i)^https:\/\/api-one-wscn\.awtmt\.com\/apiv1\/content\/articles\/ 'del(.data.recommend_vip_img_uri)'
+http-response-jq (?i)^https:\/\/api-one-wscn\.awtmt\.com\/apiv1\/content\/articles\/ '. as $r|try del(.data.recommend_vip_img_uri)catch $r'
 
 # 付费文章 - 底部会员体系介绍图
-http-response-jq (?i)^https:\/\/api-one-wscn\.awtmt\.com\/\/apiv1\/kvconfig\/items\/membersrights$ 'del(.data.vip_article)'
+http-response-jq (?i)^https:\/\/api-one-wscn\.awtmt\.com\/\/apiv1\/kvconfig\/items\/membersrights$ '. as $r|try del(.data.vip_article)catch $r'
 
 [Map Local]
 # 开屏广告、文末大师课推广及会员推广、信息流付费文章

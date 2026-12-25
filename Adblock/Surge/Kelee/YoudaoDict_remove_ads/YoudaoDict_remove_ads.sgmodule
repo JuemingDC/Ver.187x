@@ -16,7 +16,7 @@ DOMAIN,ad-sdk-config.youdao.com,REJECT,extended-matching,pre-matching
 
 [Body Rewrite]
 # 首页右上角推广
-http-response-jq (?i)^https:\/\/dict\.youdao\.com\/homepage\/toolbar\/get\/ 'del(.data.vipTag)'
+http-response-jq (?i)^https:\/\/dict\.youdao\.com\/homepage\/toolbar\/get\/ '. as $r|try del(.data.vipTag)catch $r'
 
 [Map Local]
 

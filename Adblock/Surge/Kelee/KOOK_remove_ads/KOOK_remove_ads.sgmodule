@@ -14,10 +14,10 @@
 [Body Rewrite]
 
 # 横幅推广
-http-response-jq (?i)^https:\/\/(m|www)\.kookapp\.cn\/api\/v\d\/user\/settings$ 'del(.ad_banner, .advertise_on_off)'
+http-response-jq (?i)^https:\/\/(m|www)\.kookapp\.cn\/api\/v\d\/user\/settings$ '. as $r|try del(.ad_banner,.advertise_on_off)catch $r'
 
 # 底栏商城入口
-http-response-jq (?i)^https:\/\/(m|www)\.kookapp\.cn\/api\/v\d\/user\/settings$ 'setpath(["ios_mall_switch"]; false)'
+http-response-jq (?i)^https:\/\/(m|www)\.kookapp\.cn\/api\/v\d\/user\/settings$ 'if type=="object" and has("ios_mall_switch") then .ios_mall_switch=false else . end'
 
 # 发现 - 顶部频道
 http-response-jq (?i)^https:\/\/www\.kookapp\.cn\/api\/v3\/discover\/tab-list\? '.data.items |= map(select(.id == 472 or .id == 473 or .id == 475))'

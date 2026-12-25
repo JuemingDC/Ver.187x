@@ -14,10 +14,10 @@
 [Body Rewrite]
 
 # 发现 - 热搜榜、每日签到
-http-response-jq (?i)^https:\/\/hera-webapp\.fenbi\.com\/(iphone|ipad)\/recommend\/info\? 'del(.data.rollingBanner)'
+http-response-jq (?i)^https:\/\/hera-webapp\.fenbi\.com\/(iphone|ipad)\/recommend\/info\? '. as $r|try del(.data.rollingBanner)catch $r'
 
 # 底栏图标
-http-response-jq (?i)^https:\/\/ke\.fenbi\.com\/(iphone|ipad)\/v3\/apps\/config\? 'del(.data.bottomIconInfos.position.iconDefaultUrl, .data.bottomIconInfos.position.iconSelectedUrl, .data.bottomIconInfos.position.nightModeIconDefaultUrl, .data.bottomIconInfos.position.nightModeIconSelectedUrl)'
+http-response-jq (?i)^https:\/\/ke\.fenbi\.com\/(iphone|ipad)\/v3\/apps\/config\? '. as $r|try del(.data.bottomIconInfos.position.iconDefaultUrl,.data.bottomIconInfos.position.iconSelectedUrl,.data.bottomIconInfos.position.nightModeIconDefaultUrl,.data.bottomIconInfos.position.nightModeIconSelectedUrl)catch $r'
 
 [Map Local]
 # 开屏广告、弹窗广告、悬浮窗

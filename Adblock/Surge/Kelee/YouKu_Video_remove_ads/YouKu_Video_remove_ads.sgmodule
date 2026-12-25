@@ -41,10 +41,10 @@ DOMAIN,youku-acs.m.taobao.com,REJECT,extended-matching,pre-matching
 
 [Body Rewrite]
 # 开屏广告、水印、贴片广告
-http-response-jq (?i)^https:\/\/un-acs\.youku\.com\/gw\/mtop\.youku\.play\.ups\.appinfo\.get 'del(.data.data.ad, .data.data.watermark, .data.data.ykad)'
+http-response-jq (?i)^https:\/\/un-acs\.youku\.com\/gw\/mtop\.youku\.play\.ups\.appinfo\.get '. as $r|try del(.data.data.ad,.data.data.watermark,.data.data.ykad)catch $r'
 
 # 热剧弹窗
-http-response-jq (?i)^https:\/\/push\.m\.youku\.com\/collect-api\/get_push_interval_config_wx\? 'del(.data.tipContent, .data.tipContentNew)'
+http-response-jq (?i)^https:\/\/push\.m\.youku\.com\/collect-api\/get_push_interval_config_wx\? '. as $r|try del(.data.tipContent,.data.tipContentNew)catch $r'
 
 [MITM]
 hostname = %APPEND% push.m.youku.com, un-acs.youku.com

@@ -17,10 +17,10 @@ AND,((PROTOCOL,QUIC),(DOMAIN-SUFFIX,xiaohongshu.com,extended-matching)),REJECT
 [Body Rewrite]
 
 # 搜索页
-http-response-jq (?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/banner_list$ 'setpath(["data"]; "{}")'
-http-response-jq (?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/hot_list$ 'setpath(["data","items"]; "[]")'
-http-response-jq (?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/search\/hint 'setpath(["data","hint_words"]; "[]")'
-http-response-jq (?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/search\/trending\? 'setpath(["data","queries"]; "[]") | setpath(["data","hint_word"]; "{}")'
+http-response-jq (?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/banner_list$ 'if type=="object" and has("data") then .data="{}" else . end'
+http-response-jq (?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/hot_list$ '. as $r|try(if .data|has("items") then .data.items="[]" else . end)catch $r'
+http-response-jq (?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/search\/hint '. as $r|try(if .data|has("hint_words") then .data.hint_words="[]" else . end)catch $r'
+http-response-jq (?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/search\/trending\? 'reduce [[["data","queries"],"[]"],[["data","hint_word"],"{}"]][] as [$p,$v](.;. as $r|try(if getpath($p[:-1])|has($p[-1]) then setpath($p;$v) else . end)catch $r)'
 
 [Map Local]
 # 小红书水印

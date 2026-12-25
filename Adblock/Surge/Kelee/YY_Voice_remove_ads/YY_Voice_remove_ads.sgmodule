@@ -25,7 +25,7 @@ DOMAIN,ysad.yy.com,REJECT,extended-matching,pre-matching
 http-response-jq (?i)^https:\/\/yyapp-idx\.yy\.com\/mobyy\/nav\/index\/idx\? '.data[].modules |= map(select(.name != "新版本滚动条" and .name != "通栏轮播" and .name != "新静默位"))'
 
 # 移除底栏按钮
-http-response-jq (?i)^https:\/\/tab\.yy\.com\/tabs\? 'del(.data.tabsForSelect)'
+http-response-jq (?i)^https:\/\/tab\.yy\.com\/tabs\? '. as $r|try del(.data.tabsForSelect)catch $r'
 http-response-jq (?i)^https:\/\/tab\.yy\.com\/tabs\? '.data.tabs |= map(select(.alias == "follow" or .alias == "im" or .alias == "me"))'
 
 # 清理我的页面

@@ -14,14 +14,14 @@
 [Body Rewrite]
 
 # 首页 - 版本更新弹窗、搜索标签、搜索反馈、横幅推广、产品推广、问卷调查、下拉广告
-http-response-jq (?i)^https:\/\/api\.bevol\.com\/appmain\/app\/home\/page$ 'del(.result.versionPopUp, .result.isShowSearchLabel, .result.isShowSearchFeedBack, .result.centerBannerAdvert, .result.programmaticAdvertising, .result.mattsData, .result.questionnaireMap, .result.appPullDownAdvert)'
+http-response-jq (?i)^https:\/\/api\.bevol\.com\/appmain\/app\/home\/page$ '. as $r|try del(.result.versionPopUp,.result.isShowSearchLabel,.result.isShowSearchFeedBack,.result.centerBannerAdvert,.result.programmaticAdvertising,.result.mattsData,.result.questionnaireMap,.result.appPullDownAdvert)catch $r'
 
 # 发现 - 信息流推广
-http-response-jq (?i)^https:\/\/api\.bevol\.com\/appmain\/app\/home\/feed$ 'del(.result.banners)'
+http-response-jq (?i)^https:\/\/api\.bevol\.com\/appmain\/app\/home\/feed$ '. as $r|try del(.result.banners)catch $r'
 http-response-jq (?i)^https:\/\/api\.bevol\.com\/appmain\/app\/home\/feed$ '. | .result.returnList |= (map(select(.tname == "userPart"))) | .result.returnList |= map(select(. | has("adId") | not))'
 
 # 美修盒 - 新人活动、主页活动、品牌专区、图片广告、弹窗广告
-http-response-jq (?i)^https:\/\/api\.bevol\.com\/trialbox\/shop\/app\/homePage$ 'del(.result.firstPersonActivity, .result.mainActivity, .result.brandZone, .result.imageAD2, .result.couponPopupInfo)'
+http-response-jq (?i)^https:\/\/api\.bevol\.com\/trialbox\/shop\/app\/homePage$ '. as $r|try del(.result.firstPersonActivity,.result.mainActivity,.result.brandZone,.result.imageAD2,.result.couponPopupInfo)catch $r'
 
 [Map Local]
 # 开屏广告

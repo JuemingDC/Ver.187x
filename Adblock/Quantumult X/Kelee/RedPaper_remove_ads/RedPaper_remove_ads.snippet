@@ -22,10 +22,10 @@
 (?i)^https:\/\/www\.xiaohongshu\.com\/api\/sns\/(?:v1\/ads\/resource|v2\/hey\/\w+\/hey_gallery) url reject-dict
 
 # 搜索页
-(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/banner_list$ url jsonjq-response-body 'setpath(["data"]; "{}")'
-(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/hot_list$ url jsonjq-response-body 'setpath(["data","items"]; "[]")'
-(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/search\/hint url jsonjq-response-body 'setpath(["data","hint_words"]; "[]")'
-(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/search\/trending\? url jsonjq-response-body 'setpath(["data","queries"]; "[]") | setpath(["data","hint_word"]; "{}")'
+(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/banner_list$ url jsonjq-response-body 'if type=="object" and has("data") then .data="{}" else . end'
+(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/hot_list$ url jsonjq-response-body '. as $r|try(if .data|has("items") then .data.items="[]" else . end)catch $r'
+(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/search\/hint url jsonjq-response-body '. as $r|try(if .data|has("hint_words") then .data.hint_words="[]" else . end)catch $r'
+(?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/search\/trending\? url jsonjq-response-body 'reduce [[["data","queries"],"[]"],[["data","hint_word"],"{}"]][] as [$p,$v](.;. as $r|try(if getpath($p[:-1])|has($p[-1]) then setpath($p;$v) else . end)catch $r)'
 # 移除图片和实况照片水印
 (?i)^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/note\/(?:imagefeed|live_photo\/save) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/Kelee/RedPaper_remove_ads/RedPaper_remove_ads.js
 

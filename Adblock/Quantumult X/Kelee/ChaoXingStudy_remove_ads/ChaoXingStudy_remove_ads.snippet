@@ -11,13 +11,13 @@
 
 
 
-{# 开屏广告 #} (?i)^https:\/\/learn\.chaoxing\.com\/apis\/service\/appConfig\? url jsonjq-response-body 'del(.data.ad)'
+{# 开屏广告 #} (?i)^https:\/\/learn\.chaoxing\.com\/apis\/service\/appConfig\? url jsonjq-response-body '. as $r|try del(.data.ad)catch $r'
 
 # 横幅
 (?i)^https:\/\/home-yd\.chaoxing\.com\/apis\/data\/getAdsRecommend\? url reject-dict
 (?i)^https:\/\/home-yd\.chaoxing\.com\/apis\/banner\/getConfigInfoForXsqy\? url reject-dict
 
-{# 校园补给站 - 频道 #} (?i)^https:\/\/apps\.chaoxing\.com\/apis\/home\/getHpXsqy\.jspx\? url jsonjq-response-body '(.data.list |= map(select(.pid == 4 or .pid == 44)) | .data.list_xsqy |= map(select(.pid == 4 or .pid == 44)) | .data.list_xysqbj |= map(select(.pid == 4 or .pid == 44)) | .data.lanmu |= map(select(.id == 4 or .id == 44))) | (del(.data.list_timeapp))'
+{# 校园补给站 - 频道 #} (?i)^https:\/\/apps\.chaoxing\.com\/apis\/home\/getHpXsqy\.jspx\? url jsonjq-response-body '(.data.list |= map(select(.pid == 4 or .pid == 44)) | .data.list_xsqy |= map(select(.pid == 4 or .pid == 44)) | .data.list_xysqbj |= map(select(.pid == 4 or .pid == 44)) | .data.lanmu |= map(select(.id == 4 or .id == 44))) | (. as $r|try del(.data.list_timeapp)catch $r)'
 
 # 校园补给站 - 频道
 

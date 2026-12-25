@@ -22,7 +22,7 @@ URL-REGEX,^https:\/\/(ask|cgate)\.zhaopin\.com\/operation\/ad\/,REJECT,extended-
 
 [Body Rewrite]
 # 职Q - 横幅推广
-http-response-jq (?i)^https:\/\/ask\.zhaopin\.com\/plat-zqa-server\/home\/\d\.\d\.\d\/getHomeContents\? 'delpaths([["data","templates",0,"data","banner"]])'
+http-response-jq (?i)^https:\/\/ask\.zhaopin\.com\/plat-zqa-server\/home\/\d\.\d\.\d\/getHomeContents\? '. as $r|try del(.data.templates[0].data.banner)catch $r'
 
 [Map Local]
 

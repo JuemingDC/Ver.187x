@@ -14,13 +14,13 @@
 [Body Rewrite]
 
 # 我的 - 轮播图、会员促销词
-http-response-jq (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.wireless\.user\.my\.content\.get\/ 'del(.data.banner, .data.performFilmVip.userProfitList)'
+http-response-jq (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.wireless\.user\.my\.content\.get\/ '. as $r|try del(.data.banner)catch $r|. as $r|try del(.data.performFilmVip.userProfitList)catch $r'
 
 # 我的 - 专属推荐
-http-response-jq (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.wireless\.mypage\.feed\/ 'del(.data.feedCard)'
+http-response-jq (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.wireless\.mypage\.feed\/ '. as $r|try del(.data.feedCard)catch $r'
 
 # 搜索填充词
-http-response-jq (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.mec\.aristotle\.get\/ 'del(.data.data.top.keywords)'
+http-response-jq (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.mec\.aristotle\.get\/ '. as $r|try del(.data.data.top.keywords)catch $r'
 
 [Map Local]
 # 开屏广告

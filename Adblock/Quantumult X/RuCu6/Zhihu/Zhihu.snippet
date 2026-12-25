@@ -23,12 +23,12 @@ ip6-cidr, 2402:4e00:1200:ed00:0:9089:6dac:96b6/128, reject
 (?i)^https:\/\/api\.zhihu\.com\/prague\/related_suggestion_native\/feed\? url reject-dict
 (?i)^https:\/\/api\.zhihu\.com\/related_recommend\/feed\/waterfall\? url reject-dict
 (?i)^https:\/\/api\.zhihu\.com\/v5\.1\/topics\/answer\/\d+\/relation url reject-dict
-(?i)^https:\/\/api\.zhihu\.com\/comment_v5\/(pins\/)?\d+\/root_comment\? url jsonjq-response-body 'del(.atmosphere_voting_config)'
+(?i)^https:\/\/api\.zhihu\.com\/comment_v5\/(pins\/)?\d+\/root_comment\? url jsonjq-response-body '. as $r|try del(.atmosphere_voting_config)catch $r'
 (?i)^https:\/\/api\.zhihu\.com\/questions\/\d+(?:\/answers|\/feeds|\?include=) url jsonjq-response-body 'del(.ad_info, .data.ad_info?, .query_info) | if (.data | type) == "array" then .data |= map(select(.target?.answer_type? // "" | tostring | contains("paid") | not)) else . end'
 
 # 会员页面 - 弹窗、悬浮动图
 (?i)^https:\/\/api\.zhihu\.com\/(?:bazaar\/float_window|market\/popovers_v2) url reject-dict
-(?i)^https:\/\/api\.zhihu\.com\/bazaar\/vip_tab\/header\? url jsonjq-response-body 'del(.activity_banner, .activity_window, .vip_tip)'
+(?i)^https:\/\/api\.zhihu\.com\/bazaar\/vip_tab\/header\? url jsonjq-response-body '. as $r|try del(.activity_banner,.activity_window,.vip_tip)catch $r'
 
 # 其他 - 服务器推送配置
 (?i)^https:\/\/api\.zhihu\.com\/ab\/api\/v1\/products\/zhihu\/platforms\/ios\/config url reject-dict

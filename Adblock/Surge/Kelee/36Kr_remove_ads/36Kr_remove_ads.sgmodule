@@ -19,10 +19,10 @@ DOMAIN,ad.jiemian.com,REJECT,extended-matching,pre-matching
 
 [Body Rewrite]
 # 配置修改 - 开屏广告、签到任务、积分商城、分销图标、顶部导航右侧运营位
-http-response-jq (?i)^https:\/\/gateway\.36kr\.com\/api\/mis\/sys\/config\? 'del(.data.contentConfig, .data.positionConfigList, .data.switchConfig.ios.sunrise_sign, .data.switchConfig.ios.sunrise_sunit_task, .data.switchConfig.ios.sunrise_sunit_mall, .data.switchConfig.ios.sunrise_distribution_icon, .data.secondFloorConfig)'
+http-response-jq (?i)^https:\/\/gateway\.36kr\.com\/api\/mis\/sys\/config\? '. as $r|try del(.data.contentConfig,.data.positionConfigList)catch $r|. as $r|try del(.data.switchConfig.ios.sunrise_sign,.data.switchConfig.ios.sunrise_sunit_task,.data.switchConfig.ios.sunrise_sunit_mall,.data.switchConfig.ios.sunrise_distribution_icon)catch $r|. as $r|try del(.data.secondFloorConfig)catch $r'
 
 # 禁用SDK
-http-response-jq (?i)^https:\/\/36kr\.com\/global\/sensors\/config\/iOS\.conf\? 'setpath(["configs","disableSDK"]; true)'
+http-response-jq (?i)^https:\/\/36kr\.com\/global\/sensors\/config\/iOS\.conf\? '. as $r|try(if .configs|has("disableSDK") then .configs.disableSDK=true else . end)catch $r'
 
 # 底栏精简
 http-response-jq (?i)^https:\/\/gateway\.36kr\.com\/api\/mis\/nav\? '.data.navList |= [ .[] | select(.navNick == "home" or .navNick == "newsflash" or .navNick == "me") ]'
@@ -31,7 +31,7 @@ http-response-jq (?i)^https:\/\/gateway\.36kr\.com\/api\/mis\/nav\? '.data.navLi
 http-response-jq (?i)^https:\/\/gateway\.36kr\.com\/api\/mis\/nav\/home\/subnav\/recom\? '.data.bannerList |= map(select(.itemType != 0))'
 
 # 首页 - 信息流广告
-http-response-jq (?i)^https:\/\/gateway\.36kr\.com\/api\/mis\/nav\/home\/subnav\/flow\/ 'del(.data.adItemList)'
+http-response-jq (?i)^https:\/\/gateway\.36kr\.com\/api\/mis\/nav\/home\/subnav\/flow\/ '. as $r|try del(.data.adItemList)catch $r'
 
 [Map Local]
 

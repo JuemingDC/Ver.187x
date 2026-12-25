@@ -14,7 +14,7 @@
 [Body Rewrite]
 
 # 桌面图标配置
-http-response-jq (?i)^https:\/\/cn\.iot\.dreame\.tech:13267\/dreame-system\/dreame-app\/setting\/query$ 'del(.data.appIconConfig)'
+http-response-jq (?i)^https:\/\/cn\.iot\.dreame\.tech:13267\/dreame-system\/dreame-app\/setting\/query$ '. as $r|try del(.data.appIconConfig)catch $r'
 
 [Map Local]
 # 广告下发

@@ -15,7 +15,7 @@
 
 {# 广告下发 #} (?i)^https:\/\/patientgate\.91160\.com\/advert-api\/ url reject-dict
 
-{# 首页 - 体检套餐推荐 #} (?i)^https:\/\/soapi\.91160\.com\/homepage-recommendation\/recommendation\/medical\/complex\? url jsonjq-response-body 'del(.data.checkupList)'
+{# 首页 - 体检套餐推荐 #} (?i)^https:\/\/soapi\.91160\.com\/homepage-recommendation\/recommendation\/medical\/complex\? url jsonjq-response-body '. as $r|try del(.data.checkupList)catch $r'
 
 {# 首页 - 推荐套餐、推荐科普 #} (?i)^https:\/\/soapi\.91160\.com\/homepage-recommendation\/homepage\/flow\? url jsonjq-response-body '.data.rows |= map(select(.type as $type | ["GOOD", "ARTICLE"] | index($type) | not))'
 

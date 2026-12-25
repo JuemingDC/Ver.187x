@@ -30,9 +30,9 @@ host, titan.pinduoduo.com, reject
 (?i)^https:\/\/api\.pinduoduo\.com\/api\/xrec\/goods_rec\/pay_after_use_v2\? url reject-dict
 (?i)^https:\/\/api\.pinduoduo\.com\/api\/zaire_biz\/chat\/resource\/get_list_data url reject-dict
 (?i)^https:\/\/api\.pinduoduo\.com\/search_hotquery\? url reject-dict
-(?i)^https:\/\/api\.pinduoduo\.com\/api\/oak\/integration\/render url jsonjq-response-body 'del(.bottom_section_list, .ui.bottom_section, .ui.live_section.float_info)'
-(?i)^https:\/\/api\.pinduoduo\.com\/api\/philo\/personal\/hub\? url jsonjq-response-body 'del(.monthly_card_entrance, .personal_banner, .personal_center_style_v2_vo, .icon_set.icons, .icon_set.top_personal_icons, .title_bar_items)'
-(?i)^https:\/\/api\.pinduoduo\.com\/search url jsonjq-response-body 'del(.expansion)'
+(?i)^https:\/\/api\.pinduoduo\.com\/api\/oak\/integration\/render url jsonjq-response-body 'reduce [["bottom_section_list"],["ui","bottom_section"],["ui","live_section","float_info"]][] as $p(.;. as $r|try delpaths([$p])catch $r)'
+(?i)^https:\/\/api\.pinduoduo\.com\/api\/philo\/personal\/hub\? url jsonjq-response-body '. as $r|try del(.monthly_card_entrance,.personal_banner,.personal_center_style_v2_vo)catch $r|. as $r|try del(.icon_set.icons,.icon_set.top_personal_icons)catch $r|. as $r|try del(.title_bar_items)catch $r'
+(?i)^https:\/\/api\.pinduoduo\.com\/search url jsonjq-response-body '. as $r|try del(.expansion)catch $r'
 # 精简首页
 (?i)^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub\? url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/RuCu6/pinduoduo/pinduoduo.js
 # 精简评价页

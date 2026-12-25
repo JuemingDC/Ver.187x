@@ -74,7 +74,7 @@ const __rtHost={request:typeof $request==='undefined'?undefined:$request,respons
   function atob(value){if(!arguments.length)throw new TypeError('One argument required');let s=text(value).replace(/[\t\n\f\r ]/g,'');if(s.length%4===0)s=s.replace(/==?$/,'');if(s.length%4===1||/[^A-Za-z0-9+/]/.test(s))invalid();let bits=0,buffer=0,out='';for(let i=0;i<s.length;i++){buffer=(buffer<<6)|alphabet.indexOf(s[i]);bits+=6;if(bits>=8){bits-=8;out+=String.fromCharCode((buffer>>bits)&255);}}return out;}
   function btoa(value){if(!arguments.length)throw new TypeError('One argument required');const s=text(value);let out='';for(let i=0;i<s.length;i+=3){const a=s.charCodeAt(i),b=s.charCodeAt(i+1),c=s.charCodeAt(i+2);if(a>255||b>255||c>255)invalid();const word=(a<<16)|((b||0)<<8)|(c||0);out+=alphabet[(word>>>18)&63]+alphabet[(word>>>12)&63]+(i+1<s.length?alphabet[(word>>>6)&63]:'=')+(i+2<s.length?alphabet[word&63]:'=');}return out;}
   return {TextEncoder,TextDecoder,atob,btoa};
-})((undefined),{TextDecoder:typeof TextDecoder==='undefined'?undefined:TextDecoder}),http:typeof $httpClient==='undefined'?undefined:$httpClient,task:typeof $task==='undefined'?undefined:$task,store:typeof $persistentStore==='undefined'?undefined:$persistentStore,notify:typeof $notification==='undefined'?undefined:$notification,environment:typeof $environment==='undefined'?undefined:$environment,global:globalThis,url:(function(codecs){/* whatwg-url
+})((undefined),{TextDecoder:typeof TextDecoder==='undefined'?undefined:TextDecoder}),http:typeof $httpClient==='undefined'?undefined:$httpClient,task:typeof $task==='undefined'?undefined:$task,store:typeof $persistentStore==='undefined'?undefined:$persistentStore,notify:typeof $notification==='undefined'?undefined:$notification,environment:typeof $environment==='undefined'?undefined:$environment,network:typeof $network==='undefined'?undefined:$network,global:globalThis,url:(function(codecs){/* whatwg-url
 The MIT License (MIT)
 
 Copyright (c) Sebastian Mayr
@@ -336,11 +336,30 @@ const __rtApplyApis=(0,function (config, host, run) {
             if (!own(result, 'path'))
                 result.path = rawPath(originalRequest);
         }
-        if (!own(result, 'sessionIndex') && host.request && typeof host.request.id === 'string') {
-            result.sessionIndex = host.request.id;
+        const sessionId = raw => {
+            if (typeof raw === 'number' && Number.isFinite(raw))
+                return raw;
+            if (typeof raw !== 'string' || !raw)
+                return undefined;
+            if (/^\d+$/.test(raw)) {
+                const n = Number(raw);
+                if (Number.isSafeInteger(n))
+                    return n;
+            }
+            let h = 2166136261;
+            for (let i = 0; i < raw.length; i++) {
+                h ^= raw.charCodeAt(i);
+                h = Math.imul(h, 16777619);
+            }
+            return h >>> 0;
+        };
+        if (!own(result, 'sessionIndex') && host.request && host.request.id !== undefined) {
+            const sid = sessionId(host.request.id);
+            if (sid !== undefined)
+                result.sessionIndex = sid;
         }
-        if (requestRole && false && false && !own(result, 'id') && host.request && typeof host.request.sessionIndex === 'string') {
-            result.id = host.request.sessionIndex;
+        if (requestRole && false && false && !own(result, 'id') && host.request && (typeof host.request.sessionIndex === 'number' || typeof host.request.sessionIndex === 'string')) {
+            result.id = String(host.request.sessionIndex);
         }
         const nativeHeaders = value.headers;
         if (nativeHeaders !== undefined)
@@ -364,7 +383,7 @@ const __rtApplyApis=(0,function (config, host, run) {
     const request = view(host.request, true);
     const response = view(host.response);
     let completed = false;
-    const finish = value => { completed = true; return host.done(value); };
+    const finish = (...args) => { completed = true; return host.done(...args); };
     function message(value, synthetic) {
         if (!value || typeof value !== 'object' || Array.isArray(value))
             return fail('completion requires an object');
@@ -416,13 +435,14 @@ const __rtApplyApis=(0,function (config, host, run) {
             }
         ;
         ;
+        ;
         return out;
     }
     function done(value) {
         if (completed)
             return;
         if (['task', 'network', 'generic'].includes("response"))
-            return finish(value ?? {});
+            return value === undefined ? finish() : finish(value);
         if (value === undefined || value === null)
             return finish({});
         if (value === response || value === request) {
@@ -461,9 +481,8 @@ const __rtApplyApis=(0,function (config, host, run) {
         const req = { url: input.url };
         if (own(input, 'headers'))
             req.headers = Object.assign({}, input.headers);
-        let requestBody = own(input, 'body') ? input.body : undefined;
-        if (requestBody === undefined && style === 'promise' && own(input, 'bodyBytes'))
-            requestBody = input.bodyBytes;
+        const promiseBytes = style === 'promise' && own(input, 'bodyBytes') ? input.bodyBytes : undefined;
+        const requestBody = promiseBytes !== undefined ? promiseBytes : (own(input, 'body') ? input.body : undefined);
         if (requestBody !== undefined) {
             if (binary(requestBody))
                 req["body"] = bytes(requestBody);
@@ -585,7 +604,8 @@ const __rtApplyApis=(0,function (config, host, run) {
             return host.task.fetch(plan.req).then(r => {
                 if (!r)
                     return callback('HTTP transport returned no response', undefined, undefined);
-                return callback(null, { status: status(r.statusCode), headers: headers(r.headers || {}) }, input && input['binary-mode'] && own(r, 'bodyBytes') ? bytes(r.bodyBytes) : r.body);
+                const rawBytes = own(r, 'bodyBytes') ? r.bodyBytes : undefined;
+                return callback(null, { status: status(r.statusCode), headers: headers(r.headers || {}) }, input && input['binary-mode'] && rawBytes !== undefined ? bytes(rawBytes) : r.body);
             }, e => callback(e && e.error || e, undefined, undefined));
         };
     const nativeStore = host.store;
@@ -657,7 +677,9 @@ const __rtApplyApis=(0,function (config, host, run) {
             }
         }
         const post = host.notify.post.bind(host.notify);
-        return Object.keys(mapped).length ? post(title, subtitle, body, mapped) : post(title, subtitle, body);
+        const coerce = v => v;
+        const t = coerce(title), s = coerce(subtitle), b = coerce(body);
+        return Object.keys(mapped).length ? post(t, s, b, mapped) : post(t, s, b);
     }
     let argument = undefined;
     ;
@@ -668,6 +690,9 @@ const __rtApplyApis=(0,function (config, host, run) {
         script.startTime = t instanceof Date ? t : new Date(t * 1000);
     }
     const environment = Object.assign({}, host.environment);
+    if (!own(environment, 'ssid') && host.network && host.network.wifi && typeof host.network.wifi.ssid === 'string' && host.network.wifi.ssid) {
+        environment.ssid = host.network.wifi.ssid;
+    }
     const overlay = {
         $request: request, $response: response, $done: done, $script: script,
         $task: { fetch: taskFetch }, $httpClient: http,
@@ -709,7 +734,7 @@ return (function(nativeDone,run){
   };
   const recover=error=>{
     if(nativeFailed&&error===nativeError)throw error;
-    try{if(typeof console!=='undefined'&&typeof console.log==='function')console.log('[CONV] HTTP script failed; '+(attempted?'completion already submitted':'passing through unchanged'),error);}catch{}
+    try{if(typeof console!=='undefined'&&typeof console.log==='function')console.log('[CONV] HTTP script failed; '+(attempted?'completion already submitted':'passing through unchanged')+': '+(error&&typeof error==='object'&&'stack'in error&&error.stack?error.stack:error&&typeof error==='object'&&'message'in error&&error.message?error.message:String(error)));}catch{}
     if(!attempted)return done({});
   };
   try{

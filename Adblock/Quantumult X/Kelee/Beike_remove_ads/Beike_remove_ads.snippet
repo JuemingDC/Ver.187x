@@ -12,12 +12,12 @@
 
 
 # 开屏广告、弹窗
-(?i)^https:\/\/apps\.api\.ke\.com\/platform\/shellapp\/homepage\/initData\/mini\? url jsonjq-response-body 'del(.data.bootpage, .data.bottom_bar_activity)'
+(?i)^https:\/\/apps\.api\.ke\.com\/platform\/shellapp\/homepage\/initData\/mini\? url jsonjq-response-body '. as $r|try del(.data.bootpage,.data.bottom_bar_activity)catch $r'
 (?i)^https:\/\/apps\.api\.ke\.com\/config\/config\/bootpage\? url reject-dict
 
 {# 我的 - 房源专属推荐 #} (?i)^https:\/\/apps\.api\.ke\.com\/platform\/shellapp\/userCenter\/feed\? url reject-dict
 
-{# 我的 - 左上角贝壳岛屋游戏入口 #} (?i)^https:\/\/apps\.api\.ke\.com\/platform\/shellapp\/userCenter\/info\? url jsonjq-response-body '(del(.data.islandModule)) | (del(.data.mainIcons.list[] | select(.indexKey == "coupon")))'
+{# 我的 - 左上角贝壳岛屋游戏入口 #} (?i)^https:\/\/apps\.api\.ke\.com\/platform\/shellapp\/userCenter\/info\? url jsonjq-response-body '(. as $r|try del(.data.islandModule)catch $r) | (del(.data.mainIcons.list[] | select(.indexKey == "coupon")))'
 
 # 我的 - 钱包入口
 

@@ -16,6 +16,6 @@ host, axxd.xmseeyouyima.com, reject
 
 {# 帖子底部 - 推荐阅读 #} (?i)^https:\/\/circle\.(xm)?seeyouyima\.com\/v\d\/article_recommend\? url reject
 
-{# 青少年模式弹窗 #} (?i)^https:\/\/common\.seeyouyima\.com\/v2\/conf_list$ url jsonjq-response-body 'del(.data.confList.Minor_mode_card)'
+{# 青少年模式弹窗 #} (?i)^https:\/\/common\.seeyouyima\.com\/v2\/conf_list$ url jsonjq-response-body '. as $r|try del(.data.confList.Minor_mode_card)catch $r'
 
 hostname = circle.seeyouyima.com, circle.xmseeyouyima.com, common.seeyouyima.com

@@ -2061,9 +2061,26 @@ const __rtApplyApis=(0,function (config, host, run) {
             if (!own(result, 'path'))
                 result.path = rawPath(originalRequest);
         }
+        const sessionId = raw => {
+            if (typeof raw === 'number' && Number.isFinite(raw))
+                return raw;
+            if (typeof raw !== 'string' || !raw)
+                return undefined;
+            if (/^\d+$/.test(raw)) {
+                const n = Number(raw);
+                if (Number.isSafeInteger(n))
+                    return n;
+            }
+            let h = 2166136261;
+            for (let i = 0; i < raw.length; i++) {
+                h ^= raw.charCodeAt(i);
+                h = Math.imul(h, 16777619);
+            }
+            return h >>> 0;
+        };
         ;
-        if (requestRole && false && config.to === 'qx' && !own(result, 'id') && host.request && typeof host.request.sessionIndex === 'string') {
-            result.id = host.request.sessionIndex;
+        if (requestRole && false && config.to === 'qx' && !own(result, 'id') && host.request && (typeof host.request.sessionIndex === 'number' || typeof host.request.sessionIndex === 'string')) {
+            result.id = String(host.request.sessionIndex);
         }
         const nativeHeaders = value.headers;
         if (nativeHeaders !== undefined)
@@ -2103,7 +2120,7 @@ const __rtApplyApis=(0,function (config, host, run) {
     const request = view(host.request, true);
     const response = view(host.response);
     let completed = false;
-    const finish = value => { completed = true; return host.done(value); };
+    const finish = (...args) => { completed = true; return host.done(...args); };
     function message(value, synthetic) {
         if (!value || typeof value !== 'object' || Array.isArray(value))
             return fail('completion requires an object');
@@ -2163,6 +2180,10 @@ const __rtApplyApis=(0,function (config, host, run) {
             }
         if (target.completion.synthetic === 'flat')
             delete out.abort;
+        if (config.to === 'qx' && !synthetic && true && false) {
+            delete out.body;
+            delete out.bodyBytes;
+        }
         if (target.completion.synthetic === 'flat' && !synthetic && true && own(out, 'headers') && !own(out, 'body') && !own(out, 'bodyBytes') && true) {
             const original = host.response;
             const data = original && binaryBody(original);
@@ -2179,7 +2200,7 @@ const __rtApplyApis=(0,function (config, host, run) {
         if (completed)
             return;
         if (['task', 'network', 'generic'].includes("response"))
-            return finish(value ?? {});
+            return value === undefined ? finish() : finish(value);
         if (value === undefined || value === null)
             return finish({});
         if (value === response || value === request) {
@@ -2291,6 +2312,7 @@ const __rtApplyApis=(0,function (config, host, run) {
     }
     if (config.argumentSchema && true && typeof argument === 'string')
         argument = JSON.parse(argument);
+    ;
     const overlay = {
         $request: request, $response: response, $done: done,
         $persistentStore: store,
@@ -2313,7 +2335,7 @@ if(({"response":["qx","surge"]}[__rtHost.response===undefined?'request':'respons
   };
   const recover=error=>{
     if(nativeFailed&&error===nativeError)throw error;
-    try{if(typeof console!=='undefined'&&typeof console.log==='function')console.log('[CONV] HTTP script failed; '+(attempted?'completion already submitted':'passing through unchanged'),error);}catch{}
+    try{if(typeof console!=='undefined'&&typeof console.log==='function')console.log('[CONV] HTTP script failed; '+(attempted?'completion already submitted':'passing through unchanged')+': '+(error&&typeof error==='object'&&'stack'in error&&error.stack?error.stack:error&&typeof error==='object'&&'message'in error&&error.message?error.message:String(error)));}catch{}
     if(!attempted)return done({});
   };
   try{

@@ -12,6 +12,6 @@
 
 {# 广告接口 #} host, ads.reader.yueyouxs.com, reject
 
-{# 修改应用配置 #} (?i)^https:\/\/goway\.reader\.yueyouxs\.com\/assemble\/app\/basic\/getAppInfo\? url jsonjq-response-body '(del(.data.isShowDLPopup, .data.isShowGame, .data.touTiaoShowDlPopup, .data.offLineDownload.WatchVideoBtnDesc, .data.readVipFirstCfg, .data.readVipNormalCfg, .data.notifyAd, .data.hotStartSplashTime, .data.hotStartReqSwitch, .data.isShowBFTab, .data.popReqDelayTime, .data.benefitCfg, .data.chestTask, .data.hotStartAd, .data.activeTagList, .data.secondOrderCfg, .data.secondOrderList, .data.blockedWordsCfg, .data.aaReportListCfg, .data.pddAdSwitch, .data.isShowShelfAuthPopup, .data.firstPopUpAmount)) | (setpath(["data","isAdClosed"]; true))'
+{# 修改应用配置 #} (?i)^https:\/\/goway\.reader\.yueyouxs\.com\/assemble\/app\/basic\/getAppInfo\? url jsonjq-response-body '(. as $r|try del(.data.isShowDLPopup,.data.isShowGame,.data.touTiaoShowDlPopup)catch $r|. as $r|try del(.data.offLineDownload.WatchVideoBtnDesc)catch $r|. as $r|try del(.data.readVipFirstCfg,.data.readVipNormalCfg,.data.notifyAd,.data.hotStartSplashTime,.data.hotStartReqSwitch,.data.isShowBFTab,.data.popReqDelayTime,.data.benefitCfg,.data.chestTask,.data.hotStartAd,.data.activeTagList,.data.secondOrderCfg,.data.secondOrderList,.data.blockedWordsCfg,.data.aaReportListCfg,.data.pddAdSwitch,.data.isShowShelfAuthPopup,.data.firstPopUpAmount)catch $r) | (. as $r|try(if .data|has("isAdClosed") then .data.isAdClosed=true else . end)catch $r)'
 
 hostname = goway.reader.yueyouxs.com

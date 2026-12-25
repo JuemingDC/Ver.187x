@@ -13,20 +13,20 @@
 
 [Body Rewrite]
 # 解除MitM限制
-http-response-jq (?i)^https:\/\/tnc\d-(bjlgy|ali[a-z]{2})\d?\.zijieapi\.com\/get_domains\/v\d\/\? 'setpath(["data","opaque_data_enabled"]; 0) | setpath(["data","ttnet_http_dns_enabled"]; 0) | setpath(["data","ttnet_quic_enabled"]; 0) | setpath(["data","ttnet_tt_http_dns"]; 0)'
+http-response-jq (?i)^https:\/\/tnc\d-(bjlgy|ali[a-z]{2})\d?\.zijieapi\.com\/get_domains\/v\d\/\? '. as $r|try(if .data|type=="object" then .data|=reduce [["opaque_data_enabled",0],["ttnet_http_dns_enabled",0],["ttnet_quic_enabled",0],["ttnet_tt_http_dns",0]][] as [$k,$v](.;if has($k) then .[$k]=$v else . end) else . end)catch $r'
 
 # 移除域名映射
 http-response-jq (?i)^https:\/\/tnc\d-(bjlgy|ali[a-z]{2})\d?\.zijieapi\.com\/get_domains\/v\d\/\? '.data.ttnet_dispatch_actions |= map(select(.action != "dispatch" and .action != "tc"))'
 
 # 我的页面 - 看视频免费听歌60分钟
-http-response-jq (?i)^https:\/\/(beta-luna\.douyin|api5-lq\.qishui)\.com\/luna\/me\? 'del(.reward_ad_banner)'
+http-response-jq (?i)^https:\/\/(beta-luna\.douyin|api5-lq\.qishui)\.com\/luna\/me\? '. as $r|try del(.reward_ad_banner)catch $r'
 
 # 播放页面 - 视频流
 # ^https:\/\/(beta-luna\.douyin|api5-lq\.qishui)\.com\/luna\/me\/recently-played-media\? response-body-json-jq '.media |= map(select(.type != "video"))'
 http-response-jq (?i)^https:\/\/(beta-luna\.douyin|api5-lq\.qishui)\.com\/luna\/feed\/song-tab\? 'del(.items[] | select(.type == "video_track_mix"))'
 
 # 播放器界面 - 播放进度条提示语
-http-response-jq (?i)^https:\/\/(beta-luna\.douyin|api5-lq\.qishui)\.com\/luna\/card\? 'del(.preview_guide)'
+http-response-jq (?i)^https:\/\/(beta-luna\.douyin|api5-lq\.qishui)\.com\/luna\/card\? '. as $r|try del(.preview_guide)catch $r'
 
 # 播放器界面 - 你关注的人喜欢了
 http-response-jq (?i)^https:\/\/(beta-luna\.douyin|api5-lq\.qishui)\.com\/luna\/card\? 'del(.card_items[] | select(has("priority_display")))'

@@ -13,10 +13,10 @@
 
 [Body Rewrite]
 # 开屏广告、弹窗
-http-response-jq (?i)^https:\/\/apps\.api\.ke\.com\/platform\/shellapp\/homepage\/initData\/mini\? 'del(.data.bootpage, .data.bottom_bar_activity)'
+http-response-jq (?i)^https:\/\/apps\.api\.ke\.com\/platform\/shellapp\/homepage\/initData\/mini\? '. as $r|try del(.data.bootpage,.data.bottom_bar_activity)catch $r'
 
 # 我的 - 左上角贝壳岛屋游戏入口
-http-response-jq (?i)^https:\/\/apps\.api\.ke\.com\/platform\/shellapp\/userCenter\/info\? 'del(.data.islandModule)'
+http-response-jq (?i)^https:\/\/apps\.api\.ke\.com\/platform\/shellapp\/userCenter\/info\? '. as $r|try del(.data.islandModule)catch $r'
 
 # 我的 - 钱包入口
 http-response-jq (?i)^https:\/\/apps\.api\.ke\.com\/platform\/shellapp\/userCenter\/info\? 'del(.data.mainIcons.list[] | select(.indexKey == "coupon"))'
