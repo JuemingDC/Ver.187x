@@ -193,10 +193,6 @@ host-suffix, trustcenter.cn, direct
 host-suffix, windowsazure.cn, direct
 host-suffix, windowsazurestatus.cn, direct
 host-suffix, xboxlive.cn, direct
-host, dc.applicationinsights.azure.com, ssid
-host, dc.services.visualstudio.com, ssid
-host, live.applicationinsights.azure.com, ssid
-host, rt.services.visualstudio.com, ssid
 host, aurora-customization-usw2.lithium.com, ssid
 host, azure.microsoft.com, ssid
 host, azuremarketplace.microsoft.com, ssid
@@ -215,6 +211,7 @@ host, statics-marketingsites-eus-ms-com.akamaized.net, ssid
 host, statics-marketingsites-wcus-ms-com.akamaized.net, ssid
 host, vsmarketplacebadge.apphb.com, ssid
 host, www.microsoft.com, ssid
+host, microsoft.com, ssid
 host-suffix, in.applicationinsights.azure.com, ssid
 host-suffix, skydrive.wns.windows.com, ssid
 host-suffix, l-0005.l-msedge.net, ssid
