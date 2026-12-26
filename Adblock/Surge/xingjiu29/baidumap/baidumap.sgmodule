@@ -1,50 +1,56 @@
-#!name=百度地图去广告与净化
+#!name=百度地图去广告
 #!category=Ver.187x
-#!desc=移除开屏广告、首页横幅广告、底栏打车「六折起」/详情页「特惠」/打车页「超划算」/搜索「双旦」/我的店铺「抄底价」角标、登录有好礼弹窗、打车页营销弹窗与横幅浮标、地点详情页 CPC 广告（大家还在看/同城精选/场站租车/横幅广告/订阅资讯）、我的页签到/天天领钱/出行保/借钱/热门活动/蜜雪冰城皮肤浮窗；非广告功能卡片均提供独立开关并默认隐藏 关闭即可恢复
+#!desc=移除开屏广告、首页横幅广告、底栏想出门先问我、底栏打车、首页横幅广告、底栏打车「六折起」/详情页底部「特惠」角标与「一键打车立享优惠/酒店预订7折起」浮条/搜索联想「特惠打车领券」横条/路线「车道级焕新/AI副驾进化」气泡/打车页「超划算」/搜索「双旦」/我的店铺「抄底价」角标、登录有好礼与打车页弹窗、地点详情页头部「上古王冠」等游戏与酒店横幅广告及 CPC 广告、路线规划页「司乘安全保障」保险与「终点附近优惠酒店推荐」广告、我的页签到/天天领钱/出行保/借钱/热门活动/皮肤浮窗；非广告模块提供 17 个独立开关 关闭即可恢复
 #!requirement=CORE_VERSION>=20
-#!arguments=home_hide_feed:true,home_hide_ai_trip:true,search_hide_hotword:true,search_hide_hotrank:true,search_hide_ai:true,poi_hide_ask_ai:true,poi_hide_ai_search:true,poi_hide_ai_review:true,poi_hide_hotel:true,poi_hide_surrounding:true,poi_hide_discover:true,mine_hide_car:true,mine_hide_voice:true,mine_hide_caricon:true,mine_hide_sport:true,mine_hide_ugc:true
-#!arguments-desc=home_hide_feed: 首页-隐藏推荐与内容精选 — true/false — 隐藏首页上拉抽屉「精选功能推荐」与「优质内容精选」瀑布流\nhome_hide_ai_trip: 首页-隐藏AI此刻出行卡 — true/false — 隐藏首页底部「AI此刻·最优路线」智能出行卡片\nsearch_hide_hotword: 搜索-隐藏搜索框热词 — true/false — 隐藏首页及搜索页搜索框滚动热词\nsearch_hide_hotrank: 搜索-隐藏热度飙升榜 — true/false — 隐藏搜索页「热度飙升榜」与「吃喝玩乐」榜\nsearch_hide_ai: 搜索-隐藏AI搜索一问即答 — true/false — 隐藏搜索页「AI搜索 一问即答」入口\npoi_hide_ask_ai: 详情页-隐藏问一问AI — true/false — 隐藏地点详情页顶部「问一问 AI」标签\npoi_hide_ai_search: 详情页-隐藏AI你可能想搜 — true/false — 隐藏地点详情页「AI推荐·你可能想搜」卡片\npoi_hide_ai_review: 详情页-隐藏AI评价 — true/false — 隐藏地点详情页评论区「AI评价」卡片\npoi_hide_hotel: 详情页-隐藏附近酒店推荐 — true/false — 隐藏地点详情页「附近酒店推荐」卡片\npoi_hide_surrounding: 详情页-隐藏周边推荐 — true/false — 隐藏地点详情页「周边推荐」卡片\npoi_hide_discover: 详情页-隐藏发现瀑布流 — true/false — 隐藏地点详情页「发现」图文攻略瀑布流\nmine_hide_car: 我的-隐藏我的车 — true/false — 隐藏我的页「我的车」卡片\nmine_hide_voice: 我的-隐藏热门语音 — true/false — 隐藏我的页「热门语音」卡片\nmine_hide_caricon: 我的-隐藏导航车标 — true/false — 隐藏我的页「导航车标」卡片\nmine_hide_sport: 我的-隐藏百度运动 — true/false — 隐藏我的页「百度运动」卡片\nmine_hide_ugc: 我的-隐藏全民共建 — true/false — 隐藏我的页「全民共建 / 反馈中心」赏金任务卡
+#!arguments=tab_hide_ai:true,tab_hide_taxi:true,home_hide_feed:true,home_hide_ai_trip:true,search_hide_hotword:true,search_hide_hotrank:true,search_hide_ai:true,search_hide_xiaodu:true,poi_hide_ask_ai:true,poi_hide_ai_search:true,poi_hide_notes:true,poi_hide_ai_review:true,poi_hide_hotel:true,poi_hide_surrounding:true,poi_hide_discover:true,route_hide_scenic:true,mine_hide_ugc:true
+#!arguments-desc=全部 17 个开关统一逻辑：true = 隐藏，false = 显示/恢复
 # Author: 杏九
-# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f9e9.png
-# Source: https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.plugin
-# Homepage: https://t.me/XinG9102
-# Tags: 去广告
+# Icon: https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.png
+# Source: https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.sgmodule
+# Upstream homepage=https://t.me/XinG9102
 
 [Rule]
-DOMAIN,httpdns.baidubce.com,REJECT,extended-matching,pre-matching
-AND,((DOMAIN-SUFFIX,map.baidu.com,extended-matching),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,yongche.baidu.com,extended-matching),(PROTOCOL,QUIC)),REJECT
-DOMAIN,afdconf.baidu.com,REJECT,extended-matching,pre-matching
-DOMAIN,bz-ipdx.baidu.com,REJECT,extended-matching,pre-matching
-DOMAIN,integralwall.baidu.com,REJECT,extended-matching,pre-matching
-DOMAIN,mobads.baidu.com,REJECT,extended-matching,pre-matching
-DOMAIN,mobads-logs.baidu.com,REJECT,extended-matching,pre-matching
-DOMAIN,mobads-pre-config.cdn.bcebos.com,REJECT,extended-matching,pre-matching
-DOMAIN,cpro.baidustatic.com,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,ad.zijieapi.com,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,open.e.kuaishou.com,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,adapi.izuiyou.com,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,api.htp.hubcloud.com.cn,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,sdk.beizi.biz,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,api-htp.beizi.biz,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,adx-os.anythinktech.com,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,api.ad.xiaomi.com,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,sdk.meishu.cn,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,ad.qumeng.com,REJECT,extended-matching,pre-matching
-DOMAIN-SUFFIX,api.wangmai.cn,REJECT,extended-matching,pre-matching
-
-[Map Local]
-^https?:\/\/ecom\.map\.baidu\.com\/ad-ops\/afd\/(?:entry|ad|material_async|poi_detail_page) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/afdconf\.baidu\.com\/afd\/platform data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/integralwall\.baidu\.com\/integralwall\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/newclient\.map\.baidu\.com\/grow-engine\/api\/common\/userHome data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/newclient\.map\.baidu\.com\/virtualassets\/skin\/ucenterrecommend data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+DOMAIN,httpdns.baidubce.com,REJECT
+DOMAIN,httpsdns.baidu.com,REJECT
+AND,((DOMAIN-SUFFIX,map.baidu.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,yongche.baidu.com),(PROTOCOL,QUIC)),REJECT
+DOMAIN,ecom.map.baidu.com,REJECT
+DOMAIN,afdconf.baidu.com,REJECT
+DOMAIN,bz-ipdx.baidu.com,REJECT
+DOMAIN,integralwall.baidu.com,REJECT
+DOMAIN,mobads.baidu.com,REJECT
+DOMAIN,mobads-logs.baidu.com,REJECT
+DOMAIN,mobads-pre-config.cdn.bcebos.com,REJECT
+DOMAIN,cpro.baidustatic.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
+DOMAIN-SUFFIX,ad.zijieapi.com,REJECT
+DOMAIN-SUFFIX,open.e.kuaishou.com,REJECT
+DOMAIN-SUFFIX,adapi.izuiyou.com,REJECT
+DOMAIN-SUFFIX,api.htp.hubcloud.com.cn,REJECT
+DOMAIN-SUFFIX,sdk.beizi.biz,REJECT
+DOMAIN-SUFFIX,api-htp.beizi.biz,REJECT
+DOMAIN-SUFFIX,adx-os.anythinktech.com,REJECT
+DOMAIN-SUFFIX,api.ad.xiaomi.com,REJECT
+DOMAIN-SUFFIX,sdk.meishu.cn,REJECT
+DOMAIN-SUFFIX,ad.qumeng.com,REJECT
+DOMAIN,cpc-service-square.58iclick.com,REJECT
+DOMAIN-SUFFIX,zhangyuyidong.cn,REJECT
+DOMAIN-SUFFIX,api.wangmai.cn,REJECT
 
 [Script]
-百度地图-二进制广告与角标净化 = type=http-response,pattern=^https?:\/\/newclient\.map\.baidu\.com\/client\/(?:crossmarketing\/|phpui2\/\?.*qt=(?:ads|hw)(?:&|$)),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/baidumap/BaiduMap.js,requires-body=true,binary-body-mode=true,timeout=15,argument="{\"home_hide_feed\":{{{home_hide_feed}}},\"home_hide_ai_trip\":{{{home_hide_ai_trip}}},\"search_hide_hotword\":{{{search_hide_hotword}}},\"search_hide_hotrank\":{{{search_hide_hotrank}}},\"search_hide_ai\":{{{search_hide_ai}}},\"poi_hide_ask_ai\":{{{poi_hide_ask_ai}}},\"poi_hide_ai_search\":{{{poi_hide_ai_search}}},\"poi_hide_ai_review\":{{{poi_hide_ai_review}}},\"poi_hide_hotel\":{{{poi_hide_hotel}}},\"poi_hide_surrounding\":{{{poi_hide_surrounding}}},\"poi_hide_discover\":{{{poi_hide_discover}}},\"mine_hide_car\":{{{mine_hide_car}}},\"mine_hide_voice\":{{{mine_hide_voice}}},\"mine_hide_caricon\":{{{mine_hide_caricon}}},\"mine_hide_sport\":{{{mine_hide_sport}}},\"mine_hide_ugc\":{{{mine_hide_ugc}}}}"
-百度地图-全站去广告与界面净化 = type=http-response,pattern=^https?:\/\/(?:newclient\.map\.baidu\.com\/(?:usercenter\/mine\/page|feed\/govui\/rich_content|client\/phpui2\/\?.*qt=avocado(?:&|$)|living\/growth\/resource\/distribute|contributor-bus\/bounty\/tips|client\/noticebar\/get)|yongche\.baidu\.com\/(?:gomarketing\/api\/(?:activity\/pulldownnotice|popup\/getentrancecordovaurl)|goorder\/passenger\/(?:operationgirdle|cobuild\/pull|baseinfo)|marketing\/activity\/activitycard)),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/baidumap/BaiduMap.js,requires-body=true,timeout=15,argument="{\"home_hide_feed\":{{{home_hide_feed}}},\"home_hide_ai_trip\":{{{home_hide_ai_trip}}},\"search_hide_hotword\":{{{search_hide_hotword}}},\"search_hide_hotrank\":{{{search_hide_hotrank}}},\"search_hide_ai\":{{{search_hide_ai}}},\"poi_hide_ask_ai\":{{{poi_hide_ask_ai}}},\"poi_hide_ai_search\":{{{poi_hide_ai_search}}},\"poi_hide_ai_review\":{{{poi_hide_ai_review}}},\"poi_hide_hotel\":{{{poi_hide_hotel}}},\"poi_hide_surrounding\":{{{poi_hide_surrounding}}},\"poi_hide_discover\":{{{poi_hide_discover}}},\"mine_hide_car\":{{{mine_hide_car}}},\"mine_hide_voice\":{{{mine_hide_voice}}},\"mine_hide_caricon\":{{{mine_hide_caricon}}},\"mine_hide_sport\":{{{mine_hide_sport}}},\"mine_hide_ugc\":{{{mine_hide_ugc}}}}",binary-body-mode=true
+BaiduMap CM = type=http-response, pattern=^https?:\/\/newclient\.map\.baidu\.com\/client\/crossmarketing\/\?(?:oem|container.yuanfang|container.navi_tab|container.the_first|container.du_card_ugc_talos), requires-body=true, binary-body-mode=true, max-size=-1, timeout=15, argument="tab_hide_ai={{{tab_hide_ai}}}&tab_hide_taxi={{{tab_hide_taxi}}}&home_hide_feed={{{home_hide_feed}}}&home_hide_ai_trip={{{home_hide_ai_trip}}}&search_hide_hotword={{{search_hide_hotword}}}&search_hide_hotrank={{{search_hide_hotrank}}}&search_hide_ai={{{search_hide_ai}}}&search_hide_xiaodu={{{search_hide_xiaodu}}}&poi_hide_ask_ai={{{poi_hide_ask_ai}}}&poi_hide_ai_search={{{poi_hide_ai_search}}}&poi_hide_notes={{{poi_hide_notes}}}&poi_hide_ai_review={{{poi_hide_ai_review}}}&poi_hide_hotel={{{poi_hide_hotel}}}&poi_hide_surrounding={{{poi_hide_surrounding}}}&poi_hide_discover={{{poi_hide_discover}}}&route_hide_scenic={{{route_hide_scenic}}}&mine_hide_ugc={{{mine_hide_ugc}}}", script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/baidumap/BaiduMap.js
+BaiduMap Suggest = type=http-response, pattern=^https?:\/\/newclient\.map\.baidu\.com\/client\/su\?, requires-body=true, binary-body-mode=true, max-size=-1, timeout=15, argument="tab_hide_ai={{{tab_hide_ai}}}&tab_hide_taxi={{{tab_hide_taxi}}}&home_hide_feed={{{home_hide_feed}}}&home_hide_ai_trip={{{home_hide_ai_trip}}}&search_hide_hotword={{{search_hide_hotword}}}&search_hide_hotrank={{{search_hide_hotrank}}}&search_hide_ai={{{search_hide_ai}}}&search_hide_xiaodu={{{search_hide_xiaodu}}}&poi_hide_ask_ai={{{poi_hide_ask_ai}}}&poi_hide_ai_search={{{poi_hide_ai_search}}}&poi_hide_notes={{{poi_hide_notes}}}&poi_hide_ai_review={{{poi_hide_ai_review}}}&poi_hide_hotel={{{poi_hide_hotel}}}&poi_hide_surrounding={{{poi_hide_surrounding}}}&poi_hide_discover={{{poi_hide_discover}}}&route_hide_scenic={{{route_hide_scenic}}}&mine_hide_ugc={{{mine_hide_ugc}}}", script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/baidumap/BaiduMap.js
+BaiduMap Binary = type=http-response, pattern=^https?:\/\/newclient\.map\.baidu\.com\/client\/phpui2\/\?.*qt=(?:ads|hw|s)(?:&|$), requires-body=true, binary-body-mode=true, max-size=-1, timeout=15, argument="tab_hide_ai={{{tab_hide_ai}}}&tab_hide_taxi={{{tab_hide_taxi}}}&home_hide_feed={{{home_hide_feed}}}&home_hide_ai_trip={{{home_hide_ai_trip}}}&search_hide_hotword={{{search_hide_hotword}}}&search_hide_hotrank={{{search_hide_hotrank}}}&search_hide_ai={{{search_hide_ai}}}&search_hide_xiaodu={{{search_hide_xiaodu}}}&poi_hide_ask_ai={{{poi_hide_ask_ai}}}&poi_hide_ai_search={{{poi_hide_ai_search}}}&poi_hide_notes={{{poi_hide_notes}}}&poi_hide_ai_review={{{poi_hide_ai_review}}}&poi_hide_hotel={{{poi_hide_hotel}}}&poi_hide_surrounding={{{poi_hide_surrounding}}}&poi_hide_discover={{{poi_hide_discover}}}&route_hide_scenic={{{route_hide_scenic}}}&mine_hide_ugc={{{mine_hide_ugc}}}", script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/baidumap/BaiduMap.js
+BaiduMap Detail = type=http-response, pattern=^https?:\/\/newclient\.map\.baidu\.com\/client\/phpui2\/\?.*qt=avocado(?:&|$), requires-body=true, binary-body-mode=false, max-size=-1, timeout=15, argument="tab_hide_ai={{{tab_hide_ai}}}&tab_hide_taxi={{{tab_hide_taxi}}}&home_hide_feed={{{home_hide_feed}}}&home_hide_ai_trip={{{home_hide_ai_trip}}}&search_hide_hotword={{{search_hide_hotword}}}&search_hide_hotrank={{{search_hide_hotrank}}}&search_hide_ai={{{search_hide_ai}}}&search_hide_xiaodu={{{search_hide_xiaodu}}}&poi_hide_ask_ai={{{poi_hide_ask_ai}}}&poi_hide_ai_search={{{poi_hide_ai_search}}}&poi_hide_notes={{{poi_hide_notes}}}&poi_hide_ai_review={{{poi_hide_ai_review}}}&poi_hide_hotel={{{poi_hide_hotel}}}&poi_hide_surrounding={{{poi_hide_surrounding}}}&poi_hide_discover={{{poi_hide_discover}}}&route_hide_scenic={{{route_hide_scenic}}}&mine_hide_ugc={{{mine_hide_ugc}}}", script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/baidumap/BaiduMap.js
+BaiduMap Json = type=http-response, pattern=^https?:\/\/newclient\.map\.baidu\.com\/(?:usercenter\/mine\/page|feed\/govui\/rich_content|client\/noticebar\/get|living\/growth\/resource\/distribute|contributor-bus\/bounty\/tips), requires-body=true, binary-body-mode=false, max-size=-1, timeout=15, argument="tab_hide_ai={{{tab_hide_ai}}}&tab_hide_taxi={{{tab_hide_taxi}}}&home_hide_feed={{{home_hide_feed}}}&home_hide_ai_trip={{{home_hide_ai_trip}}}&search_hide_hotword={{{search_hide_hotword}}}&search_hide_hotrank={{{search_hide_hotrank}}}&search_hide_ai={{{search_hide_ai}}}&search_hide_xiaodu={{{search_hide_xiaodu}}}&poi_hide_ask_ai={{{poi_hide_ask_ai}}}&poi_hide_ai_search={{{poi_hide_ai_search}}}&poi_hide_notes={{{poi_hide_notes}}}&poi_hide_ai_review={{{poi_hide_ai_review}}}&poi_hide_hotel={{{poi_hide_hotel}}}&poi_hide_surrounding={{{poi_hide_surrounding}}}&poi_hide_discover={{{poi_hide_discover}}}&route_hide_scenic={{{route_hide_scenic}}}&mine_hide_ugc={{{mine_hide_ugc}}}", script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/baidumap/BaiduMap.js
+BaiduMap Ride = type=http-response, pattern=^https?:\/\/(?:yongche\.baidu\.com\/(?:gomarketing\/api\/(?:activity\/pulldownnotice|popup\/getentrancecordovaurl)|goorder\/passenger\/(?:operationgirdle|cobuild\/pull|baseinfo)|marketing\/activity\/activitycard)|navimso\.map\.baidu\.com\/mso\/scene_engine\/navi_resource), requires-body=true, binary-body-mode=false, max-size=-1, timeout=15, script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/baidumap/BaiduMap.js
 
 [MITM]
-hostname = %APPEND% newclient.map.baidu.com, ecom.map.baidu.com, yongche.baidu.com, afdconf.baidu.com, integralwall.baidu.com
+hostname = %APPEND% newclient.map.baidu.com, yongche.baidu.com, navimso.map.baidu.com, map-push.cdn.bcebos.com, lbsugc.cdn.bcebos.com
+
+[Map Local]
+^https?:\/\/newclient\.map\.baidu\.com\/grow-engine\/api\/common\/userHome data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/newclient\.map\.baidu\.com\/virtualassets\/skin\/ucenterrecommend data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/map-push\.cdn\.bcebos\.com\/0a90a35786360906817193cf161afd00\.png data-type=tiny-gif status-code=200
+^https?:\/\/lbsugc\.cdn\.bcebos\.com\/ad_ops\/ data-type=tiny-gif status-code=200
