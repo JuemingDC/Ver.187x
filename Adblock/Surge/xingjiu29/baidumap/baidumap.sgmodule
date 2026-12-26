@@ -1,0 +1,50 @@
+#!name=百度地图去广告与净化
+#!category=Ver.187x
+#!desc=移除开屏广告、首页横幅广告、底栏打车「六折起」/详情页「特惠」/打车页「超划算」/搜索「双旦」/我的店铺「抄底价」角标、登录有好礼弹窗、打车页营销弹窗与横幅浮标、地点详情页 CPC 广告（大家还在看/同城精选/场站租车/横幅广告/订阅资讯）、我的页签到/天天领钱/出行保/借钱/热门活动/蜜雪冰城皮肤浮窗；非广告功能卡片均提供独立开关并默认隐藏 关闭即可恢复
+#!requirement=CORE_VERSION>=20
+#!arguments=home_hide_feed:true,home_hide_ai_trip:true,search_hide_hotword:true,search_hide_hotrank:true,search_hide_ai:true,poi_hide_ask_ai:true,poi_hide_ai_search:true,poi_hide_ai_review:true,poi_hide_hotel:true,poi_hide_surrounding:true,poi_hide_discover:true,mine_hide_car:true,mine_hide_voice:true,mine_hide_caricon:true,mine_hide_sport:true,mine_hide_ugc:true
+#!arguments-desc=home_hide_feed: 首页-隐藏推荐与内容精选 — true/false — 隐藏首页上拉抽屉「精选功能推荐」与「优质内容精选」瀑布流\nhome_hide_ai_trip: 首页-隐藏AI此刻出行卡 — true/false — 隐藏首页底部「AI此刻·最优路线」智能出行卡片\nsearch_hide_hotword: 搜索-隐藏搜索框热词 — true/false — 隐藏首页及搜索页搜索框滚动热词\nsearch_hide_hotrank: 搜索-隐藏热度飙升榜 — true/false — 隐藏搜索页「热度飙升榜」与「吃喝玩乐」榜\nsearch_hide_ai: 搜索-隐藏AI搜索一问即答 — true/false — 隐藏搜索页「AI搜索 一问即答」入口\npoi_hide_ask_ai: 详情页-隐藏问一问AI — true/false — 隐藏地点详情页顶部「问一问 AI」标签\npoi_hide_ai_search: 详情页-隐藏AI你可能想搜 — true/false — 隐藏地点详情页「AI推荐·你可能想搜」卡片\npoi_hide_ai_review: 详情页-隐藏AI评价 — true/false — 隐藏地点详情页评论区「AI评价」卡片\npoi_hide_hotel: 详情页-隐藏附近酒店推荐 — true/false — 隐藏地点详情页「附近酒店推荐」卡片\npoi_hide_surrounding: 详情页-隐藏周边推荐 — true/false — 隐藏地点详情页「周边推荐」卡片\npoi_hide_discover: 详情页-隐藏发现瀑布流 — true/false — 隐藏地点详情页「发现」图文攻略瀑布流\nmine_hide_car: 我的-隐藏我的车 — true/false — 隐藏我的页「我的车」卡片\nmine_hide_voice: 我的-隐藏热门语音 — true/false — 隐藏我的页「热门语音」卡片\nmine_hide_caricon: 我的-隐藏导航车标 — true/false — 隐藏我的页「导航车标」卡片\nmine_hide_sport: 我的-隐藏百度运动 — true/false — 隐藏我的页「百度运动」卡片\nmine_hide_ugc: 我的-隐藏全民共建 — true/false — 隐藏我的页「全民共建 / 反馈中心」赏金任务卡
+# Author: 杏九
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f9e9.png
+# Source: https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.plugin
+# Homepage: https://t.me/XinG9102
+# Tags: 去广告
+
+[Rule]
+DOMAIN,httpdns.baidubce.com,REJECT,extended-matching,pre-matching
+AND,((DOMAIN-SUFFIX,map.baidu.com,extended-matching),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,yongche.baidu.com,extended-matching),(PROTOCOL,QUIC)),REJECT
+DOMAIN,afdconf.baidu.com,REJECT,extended-matching,pre-matching
+DOMAIN,bz-ipdx.baidu.com,REJECT,extended-matching,pre-matching
+DOMAIN,integralwall.baidu.com,REJECT,extended-matching,pre-matching
+DOMAIN,mobads.baidu.com,REJECT,extended-matching,pre-matching
+DOMAIN,mobads-logs.baidu.com,REJECT,extended-matching,pre-matching
+DOMAIN,mobads-pre-config.cdn.bcebos.com,REJECT,extended-matching,pre-matching
+DOMAIN,cpro.baidustatic.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,ad.zijieapi.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,open.e.kuaishou.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,adapi.izuiyou.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,api.htp.hubcloud.com.cn,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,sdk.beizi.biz,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,api-htp.beizi.biz,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,adx-os.anythinktech.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,api.ad.xiaomi.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,sdk.meishu.cn,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,ad.qumeng.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,api.wangmai.cn,REJECT,extended-matching,pre-matching
+
+[Map Local]
+^https?:\/\/ecom\.map\.baidu\.com\/ad-ops\/afd\/(?:entry|ad|material_async|poi_detail_page) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/afdconf\.baidu\.com\/afd\/platform data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/integralwall\.baidu\.com\/integralwall\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/newclient\.map\.baidu\.com\/grow-engine\/api\/common\/userHome data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/newclient\.map\.baidu\.com\/virtualassets\/skin\/ucenterrecommend data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[Script]
+百度地图-二进制广告与角标净化 = type=http-response,pattern=^https?:\/\/newclient\.map\.baidu\.com\/client\/(?:crossmarketing\/|phpui2\/\?.*qt=(?:ads|hw)(?:&|$)),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/baidumap/BaiduMap.js,requires-body=true,binary-body-mode=true,timeout=15,argument="{\"home_hide_feed\":{{{home_hide_feed}}},\"home_hide_ai_trip\":{{{home_hide_ai_trip}}},\"search_hide_hotword\":{{{search_hide_hotword}}},\"search_hide_hotrank\":{{{search_hide_hotrank}}},\"search_hide_ai\":{{{search_hide_ai}}},\"poi_hide_ask_ai\":{{{poi_hide_ask_ai}}},\"poi_hide_ai_search\":{{{poi_hide_ai_search}}},\"poi_hide_ai_review\":{{{poi_hide_ai_review}}},\"poi_hide_hotel\":{{{poi_hide_hotel}}},\"poi_hide_surrounding\":{{{poi_hide_surrounding}}},\"poi_hide_discover\":{{{poi_hide_discover}}},\"mine_hide_car\":{{{mine_hide_car}}},\"mine_hide_voice\":{{{mine_hide_voice}}},\"mine_hide_caricon\":{{{mine_hide_caricon}}},\"mine_hide_sport\":{{{mine_hide_sport}}},\"mine_hide_ugc\":{{{mine_hide_ugc}}}}"
+百度地图-全站去广告与界面净化 = type=http-response,pattern=^https?:\/\/(?:newclient\.map\.baidu\.com\/(?:usercenter\/mine\/page|feed\/govui\/rich_content|client\/phpui2\/\?.*qt=avocado(?:&|$)|living\/growth\/resource\/distribute|contributor-bus\/bounty\/tips|client\/noticebar\/get)|yongche\.baidu\.com\/(?:gomarketing\/api\/(?:activity\/pulldownnotice|popup\/getentrancecordovaurl)|goorder\/passenger\/(?:operationgirdle|cobuild\/pull|baseinfo)|marketing\/activity\/activitycard)),script-path=https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/baidumap/BaiduMap.js,requires-body=true,timeout=15,argument="{\"home_hide_feed\":{{{home_hide_feed}}},\"home_hide_ai_trip\":{{{home_hide_ai_trip}}},\"search_hide_hotword\":{{{search_hide_hotword}}},\"search_hide_hotrank\":{{{search_hide_hotrank}}},\"search_hide_ai\":{{{search_hide_ai}}},\"poi_hide_ask_ai\":{{{poi_hide_ask_ai}}},\"poi_hide_ai_search\":{{{poi_hide_ai_search}}},\"poi_hide_ai_review\":{{{poi_hide_ai_review}}},\"poi_hide_hotel\":{{{poi_hide_hotel}}},\"poi_hide_surrounding\":{{{poi_hide_surrounding}}},\"poi_hide_discover\":{{{poi_hide_discover}}},\"mine_hide_car\":{{{mine_hide_car}}},\"mine_hide_voice\":{{{mine_hide_voice}}},\"mine_hide_caricon\":{{{mine_hide_caricon}}},\"mine_hide_sport\":{{{mine_hide_sport}}},\"mine_hide_ugc\":{{{mine_hide_ugc}}}}",binary-body-mode=true
+
+[MITM]
+hostname = %APPEND% newclient.map.baidu.com, ecom.map.baidu.com, yongche.baidu.com, afdconf.baidu.com, integralwall.baidu.com

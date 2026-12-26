@@ -16,7 +16,7 @@ Raw 查看原文，「配置」查看定时任务。
 
 ## Adblock
 
-共 447 项，按作者展开。
+共 448 项，按作者展开。
 
 <details>
 <summary><strong>chaoscard</strong> · 1 项</summary>
@@ -540,11 +540,12 @@ Raw 查看原文，「配置」查看定时任务。
 </details>
 
 <details>
-<summary><strong>xingjiu29</strong> · 31 项</summary>
+<summary><strong>xingjiu29</strong> · 32 项</summary>
 
 | 资源 | QX | Surge |
 | :--- | :---: | :---: |
 | 阿里巴巴去广告 | [导⁠入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FQuantumult%2520X%2Fxingjiu29%2F1688%2F1688.snippet%2C%20tag%3D%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/1688/1688.snippet) | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FSurge%2Fxingjiu29%2F1688%2F1688.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/1688/1688.sgmodule) |
+| 百度地图去广告与净化 | [导⁠入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FQuantumult%2520X%2Fxingjiu29%2Fbaidumap%2Fbaidumap.snippet%2C%20tag%3D%E7%99%BE%E5%BA%A6%E5%9C%B0%E5%9B%BE%E5%8E%BB%E5%B9%BF%E5%91%8A%E4%B8%8E%E5%87%80%E5%8C%96%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/baidumap/baidumap.snippet) | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FSurge%2Fxingjiu29%2Fbaidumap%2Fbaidumap.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/baidumap/baidumap.sgmodule) |
 | 必胜客去广告 | [导⁠入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FQuantumult%2520X%2Fxingjiu29%2Fpizzahut%2Fpizzahut.snippet%2C%20tag%3D%E5%BF%85%E8%83%9C%E5%AE%A2%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/pizzahut/pizzahut.snippet) | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FSurge%2Fxingjiu29%2Fpizzahut%2Fpizzahut.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/pizzahut/pizzahut.sgmodule) |
 | 菜鸟去广告 | [导⁠入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FQuantumult%2520X%2Fxingjiu29%2Fcainiao%2Fcainiao.snippet%2C%20tag%3D%E8%8F%9C%E9%B8%9F%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/cainiao/cainiao.snippet) | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FSurge%2Fxingjiu29%2Fcainiao%2Fcainiao.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/cainiao/cainiao.sgmodule) |
 | 大麦去广告 | [导⁠入](https://quantumult.app/x/open-app/add-resource?remote-resource=%7B%22rewrite_remote%22%3A%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FQuantumult%2520X%2Fxingjiu29%2Fdamai%2Fdamai.snippet%2C%20tag%3D%E5%A4%A7%E9%BA%A6%E5%8E%BB%E5%B9%BF%E5%91%8A%2C%20update-interval%3D86400%2C%20enabled%3Dtrue%22%5D%7D) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/damai/damai.snippet) | [安⁠装](https://surge.app/install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJuemingDC%2FVer.187x%2Fmain%2FAdblock%2FSurge%2Fxingjiu29%2Fdamai%2Fdamai.sgmodule) [Raw](https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Surge/xingjiu29/damai/damai.sgmodule) |

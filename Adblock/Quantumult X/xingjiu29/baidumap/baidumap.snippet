@@ -1,0 +1,42 @@
+# Name: 百度地图去广告与净化
+# Category: Ver.187x
+# Description: 移除开屏广告、首页横幅广告、底栏打车「六折起」/详情页「特惠」/打车页「超划算」/搜索「双旦」/我的店铺「抄底价」角标、登录有好礼弹窗、打车页营销弹窗与横幅浮标、地点详情页 CPC 广告（大家还在看/同城精选/场站租车/横幅广告/订阅资讯）、我的页签到/天天领钱/出行保/借钱/热门活动/蜜雪冰城皮肤浮窗；非广告功能卡片均提供独立开关并默认隐藏 关闭即可恢复
+# Author: 杏九
+# Icon: https://raw.githubusercontent.com/twitter/twemoji/v14.0.2/assets/72x72/1f9e9.png
+# Source: https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.plugin
+# Homepage: https://t.me/XinG9102
+# Tags: 去广告
+
+host, httpdns.baidubce.com, reject
+host, afdconf.baidu.com, reject
+host, bz-ipdx.baidu.com, reject
+host, integralwall.baidu.com, reject
+host, mobads.baidu.com, reject
+host, mobads-logs.baidu.com, reject
+host, mobads-pre-config.cdn.bcebos.com, reject
+host, cpro.baidustatic.com, reject
+host-suffix, pangolin-sdk-toutiao.com, reject
+host-suffix, pangolin-sdk-toutiao-b.com, reject
+host-suffix, ad.zijieapi.com, reject
+host-suffix, open.e.kuaishou.com, reject
+host-suffix, adapi.izuiyou.com, reject
+host-suffix, api.htp.hubcloud.com.cn, reject
+host-suffix, sdk.beizi.biz, reject
+host-suffix, api-htp.beizi.biz, reject
+host-suffix, adx-os.anythinktech.com, reject
+host-suffix, api.ad.xiaomi.com, reject
+host-suffix, sdk.meishu.cn, reject
+host-suffix, ad.qumeng.com, reject
+host-suffix, api.wangmai.cn, reject
+^https?:\/\/ecom\.map\.baidu\.com\/ad-ops\/afd\/(?:entry|ad|material_async|poi_detail_page) url reject-dict
+^https?:\/\/afdconf\.baidu\.com\/afd\/platform url reject-dict
+^https?:\/\/integralwall\.baidu\.com\/integralwall\/ url reject-dict
+^https?:\/\/newclient\.map\.baidu\.com\/grow-engine\/api\/common\/userHome url reject-dict
+^https?:\/\/newclient\.map\.baidu\.com\/virtualassets\/skin\/ucenterrecommend url reject-dict
+# 百度地图-二进制广告与角标净化
+# Quantumult X saved arguments: wayx.arguments.92d650ee237f2d2d (JSON object); saved values override defaults; remove this key to reset.
+^https?:\/\/newclient\.map\.baidu\.com\/client\/(?:crossmarketing\/|phpui2\/\?.*qt=(?:ads|hw)(?:&|$)) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/baidumap/BaiduMap.js#_rt_argument=%7B%22value%22%3A%7B%22home_hide_feed%22%3Atrue%2C%22home_hide_ai_trip%22%3Atrue%2C%22search_hide_hotword%22%3Atrue%2C%22search_hide_hotrank%22%3Atrue%2C%22search_hide_ai%22%3Atrue%2C%22poi_hide_ask_ai%22%3Atrue%2C%22poi_hide_ai_search%22%3Atrue%2C%22poi_hide_ai_review%22%3Atrue%2C%22poi_hide_hotel%22%3Atrue%2C%22poi_hide_surrounding%22%3Atrue%2C%22poi_hide_discover%22%3Atrue%2C%22mine_hide_car%22%3Atrue%2C%22mine_hide_voice%22%3Atrue%2C%22mine_hide_caricon%22%3Atrue%2C%22mine_hide_sport%22%3Atrue%2C%22mine_hide_ugc%22%3Atrue%7D%2C%22storeKey%22%3A%22wayx.arguments.92d650ee237f2d2d%22%7D
+# 百度地图-全站去广告与界面净化
+# Quantumult X saved arguments: wayx.arguments.92d650ee237f2d2d (JSON object); saved values override defaults; remove this key to reset.
+^https?:\/\/(?:newclient\.map\.baidu\.com\/(?:usercenter\/mine\/page|feed\/govui\/rich_content|client\/phpui2\/\?.*qt=avocado(?:&|$)|living\/growth\/resource\/distribute|contributor-bus\/bounty\/tips|client\/noticebar\/get)|yongche\.baidu\.com\/(?:gomarketing\/api\/(?:activity\/pulldownnotice|popup\/getentrancecordovaurl)|goorder\/passenger\/(?:operationgirdle|cobuild\/pull|baseinfo)|marketing\/activity\/activitycard)) url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/baidumap/BaiduMap.js#_rt_argument=%7B%22value%22%3A%7B%22home_hide_feed%22%3Atrue%2C%22home_hide_ai_trip%22%3Atrue%2C%22search_hide_hotword%22%3Atrue%2C%22search_hide_hotrank%22%3Atrue%2C%22search_hide_ai%22%3Atrue%2C%22poi_hide_ask_ai%22%3Atrue%2C%22poi_hide_ai_search%22%3Atrue%2C%22poi_hide_ai_review%22%3Atrue%2C%22poi_hide_hotel%22%3Atrue%2C%22poi_hide_surrounding%22%3Atrue%2C%22poi_hide_discover%22%3Atrue%2C%22mine_hide_car%22%3Atrue%2C%22mine_hide_voice%22%3Atrue%2C%22mine_hide_caricon%22%3Atrue%2C%22mine_hide_sport%22%3Atrue%2C%22mine_hide_ugc%22%3Atrue%7D%2C%22storeKey%22%3A%22wayx.arguments.92d650ee237f2d2d%22%7D
+hostname = newclient.map.baidu.com, ecom.map.baidu.com, yongche.baidu.com, afdconf.baidu.com, integralwall.baidu.com
