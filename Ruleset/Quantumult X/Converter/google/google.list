@@ -1,10 +1,11 @@
 # Name: google
-# Source Authors: Centralmatrix3, V2Fly
+# Source Authors: Centralmatrix3, MetaCubeX, V2Fly
 # Category: Ver.187x
-# Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Google.list
+# Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Google.list ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/gfw.json
 # Licenses: See .github/sources/rules.json and original source repositories
 
 host, scholar.l.google.com, ssid
+host, accounts.google.com, ssid
 host, alt1-mtalk.google.com, ssid
 host, alt2-mtalk.google.com, ssid
 host, alt3-mtalk.google.com, ssid
@@ -15,9 +16,12 @@ host, alt7-mtalk.google.com, ssid
 host, alt8-mtalk.google.com, ssid
 host, analytics.google.com, ssid
 host, clients1.google.com, ssid
+host, drive.google.com, ssid
 host, firebaselogging-pa.googleapis.com, ssid
 host, firebaselogging.googleapis.com, ssid
 host, google-ohttp-relay-safebrowsing.fastly-edge.com, ssid
+host, mail.google.com, ssid
+host, maps.google.com, ssid
 host, mtalk-dev.google.com, ssid
 host, mtalk-staging.google.com, ssid
 host, mtalk.google.com, ssid
@@ -26,6 +30,10 @@ host, pki.google.com, ssid
 host, preprod-publicca.googleapis.com, ssid
 host, publicca.googleapis.com, ssid
 host, scholar.google.com, ssid
+host, www.google.com, ssid
+host, www.googleapis.com, ssid
+host, google.com, ssid
+host, googleapis.com, ssid
 host-suffix, blogspot.co.at, ssid
 host-suffix, blogspot.co.id, ssid
 host-suffix, blogspot.co.il, ssid
