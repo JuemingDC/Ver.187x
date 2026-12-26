@@ -1,7 +1,7 @@
 # Name: proxy
-# Source Authors: MetaCubeX
+# Source Authors: Centralmatrix3, MetaCubeX
 # Category: Ver.187x
-# Sources: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/gfw.json
+# Sources: https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/OpenAI.list ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/gfw.json
 # Licenses: See .github/sources/rules.json and original source repositories
 
 DOMAIN-SUFFIX,library.usc.cuhk.edu.hk
@@ -53,7 +53,6 @@ DOMAIN-SUFFIX,akamai.tvb.com
 DOMAIN-SUFFIX,am730.com.hk
 DOMAIN-SUFFIX,amazon.co.jp
 DOMAIN-SUFFIX,amnesty.org.hk
-DOMAIN-SUFFIX,anthropic.auth0.com
 DOMAIN-SUFFIX,aobo.com.au
 DOMAIN-SUFFIX,api-secure.recaptcha.net
 DOMAIN-SUFFIX,api-verify.recaptcha.net
@@ -194,7 +193,6 @@ DOMAIN-SUFFIX,experience.arcgis.com
 DOMAIN-SUFFIX,fast.wistia.com
 DOMAIN-SUFFIX,feeds.fileforum.com
 DOMAIN-SUFFIX,fiddle.jshell.net
-DOMAIN-SUFFIX,files.oaiusercontent.com
 DOMAIN-SUFFIX,forum.cyberctm.com
 DOMAIN-SUFFIX,free.com.tw
 DOMAIN-SUFFIX,freetls.fastly.net
@@ -381,7 +379,6 @@ DOMAIN-SUFFIX,static.pocketcasts.com
 DOMAIN-SUFFIX,static.shemalez.com
 DOMAIN-SUFFIX,stc.com.sa
 DOMAIN-SUFFIX,storage.yandex.net
-DOMAIN-SUFFIX,store.steampowered.com
 DOMAIN-SUFFIX,suche.gmx.net
 DOMAIN-SUFFIX,surfeasy.com.au
 DOMAIN-SUFFIX,sydney.bing.com
@@ -717,6 +714,7 @@ DOMAIN-SUFFIX,athenaeizou.com
 DOMAIN-SUFFIX,atlanta168.com
 DOMAIN-SUFFIX,atnext.com
 DOMAIN-SUFFIX,audacy.com
+DOMAIN-SUFFIX,auth0.com
 DOMAIN-SUFFIX,av.movie
 DOMAIN-SUFFIX,av01.tv
 DOMAIN-SUFFIX,avaaz.org
@@ -3005,6 +3003,7 @@ DOMAIN-SUFFIX,straitstimes.com
 DOMAIN-SUFFIX,straplessdildo.com
 DOMAIN-SUFFIX,streamable.com
 DOMAIN-SUFFIX,streamingthe.net
+DOMAIN-SUFFIX,stripe.com
 DOMAIN-SUFFIX,strongvpn.com
 DOMAIN-SUFFIX,studentsforafreetibet.org
 DOMAIN-SUFFIX,stumbleupon.com

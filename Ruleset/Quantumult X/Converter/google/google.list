@@ -1,7 +1,7 @@
 # Name: google
 # Source Authors: Centralmatrix3, MetaCubeX, V2Fly
 # Category: Ver.187x
-# Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Google.list ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/gfw.json
+# Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Gemini.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Google.list ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/gfw.json
 # Licenses: See .github/sources/rules.json and original source repositories
 
 host, scholar.l.google.com, ssid
@@ -34,6 +34,7 @@ host, www.google.com, ssid
 host, www.googleapis.com, ssid
 host, google.com, ssid
 host, googleapis.com, ssid
+host-suffix, apis.google.com, ssid
 host-suffix, blogspot.co.at, ssid
 host-suffix, blogspot.co.id, ssid
 host-suffix, blogspot.co.il, ssid

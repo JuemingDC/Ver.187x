@@ -1,9 +1,11 @@
 /*
- * 小蚕霸王餐去广告与界面精简 v13（适配小蚕霸王餐 3.23.8）
+ * 小蚕霸王餐去广告与界面精简 v14（适配小蚕霸王餐 3.23.8）
  * Surge / Egern / Loon / Quantumult X 通用
  *
  * 小蚕业务接口统一走 https://gw.xiaocantech.com/rpc，按请求头 methodname 区分。
  *
+ * v14（试验）：App 冷启动先等实验 182 的回答，拿到后再空等约 2.4 秒才继续。服务器给所有人都是 B 组，
+ *   这里回成「不参加实验」（和 246 等没有分组的实验同样的回答），看 App 会不会走不空等的老流程。
  * v13：只保留响应脚本。v12 给每个 /rpc 和 11 份启动配置都加了请求脚本与本地缓存，实测拖慢冷启动，全部去掉。
  * 开屏何时收起交给 XiaocanPure.Gate.v13.js；本脚本只负责记两个时间点：
  *   xc13_launch：本次冷启动开始（App 还没读出用户编号、但登录凭证有效）
@@ -12,6 +14,7 @@
  * 开关（Surge 模块参数 / Loon 插件参数）：
  *   kk（去掉首页金刚区）：1=整块去掉（默认），0=按 jg 参数显示顶部图标
  *   jg（金刚区保留）：当 kk=0 时生效，用 / 或 、 分隔想留下的图标名（默认「美团红包/淘宝红包/京东红包」）
+ *   ks（跳过开屏等待）：1=试着跳过（默认），0=和 v13 完全一样
  */
 const IS_QX = typeof $task !== "undefined";
 const IS_LOON = typeof $loon !== "undefined";
@@ -117,19 +120,21 @@ function getSlugDrop() {
 
 const OWN = /^https?:\/\/(?:[\w-]+\.)*(?:hzaiguojiang\.com|djtaoke\.cn|xiaocantech\.com|xinyifm\.cn)\//i;
 const AD_EXP_IDS = new Set([181, 226]);
+const BOOT_EXP_ID = 182, BOOT_GROUP_ID = 480; // 冷启动第一个请求问的实验，见文件头 v14
 const AD_EXP_NAME_RE = /(?:tobid|gromore|pangle|csj|sigmob|splash|open_ad|adn)/i;
 
 function opts() {
-  const o = { kk: 1, jg: DEFAULT_JG };
-  const MAP = { kk: "kk", "去掉首页金刚区": "kk", jg: "jg", "金刚区保留": "jg" };
+  const o = { kk: 1, jg: DEFAULT_JG, ks: 1 };
+  const MAP = { kk: "kk", "去掉首页金刚区": "kk", jg: "jg", "金刚区保留": "jg", ks: "ks", "跳过开屏等待": "ks" };
+  const isSw = (v) => typeof v === "boolean" || /^\s*["']?(?:true|false|0|1)["']?\s*$/.test(String(v));
   const put = (k, v) => {
     const key = MAP[k];
     if (!key || v === undefined || v === null) return;
-    if (key === "kk") {
-      if (typeof v === "boolean") { o.kk = v ? 1 : 0; return; }
+    if (key === "kk" || key === "ks") {
+      if (typeof v === "boolean") { o[key] = v ? 1 : 0; return; }
       const s = String(v).trim().replace(/^["']+|["']+$/g, "");
       if (!s || s.startsWith("{{")) return;
-      o.kk = (s === "true" || (s !== "false" && Number(s))) ? 1 : 0;
+      o[key] = (s === "true" || (s !== "false" && Number(s))) ? 1 : 0;
     } else if (key === "jg") {
       const s = String(v).trim().replace(/^["']+|["']+$/g, "").trim();
       if (s.startsWith("{{")) return;
@@ -138,8 +143,10 @@ function opts() {
   };
   try {
     if (Array.isArray($argument)) {
-      if ($argument.length >= 1) put("kk", $argument[0]);
-      if ($argument.length >= 2) put("jg", $argument.slice(1).join("/"));
+      const a = $argument.slice();
+      if (a.length >= 3 && isSw(a[a.length - 1])) put("ks", a.pop());
+      if (a.length >= 1) put("kk", a[0]);
+      if (a.length >= 2) put("jg", a.slice(1).join("/"));
     } else if (typeof $argument === "object" && $argument !== null) {
       for (const k of Object.keys($argument)) put(k, $argument[k]);
     } else if (typeof $argument === "string" && $argument) {
@@ -153,7 +160,12 @@ function opts() {
           put(k, v);
         }
       } else {
-        const inner = raw.replace(/^\[|\]$/g, "");
+        let inner = raw.replace(/^\[|\]$/g, "");
+        const last = inner.lastIndexOf(",");
+        if (last > inner.indexOf(",") && isSw(inner.slice(last + 1))) {
+          put("ks", inner.slice(last + 1));
+          inner = inner.slice(0, last);
+        }
         const comma = inner.indexOf(",");
         if (comma < 0) {
           put("kk", inner);
@@ -286,6 +298,10 @@ const H = {
   "ExperimentService.CheckUserInGroup": (j) => {
     const g = j.group;
     if (!g || typeof g !== "object") return false;
+    if (g.id === BOOT_GROUP_ID && opts().ks) {
+      delete j.group;
+      return true;
+    }
     if (AD_EXP_NAME_RE.test(String(g.name || "")) || g.id === 476 || g.id === 580) {
       delete j.group;
       return true;
@@ -295,10 +311,11 @@ const H = {
   "ExperimentService.IndexTracking": (j) => {
     if (!Array.isArray(j.items)) return false;
     let ch = false;
+    const ks = opts().ks;
     for (const it of j.items) {
       const exp = it && it.experiment;
       if (!exp || !exp.group) continue;
-      if (AD_EXP_IDS.has(Number(exp.experiment_id)) || AD_EXP_NAME_RE.test(String(exp.group.name || ""))) {
+      if ((ks && Number(exp.experiment_id) === BOOT_EXP_ID) || AD_EXP_IDS.has(Number(exp.experiment_id)) || AD_EXP_NAME_RE.test(String(exp.group.name || ""))) {
         delete exp.group;
         ch = true;
       }
