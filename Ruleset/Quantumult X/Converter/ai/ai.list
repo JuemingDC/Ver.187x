@@ -1,7 +1,7 @@
 # Name: ai
-# Source Authors: ACL4SSR, Centralmatrix3, QuixoticHeart, Sukka, V2Fly
+# Source Authors: ACL4SSR, Centralmatrix3, MetaCubeX, QuixoticHeart, Sukka, V2Fly
 # Category: Ver.187x
-# Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Claude.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Gemini.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/GlobalMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/OpenAI.list ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/apple-proxy.list ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/microsoft.list ; https://ruleset.skk.moe/List/ip/ai.conf ; https://ruleset.skk.moe/List/non_ip/ai.conf
+# Sources: https://github.com/v2fly/domain-list-community ; https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Claude.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/Gemini.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/GlobalMedia.list ; https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/OpenAI.list ; https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/gfw.json ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/apple-proxy.list ; https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/surge/microsoft.list ; https://ruleset.skk.moe/List/ip/ai.conf ; https://ruleset.skk.moe/List/non_ip/ai.conf
 # Licenses: See .github/sources/rules.json and original source repositories
 
 host, alkalimakersuiteapplets.pa.clients.google.com, ssid
@@ -43,7 +43,6 @@ host, aisandbox-pa.googleapis.com, ssid
 host, anthropic-com.ghost.io, ssid
 host, antigravity-pa.googleapis.com, ssid
 host, antigravity.googleapis.com, ssid
-host, api.github.com, ssid
 host, apple-relay.apple.com, ssid
 host, apple-relay.cloudflare.com, ssid
 host, apple-relay.fastly-edge.com, ssid
@@ -72,8 +71,8 @@ host-suffix, ai.google.dev, ssid
 host-suffix, ai.meta.com, ssid
 host-suffix, aidemos.meta.com, ssid
 host-suffix, aistudio.google.com, ssid
+host-suffix, anthropic.auth0.com, ssid
 host-suffix, antigravity.google.com, ssid
-host-suffix, apis.google.com, ssid
 host-suffix, bard.google.com, ssid
 host-suffix, challenges.cloudflare.com, ssid
 host-suffix, chatgpt.livekit.cloud, ssid
@@ -111,7 +110,6 @@ host-suffix, antspace.dev, ssid
 host-suffix, anythingllm.com, ssid
 host-suffix, arena.ai, ssid
 host-suffix, artificialanalysis.ai, ssid
-host-suffix, auth0.com, ssid
 host-suffix, bolt.new, ssid
 host-suffix, cerebras.ai, ssid
 host-suffix, chat.com, ssid
@@ -249,7 +247,6 @@ host-suffix, searchgpt.com, ssid
 host-suffix, sider.ai, ssid
 host-suffix, sora.com, ssid
 host-suffix, spicywriter.com, ssid
-host-suffix, stripe.com, ssid
 host-suffix, suno.ai, ssid
 host-suffix, suno.com, ssid
 host-suffix, syntx.ai, ssid

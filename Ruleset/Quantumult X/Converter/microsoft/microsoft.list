@@ -212,12 +212,8 @@ host, statics-marketingsites-wcus-ms-com.akamaized.net, ssid
 host, vsmarketplacebadge.apphb.com, ssid
 host, www.microsoft.com, ssid
 host, microsoft.com, ssid
-host-suffix, in.applicationinsights.azure.com, ssid
-host-suffix, skydrive.wns.windows.com, ssid
-host-suffix, l-0005.l-msedge.net, ssid
 host-suffix, live.com.au, ssid
 host-suffix, microsoftstore.com.hk, ssid
-host-suffix, oneclient.sfx.ms, ssid
 host-suffix, onedrive.co.uk, ssid
 host-suffix, onedrive.live.com, ssid
 host-suffix, photos.live.com, ssid
@@ -225,7 +221,6 @@ host-suffix, skype-edf.akadns.net, ssid
 host-suffix, skypedata.akadns.net, ssid
 host-suffix, spoprod-a.akamaihd.net, ssid
 host-suffix, storage.live.com, ssid
-host-suffix, storage.msn.com, ssid
 host-suffix, visualstudio.co.uk, ssid
 host-suffix, 1drv.com, ssid
 host-suffix, 1drv.ms, ssid

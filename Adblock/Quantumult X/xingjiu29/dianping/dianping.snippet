@@ -1,48 +1,46 @@
 # Name: 大众点评去广告
 # Category: Ver.187x
-# Description: 此插件需搭配 @Zenmofishi 的美团去广告才可使用；移除开屏广告、精简首页、支持自定义首页、精简我的页、支持自定义我的页、精简搜索页、移除搜索框填充词
+# Description: 移除开屏广告、精简首页、支持自定义首页、精简我的页、支持自定义我的页、精简搜索页、移除搜索框填充词
 # Author: SummerSun
 # Icon: https://raw.githubusercontent.com/xingjiu29/Dianping/main/Dianping.png
-# Source: https://raw.githubusercontent.com/xingjiu29/Dianping/main/Dianping.plugin
-# Tags: 去广告
+# Source: https://raw.githubusercontent.com/xingjiu29/Dianping/main/Dianping.sgmodule
 
-(?i)^https?:\/\/mapi\.dianping\.com\/mapi\/operating\/loadsplashconfig\.bin url reject
-# 点评-去首页签到入口与顶部频道开关
-# Quantumult X saved arguments: wayx.arguments.78eafa37d391f4f7 (JSON object); saved values override defaults; remove this key to reset.
-^https?:\/\/mapi\.dianping\.com\/mapi\/dphomepage\/homeframe\.bin url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/Dianping-Home.js#_rt_argument=%7B%22value%22%3A%7B%22hide_tab_city%22%3Afalse%2C%22hide_tab_hottopic%22%3Atrue%2C%22hide_tab_nearby%22%3Atrue%2C%22hide_tab_follow%22%3Atrue%7D%2C%22storeKey%22%3A%22wayx.arguments.78eafa37d391f4f7%22%7D
-# 点评-去点评榜单免费试
-^https?:\/\/mapi\.dianping\.com\/mapi\/dphomepage\/indexmodules\.bin url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/Dianping-Home.js
-# 点评-去首页侧边栏
-^https?:\/\/mapi\.dianping\.com\/mapi\/dphomepage\/operationcomponents\.bin url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/Dianping-Home.js
-# 点评-去我的页四宫格
-^https?:\/\/mapi\.dianping\.com\/mapi\/mytabfeedpromotev2\.bin url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/Dianping-Home.js
-# 点评-去我的页四宫格新版
-^https?:\/\/mapi\.dianping\.com\/mapi\/mytabfeedpromote\.bin url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/Dianping-Home.js
-# 点评-我的页工具与笔记
-# Quantumult X saved arguments: wayx.arguments.78eafa37d391f4f7 (JSON object); saved values override defaults; remove this key to reset.
-^https?:\/\/mapi\.dianping\.com\/mapi\/getmytabelementsv2\.bin url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/Dianping-Home.js#_rt_argument=%7B%22value%22%3A%7B%22my_hide_wallet_row%22%3Atrue%7D%2C%22storeKey%22%3A%22wayx.arguments.78eafa37d391f4f7%22%7D
-# 点评-我的页工具与笔记v3
-# Quantumult X saved arguments: wayx.arguments.78eafa37d391f4f7 (JSON object); saved values override defaults; remove this key to reset.
-^https?:\/\/mapi\.dianping\.com\/mapi\/getmytabelementsv3\.bin url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/Dianping-Home.js#_rt_argument=%7B%22value%22%3A%7B%22my_hide_wallet_row%22%3Atrue%7D%2C%22storeKey%22%3A%22wayx.arguments.78eafa37d391f4f7%22%7D
-# 点评-我的页工具与笔记新版
-# Quantumult X saved arguments: wayx.arguments.78eafa37d391f4f7 (JSON object); saved values override defaults; remove this key to reset.
-^https?:\/\/mapi\.dianping\.com\/mapi\/getmytabelements\.bin url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/Dianping-Home.js#_rt_argument=%7B%22value%22%3A%7B%22my_hide_wallet_row%22%3Atrue%7D%2C%22storeKey%22%3A%22wayx.arguments.78eafa37d391f4f7%22%7D
-# 点评-生活家计划
-^https?:\/\/mapi\.dianping\.com\/mapi\/noble\/mytablifeartistcard\.bin url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/Dianping-Home.js
-# 点评-打卡足迹
-^https?:\/\/mapi\.dianping\.com\/mapi\/user\.bin url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/Dianping-Home.js
-# 点评-去收藏浏览区
-^https?:\/\/mapi\.dianping\.com\/mapi\/halo\/halo\.newparam url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/Dianping-Halo.js
-# 点评-首页搜索热词
-^https?:\/\/mapi\.dianping\.com\/mapi\/searchindexprompt\.bin url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/Dianping-Search.js
-# 点评-搜索热点空响应
-^https?:\/\/mapi\.dianping\.com\/mapi\/hotsuggest\.bin url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/Dianping-Search.js
-# 点评-搜索发现空响应
-^https?:\/\/mapi\.dianping\.com\/mapi\/searchdirectsuggest\.bin url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/Dianping-Search.js
-# 点评-去首页信息流
-# Quantumult X saved arguments: wayx.arguments.72cce89a29b8cf6b (JSON object); saved values override defaults; remove this key to reset.
-^https?:\/\/mapi\.dianping\.com\/mapi\/guesslike\/indexfeeds\.bin url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/Dianping-Feed.js#_rt_argument=%7B%22value%22%3A%7B%22home_hide_feed%22%3Atrue%7D%2C%22storeKey%22%3A%22wayx.arguments.72cce89a29b8cf6b%22%7D
-# 点评-去境外首页信息流
-# Quantumult X saved arguments: wayx.arguments.72cce89a29b8cf6b (JSON object); saved values override defaults; remove this key to reset.
-^https?:\/\/mapi\.dianping\.com\/mapi\/guesslike\/overseafeeds\.bin url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/Dianping-Feed.js#_rt_argument=%7B%22value%22%3A%7B%22home_hide_feed%22%3Atrue%7D%2C%22storeKey%22%3A%22wayx.arguments.72cce89a29b8cf6b%22%7D
-hostname = mapi.dianping.com
+host, shark-dp.meituan.com, reject
+host, shark.dianping.com, reject
+host, shark-default.meituan.com, reject
+host, httpdns.meituan.com, reject
+host, httpdnsvip.meituan.com, reject
+host, httpdnsmultiapi.meituan.com, reject
+host, httpdnsmultiapivip.meituan.com, reject
+host, dnspod.meituan.httpdns.qcloud.com, reject
+host, dnspod.meituan.httpdns.start.qcloud.com, reject
+ip-cidr, 202.90.108.68/32, reject
+ip-cidr, 202.90.110.48/32, reject
+ip-cidr, 103.63.160.63/32, reject
+ip-cidr, 101.50.8.36/32, reject
+ip-cidr, 103.63.160.27/32, reject
+ip-cidr, 101.50.8.64/32, reject
+ip-cidr, 103.63.160.64/32, reject
+ip-cidr, 103.37.152.92/32, reject
+ip-cidr, 103.37.152.97/32, reject
+ip-cidr, 103.37.152.224/32, reject
+ip-cidr, 103.37.155.60/32, reject
+ip-cidr, 101.236.69.43/32, reject
+ip6-cidr, 2405:1480:3000:303d::303d/128, reject
+ip6-cidr, 2405:1480:3000:3044::3044/128, reject
+ip6-cidr, 2405:1480:3000:300f::300f/128, reject
+ip6-cidr, 2405:1480:3000:400c::400c/128, reject
+ip6-cidr, 2405:1480:3000:303f::303f/128, reject
+ip6-cidr, 2405:1480:2000:3::5/128, reject
+^https?:\/\/(?:httpdns|httpdnsvip|httpdnsmultiapi|httpdnsmultiapivip)\.meituan\.com\/ url reject
+^http:\/\/103\.37\.155\.60\/fetch url reject
+^https?:\/\/mapi\.dianping\.com\/mapi\/operating\/loadsplashconfig\.bin url reject
+^https?:\/\/mapi\.dianping\.com\/mapi\/useroperation\/activity\/visualpage\/ url reject
+^https?:\/\/mapi\.dianping\.com\/mapi\/guesslike\/(?:index|oversea)feeds\.bin url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/xingjiu29_dianping-request-rewrite-mapi-.dianping-.com-mapi-guesslike-index-oversea-feeds-.bin.js
+^https?:\/\/mapi\.dianping\.com\/mapi\/guesslike\/(?:index|oversea)feeds\.bin url script-request-header https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/request-rewrite-mapi-.dianping-.com-mapi-guesslike-index-oversea-feeds-.bin.js
+# Quantumult X saved arguments: wayx.arguments.a8fcd932b5b972d6 (JSON string); saved values override defaults; remove this key to reset.
+^https?:\/\/mapi\.dianping\.com\/mapi\/(?:dphomepage\/(?:homeframe|operationcomponents)|mytabfeedpromote(?:v2)?|getmytabelements(?:v2|v3)?|noble\/mytablifeartistcard|friendship\/mynobleuser|user|searchindexprompt|hotsuggest|searchdirectsuggest|guesslike\/(?:index|oversea)feeds)\.bin url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/Dianping.js#_rt_argument=%7B%22value%22%3A%22home_hide_feed%3Dfalse%26hide_tab_city%3Dfalse%26hide_tab_hottopic%3Dtrue%26hide_tab_nearby%3Dtrue%26hide_tab_follow%3Dtrue%26hide_tab_pocket%3Dtrue%26hide_tab_waimai%3Dtrue%26hide_tab_weekend%3Dtrue%26hide_tab_travel%3Dtrue%26hide_sidebar_float%3Dtrue%26my_hide_wallet_row%3Dtrue%26hide_note_center%3Dtrue%26hide_checkin_review_cards%3Dtrue%22%2C%22storeKey%22%3A%22wayx.arguments.a8fcd932b5b972d6%22%7D
+# Quantumult X saved arguments: wayx.arguments.a8fcd932b5b972d6 (JSON string); saved values override defaults; remove this key to reset.
+^https?:\/\/mapi\.dianping\.com\/mapi\/dphomepage\/indexmodules\.bin url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/Dianping.js#_rt_argument=%7B%22value%22%3A%22hide_king_meishi%3Dfalse%26hide_king_xiuxian%3Dfalse%26hide_king_jiudian%3Dtrue%26hide_king_jingdian%3Dtrue%26hide_king_waimai%3Dtrue%26hide_king_yiliao%3Dtrue%26hide_king_tejia%3Dtrue%26hide_king_shangchang%3Dtrue%26hide_king_yangche%3Dtrue%26hide_king_dianying%3Dfalse%26hide_king_shenghuo%3Dtrue%26hide_king_shangou%3Dtrue%26hide_king_xiaoxiang%3Dtrue%26hide_king_kanbing%3Dtrue%26hide_king_lifa%3Dtrue%26hide_king_anmo%3Dtrue%26hide_king_xiyu%3Dtrue%26hide_king_ktv%3Dtrue%26hide_king_yimei%3Dtrue%26hide_king_jiuba%3Dtrue%26hide_king_jianshen%3Dtrue%26hide_king_qinzi%3Dtrue%26hide_king_spa%3Dtrue%26hide_king_zizhi%3Dtrue%26hide_king_all%3Dfalse%26hide_king_yuangongcan%3Dtrue%26hide_king_yuangongchalv%3Dtrue%26hide_king_chongwu%3Dtrue%26hide_king_liren%3Dtrue%22%2C%22storeKey%22%3A%22wayx.arguments.a8fcd932b5b972d6%22%7D
+^https?:\/\/mapi\.dianping\.com\/mapi\/halo\/halo\.newparam url script-response-body https://raw.githubusercontent.com/JuemingDC/Ver.187x/main/Adblock/Quantumult%20X/xingjiu29/dianping/Dianping.js
+hostname = mapi.dianping.com, httpdns.meituan.com, httpdnsvip.meituan.com, httpdnsmultiapi.meituan.com, httpdnsmultiapivip.meituan.com
